@@ -19,6 +19,7 @@ Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge 
 
 - Data correction: India's "Mokal (Rsmml)" and "Mokla" are one farm (Rajasthan State Mines and Minerals has only phase VIII at Mokal, 31.5 MW, 15 × 2,100 kW, commissioned in 2010); the duplicate is removed and "Mokla", which has a township point, is kept at 31.5 MW.
 - Data update: France's "latest available" figure now uses SDES Q3 2026 (30 September: onshore 24,616.7 MW, offshore 2,316.2 MW).
+- Data correction (29 Nov): four "Rojmal" wind farms in Gujarat, India (Tata, NTPC, Adani, Green Infra) sat on the state placeholder near Vadodara; they move about 200 km west to The Wind Power's Rojmal point, near where the Rajkot, Amreli and Botad districts meet (still approximate).
 
 ## v3.26.5 — 2026-11-27
 
