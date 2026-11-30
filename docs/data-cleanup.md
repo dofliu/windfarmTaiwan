@@ -6,7 +6,7 @@
 
 合併各來源後，逐場資料仍有重複（同一座風場被兩個來源各收一次、或精選的「整區彙總」與 GEM 的逐場資料並存）、從未建成的案子被標為營運中，以及錯置的座標。這些以明確規則修正：每條規則指定剛好一筆紀錄，上游資料改版後若對不到就讓建置失敗，提醒重新查證。
 
-- 規則 966 條：刪除 274 筆（其中營運中 49,518.1 MW），修正 692 筆。另有 1240 座放在省或國家中心代用點的營運中風場，依 GEM 專案頁的鄉鎮／縣文字改到該行政區的中心（仍為概略位置），清單見 [data-locations.md](data-locations.md)。
+- 規則 970 條：刪除 274 筆（其中營運中 49,518.1 MW），修正 696 筆。另有 1240 座放在省或國家中心代用點的營運中風場，依 GEM 專案頁的鄉鎮／縣文字改到該行政區的中心（仍為概略位置），清單見 [data-locations.md](data-locations.md)。
 - 另外，比對名稱時先把繁體字轉成簡體（精選清單用繁體、GEM 用簡體），並比對分區代號（H6、K 區…）與陸域／離岸，讓江蘇、廣東、山東等地重複收錄的離岸風場能自動併成一筆；`GEM_KEEP` 列出名稱相近但確認是不同風場的例外。
 - 動作：**重複**＝與另一筆是同一座，刪除並把業主、分期併過去；**刪除**＝從未建成、查無此場或是重複的彙總；**修正**＝改正欄位。
 
@@ -21,7 +21,7 @@
 | 加拿大 | 1 | 353 | 0 |
 | 南非 | 2 | 159 | 2 |
 | 南韓 | 5 | 200.3 | 9 |
-| 印度 | 9 | 557 | 64 |
+| 印度 | 9 | 557 | 68 |
 | 台灣 | 2 | 0 | 26 |
 | 哥倫比亞 | 1 | 8 | 3 |
 | 土耳其 | 9 | 592 | 18 |
@@ -479,6 +479,10 @@
 | Rojmal (NTPC) wind farm · 50 MW · 2017 | GEM | 修正：座標 | 座標改到 The Wind Power 的 Rojmal 風場點（北緯 22°00′11″、東經 71°28′49.4″，該站自己標「不精確」，概略位置）：GEM 這筆只寫「Rojmal, Gujarat」，原座標是古吉拉特邦的代用點（瓦多達拉附近），偏東約 200 公里。GEM 的 6 筆 Rojmal 紀錄（塔塔 154、Goenka 70、NTPC 50、Adani 30、GIPCL 26、Green Infra 22 MW）合計 352 MW，正好等於 The Wind Power 的 Rojmal 總量；這個點離賈斯丹（Jasdan，拉傑果德縣）22 公里、巴布拉（Babra，阿姆雷利縣）27 公里。Rojmal 村本身在博塔德縣 Gadhada 區，Wikidata 沒有項目 | [連結](https://www.thewindpower.net/windfarm_en_22383_rojmal.php) |
 | Rojmal (Adani) wind farm · 30 MW · 2017 | GEM | 修正：座標 | 座標改到 The Wind Power 的 Rojmal 風場點（北緯 22°00′11″、東經 71°28′49.4″，該站自己標「不精確」，概略位置）：GEM 這筆只寫「Rojmal, Gujarat」，原座標是古吉拉特邦的代用點（瓦多達拉附近），偏東約 200 公里。GEM 的 6 筆 Rojmal 紀錄（塔塔 154、Goenka 70、NTPC 50、Adani 30、GIPCL 26、Green Infra 22 MW）合計 352 MW，正好等於 The Wind Power 的 Rojmal 總量；這個點離賈斯丹（Jasdan，拉傑果德縣）22 公里、巴布拉（Babra，阿姆雷利縣）27 公里。Rojmal 村本身在博塔德縣 Gadhada 區，Wikidata 沒有項目 | [連結](https://www.thewindpower.net/windfarm_en_22383_rojmal.php) |
 | Rojmal (Green Infra) wind farm · 22 MW · 2017 | GEM | 修正：座標 | 座標改到 The Wind Power 的 Rojmal 風場點（北緯 22°00′11″、東經 71°28′49.4″，該站自己標「不精確」，概略位置）：GEM 這筆只寫「Rojmal, Gujarat」，原座標是古吉拉特邦的代用點（瓦多達拉附近），偏東約 200 公里。GEM 的 6 筆 Rojmal 紀錄（塔塔 154、Goenka 70、NTPC 50、Adani 30、GIPCL 26、Green Infra 22 MW）合計 352 MW，正好等於 The Wind Power 的 Rojmal 總量；這個點離賈斯丹（Jasdan，拉傑果德縣）22 公里、巴布拉（Babra，阿姆雷利縣）27 公里。Rojmal 村本身在博塔德縣 Gadhada 區，Wikidata 沒有項目 | [連結](https://www.thewindpower.net/windfarm_en_22383_rojmal.php) |
+| Vagarai (Mytrah) wind farm · 100 MW · 2015 | GEM | 修正：座標 | 座標改到 The Wind Power 的 Vagarai 第 1 部分（北緯 10°35′03.7″、東經 77°34′21.6″，該站自己標「不精確」，概略位置）：那一部分是 67 部 Regen Vensys 87（1.5 MW）、100.5 MW，與 GlobalData（Power Technology 轉載）寫的 Mytrah Vagarai 風場（100.5 MW、67 部 1.5 MW、Regen 供應）相同。這個點在帕拉尼（Palani）鎮北北東約 15 公里；villagemaps 的村莊資料寫 Vagarai 村在丁迪古爾縣帕拉尼區、區中心在村子西南約 13 公里，兩者相符。GEM 只寫坦米爾納德邦，原座標是州的代用點、偏東南約 50 公里 | [連結](https://www.thewindpower.net/windfarm_en_19981_vagarai.php) |
+| Mahidad wind farm · 61 MW | GEM | 修正：座標 | 座標改到 Chotila 鎮（北緯 22.425°、東經 71.188°，概略位置，誤差約 30 公里）：GEM 這筆只寫「Mahidad, Gujarat」，原座標是古吉拉特邦的代用點（瓦多達拉附近），偏東約 230 公里。全國唯一的 Mahidad 村（村代碼 512394）在蘇倫德拉納加爾縣 Chotila 區，與拉傑果德縣相鄰（人口普查與 onefivenine 村莊資料）；The Wind Power 的 Mahidad 風場有 61 MW 與 25.2 MW（12 部 Suzlon S88）等分段，城市欄寫拉傑果德、座標是拉傑果德市中心（不精確），所以只放到 Chotila 鎮，不放村子本身 | [連結](https://census2011.co.in/data/village/512394-mahidad-gujarat.html) |
+| Mahidad (Mytrah) wind farm · 25 MW · 2011 | GEM | 修正：座標 | 座標改到 Chotila 鎮（北緯 22.425°、東經 71.188°，概略位置，誤差約 30 公里）：GEM 這筆只寫「Mahidad, Gujarat」，原座標是古吉拉特邦的代用點（瓦多達拉附近），偏東約 230 公里。全國唯一的 Mahidad 村（村代碼 512394）在蘇倫德拉納加爾縣 Chotila 區，與拉傑果德縣相鄰（人口普查與 onefivenine 村莊資料）；The Wind Power 的 Mahidad 風場有 61 MW 與 25.2 MW（12 部 Suzlon S88）等分段，城市欄寫拉傑果德、座標是拉傑果德市中心（不精確），所以只放到 Chotila 鎮，不放村子本身 | [連結](https://census2011.co.in/data/village/512394-mahidad-gujarat.html) |
+| Pushpathur wind farm · 42 MW | GEM | 修正：座標 | 座標改到 Pushpathur 村（Wikidata 的村莊座標，北緯 10°32′40″、東經 77°24′42″，概略位置）：GEM 這筆（Ramco 水泥 42 MW）只寫「Pushpathur, Tamil Nadu」，原座標是坦米爾納德邦的代用點、偏東南約 65 公里。The Wind Power 的 Pushpathur 風場也有一個 42 MW 的部分（座標同樣是州的代用點）。villagemaps 的村莊資料寫 Pushpathur 在丁迪古爾縣帕拉尼區、區中心在村子東南約 9.9 公里，與這個點（帕拉尼鎮西北約 16 公里）相符 | [連結](https://www.villagemaps.in/tamil-nadu/pushpathur-palani-dindigul-635129/) |
 
 ## 台灣 (TWN)
 

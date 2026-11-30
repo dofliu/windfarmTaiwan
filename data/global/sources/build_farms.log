@@ -1837,6 +1837,8 @@ CLEAN fix IND Ludurva (Oil India) wind farm 14.0
 CLEAN fix IND Ludurwa (NALCO) wind farm 48.0
 CLEAN fix IND MPR Dam (Axis) wind farm 100.0
 CLEAN fix IND Mahidad (Goenka) wind farm 26.0
+CLEAN fix IND Mahidad (Mytrah) wind farm 25.0
+CLEAN fix IND Mahidad wind farm 61.0
 CLEAN fix IND Mahuriya (Suzlon) I wind farm 15.0
 CLEAN fix IND Mahuriya (Suzlon) II wind farm 15.0
 CLEAN fix IND Maliya wind farm 40.0
@@ -1881,6 +1883,7 @@ CLEAN fix IND Poovani wind farm 200.0
 CLEAN fix IND Pottipadu (Mytrah) I wind farm 23.0
 CLEAN fix IND Pottipadu (Mytrah) II wind farm 44.0
 CLEAN fix IND Pottipadu (Mytrah) III wind farm 21.0
+CLEAN fix IND Pushpathur wind farm 42.0
 CLEAN fix IND Rajkot (India Power) wind farm 25.0
 CLEAN fix IND Rajkot (Sitac) wind farm 26.0
 CLEAN fix IND Rajkot Hybrid (Continuum) wind farm 100.0
@@ -1956,6 +1959,7 @@ CLEAN fix IND Udumalpet (Beta) wind farm 19.0
 CLEAN fix IND Udumalpet (Orient Green) I wind farm 17.0
 CLEAN fix IND Udumalpet (Orient Green) II wind farm 13.0
 CLEAN fix IND Unchawas (Oil India) wind farm 25.0
+CLEAN fix IND Vagarai (Mytrah) wind farm 100.0
 CLEAN fix IND Vajrakarur (Orix) wind farm 25.0
 CLEAN fix IND Vanila Jodhpur wind farm 56.0
 CLEAN fix IND Vankusavade - Satara (Bajaj) wind farm 39.0
