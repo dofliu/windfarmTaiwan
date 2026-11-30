@@ -1,0 +1,28 @@
+[
+ {
+  "farm": "IND Rojmal (Tata / NTPC / Adani / Green Infra) wind farm",
+  "sources": [
+   {
+    "url": "https://www.thewindpower.net/windfarm_en_22383_rojmal.php",
+    "quote": "Rojmal (India) Operational (352 MW) General data Maps Suggest an update Localisation Country India County/Zone Gujarat City Rojmal"
+   },
+   {
+    "url": "https://www.thewindpower.net/windfarm_en_22383_rojmal.php",
+    "quote": "Total nominal power 100,000 kW Status Operational Developer Operator Owner Coordinates Latitude 22° 0' 11\" - Longitude 71° 28' 49.4\" Precise localization No"
+   },
+   {
+    "url": "https://www.thewindpower.net/windfarm_en_22383_rojmal.php",
+    "quote": "Nearby wind farms Jasdan (22 km) Babra (27 km)"
+   },
+   {
+    "url": "https://www.tatapower.com/news-and-media/media-releases/tata-power-renewables-100-mw-rojmal-wind-project-strengthens-gujarat-s-clean-energy-landscape",
+    "quote": "operates the 100 MW Rojmal Wind Project in Gujarat. Spread across the districts of Rajkot, Amreli, and Botad"
+   },
+   {
+    "url": "https://www.villagemaps.in/gujarat/rojmal-gadhada-bhavnagar-516134/",
+    "quote": "Rojmal is in Gadhada Taluka, Bhavnagar, Gujarat, India. Census village code: 516134."
+   }
+  ],
+  "note": "GEM's six Rojmal records (Tata 154, Goenka 70, NTPC 50, Adani 30, GIPCL 26, Green Infra 22) add up to 352 MW, The Wind Power's Rojmal total. Four sit on the Gujarat placeholder (22.541, 73.433, near Vadodara, ~200 km east). Moved to The Wind Power's Rojmal point (not precise), which lies 22 km from Jasdan (Rajkot) and 27 km from Babra (Amreli), consistent with Tata's three districts. Rojmal village itself (Gadhada taluka, now Botad) has no Wikidata item. Goenka (Amreli district centre via GEM_LOC) and GIPCL (flags 1, own point) left unchanged. Tata capacity 154 vs Tata's own 100 MW: TWP parts 100 + 54 MW; not changed (the 54 MW owner unverified)."
+ }
+]
