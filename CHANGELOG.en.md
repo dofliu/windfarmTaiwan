@@ -15,6 +15,10 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.26.7 — 2026-11-30
+
+- Data fix: four operating Indian farms that sat on state placeholders now sit near their sites (still approximate) — “Vagarai (Mytrah)” in Tamil Nadu (100 MW, about 15 km NNE of Palani; The Wind Power’s part point matches GlobalData’s 67 × 1.5 MW) and “Pushpathur” (Ramco, 42 MW; the village point in Palani taluk, Dindigul); “Mahidad” (61 MW) and “Mahidad (Mytrah)” (25 MW) in Gujarat move from the placeholder near Vadodara to Chotila town, Surendranagar (the taluka of Mahidad village), about 230 km west.
+
 ## v3.26.6 — 2026-11-28
 
 - Data correction: India's "Mokal (Rsmml)" and "Mokla" are one farm (Rajasthan State Mines and Minerals has only phase VIII at Mokal, 31.5 MW, 15 × 2,100 kW, commissioned in 2010); the duplicate is removed and "Mokla", which has a township point, is kept at 31.5 MW.

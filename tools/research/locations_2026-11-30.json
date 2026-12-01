@@ -1,0 +1,27 @@
+[
+ {"farm": "IND Vagarai (Mytrah) wind farm",
+  "sources": [
+   {"url": "https://www.thewindpower.net/windfarm_en_19981_vagarai.php", "quote": "Turbines 67x Regen Powertech Vensys V87 (power 1,500 kW, diameter 87 m) Hub height Total nominal power 100,500 kW Status Operational Developer Operator Owner Coordinates Latitude 10° 35' 3.7\" - Longitude 77° 34' 21.6\" Precise localization No"},
+   {"url": "https://www.power-technology.com/marketdata/power-plant-profile-vagarai-wind-farm-mytrah-india/", "quote": "Vagarai Wind Farm – Mytrah is a 100.5MW onshore wind power project. It is located in Tamil Nadu, India."},
+   {"url": "https://www.power-technology.com/marketdata/power-plant-profile-vagarai-wind-farm-mytrah-india/", "quote": "The project consists of 67 units of LTW104 - 2.5 turbines, each with 1.5MW nameplate capacity."},
+   {"url": "https://www.villagemaps.in/tamil-nadu/vagarai-palani-dindigul-635134/", "quote": "Vagarai is in Palani Taluk, Dindigul, Tamil Nadu, India."}
+  ],
+  "note": "TWP part 1 (67 x 1.5 MW Regen, 100.5 MW) matches GlobalData's Mytrah Vagarai (67 x 1.5 MW, Regen). Its point lies ~15 km NNE of Palani town; villagemaps puts Vagarai in Palani taluk with the taluk map centre about 13 km SW. Applied as approximate."},
+ {"farm": "IND Mahidad wind farm / Mahidad (Mytrah) wind farm",
+  "sources": [
+   {"url": "https://www.thewindpower.net/windfarm_en_19978_mahidad.php", "quote": "Part #1 City Rajkot Turbine(s) (manufacturer name not available) Total nominal power 61,000 kW Status Operational"},
+   {"url": "https://www.thewindpower.net/windfarm_en_19978_mahidad.php", "quote": "Turbines 12x Suzlon S88/2100 (power 2,100 kW, diameter 88 m) Hub height Total nominal power 25,200 kW Status Operational"},
+   {"url": "https://census2011.co.in/data/village/512394-mahidad-gujarat.html", "quote": "Mahidad is a medium size village located in Chotila Taluka of Surendranagar district, Gujarat"},
+   {"url": "https://www.onefivenine.com/india/villages/Surendranagar/Chotila/Mahidad", "quote": "Mahidad is a Village in Chotila Taluka in Surendranagar District of Gujarat State, India. It is located 78 KM towards South from District head quarters"},
+   {"url": "https://en.wikipedia.org/wiki/Chotila", "quote": "22.425°N 71.188°E"}
+  ],
+  "note": "GEM gives 'Mahidad, Gujarat' (61 MW IL&FS) and 'Mahidad' (25 MW Mytrah); TWP's Mahidad has 61 MW and 25.2 MW parts (plus 26 and 50.4 MW), its point is Rajkot city (not precise). The only Mahidad village (LGD 512394) is in Chotila taluka, Surendranagar, on the Rajkot border. Placed at Chotila town (approximate, about 30 km); old point was the Gujarat placeholder near Vadodara, ~230 km east."},
+ {"farm": "IND Pushpathur wind farm",
+  "sources": [
+   {"url": "https://www.thewindpower.net/windfarm_en_16891_pushpathur.php", "quote": "Part #2 City Pushpathur Turbine(s) (manufacturer name not available) Total nominal power 42,000 kW Status Operational"},
+   {"url": "https://www.villagemaps.in/tamil-nadu/pushpathur-palani-dindigul-635129/", "quote": "Pushpathur is in Palani Taluk, Dindigul, Tamil Nadu, India."},
+   {"url": "https://www.villagemaps.in/tamil-nadu/pushpathur-palani-dindigul-635129/", "quote": "Taluk map center about 9.9 km SE"},
+   {"url": "https://www.wikidata.org/wiki/Q25551121", "quote": "coordinate location 10°32'40\"N, 77°24'42\"E"}
+  ],
+  "note": "GEM: 42 MW, Ramco Cements, 'Pushpathur, Tamil Nadu'; TWP Pushpathur has a 42 MW part (its point is the Tamil Nadu placeholder). Wikidata's Pushpathur (tawiki) point lies ~16 km NW of Palani, consistent with villagemaps (taluk centre 9.9 km SE). Applied as approximate (village point)."}
+]
