@@ -6,7 +6,7 @@
 
 合併各來源後，逐場資料仍有重複（同一座風場被兩個來源各收一次、或精選的「整區彙總」與 GEM 的逐場資料並存）、從未建成的案子被標為營運中，以及錯置的座標。這些以明確規則修正：每條規則指定剛好一筆紀錄，上游資料改版後若對不到就讓建置失敗，提醒重新查證。
 
-- 規則 970 條：刪除 274 筆（其中營運中 49,518.1 MW），修正 696 筆。另有 1240 座放在省或國家中心代用點的營運中風場，依 GEM 專案頁的鄉鎮／縣文字改到該行政區的中心（仍為概略位置），清單見 [data-locations.md](data-locations.md)。
+- 規則 974 條：刪除 274 筆（其中營運中 49,518.1 MW），修正 700 筆。另有 1238 座放在省或國家中心代用點的營運中風場，依 GEM 專案頁的鄉鎮／縣文字改到該行政區的中心（仍為概略位置），清單見 [data-locations.md](data-locations.md)。
 - 另外，比對名稱時先把繁體字轉成簡體（精選清單用繁體、GEM 用簡體），並比對分區代號（H6、K 區…）與陸域／離岸，讓江蘇、廣東、山東等地重複收錄的離岸風場能自動併成一筆；`GEM_KEEP` 列出名稱相近但確認是不同風場的例外。
 - 動作：**重複**＝與另一筆是同一座，刪除並把業主、分期併過去；**刪除**＝從未建成、查無此場或是重複的彙總；**修正**＝改正欄位。
 
@@ -21,7 +21,7 @@
 | 加拿大 | 1 | 353 | 0 |
 | 南非 | 2 | 159 | 2 |
 | 南韓 | 5 | 200.3 | 9 |
-| 印度 | 9 | 557 | 68 |
+| 印度 | 9 | 557 | 72 |
 | 台灣 | 2 | 0 | 26 |
 | 哥倫比亞 | 1 | 8 | 3 |
 | 土耳其 | 9 | 592 | 18 |
@@ -483,6 +483,10 @@
 | Mahidad wind farm · 61 MW | GEM | 修正：座標 | 座標改到 Chotila 鎮（北緯 22.425°、東經 71.188°，概略位置，誤差約 30 公里）：GEM 這筆只寫「Mahidad, Gujarat」，原座標是古吉拉特邦的代用點（瓦多達拉附近），偏東約 230 公里。全國唯一的 Mahidad 村（村代碼 512394）在蘇倫德拉納加爾縣 Chotila 區，與拉傑果德縣相鄰（人口普查與 onefivenine 村莊資料）；The Wind Power 的 Mahidad 風場有 61 MW 與 25.2 MW（12 部 Suzlon S88）等分段，城市欄寫拉傑果德、座標是拉傑果德市中心（不精確），所以只放到 Chotila 鎮，不放村子本身 | [連結](https://census2011.co.in/data/village/512394-mahidad-gujarat.html) |
 | Mahidad (Mytrah) wind farm · 25 MW · 2011 | GEM | 修正：座標 | 座標改到 Chotila 鎮（北緯 22.425°、東經 71.188°，概略位置，誤差約 30 公里）：GEM 這筆只寫「Mahidad, Gujarat」，原座標是古吉拉特邦的代用點（瓦多達拉附近），偏東約 230 公里。全國唯一的 Mahidad 村（村代碼 512394）在蘇倫德拉納加爾縣 Chotila 區，與拉傑果德縣相鄰（人口普查與 onefivenine 村莊資料）；The Wind Power 的 Mahidad 風場有 61 MW 與 25.2 MW（12 部 Suzlon S88）等分段，城市欄寫拉傑果德、座標是拉傑果德市中心（不精確），所以只放到 Chotila 鎮，不放村子本身 | [連結](https://census2011.co.in/data/village/512394-mahidad-gujarat.html) |
 | Pushpathur wind farm · 42 MW | GEM | 修正：座標 | 座標改到 Pushpathur 村（Wikidata 的村莊座標，北緯 10°32′40″、東經 77°24′42″，概略位置）：GEM 這筆（Ramco 水泥 42 MW）只寫「Pushpathur, Tamil Nadu」，原座標是坦米爾納德邦的代用點、偏東南約 65 公里。The Wind Power 的 Pushpathur 風場也有一個 42 MW 的部分（座標同樣是州的代用點）。villagemaps 的村莊資料寫 Pushpathur 在丁迪古爾縣帕拉尼區、區中心在村子東南約 9.9 公里，與這個點（帕拉尼鎮西北約 16 公里）相符 | [連結](https://www.villagemaps.in/tamil-nadu/pushpathur-palani-dindigul-635129/) |
+| Mahidad (CLP) wind farm · 50 MW · 2014 | GEM | 修正：座標 | 座標改到 Chotila 鎮（北緯 22.425°、東經 71.188°，概略位置，誤差約 30 公里），與同一座 Mahidad 的另兩筆（2026-11-30 已移）同一點：The Wind Power 的 Mahidad 風場分成 61、25.2、50.4、26 MW 四部分，合計 162.6 MW，正好對應本站四筆 Mahidad（IL&FS 61、Mytrah 25、CLP 50、Goenka 26 MW）；全國唯一的 Mahidad 村在蘇倫德拉納加爾縣 Chotila 區（人口普查村代碼 512394）。其中 50.4 MW 那部分是 63 部 Enercon E53，與 GlobalData（Power Technology 轉載）的 Mahidad-CLP（50.4 MW、63 部 E-53）相符。原座標是 The Wind Power 給的拉傑果德市中心（該站標「不精確」） | [連結](https://www.thewindpower.net/windfarm_en_10732_mahidad.php) |
+| Mahidad (Goenka) wind farm · 26 MW · 2014 | GEM | 修正：座標 | 座標改到 Chotila 鎮（北緯 22.425°、東經 71.188°，概略位置，誤差約 30 公里），與同一座 Mahidad 的另兩筆（2026-11-30 已移）同一點：The Wind Power 的 Mahidad 風場分成 61、25.2、50.4、26 MW 四部分，合計 162.6 MW，正好對應本站四筆 Mahidad（IL&FS 61、Mytrah 25、CLP 50、Goenka 26 MW）；全國唯一的 Mahidad 村在蘇倫德拉納加爾縣 Chotila 區（人口普查村代碼 512394）。GEM 寫「Mahidad, Sirendranagar」（蘇倫德拉納加爾縣），原座標是該縣中心，離 Mahidad 村所在的 Chotila 區約 40 公里 | [連結](https://www.thewindpower.net/windfarm_en_10732_mahidad.php) |
+| Rojmal (Goenka) wind farm · 70 MW · 2017 | GEM | 修正：座標 | 座標改到 The Wind Power 的 Rojmal 風場點（北緯 22°00′11″、東經 71°28′49.4″，該站標「不精確」，概略位置），與另四筆 Rojmal（2026-11-29 已移）同一點：GEM 這筆寫「Rojmal, Amreli」，原座標是阿姆雷利縣中心，在這個點南方約 140 公里。GEM 的 6 筆 Rojmal 合計 352 MW，等於 The Wind Power 的 Rojmal 總量，該站各部分大多標在這一點；但它的分段（54、100、50、50、26、22、50 MW）沒有 70 MW，所以這筆是依地名與總量對應，不是逐段對應 | [連結](https://www.thewindpower.net/windfarm_en_22383_rojmal.php) |
+| Surajbari (MSPL) wind farm · 30 MW | GEM | 修正：座標 | 座標改到 The Wind Power 的 Surajabari 風場點（卡奇縣，北緯 23°13′45″、東經 70°37′51.6″，該站標「不精確」，概略位置）：GEM 寫成「Surajpari, Gujarat」並放在古吉拉特邦的代用點（瓦多達拉附近），偏東約 290 公里。The Wind Power 的 Surajabari 有 30、16.5、18 MW 三部分；兩個 Vestas 部分（34.5 MW）是 Continuum 的 Surajbari 風場（GEM 精確座標在卡奇縣 Bhachau 區，離這點約 2 公里），沒寫廠牌的 30 MW 部分與 MSPL 的 30 MW（GlobalData：50 部 Pawan Shakthi PS-600）相符 | [連結](https://www.thewindpower.net/windfarm_en_15937_surajabari.php) |
 
 ## 台灣 (TWN)
 

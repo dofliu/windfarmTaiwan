@@ -14,6 +14,11 @@
 日期為台灣時間（UTC+8）。排程自動更新的即時資料、機器人自動重建的單檔版都不另外編版號。
 v2.6.1 之前的版本號是 2026-09-27 依 GitHub 的合併紀錄補上的。
 
+## v3.26.8 — 2026-12-01
+
+- 資料更正：印度古吉拉特邦 4 座營運中風場改到所在地附近（仍為概略位置）——「Mahidad (CLP)」（50 MW，原在拉傑果德市中心）與「Mahidad (Goenka)」（26 MW，原在蘇倫德拉納加爾縣中心）移到 Chotila 鎮，與同一座 Mahidad 的另兩筆同一點（The Wind Power 的四個分段 61＋25.2＋50.4＋26 MW 正好對應本站四筆）；「Rojmal (Goenka)」（70 MW，原在阿姆雷利縣中心）移到與另四筆 Rojmal 相同的點；「Surajbari (MSPL)」（30 MW，原在瓦多達拉附近的州代用點）移到卡奇縣 Surajbari（The Wind Power 的 30 MW 分段，Continuum 的 Surajbari 風場就在約 2 公里外）。出處與理由見資料清理紀錄。
+- 建置：逐筆查證過的座標不再被 GEM 定位規則的縣、市中心蓋掉（鄉鎮層級的照舊套用）。
+
 ## v3.26.7 — 2026-11-30
 
 - 資料更正：印度 4 座原本在州代用點上的營運中風場改到所在地附近（仍為概略位置）——坦米爾納德邦「Vagarai (Mytrah)」（100 MW，帕拉尼鎮東北約 15 公里，The Wind Power 的分段座標與 GlobalData 的 67 部 1.5 MW 相符）、「Pushpathur」（Ramco 42 MW，丁迪古爾縣帕拉尼區的村莊座標）；古吉拉特邦「Mahidad」（61 MW）與「Mahidad (Mytrah)」（25 MW）從瓦多達拉附近的代用點移到蘇倫德拉納加爾縣 Chotila 鎮（Mahidad 村所在的區），西移約 230 公里。

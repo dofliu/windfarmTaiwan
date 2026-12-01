@@ -6,7 +6,7 @@ English (this page) ｜ [中文](data-locations.md)
 
 The February 2026 GEM release places many operating farms (mostly in China and India) on province- or country-centre placeholders (dozens of records on one point). The GEM project page’s “Location” still names the township, county or district, city and province, so each farm is moved to the centre of that administrative unit: the coordinate comes from Wikidata (CC0) and the unit was found with OpenStreetMap Nominatim (used only as an index; no OSM data is included). These are still **approximate** positions (the card says so): a township or county centre is not the farm itself, but far closer than a province centre. Farms that could not be located keep the placeholder and are listed under skipped in gem_locations.json.
 
-- 1240 farms: 441 at township level, 765 at county or district level, 34 at city level.
+- 1238 farms: 441 at township level, 763 at county or district level, 34 at city level.
 
 ## China (CHN)
 
@@ -1123,7 +1123,6 @@ The February 2026 GEM release places many operating farms (mostly in China and I
 | [Verdant wind farm](https://www.gem.wiki/Verdant_wind_farm) | 105 | Amreli, Gujarat, India | [Amreli district](https://www.wikidata.org/wiki/Q257946) | 20.8667, 70.75 | county or district |
 | [Kutch (Adani) V wind farm](https://www.gem.wiki/Kutch_%28Adani%29_V_wind_farm) | 100 | Kutch, Gujarat, India | [Kutch district](https://www.wikidata.org/wiki/Q1063417) | 23.13, 69.8 | county or district |
 | [Dayapar (Adani) I wind farm](https://www.gem.wiki/Dayapar_%28Adani%29_I_wind_farm) | 75 | Dayapur, Kutch, Gujarat, India | [Kutch district](https://www.wikidata.org/wiki/Q1063417) | 23.13, 69.8 | county or district |
-| [Rojmal (Goenka) wind farm](https://www.gem.wiki/Rojmal_%28Goenka%29_wind_farm) | 70 | Rojmal, Amreli, Gujarat, India | [Amreli district](https://www.wikidata.org/wiki/Q257946) | 20.8667, 70.75 | county or district |
 | [Sukavala Amreli (Sitac) wind farm](https://www.gem.wiki/Sukavala_Amreli_%28Sitac%29_wind_farm) | 64 | Amreli, Gujarat, India | [Amreli district](https://www.wikidata.org/wiki/Q257946) | 20.8667, 70.75 | county or district |
 | [Chandrodi wind farm](https://www.gem.wiki/Chandrodi_wind_farm) | 60 | Chnadrodi, Kutch, Gujarat, India | [Kutch district](https://www.wikidata.org/wiki/Q1063417) | 23.13, 69.8 | county or district |
 | [Kutch (ONGC) wind farm](https://www.gem.wiki/Kutch_%28ONGC%29_wind_farm) | 51 | Kutch, Gujarat, India | [Kutch district](https://www.wikidata.org/wiki/Q1063417) | 23.13, 69.8 | county or district |
@@ -1159,7 +1158,6 @@ The February 2026 GEM release places many operating farms (mostly in China and I
 | [Kuchddi wind farm](https://www.gem.wiki/Kuchddi_wind_farm) | 69 | Kuchhdi, Porbander, Gujarat, India | [Porbandar district](https://www.wikidata.org/wiki/Q1772815) | 21.63, 69.6 | county or district |
 | [Ratadi wind farm](https://www.gem.wiki/Ratadi_wind_farm) | 34 | Ratadi, Porbander, Gujarat, India | [Porbandar district](https://www.wikidata.org/wiki/Q1772815) | 21.63, 69.6 | county or district |
 | [Matalpur wind farm](https://www.gem.wiki/Matalpur_wind_farm) | 34 | Matalpur, Porbander, Gujarat, India | [Porbandar district](https://www.wikidata.org/wiki/Q1772815) | 21.63, 69.6 | county or district |
-| [Mahidad (Goenka) wind farm](https://www.gem.wiki/Mahidad_%28Goenka%29_wind_farm) | 26 | Mahidad, Sirendranagar, Gujarat, India | [Surendranagar district](https://www.wikidata.org/wiki/Q237535) | 22.73, 71.51 | county or district |
 | [Poolavadi (Chettinad) wind farm](https://www.gem.wiki/Poolavadi_%28Chettinad%29_wind_farm) | 17 | Poolavadi, Udumaplet, Tamil Nadu, India | [Udumalaipettai taluk](https://www.wikidata.org/wiki/Q12979488) | 10.58, 77.24 | county or district |
 | [Vejalpar (Giriraj) II wind farm](https://www.gem.wiki/Vejalpar_%28Giriraj%29_II_wind_farm) | 10 | Vejalpar, Rakjot, Gujarat, India | [Rajkot district](https://www.wikidata.org/wiki/Q1815245) | 22.3, 70.78 | county or district |
 

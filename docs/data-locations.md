@@ -6,7 +6,7 @@
 
 GEM 2026-02 版把許多營運中風場（多在中國、印度）放在省或國家中心的代用座標上（同一點有幾十筆）。GEM 專案頁的「Location」仍寫出鄉鎮、縣（區）、市、省，這裡依那段文字把風場改到該行政區的中心：座標取自 Wikidata（CC0），行政區以 OpenStreetMap Nominatim 查出（只當索引，不含 OSM 資料）。這些仍是**概略位置**（卡片標示「概略位置」）：鄉鎮或縣中心不是風場本身，但比省中心近得多。定位不到的風場維持原代用點，列在 gem_locations.json 的 skipped。
 
-- 共 1240 座：鄉鎮層級 441、縣（區）層級 765、市層級 34。
+- 共 1238 座：鄉鎮層級 441、縣（區）層級 763、市層級 34。
 
 ## 中國大陸 (CHN)
 
@@ -1106,7 +1106,6 @@ GEM 2026-02 版把許多營運中風場（多在中國、印度）放在省或�
 | [Verdant wind farm](https://www.gem.wiki/Verdant_wind_farm) | 105 | Amreli, Gujarat, India | [阿姆雷利縣](https://www.wikidata.org/wiki/Q257946) | 20.8667, 70.75 | 縣（區） |
 | [Kutch (Adani) V wind farm](https://www.gem.wiki/Kutch_%28Adani%29_V_wind_farm) | 100 | Kutch, Gujarat, India | [卡奇縣](https://www.wikidata.org/wiki/Q1063417) | 23.13, 69.8 | 縣（區） |
 | [Dayapar (Adani) I wind farm](https://www.gem.wiki/Dayapar_%28Adani%29_I_wind_farm) | 75 | Dayapur, Kutch, Gujarat, India | [卡奇縣](https://www.wikidata.org/wiki/Q1063417) | 23.13, 69.8 | 縣（區） |
-| [Rojmal (Goenka) wind farm](https://www.gem.wiki/Rojmal_%28Goenka%29_wind_farm) | 70 | Rojmal, Amreli, Gujarat, India | [阿姆雷利縣](https://www.wikidata.org/wiki/Q257946) | 20.8667, 70.75 | 縣（區） |
 | [Sukavala Amreli (Sitac) wind farm](https://www.gem.wiki/Sukavala_Amreli_%28Sitac%29_wind_farm) | 64 | Amreli, Gujarat, India | [阿姆雷利縣](https://www.wikidata.org/wiki/Q257946) | 20.8667, 70.75 | 縣（區） |
 | [Chandrodi wind farm](https://www.gem.wiki/Chandrodi_wind_farm) | 60 | Chnadrodi, Kutch, Gujarat, India | [卡奇縣](https://www.wikidata.org/wiki/Q1063417) | 23.13, 69.8 | 縣（區） |
 | [Kutch (ONGC) wind farm](https://www.gem.wiki/Kutch_%28ONGC%29_wind_farm) | 51 | Kutch, Gujarat, India | [卡奇縣](https://www.wikidata.org/wiki/Q1063417) | 23.13, 69.8 | 縣（區） |
@@ -1142,7 +1141,6 @@ GEM 2026-02 版把許多營運中風場（多在中國、印度）放在省或�
 | [Kuchddi wind farm](https://www.gem.wiki/Kuchddi_wind_farm) | 69 | Kuchhdi, Porbander, Gujarat, India | [博爾本德爾縣](https://www.wikidata.org/wiki/Q1772815) | 21.63, 69.6 | 縣（區） |
 | [Ratadi wind farm](https://www.gem.wiki/Ratadi_wind_farm) | 34 | Ratadi, Porbander, Gujarat, India | [博爾本德爾縣](https://www.wikidata.org/wiki/Q1772815) | 21.63, 69.6 | 縣（區） |
 | [Matalpur wind farm](https://www.gem.wiki/Matalpur_wind_farm) | 34 | Matalpur, Porbander, Gujarat, India | [博爾本德爾縣](https://www.wikidata.org/wiki/Q1772815) | 21.63, 69.6 | 縣（區） |
-| [Mahidad (Goenka) wind farm](https://www.gem.wiki/Mahidad_%28Goenka%29_wind_farm) | 26 | Mahidad, Sirendranagar, Gujarat, India | [蘇倫德拉訥格爾縣](https://www.wikidata.org/wiki/Q237535) | 22.73, 71.51 | 縣（區） |
 | [Poolavadi (Chettinad) wind farm](https://www.gem.wiki/Poolavadi_%28Chettinad%29_wind_farm) | 17 | Poolavadi, Udumaplet, Tamil Nadu, India | [Udumalaipettai taluk](https://www.wikidata.org/wiki/Q12979488) | 10.58, 77.24 | 縣（區） |
 | [Vejalpar (Giriraj) II wind farm](https://www.gem.wiki/Vejalpar_%28Giriraj%29_II_wind_farm) | 10 | Vejalpar, Rakjot, Gujarat, India | [拉傑果德縣](https://www.wikidata.org/wiki/Q1815245) | 22.3, 70.78 | 縣（區） |
 

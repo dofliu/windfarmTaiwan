@@ -1,0 +1,86 @@
+[
+ {
+  "farm": "IND Mahidad (CLP) wind farm / Mahidad (Goenka) wind farm",
+  "sources": [
+   {
+    "url": "https://www.thewindpower.net/windfarm_en_10732_mahidad.php",
+    "quote": "Mahidad (India) Operational (162,6 MW) General data Maps Suggest an update Localisation Country India County/Zone Gujarat City Rajkot"
+   },
+   {
+    "url": "https://www.thewindpower.net/windfarm_en_10732_mahidad.php",
+    "quote": "Part #3 City Rajkot Commissioning Turbines 63x Enercon E53/800 (power 800 kW, diameter 52.9 m) Total nominal power 50,400 kW"
+   },
+   {
+    "url": "https://www.thewindpower.net/windfarm_en_10732_mahidad.php",
+    "quote": "Part #4 City Rajkot Commissioning Turbines 13x Inox Wind DF 100 (power 2,000 kW, diameter 100 m) Total nominal power 26,000 kW"
+   },
+   {
+    "url": "https://www.power-technology.com/marketdata/power-plant-profile-mahidad-clp-india/",
+    "quote": "Mahidad -CLP is a 50.4MW onshore wind power project. It is located in Gujarat, India."
+   },
+   {
+    "url": "https://www.power-technology.com/marketdata/power-plant-profile-mahidad-clp-india/",
+    "quote": "The company provided 63 units of E-53 / 800 kW turbines, each with 0.8MW nameplate capacity."
+   },
+   {
+    "url": "https://www.gem.wiki/Mahidad_(Goenka)_wind_farm",
+    "quote": "Mahidad (Goenka) wind farm is an operating wind farm in Mahidad, Sirendranagar, Gujarat, India."
+   }
+  ],
+  "note": "The Wind Power's Mahidad parts 61 + 25.2 + 50.4 + 26 = 162.6 MW equal the site's four Mahidad records (IL&FS 61, Mytrah 25, CLP 50, Goenka 26). Part #3 (63 x E53 = 50.4 MW) matches GlobalData's Mahidad-CLP; part #4 (26 MW) matches Goenka's 26 MW (GEM: Surendranagar district). The only Mahidad village is in Chotila taluka, Surendranagar (see locations_2026-11-30.json), so both records join the other two at Chotila town (approximate)."
+ },
+ {
+  "farm": "IND Rojmal (Goenka) wind farm",
+  "sources": [
+   {
+    "url": "https://www.thewindpower.net/windfarm_en_22383_rojmal.php",
+    "quote": "Rojmal (India) Operational (352 MW) General data Maps Suggest an update Localisation Country India County/Zone Gujarat City Rojmal"
+   },
+   {
+    "url": "https://www.thewindpower.net/windfarm_en_22383_rojmal.php",
+    "quote": "Total nominal power 100,000 kW Status Operational Developer Operator Owner Coordinates Latitude 22° 0' 11\" - Longitude 71° 28' 49.4\" Precise localization No"
+   },
+   {
+    "url": "https://www.gem.wiki/Rojmal_(Goenka)_wind_farm",
+    "quote": "Rojmal (Goenka) wind farm is an operating wind farm in Rojmal, Amreli, Gujarat, India."
+   }
+  ],
+  "note": "Same reasoning as the four Rojmal records moved on 2026-11-29 (locations_2026-11-29.json): GEM's six Rojmal records add up to The Wind Power's Rojmal total. Goenka had been left on the Amreli district centre (20.87, 70.75), about 125 km south of that point. The Wind Power's parts (54, 100, 50, 50, 26, 22, 50 MW) do not include a 70 MW part, so the match is by place name and total only; most parts share the point above (one 22 MW part sits on the Gujarat placeholder)."
+ },
+ {
+  "farm": "IND Surajbari (MSPL) wind farm",
+  "sources": [
+   {
+    "url": "https://www.thewindpower.net/windfarm_en_15937_surajabari.php",
+    "quote": "Surajabari (India) Operational (64,5 MW) General data Maps Suggest an update Localisation Country India County/Zone Gujarat City Kutch"
+   },
+   {
+    "url": "https://www.thewindpower.net/windfarm_en_15937_surajabari.php",
+    "quote": "Part #1 City Kutch Turbine(s) (manufacturer name not available) Total nominal power 30,000 kW Status Operational Developer Operator Coordinates Latitude 23° 13' 45\" - Longitude 70° 37' 51.6\" Altitude 70 m Precise localization No"
+   },
+   {
+    "url": "https://www.power-technology.com/marketdata/power-plant-profile-surajbari-mspl-india/",
+    "quote": "Surajbari MSPL is a 30MW onshore wind power project. It is located in Gujarat, India."
+   },
+   {
+    "url": "https://www.power-technology.com/marketdata/power-plant-profile-surajbari-mspl-india/",
+    "quote": "The company provided 50 units of Pawan Shakthi PS-600 kW turbines, each with 0.6MW nameplate capacity."
+   },
+   {
+    "url": "https://www.gem.wiki/Surajbari_(Cotinuum)_wind_farm",
+    "quote": "Surajbari (Cotinuum) wind farm is an operating wind farm in Bhachau Taluka, Kutch District, Gujarat, India."
+   }
+  ],
+  "note": "The Wind Power's Surajabari (Kutch) = 30 + 16.5 + 18 MW; the two Vestas parts (34.5 MW) are Continuum's farm (GEM exact point in Bhachau taluka), the 30 MW part without a maker matches MSPL's 30 MW (50 x 0.6 MW). GEM had MSPL on the Gujarat placeholder near Vadodara (it wrote 'Surajpari'). Moved to The Wind Power's point, approximate."
+ },
+ {
+  "farm": "IND Jamanwada (Mytrah) wind farm (not changed)",
+  "sources": [
+   {
+    "url": "https://www.thewindpower.net/windfarm_en_9873_jamanwada.php",
+    "quote": "Jamanwada (India) Operational (118,5 MW) General data Maps Suggest an update Localisation Country India County/Zone Gujarat City Bhuj"
+   }
+  ],
+  "note": "Not changed: The Wind Power's point is Bhuj town (precise localization No); no census village called Jamanwada/Jamanvada in Kachchh was found (census2011 Jamanvada 515140 is in Kodinar taluka, Junagadh). Kotiya (Oil India, 27.3 MW, 2018): Millennium Post confirms 'Kotiya in Gujarat' but not the district; The Wind Power's Kotiya point is the same Gujarat placeholder. Both left for later."
+ }
+]
