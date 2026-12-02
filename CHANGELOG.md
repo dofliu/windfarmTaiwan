@@ -14,6 +14,10 @@
 日期為台灣時間（UTC+8）。排程自動更新的即時資料、機器人自動重建的單檔版都不另外編版號。
 v2.6.1 之前的版本號是 2026-09-27 依 GitHub 的合併紀錄補上的。
 
+## v3.26.9 — 2026-12-02
+
+- 資料更正：印度拉賈斯坦邦 3 座營運中風場從邦中心的代用點（焦特布爾附近）移到傑伊瑟爾梅爾縣中心（仍為概略位置，西移約 290 公里）——「Tejuva (CLP)」（101 MW；Suzlon 完工消息寫明「located at Tejuva in Jaisalmer」，The Wind Power 的 Tejuva 100.8 MW 分段也在傑伊瑟爾梅爾，與本站另兩筆 Tejuva 同一點）、「Jaisalmer (Adani) I」與「Jaisalmer (Adani) III」（各 100 MW；GEM 為其 2022 年商轉引用 Adani Green 在傑伊瑟爾梅爾的 600 MW 風光混合電廠）。引文見 `tools/research/locations_2026-12-02.json`。
+
 ## v3.26.8 — 2026-12-01
 
 - 資料更正：印度古吉拉特邦 4 座營運中風場改到所在地附近（仍為概略位置）——「Mahidad (CLP)」（50 MW，原在拉傑果德市中心）與「Mahidad (Goenka)」（26 MW，原在蘇倫德拉納加爾縣中心）移到 Chotila 鎮，與同一座 Mahidad 的另兩筆同一點（The Wind Power 的四個分段 61＋25.2＋50.4＋26 MW 正好對應本站四筆）；「Rojmal (Goenka)」（70 MW，原在阿姆雷利縣中心）移到與另四筆 Rojmal 相同的點；「Surajbari (MSPL)」（30 MW，原在瓦多達拉附近的州代用點）移到卡奇縣 Surajbari（The Wind Power 的 30 MW 分段，Continuum 的 Surajbari 風場就在約 2 公里外）。出處與理由見資料清理紀錄。

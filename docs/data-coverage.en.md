@@ -9,7 +9,7 @@ English ｜ [中文](data-coverage.md)
 - **Country level**: 79 countries total 1,287,956 MW at year-end, which is the site’s world total (1,287,956 MW); other countries are small and not included. Source: IRENA via Our World in Data; Taiwan uses Energy Administration and Japan JWPA official statistics.
 - **Farm level**: 20,613 operating farms, 1,182,882 MW are mapped individually — about **92%** of the national statistics. The gap is farms missing from the databases (mostly small ones; GEM focuses on projects of 10 MW and above); the map does not invent farms to fill it.
 - **Coverage bands**: ✓ 85% or more: 54 countries · △ 60–85%: 13 · ✗ below 60%: 8 · ⚠ above 110%: 4 (the farm sum exceeds the national figure — a scope difference or duplicates to verify).
-- **Clean-up**: checked record by record in 2026-09; 274 duplicate, never-built or non-existent records were removed and 700 were fixed (location, capacity, year, phases, status). The reason and source for each are in the [clean-up log](data-cleanup.en.md).
+- **Clean-up**: checked record by record in 2026-09; 274 duplicate, never-built or non-existent records were removed and 703 were fixed (location, capacity, year, phases, status). The reason and source for each are in the [clean-up log](data-cleanup.en.md).
 - **Pipeline**: 9,521 projects, 2,712,863 MW listed individually (GEM Feb 2025 plus projects curated in Sep 2026), cross-checked against GEM 2026-02 country totals.
 
 ## Countries to fill in (gap above 1,000 MW)
@@ -47,7 +47,7 @@ English ｜ [中文](data-coverage.md)
    - CHN (40.5148, 95.7806) · 16 farms · 3,306 MW · Gansu Guazhou Beidaqiao 6 Areas A And B wind farm, Gansu Guazhou Anbei 3 Area AB wind farm, Gansu Guazhou Localization Demonstration wind farm…
    - CHN (43.8362, 90.284) · 17 farms · 2,352 MW · Xinjiang Mulei Laojunmiao (State Power Investment) wind farm · 3, 4, Xinjiang Mulei Dashitou (Tebian Electric) wind farm, Xinjiang Mulei Dashitou (Huadian) Wind Farm Project…
    - CHN (43.8522, 113.644) · 7 farms · 1,805 MW · Inner Mongolia Chagannaoer Thermal/Wind/Solar/Hydrogen Demonstration Project Sonid Left Banner wind farm, Inner Mongolia Sonid Left Banner Bayanhangggai High Voltage Power Export (Fengding) wind farm, Inner Mongolia Sunitezuo Banner Bayanhanggai High Voltage Power Export (Jingneng) wind farm…
-   - CHN (43.9405, 116.0886) · 6 farms · 1,325 MW · Inner Mongolia Xilinhaote Wudalai wind farm, Inner Mongolia Xinlinhaote Baolige Power Export wind farm, Inner Mongolia Xilinhaote Power Export (Guohua) wind farm…
+   - IND (26.9133, 70.9139) · 33 farms · 1,544 MW · Jaisalmer (Adani) II wind farm, Dangri (Tata) wind farm, Jaisalmer (Ongc) wind farm…
 5. **Pipeline totals**: projects and country totals are both from GEM 2026-02; the differences are mostly the Sep 2026 compiled list added here, projects removed by the clean-up rules, and phases GEM gives no capacity for. Top-15 countries:
    - China: projects 742,382 MW · GEM total 743,588 MW
    - United States of America: projects 87,941 MW · GEM total 89,440 MW

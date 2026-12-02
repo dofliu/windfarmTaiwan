@@ -1,0 +1,26 @@
+[
+ {
+  "farm": "IND Tejuva (CLP) wind farm",
+  "sources": [
+   {"url": "https://www.gem.wiki/Tejuva_(CLP)_wind_farm", "quote": "Tejuva (CLP) wind farm is an operating wind farm in Rajasthan, India."},
+   {"url": "https://businessworld.in/article/suzlon-commissions-rajasthan-power-project-for-clp-india--86566", "quote": "With the Rajasthan project located at Tejuva in Jaisalmer, Suzlon will offer operations and maintenance for 20 years through an integrated service package contract."},
+   {"url": "https://business-standard.com/article/news-cm/suzlon-energy-commissions-100-8-mw-wind-power-turnkey-project-for-clp-115092900287_1.html", "quote": "The project is located at Tejuva in Rajasthan. The project comprises of 48 WTGs of S97 -2.1 MW wind turbines"},
+   {"url": "https://www.thewindpower.net/windfarm_en_15940_tejuva.php", "quote": "Part #2 City Jaisalmer Commissioning Turbines 48x Suzlon S97/2100 (power 2,100 kW, diameter 97 m) Total nominal power 100,800"},
+   {"url": "https://www.thewindpower.net/windfarm_en_15940_tejuva.php", "quote": "Coordinates Latitude 26° 54' 45.9\" - Longitude 70° 54' 51.7\" Precise localization No"},
+   {"url": "https://www.wikidata.org/wiki/Q1419708", "quote": "coordinate location 26°54'48\"N, 70°54'50\"E"}
+  ],
+  "note": "GEM gives only 'Rajasthan, India' and the build put it on the Rajasthan state point (26.5728, 73.8389, near Jodhpur), about 290 km east. Suzlon's commissioning release places the 100.8 MW, 48 x S97 project at Tejuva in Jaisalmer; The Wind Power's Tejuva part #2 (48 x S97, 100.8 MW) has the Jaisalmer point (not precise). Moved to the Jaisalmer district point (Wikidata Q1419708, the same point the site's other Tejuva records, ReNew and HPCL, already use). Approximate."
+ },
+ {
+  "farm": "IND Jaisalmer (Adani) I wind farm / Jaisalmer (Adani) III wind farm",
+  "sources": [
+   {"url": "https://www.gem.wiki/Jaisalmer_(Adani)_I_wind_farm", "quote": "Jaisalmer (Adani) I wind farm is an operating wind farm in Rajasthan, India."},
+   {"url": "https://www.gem.wiki/Jaisalmer_(Adani)_I_wind_farm", "quote": "https://web.archive.org/web/20221002164351/https://ieefa.org/articles/adani-commissions-worlds-largest-wind-solar-plant-rajasthan"},
+   {"url": "https://www.gem.wiki/Jaisalmer_(Adani)_III_wind_farm", "quote": "Jaisalmer (Adani) III wind farm is an operating wind farm in Rajasthan, India."},
+   {"url": "https://www.gem.wiki/Jaisalmer_(Adani)_III_wind_farm", "quote": "https://web.archive.org/web/20240130221331/https://economictimes.indiatimes.com/industry/renewables/adani-green-commissions-600-mw-wind-solar-plant-in-jaisalmer/articleshow/94535119.cms"},
+   {"url": "https://economictimes.indiatimes.com/industry/renewables/adani-green-commissions-600-mw-wind-solar-plant-in-jaisalmer/articleshow/94535119.cms", "quote": "said it has commissioned the world's largest wind-solar power plant of 600 MW capacity in Jaisalmer , Rajasthan."},
+   {"url": "https://www.wikidata.org/wiki/Q1419708", "quote": "coordinate location 26°54'48\"N, 70°54'50\"E"}
+  ],
+  "note": "Both GEM records (100 MW each, 2022) name Jaisalmer but give only 'Rajasthan, India'; GEM cites the 2022 commissioning of Adani's 600 MW Jaisalmer wind-solar hybrid plant (IEEFA for I, Economic Times for III). Moved from the Rajasthan state point to the Jaisalmer district point (approximate). Possible overlap with the site's 'Jaisalmer (Adani) hybrid II wind farm' (105 MW) not checked; left for qa_dups."
+ }
+]
