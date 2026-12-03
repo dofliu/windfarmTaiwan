@@ -15,6 +15,15 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.26.9 — 2026-12-02
+
+- Data fixes: three operating farms in Rajasthan, India moved from the state-centre placeholder (near Jodhpur) to the Jaisalmer district centre (still approximate, about 290 km west) — "Tejuva (CLP)" (101 MW; Suzlon's commissioning release says it is "located at Tejuva in Jaisalmer" and The Wind Power's 100.8 MW Tejuva part is also at Jaisalmer, the same point as the site's two other Tejuva records), "Jaisalmer (Adani) I" and "Jaisalmer (Adani) III" (100 MW each; for their 2022 commissioning GEM cites Adani Green's 600 MW wind-solar hybrid plant in Jaisalmer). Quotes in `tools/research/locations_2026-12-02.json`.
+
+## v3.26.8 — 2026-12-01
+
+- Data fixes: four operating farms in Gujarat, India moved near their sites (still approximate) — "Mahidad (CLP)" (50 MW, previously Rajkot city centre) and "Mahidad (Goenka)" (26 MW, previously the Surendranagar district centre) go to Chotila town with the other two Mahidad records (The Wind Power's four parts of 61 + 25.2 + 50.4 + 26 MW match the site's four records); "Rojmal (Goenka)" (70 MW, previously the Amreli district centre) joins the other four Rojmal records; "Surajbari (MSPL)" (30 MW, previously the state placeholder near Vadodara) goes to Surajbari in Kutch (The Wind Power's 30 MW part, about 2 km from Continuum's Surajbari farm). Sources and reasons are in the data cleanup log.
+- Build: a hand-checked position is no longer overwritten by a county or city centre from the GEM location rules (township-level centres still apply).
+
 ## v3.26.7 — 2026-11-30
 
 - Data fix: four operating Indian farms that sat on state placeholders now sit near their sites (still approximate) — “Vagarai (Mytrah)” in Tamil Nadu (100 MW, about 15 km NNE of Palani; The Wind Power’s part point matches GlobalData’s 67 × 1.5 MW) and “Pushpathur” (Ramco, 42 MW; the village point in Palani taluk, Dindigul); “Mahidad” (61 MW) and “Mahidad (Mytrah)” (25 MW) in Gujarat move from the placeholder near Vadodara to Chotila town, Surendranagar (the taluka of Mahidad village), about 230 km west.
