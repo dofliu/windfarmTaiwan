@@ -6,7 +6,7 @@
 
 合併各來源後，逐場資料仍有重複（同一座風場被兩個來源各收一次、或精選的「整區彙總」與 GEM 的逐場資料並存）、從未建成的案子被標為營運中，以及錯置的座標。這些以明確規則修正：每條規則指定剛好一筆紀錄，上游資料改版後若對不到就讓建置失敗，提醒重新查證。
 
-- 規則 981 條：刪除 274 筆（其中營運中 49,518.1 MW），修正 707 筆。另有 1235 座放在省或國家中心代用點的營運中風場，依 GEM 專案頁的鄉鎮／縣文字改到該行政區的中心（仍為概略位置），清單見 [data-locations.md](data-locations.md)。
+- 規則 986 條：刪除 274 筆（其中營運中 49,518.1 MW），修正 712 筆。另有 1235 座放在省或國家中心代用點的營運中風場，依 GEM 專案頁的鄉鎮／縣文字改到該行政區的中心（仍為概略位置），清單見 [data-locations.md](data-locations.md)。
 - 另外，比對名稱時先把繁體字轉成簡體（精選清單用繁體、GEM 用簡體），並比對分區代號（H6、K 區…）與陸域／離岸，讓江蘇、廣東、山東等地重複收錄的離岸風場能自動併成一筆；`GEM_KEEP` 列出名稱相近但確認是不同風場的例外。
 - 動作：**重複**＝與另一筆是同一座，刪除並把業主、分期併過去；**刪除**＝從未建成、查無此場或是重複的彙總；**修正**＝改正欄位。
 
@@ -21,7 +21,7 @@
 | 加拿大 | 1 | 353 | 0 |
 | 南非 | 2 | 159 | 2 |
 | 南韓 | 5 | 200.3 | 9 |
-| 印度 | 9 | 557 | 79 |
+| 印度 | 9 | 557 | 84 |
 | 台灣 | 2 | 0 | 26 |
 | 哥倫比亞 | 1 | 8 | 3 |
 | 土耳其 | 9 | 592 | 18 |
@@ -494,6 +494,11 @@
 | Chilarewadi wind farm · 52 MW · 2015 | GEM | 修正：座標 | 座標改到 Mhaswad 鎮（Wikidata Q2445514，北緯 17°38′01″、東經 74°47′16″，概略位置）：GEM 寫「Chilarewadi, Maharashtra」，但原座標是浦那的代用點。國際金融公司（IFC）的 NSL Wind 專案（業主與 GEM 同為 NSL）位在薩塔拉縣 Man 區的 Chilarwadi 村（另含 Puklewadi、Virli 兩村）；該村沒有公開的 CC0 座標（人口普查村代碼 563448），村莊名錄寫最近的城鎮是 Mhaswad（22 公里） | [連結](https://disclosures.ifc.org/project-detail/SPI/30596/nsl-wind) |
 | Belguppa (Greenko) wind farm · 101 MW · 2016 | GEM | 修正：座標 | 座標改到阿南塔布爾縣 Beluguppa 村（Wikidata Q3422472，北緯 14°43′、東經 77°8′，概略位置）：GEM 寫「Belguppa, Andhra Pradesh」，但原座標是安得拉邦的代用點，偏東約 125 公里。亞洲開發銀行的環境盡職調查報告標題是「100.8 MW Wind Project in Beluguppa, Anantapur District」，The Wind Power 的 Beluguppa（100.8 MW、48 部 S111）也標在同一處（該站標「不精確」） | [連結](https://landmatrix.org/investor/47179/data-sources/) |
 | Rayala wind farm · 2A · 50 MW · 2015 | GEM | 修正：座標 | 座標改到同一座 Rayala 風場其他各期的點（北緯 14.6771°、東經 77.5975°，概略位置）：GEM 的 Rayala 風場頁裡 1A、1B、2C、3 期都在這一點，只有 2A 期放在安得拉邦的代用點；業主 Greenko 寫這座 179.2 MW 風場分布在阿南塔布爾縣的六個村 | [連結](https://greenkogroup.com/rayala-wind-farm.php) |
+| Sandla wind farm · 50 MW | GEM | 修正：座標 | 座標改到阿南塔布爾縣 Vidapanakal 村（Wikidata Q3418855，北緯 15.067°、東經 77.183°，概略位置）：GEM 寫「Sandla, Andhra Pradesh」，但原座標是安得拉邦的代用點。業主公司 Greenko Sandla Wind Project（原 Sandla Wind Project）的公司簡介寫它在「Vidapanakallu, Anantapuram District」興建 50.4 MW 風電 | [連結](https://cbonds.com/company/204681/) |
+| Kandimallayapalli wind farm · 49 MW | GEM | 修正：座標 | 座標改到卡達帕縣的 Kandimallayapalle（即 Brahmamgari Matham，Wikidata Q6965517，北緯 14.841°、東經 78.880°，概略位置）：GEM 寫「Kandimallayapalli, Andhra Pradesh」，但原座標是安得拉邦的代用點，偏西約 65 公里。PTI 2017 年報導 PTC Energy「在卡達帕縣 Kandimalayapalli」商轉 49.3 MW 風電（GEM 業主同為 PTC）；維基百科寫 Brahmamgari Matham 就是 Kandimallayapalle | [連結](https://www.eqmagpro.com/ptc-energy-commissions-wind-projects-in-karnataka-andhra/) |
+| Burgula (Mytrah) I wind farm · 37 MW · 2014 | GEM | 修正：座標 | 座標改到庫爾努爾縣（今 Nandyal 縣）Peapally 區的 Burugula 村（Wikidata Q12442371，北緯 15.136°、東經 77.948°，概略位置）：GEM 寫「Burgual, Andhra Pradesh」，但原座標是安得拉邦的代用點。亞洲開發銀行／IIFCL 2019 年的環境社會盡職調查報告寫 Mytrah 的 Burgula 風場 37.4 MW 分布在 Peapully 區的 Racherla、Burgula 與 Owk 區的 Kunukuntla 三村（庫爾努爾縣）；The Wind Power 的 Burgula 列 37.4 MW 與 11 MW 兩次商轉（本筆是37.4 MW（44 部 0.85 MW）） | [連結](https://www.adb.org/sites/default/files/project-documents/47083/47083-004-sddr-en_125.pdf) |
+| Burgula (Mytrah) II wind farm · 11 MW · 2018 | GEM | 修正：座標 | 座標改到庫爾努爾縣（今 Nandyal 縣）Peapally 區的 Burugula 村（Wikidata Q12442371，北緯 15.136°、東經 77.948°，概略位置）：GEM 寫「Burgual, Andhra Pradesh」，但原座標是安得拉邦的代用點。亞洲開發銀行／IIFCL 2019 年的環境社會盡職調查報告寫 Mytrah 的 Burgula 風場 37.4 MW 分布在 Peapully 區的 Racherla、Burgula 與 Owk 區的 Kunukuntla 三村（庫爾努爾縣）；The Wind Power 的 Burgula 列 37.4 MW 與 11 MW 兩次商轉（本筆是另 11 MW） | [連結](https://www.adb.org/sites/default/files/project-documents/47083/47083-004-sddr-en_125.pdf) |
+| Savalsung wind farm · 95 MW · 2015 | GEM | 修正：座標 | 座標改到比賈布爾（Vijayapura）縣 Savalsang 風場的座標（北緯 17°06′、東經 75°44′，概略位置）：GEM 寫「Salasung, Karnataka」，但原座標是班加羅爾附近的代用點，偏離約 470 公里。亞洲開發銀行／IIFCL 2019 年的環境社會盡職調查報告寫 Mytrah 的 Savalsang 風場 95.2 MW（112 部 0.85 MW）分布在比賈布爾縣八個村，並列出這個座標 | [連結](https://www.adb.org/sites/default/files/project-documents/47083/47083-004-sddr-en_125.pdf) |
 
 ## 台灣 (TWN)
 

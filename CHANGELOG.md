@@ -14,6 +14,10 @@
 日期為台灣時間（UTC+8）。排程自動更新的即時資料、機器人自動重建的單檔版都不另外編版號。
 v2.6.1 之前的版本號是 2026-09-27 依 GitHub 的合併紀錄補上的。
 
+## v3.26.11 — 2026-12-04
+
+- 資料更正：印度 5 筆營運中風場從邦的代用點移到所在地附近（仍為概略位置）——安得拉邦「Sandla」（50 MW；業主公司簡介寫 50.4 MW 風電在阿南塔布爾縣 Vidapanakallu，改到 Vidapanakal 村）、「Kandimallayapalli」（49 MW；PTI 2017 年報導 PTC Energy 在卡達帕縣 Kandimalayapalli 商轉 49.3 MW，改到 Kandimallayapalle，即 Brahmamgari Matham）、「Burgula (Mytrah) I」與「II」（37、11 MW；亞洲開發銀行／IIFCL 報告寫 Burgula 風場在庫爾努爾縣 Peapully 區的 Burgula、Racherla 與 Owk 區的 Kunukuntla 三村，改到 Burugula 村）；卡納塔克邦「Savalsung」（95 MW；同一份報告寫 Mytrah 的 Savalsang 風場在比賈布爾縣、座標北緯 17°06′、東經 75°44′，原在班加羅爾附近的代用點，偏離約 470 公里）。引文見 `tools/research/locations_2026-12-04.json`。
+
 ## v3.26.10 — 2026-12-03
 
 - 資料更正：印度 4 座營運中風場從邦的代用點移到所在地附近（仍為概略位置）——馬哈拉施特拉邦「Jath (CLP)」（60 MW；Gamesa 2013 年訂單寫明 CLP India 的機組裝在桑格利縣的 Jath 風場，改到 GEM 自己的 Jath 點，與本站 Jath (Tata)、Jath (NSL) 同一點，原在浦那，西北偏約 250 公里）、「Chilarewadi」（52 MW；IFC 的 NSL Wind 專案在薩塔拉縣 Man 區 Chilarwadi 村，改到最近的城鎮 Mhaswad）；安得拉邦「Belguppa (Greenko)」（101 MW；亞洲開發銀行報告標題為阿南塔布爾縣 Beluguppa 的 100.8 MW 風電專案，改到 Beluguppa 村）與「Rayala · 2A」（50 MW；改到同一座 Rayala 風場其他各期的點）。引文見 `tools/research/locations_2026-12-03.json`。
