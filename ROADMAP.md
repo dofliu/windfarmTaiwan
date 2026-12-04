@@ -214,8 +214,9 @@ GEM 專案頁、Wikidata 與來源；卡片底部可「複製此風場連結」�
 
 ## 已知限制（目前狀態，非 bug，但要知道）
 
+- **台電即時發電量（資料集 8931）從 2026-11-27 09:30 UTC 起，海外雲端拿不到**：GitHub 代管 runner 與美國 AWS 都能完成 TLS，之後 `service.taipower.com.tw` 不回任何資料；`www.taipower.com.tw` 的 genary.json 是 CloudFront 403（「Request blocked」），換瀏覽器標頭沒有用。資料集列出的下載網址沒有第二個主機。抓取程式不再把舊快照寫成新的；要恢復更新得在台灣接 self-hosted runner（見 DEPLOY.md）。同一時段的國外即時來源不受影響。
 - **電力供需即時報表拿不到真即時**：主要來源 `www.taipower.com.tw/.../sys_dem_sup.csv` 從 GitHub Actions
-  執行會回 403，判斷是 WAF 封鎖雲端 CI 的 IP 網段，換瀏覽器標頭/Referer 都無法解決。目前落到政府開放資料備援
+  執行會回 403，判斷是 WAF 封鎖雲端的來源，換瀏覽器標頭/Referer 都無法解決（2026-12-04 從美國 AWS 再測，仍是 CloudFront「Request blocked」）。目前落到政府開放資料備援
   （資料集 19995），但該備援是每天一筆、每月更新一次（約每月 5 日，內容到上個月底；資料集的更新頻率寫「每 1 月」），最多落後約 5 週，不是「昨天」而已。前端已誠實標示「非即時，截至
   YYYY-MM-DD」，不會跟即時風力出力並列誤導。
 - **37331 回填是季度檔，不是每日檔**：原本期待能補足近 7 天趨勢窗的缺口，但實測資料落後約 4–5 個月，
@@ -287,7 +288,7 @@ GEM 專案頁、Wikidata 與來源；卡片底部可「複製此風場連結」�
   （GeoJSON，欄位名稱與 2025-02 的 CSV 不同、沒有除役年；`tools/build_farms.py` 讀取時換成 CSV 欄位名，除役年由 `data/global/sources/gem_retired_years_2025-02.json` 補）。
   下次 GEM 釋出新版時同樣先 `CLEANUP_LENIENT=1` 建置、逐條改寫對不到的清理規則。
 - **電力供需即時報表的 WAF 封鎖**：曾嘗試改用真實瀏覽器 User-Agent + Referer 重試，403 依舊，判斷是
-  IP 網段層級的封鎖，不是標頭問題。若要解決需要換執行環境（見 TODO），非單純程式碼修正能解決。
+  來源位址層級的封鎖，不是標頭問題。2026-12-04 再測仍相同。若要解決需要換執行環境（見 DEPLOY.md 的台灣 runner），非單純程式碼修正能解決。開放資料主機 `service.taipower.com.tw` 從同一天起是另一種症狀（TLS 成功、之後沒有回應），同樣要換到台灣的執行環境。
 
 ## 後續可能的方向（構想，尚未排入 TODO）
 

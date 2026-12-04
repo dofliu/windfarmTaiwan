@@ -257,7 +257,7 @@ output and sea zones load only when needed.
 - `CLAUDE.md` — project conventions (bilingual docs, the single-file edition, data updates, testing and versions) for future
   contributors and AI agents
 - `taipower_wind_scraper.py` — runs about every 30 minutes: fetches Taipower's open data, parses the 30
-  wind units → `wind_realtime.json`; accumulates a rolling 7-day history → `wind_history.json`; adds the daily samples of every grid
+  wind units → `wind_realtime.json` (since 27 Nov 2026 an overseas GitHub runner cannot fetch this file; a runner in Taiwan is required, see [DEPLOY.en.md](./DEPLOY.en.md)); accumulates a rolling 7-day history → `wind_history.json`; adds the daily samples of every grid
   unit → `data/archive/farm_daily.json`; also fetches the real-time supply-demand report → `grid_status.json`
 - `intl_wind_scraper.py` — runs about every 30 minutes: fetches each wind farm's live output from Australia's NEM
   (AEMO), Alberta (AESO) and Ontario (IESO), plus the wind totals of Great Britain, Northern Ireland, Ireland, Germany, France, Denmark, Belgium, Poland, Korea, Brazil, Texas (ERCOT)

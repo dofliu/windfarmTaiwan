@@ -83,8 +83,7 @@ fetch it directly. A free external cron service therefore calls the GitHub API e
 3. Press **Test run**: a `204 No Content` response means it worked, and the Actions tab shows a `scrape-taipower-wind` run triggered by `workflow_dispatch`.
 4. Keep the token only in the cron service, never in the repo or anywhere else; if it leaks, revoke it on GitHub and make a new one.
 
-Two runs started at once queue up (`concurrency`) instead of clashing. The trend file `wind_history.json` gains only about one point an
-hour (`HISTORY_GAP_MIN`), so it does not grow with the more frequent fetching.
+The international job and the Taipower job queue separately, so one does not hold the other up. The Taipower job shares a queue with the weekly backfill (`scrape-wind`), so they do not edit `wind_history.json` at the same time. The trend file gains only about one point an hour (`HISTORY_GAP_MIN`), so it does not grow with the more frequent fetching.
 
 ### Limits to know about
 
@@ -105,15 +104,42 @@ hour (`HISTORY_GAP_MIN`), so it does not grow with the more frequent fetching.
 - **The live supply/demand source is blocked by a WAF**: the primary source for `grid_status.json`
   returns 403 from GitHub Actions (see "Known limitations" in `ROADMAP.en.md`), so the daily fallback
   is used. Truly live figures need a non-cloud-CI host (see option C).
-- The Actions runners are overseas (Azure); fetching Taipower's public open-data endpoints works
-  fine (server-side fetches are not subject to CORS).
+- **Since 09:30 UTC on 27 Nov 2026, overseas GitHub runners get no Taipower live generation** (the connection finishes TLS and then no bytes come back; `www.taipower.com.tw` answers CloudFront 403). This is not CORS. A self-hosted runner in Taiwan is required; see the next section. The international sources are unaffected.
+
+### A self-hosted runner in Taiwan (Taipower live data)
+
+From 09:30 UTC on 27 Nov 2026 every Taipower step of `scrape-taipower-wind` has failed, and `wind_realtime.json` is still the 16:50 Taipei snapshot from that day. It did not start on 2 December, and there were no runs that "succeeded" without writing Taiwan data: the last success is [the 09:00 UTC run](https://github.com/dofliu/windfarmTaiwan/actions/runs/45970121377), the 09:30 UTC run is already the same timeout plus 403, and the last git change to `wind_realtime.json` is the 09:01 UTC commit.
+
+Checked on 4 Dec 2026 from a machine on AWS in Virginia (US), matching the GitHub-hosted runner logs (Azure `westus2`):
+
+- `https://service.taipower.com.tw/data/opendata/apply/file/d006001/001.json` (the only download URL listed for government open dataset [8931](https://data.gov.tw/dataset/8931)): TCP and TLS 1.3 both succeed, then HTTP/1.1 and HTTP/2, with the scraper's own User-Agent and with browser headers, all return 0 bytes until the timeout. Other open-data files (d006005, d693002) behave the same way. Plain HTTP also returns nothing.
+- `https://www.taipower.com.tw/.../genary.json` and the site home page: CloudFront answers 403 immediately, body "Request blocked", POP `IAD12-P1`. A browser User-Agent and Referer make no difference.
+- Dataset metadata on `data.gov.tw` is reachable (quality-check time 2026-12-01 08:51:07). The download URL has not moved to another host.
+
+Inference, not reproduced from Taiwan in this check: Taipower, or something in front of it, does not answer overseas cloud clients, and CloudFront blocks them outright. The owner fetched the open-data file from a machine in Taiwan the same day (13:00 data), which fits, but this investigation did not repeat that fetch. Longer timeouts, more retries and different headers will not make an overseas runner receive the file.
+
+The scraper therefore waits at most 12 seconds to read, tries an open-data URL 3 times, uses browser headers and a single try for `www.taipower.com.tw`, and reads dataset 8931's download URL first so a new official URL is followed. If the data time is more than 3 hours behind now, older than the time already in the file, or unreadable, it exits with a failure and **does not change** `wind_realtime.json` (it will not commit an old snapshot with `updated` set to now).
+
+**What the owner has to do (Taiwan data stays stale until this is done, after the change is merged):**
+
+1. A **Linux** machine in Taiwan that stays on (a small PC or a VM is enough; for a Windows PC use option C's Task Scheduler, not this runner). It needs outbound HTTPS.
+2. In the repo, **Settings → Actions → Runners → New self-hosted runner**, and follow the Linux steps GitHub shows. Keep the automatic `self-hosted` label and add `linux` and `taipower`. Install it as a service so it keeps running after logout. The machine must be trusted: this job receives the Actions secret `CWA_API_KEY` and a `GITHUB_TOKEN` that can push to `main`.
+3. **Settings → Secrets and variables → Actions → Variables**: add `TAIPOWER_RUNS_ON` with this exact value:
+
+   `["self-hosted","linux","taipower"]`
+
+   The Taipower job in `scrape.yml` and `backfill.yml` both read it. With the variable unset, the job stays on a GitHub-hosted runner (the Taipower step fails, the run is red, and the international sources still commit).
+4. Save the variable only once the runner shows Idle. On the Actions tab, **Run workflow** on `scrape-taipower-wind`. The `taipower` job should be green and `source_time` in `wind_realtime.json` should move forward.
+
+Do not leave the variable set while the runner is not connected or is switched off. Time spent waiting for a runner does **not** count toward the job's 20-minute limit, so the run stays "in progress" and the status page treats it as still running rather than failed. Delete the variable before switching the runner off; the job then goes back to failing quickly on the overseas runner.
+
+This workflow is only `schedule` and `workflow_dispatch`. It has no `pull_request` trigger. Do not add one while a self-hosted runner is attached: someone else's pull request would run on your machine.
 
 ### Maintenance
 
 The project has been in maintenance since 27 Sep 2026 (v2.11.1), with improvements made since as the owner asks (see the CHANGELOG). All of the following runs by itself:
 
-- `scrape-taipower-wind`: about every 30 minutes (started through the API by the external trigger, with GitHub's 2-hourly schedule as a fallback; replace the token before it expires, see "External trigger"), fetches Taipower's live wind output, the supply/demand report, per-farm live output in
-  Australia and Canada, and the national wind totals of the UK, Ireland, Germany, France, Denmark, Belgium, Poland, Korea and Brazil and the Texas and California grids (sources in [docs/live-data-sources.en.md](./docs/live-data-sources.en.md)), and commits any change; a failing foreign source does not affect the Taiwan data.
+- `scrape-taipower-wind`: about every 30 minutes (started through the API by the external trigger, with GitHub's 2-hourly schedule as a fallback; replace the token before it expires, see "External trigger"). Taipower's live wind output and the supply/demand report run in the `taipower` job (the runner in Taiwan, see the previous section); per-farm live output in Australia and Canada, and the national wind totals of the UK, Ireland, Germany, France, Denmark, Belgium, Poland, Korea and Brazil and the Texas and California grids, run in the `international` job (sources in [docs/live-data-sources.en.md](./docs/live-data-sources.en.md)). Either job commits when its files change. They do not block each other: a foreign failure does not stop Taiwan, and a Taipower failure does not stop the foreign sources, but a Taipower failure still makes the whole run red.
 - `backfill-taipower-wind-history`: every Monday (early Tuesday in Taipei), adds to Taipower's official retrospective archive.
 - `wind-now`: every 6 hours (05:37, 11:37, 17:37, 23:37 UTC) fetches the newest NOAA GFS 10 m wind field (public domain; needs `eccodes` to read GRIB2), writes `data/live/wind_now.webp` (about 50 KB) and `wind_now.json` and commits them; the globe's "Wind now" reads them.
 - `build-standalone`: rebuilds the single-file edition when site code or global data change on `main` and uploads it to the GitHub Release "standalone" (a fixed tag whose files are overwritten; nothing is committed). Scheduled live-data commits
@@ -134,9 +160,7 @@ data sources (for example Taipower changing its format). Only when something is 
 
 **Common situations**:
 
-- `scrape-taipower-wind` fails (red): read the run log first. If Taipower changed its endpoint format, the parsing in
-  `taipower_wind_scraper.py` needs updating. Failures of the international sources do not affect Taiwan's data (that step uses
-  `continue-on-error`), and the site marks that grid's data as not updated.
+- `scrape-taipower-wind` fails (red): read the `taipower` job log first. If the overseas runner cannot reach Taipower, attach the runner in Taiwan as in the previous section. If Taipower changed its endpoint format, the parsing in `taipower_wind_scraper.py` needs updating. The international sources are a separate job: a failure there does not affect Taiwan's data, and the site marks that grid as not updated; a Taipower failure no longer stops the international commit.
 - Wind speeds disappear from farm cards: the Central Weather Administration key (the repo's Actions secret `CWA_API_KEY`) has expired
   or stopped working; update it under Settings → Secrets and variables → Actions. Without a key only the wind speeds are skipped.
 - Supply/demand keeps showing a date weeks ago: a known limitation (the primary source blocks cloud CI, so only the government
@@ -168,10 +192,11 @@ has to be ported to JavaScript (a small job).
 - Serve that JSON publicly through a Cloudflare Tunnel (the same approach as CloudDataProduction)
 - Drawback: the machine must stay on 24 hours a day, which is less reliable for a public-information
   site.
-- **Extra benefit**: requests come from a non-cloud-CI IP, which should get past the WAF block that
-  the live supply/demand source (`sys_dem_sup.csv`) applies to cloud CI ranges. If you want
-  `grid_status.json` truly live rather than the daily fallback, this is the only known fix so far
-  (see `ROADMAP.en.md`).
+- **Extra benefit**: requests come from a non-cloud-CI IP, which should get past the block on the
+  live supply/demand source (`sys_dem_sup.csv`). The runner in Taiwan in the section above is the
+  other way to do the same thing for Taipower's live generation. The 403 on `sys_dem_sup.csv` has
+  only been reproduced from overseas cloud addresses; a machine in Taiwan was not retested for that
+  file in this check (see `ROADMAP.en.md`).
 
 ---
 

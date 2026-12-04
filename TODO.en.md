@@ -13,6 +13,8 @@ The version-by-version work log and research leads from 28 Sep to 14 Oct 2026 mo
 
 ### Where things stand (25 Oct 2026)
 
+**4 Dec 2026 (Taipower live fetch, waiting on the owner)**: every Taipower step of `scrape-taipower-wind` has failed since 09:30 UTC on 27 Nov 2026, and `wind_realtime.json` is still that day's 16:50 Taipei snapshot. It did not start on 2 Dec, and no run in between succeeded without writing Taiwan data. From an overseas cloud host, `service.taipower.com.tw` finishes TLS and then sends nothing, and `www.taipower.com.tw` is a CloudFront 403; different headers and longer timeouts do not help. The scraper now leaves the old file in place on failure instead of stamping `updated` with the current time. **The owner** needs a Linux self-hosted runner in Taiwan (labels `self-hosted`, `linux`, `taipower`) and the repository variable `TAIPOWER_RUNS_ON` set to `["self-hosted","linux","taipower"]` (steps in DEPLOY.en.md). Until that variable is set, the international sources keep updating, the Taipower step still fails, and the run stays red. `backfill.yml` uses the same variable.
+
 - **A friendlier interface (22–25 Oct 2026, v3.6.0–v3.9.1)**: the owner asked how to make the interface more interesting and friendly, and all six suggestions were built (each chosen from samples first):
   - **Wind now redesign** (v3.6.0): white particles over a translucent speed wash; the legend switches between speed and turbine operation (`fc=t`).
   - **Today's wind** (v3.7.0, `assets/js/today.js`): a Home headline with two chips, every line computed from data (GFS maximum near Taiwan with Beaufort force, now against the 7-day samples, the last 2–4 hours, availability, homes).
