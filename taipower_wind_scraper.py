@@ -122,15 +122,35 @@ HEADERS = {  # 帶 UA，避免被當成爬蟲擋掉
     "Accept": "application/json,text/plain,*/*",
 }
 
-# 電力供需來源(www.taipower.com.tw)首次實測回 403(疑似 WAF 擋自報身分的 bot UA，
-# 而非網址本身有誤)；改用真實瀏覽器標頭 + Referer 重試看看能否放行。
-GRID_HEADERS = {
+# www.taipower.com.tw 在 CloudFront 後面。2026-12-04 從美國 AWS（維吉尼亞）用這組標頭打 genary.json
+# 與網站首頁仍是 403「Request blocked」（POP IAD12），所以標頭不是那次封鎖的原因；
+# 這個網域仍帶瀏覽器標頭：若只擋自報身分的爬蟲就過得了，擋 IP 時也不會更糟。
+BROWSER_HEADERS = {
     "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                    "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"),
-    "Accept": "text/csv,application/json,text/plain,*/*",
+                   "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
+    "Accept": "application/json,text/plain,*/*",
     "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
     "Referer": "https://www.taipower.com.tw/d006/loadGraph/loadGraph/load_briefing3.html",
 }
+
+# 電力供需來源與 genary 備用端點同一個網域，沿用瀏覽器標頭（Accept 多接受 CSV）。
+GRID_HEADERS = dict(BROWSER_HEADERS, Accept="text/csv,application/json,text/plain,*/*")
+
+# 政府資料開放平臺資料集 8931。metadata 在 Cloudflare 上，海外雲端抓得到，用來跟著官方下載網址走
+# （2026-12-04 查到的網址仍是 GENARY_URL，品質檢查時間 2026-12-01 08:51:07）。
+GENARY_DATASET_ID = "8931"
+GENARY_META_APIS = [
+    f"https://data.gov.tw/api/v2/rest/dataset/{GENARY_DATASET_ID}",
+    f"https://data.nat.gov.tw/api/v2/rest/dataset/{GENARY_DATASET_ID}",
+]
+
+# 成功時 1–2 秒就回來。2026-11-27 09:30 UTC 起，GitHub 代管 runner（Azure）與美國 AWS 都能完成 TLS，
+# 之後這個主機一個位元組都不回（讀取逾時，跟 User-Agent、HTTP/1.1、HTTP/2 無關）。讀取不要空等太久。
+CONNECT_TIMEOUT = 8
+READ_TIMEOUT = 12
+PRIMARY_TRIES = 3
+# 資料時間比現在早過這麼久，或比檔案裡已有的還舊，都不寫入：不把舊快照的 updated 改成現在。
+STALE_AFTER = dt.timedelta(hours=3)
 
 
 def strip_html(s: str) -> str:
@@ -156,12 +176,123 @@ def clean_name(s: str) -> str:
     return re.sub(r"\(註\d+\)", "", strip_html(s or "")).strip()
 
 
-def fetch_genary(url=GENARY_URL, timeout=20) -> dict:
-    r = requests.get(url, headers=HEADERS, timeout=timeout)
+def headers_for(url):
+    """www.taipower.com.tw 用瀏覽器標頭；開放資料主機用帶聯絡方式的 UA。"""
+    return BROWSER_HEADERS if "www.taipower.com.tw" in (url or "") else HEADERS
+
+
+def fetch_genary(url=GENARY_URL, timeout=(CONNECT_TIMEOUT, READ_TIMEOUT)) -> dict:
+    r = requests.get(url, headers=headers_for(url), timeout=timeout)
     r.raise_for_status()
     # 台電偶爾回傳 BOM / 非標準編碼，這裡保險處理
     r.encoding = r.apparent_encoding or "utf-8"
     return json.loads(r.text.lstrip("\ufeff"))
+
+
+def attempt_plan(urls):
+    """去重後排程：開放資料網址試 PRIMARY_TRIES 次，www.taipower.com.tw 只試一次（403 是立刻回來的）。"""
+    ordered, plan = [], []
+    for u in urls:
+        if u and u not in ordered:
+            ordered.append(u)
+    for u in ordered:
+        plan.extend([u] * (1 if "www.taipower.com.tw" in u else PRIMARY_TRIES))
+    return plan
+
+
+def catalog_genary_urls():
+    """資料集 8931 的下載網址。metadata 失敗時回空清單，呼叫端仍用寫死的兩個網址。"""
+    for api in GENARY_META_APIS:
+        try:
+            r = requests.get(api, headers=HEADERS, timeout=(CONNECT_TIMEOUT, 15))
+            r.raise_for_status()
+            dists = (r.json().get("result") or {}).get("distribution") or []
+            urls = []
+            for d in dists:
+                u = d.get("resourceDownloadUrl") or d.get("resourceAccessUrl")
+                if u and u not in urls:
+                    urls.append(u)
+            if urls:
+                print(f"[INFO] 資料集 {GENARY_DATASET_ID} 下載網址：{urls}", file=sys.stderr)
+                return urls
+        except Exception as e:
+            print(f"[WARN] 資料集 {GENARY_DATASET_ID} metadata 失敗 {api}：{e}", file=sys.stderr)
+    return []
+
+
+def load_genary():
+    """試目錄上的網址，再試寫死的開放資料端點，最後才試 CloudFront 上的 genary.json。
+    拿不到就回 None：呼叫端不得改寫 wind_realtime.json。"""
+    urls = attempt_plan(catalog_genary_urls() + [GENARY_URL, GENARY_URL_ALT])
+    blocked = set()
+    n = 0
+    for i, url in enumerate(urls):
+        if url in blocked:
+            continue
+        n += 1
+        try:
+            data = fetch_genary(url)
+            print(f"[OK] 取得 {url}", file=sys.stderr)
+            return data
+        except requests.HTTPError as e:
+            code = e.response.status_code if e.response is not None else None
+            print(f"[WARN] 取得失敗（第 {n} 次）{url}：HTTP {code}", file=sys.stderr)
+            if code in (401, 403, 404):
+                blocked.add(url)
+                continue
+        except Exception as e:
+            print(f"[WARN] 取得失敗（第 {n} 次）{url}：{e}", file=sys.stderr)
+        if any(u == url for u in urls[i + 1:]) and url not in blocked:
+            time.sleep(min(2 * n, 8))
+    return None
+
+
+def parse_source_time(s):
+    """台電資料時間 → 台北時區。沒有時區的字串當成台北時間。認不出回 None。"""
+    if not s:
+        return None
+    text = str(s).strip().replace("/", "-")
+    if " " in text and "T" not in text:
+        text = text.replace(" ", "T", 1)
+    try:
+        parsed = dt.datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=TZ)
+    return parsed.astimezone(TZ)
+
+
+def snapshot_decision(new_src, old_src, now):
+    """('write'|'skip'|'fail', 說明)。
+
+    write：這份比檔案新（或沒有舊檔），而且資料時間在 STALE_AFTER 以內。
+    skip：資料時間與檔案相同且仍算新（同一個 10 分鐘快照）。不重寫，避免把 updated 撥到現在。
+    fail：沒有資料時間、比檔案舊、舊超過 STALE_AFTER，或比本機時鐘超前 10 分鐘以上。不寫檔。
+    """
+    new = parse_source_time(new_src)
+    if new is None:
+        return "fail", f"來源沒有可辨識的資料時間（{new_src!r}），不寫入"
+    age = now - new
+    if age > STALE_AFTER:
+        return "fail", f"資料時間 {new_src} 比現在早 {age}，超過 {STALE_AFTER}，不把舊快照寫成新資料"
+    if age < dt.timedelta(minutes=-10):
+        return "fail", f"資料時間 {new_src} 比本機時鐘超前，不寫入"
+    old = parse_source_time(old_src) if old_src else None
+    if old is not None and new < old:
+        return "fail", f"資料時間 {new_src} 比檔案裡的 {old_src} 舊，不寫入"
+    if old is not None and new == old:
+        return "skip", f"資料時間仍是 {new_src}，與檔案相同，不重寫"
+    return "write", ""
+
+
+def existing_source_time(path=None):
+    """讀現有 wind_realtime.json 的資料時間。path 在呼叫時才取 OUTPUT，避免預設參數綁死舊路徑。"""
+    path = OUTPUT if path is None else path
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("source_time")
+    except (OSError, ValueError):
+        return None
 
 
 def genary_cols(row):
@@ -709,24 +840,12 @@ def update_history(farms, total, source_time, updated, farm_wind):
 
 
 def main():
-    data = None
-    # 台電 opendata 端點時好時壞（2026-10 起約三到五成的執行取不到）：失敗時多半幾秒內就被切斷，成功時 1–2 秒就回來，
-    # 所以改成每次最多等 20 秒、主端點試 5 次、間隔逐次拉長（共約 2.5 分鐘內），最後才試會擋雲端 403 的備用端點。
-    # The open-data endpoint is intermittent (30-50% of runs failed from Oct 2026): failures are mostly cut off within seconds
-    # and successes answer in 1-2 s, so the primary gets five tries of up to 20 s each with growing pauses (about 2.5 min in
-    # all) before the fallback, which answers 403 to cloud runners.
-    attempts = [(GENARY_URL, 20)] * 5 + [(GENARY_URL_ALT, 20)]
-    pauses = (3, 6, 10, 15, 5)
-    for i, (url, tmo) in enumerate(attempts):
-        try:
-            data = fetch_genary(url, tmo)
-            break
-        except Exception as e:
-            print(f"[WARN] 取得失敗（第 {i + 1} 次）{url}：{e}", file=sys.stderr)
-            if i + 1 < len(attempts):
-                time.sleep(pauses[i])
+    # 2026-10 起開放資料端點時好時壞（失敗多半幾秒內被切斷，成功 1–2 秒）。2026-11-27 09:30 UTC 起變成
+    # 每次都讀取逾時：海外雲端連得上 TLS、之後沒有任何回應，拉長逾時不會拿到資料。這裡改短讀取、
+    # 跟著資料集 8931 的下載網址，並拒絕把舊快照寫成新的。見 DEPLOY「台灣的 self-hosted runner」。
+    data = load_genary()
     if data is None:
-        print("[ERROR] 兩個端點都無法取得資料", file=sys.stderr)
+        print("[ERROR] 台電即時發電量端點都無法取得資料，不寫入 wind_realtime.json", file=sys.stderr)
         sys.exit(1)
 
     # 官方更新時間：opendata 用頂層 'DateTime'；genary 常見為 '' 或 'recordtime'
@@ -738,13 +857,19 @@ def main():
 
     wind_units, total = parse_wind(data)
     farms = map_to_farms(wind_units)
-    if wind_units and not farms:
-        # 有風力列卻一座都對不到：多半是來源格式變了（例：2026-11 genary.json 多一欄分組，裝置容量被讀成出力）。
+    if not wind_units or not farms:
+        # 沒有風力列，或一列都對不到風場：多半是來源格式變了（例：2026-11 genary.json 多一欄分組，裝置容量被讀成出力）。
         # 不寫入，保留上一次的資料，讓這次執行失敗以便從 Actions 看到。
-        # Wind rows but no farm matched: the source layout has most likely changed, so keep the previous data and fail loudly.
-        print(f"[ERROR] 風力 {len(wind_units)} 列都對不到風場（名稱例：{wind_units[0].get('raw_name')}），疑似資料格式改變，不寫入",
+        # No wind rows, or none mapped: the source layout has most likely changed, so keep the previous data and fail loudly.
+        sample = wind_units[0].get("raw_name") if wind_units else None
+        print(f"[ERROR] 風力列 {len(wind_units)}、對到的風場 {len(farms)}（名稱例：{sample}），疑似資料格式改變，不寫入",
               file=sys.stderr)
         sys.exit(1)
+    decision, why = snapshot_decision(upd, existing_source_time(), dt.datetime.now(TZ))
+    if decision != "write":
+        level = "INFO" if decision == "skip" else "ERROR"
+        print(f"[{level}] {why}", file=sys.stderr)
+        sys.exit(0 if decision == "skip" else 1)
     system_total = parse_system_total(data)
     farm_wind = get_farm_wind()        # {farm_id:{mps,station,km}}，無 key 或失敗則為 {}
 
@@ -781,8 +906,32 @@ def main():
           f"  · 歷史累積 {n} 筆 → {HISTORY.name}")
 
 
+def _self_check():
+    """不連網的決策檢查：python3 taipower_wind_scraper.py --self-check"""
+    now = dt.datetime(2026, 12, 4, 15, 0, tzinfo=TZ)
+    fresh, older, stale = "2026-12-04T14:50:00", "2026-12-04T14:20:00", "2026-11-27T16:50:00"
+    assert snapshot_decision(fresh, None, now)[0] == "write"
+    assert snapshot_decision(fresh, older, now)[0] == "write"
+    assert snapshot_decision(fresh, fresh, now)[0] == "skip"
+    assert snapshot_decision(stale, None, now)[0] == "fail"
+    assert snapshot_decision(older, fresh, now)[0] == "fail"
+    assert snapshot_decision("", None, now)[0] == "fail"
+    assert snapshot_decision("2026-12-04T15:20:00", None, now)[0] == "fail"
+    assert snapshot_decision("2026-12-04T15:05:00", None, now)[0] == "write"
+    assert parse_source_time("2026-12-04 14:50:00").isoformat() == "2026-12-04T14:50:00+08:00"
+    assert parse_source_time("2026-12-04T06:50:00+00:00").isoformat() == "2026-12-04T14:50:00+08:00"
+    plan = attempt_plan([GENARY_URL, GENARY_URL, GENARY_URL_ALT])
+    assert plan == [GENARY_URL] * PRIMARY_TRIES + [GENARY_URL_ALT]
+    assert headers_for(GENARY_URL_ALT) is BROWSER_HEADERS
+    assert headers_for(GENARY_URL) is HEADERS
+    print("self-check ok")
+
+
 if __name__ == "__main__":
-    main()
+    if "--self-check" in sys.argv:
+        _self_check()
+    else:
+        main()
 
 
 # ============================================================

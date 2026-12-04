@@ -293,9 +293,10 @@ The results of testing each source in Sep 2026 are in [docs/live-data-sources.en
 
 ## Known limitations (current state — not bugs, but worth knowing)
 
+- **Taipower's live generation (dataset 8931) has been unreachable from overseas cloud hosts since 09:30 UTC on 27 Nov 2026**: GitHub-hosted runners and an AWS host in the US both finish TLS, then `service.taipower.com.tw` sends nothing; genary.json on `www.taipower.com.tw` is a CloudFront 403 ("Request blocked"), and browser headers do not change that. The dataset lists no second host. The scraper no longer writes an old snapshot as if it were new; restoring the updates needs a self-hosted runner in Taiwan (see DEPLOY.en.md). The international live sources from the same schedule are unaffected.
 - **The supply/demand report cannot be truly live**: the primary source
   `www.taipower.com.tw/.../sys_dem_sup.csv` returns 403 when fetched from GitHub Actions, most likely a
-  WAF blocking cloud-CI IP ranges; browser headers and a Referer do not help. The fallback is the
+  WAF blocking cloud addresses; browser headers and a Referer do not help (checked again on 4 Dec 2026 from AWS in the US: still CloudFront "Request blocked"). The fallback is the
   government open dataset 19995, which has one row per day but is published monthly (around the 5th, up to the end of the
   previous month; its update frequency is "monthly"), so it lags by up to about five weeks, not just one day. The frontend labels it honestly as "not live, as of YYYY-MM-DD" and never pairs it
   with the live wind output.
@@ -404,8 +405,10 @@ The results of testing each source in Sep 2026 are in [docs/live-data-sources.en
   `data/global/sources/gem_retired_years_2025-02.json`). For the next GEM release, build once with `CLEANUP_LENIENT=1` and rewrite the
   clean-up rules that no longer match, one by one.
 - **The WAF block on the live supply/demand report**: retrying with a real browser User-Agent and
-  Referer still returned 403, so the block is at the IP-range level, not about headers. Fixing it needs
-  a different execution environment (see TODO); a code change alone cannot solve it.
+  Referer still returned 403, so the block is at the source-address level, not about headers. The same
+  result was measured again on 4 Dec 2026. Fixing it needs a different execution environment (the runner
+  in Taiwan in DEPLOY.en.md); a code change alone cannot solve it. Since the same day the open-data host
+  `service.taipower.com.tw` fails differently (TLS succeeds, then no bytes) and needs that same move.
 
 ## Possible directions (ideas, not yet in TODO)
 
