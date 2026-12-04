@@ -23,7 +23,9 @@ concurrency:
 
 jobs:
   backfill:
-    runs-on: ubuntu-latest
+    # 與 scrape.yml 的台電工作同一個變數：37331 也在 service.taipower.com.tw，海外雲端同樣收不到資料。
+    # 未設定時仍用 GitHub 代管的 runner（會失敗並留下紀錄）。見 DEPLOY.md「台灣的 self-hosted runner」。
+    runs-on: ${{ fromJSON(vars.TAIPOWER_RUNS_ON || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@v7
         with:

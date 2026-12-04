@@ -11,6 +11,8 @@
 
 ### 現在的狀態（2026-10-25）
 
+**2026-12-04（台電即時抓取，等擁有者）**：`scrape-taipower-wind` 從 2026-11-27 09:30 UTC 起每次的台電步驟都失敗，`wind_realtime.json` 停在當天 16:50（台北）。不是 12-02 才開始，中間也沒有成功卻沒寫入的執行。海外雲端連上 `service.taipower.com.tw` 的 TLS 之後收不到資料，`www.taipower.com.tw` 是 CloudFront 403，改標頭與加長逾時都無效；抓取程式已改為失敗就留著舊檔，不把 `updated` 改成現在。**要擁有者**在台灣接一台 Linux self-hosted runner（標籤 `self-hosted`、`linux`、`taipower`），並把 repository variable `TAIPOWER_RUNS_ON` 設成 `["self-hosted","linux","taipower"]`（步驟在 DEPLOY.md）。沒設變數時國外來源照常更新，台電步驟仍失敗、整次執行是紅的。`backfill.yml` 用同一個變數。
+
 - **介面變得更親切（2026-10-22 至 10-25，v3.6.0–v3.9.1）**：使用者問「怎麼讓介面更有趣、更友善」，從六項建議全部做完（每項都先看樣本再選）：
   - **此刻的風改版**（v3.6.0）：白色粒子＋半透明風速底色，圖例可切「風速」與「風機運轉」（`fc=t`）。
   - **今天的風**（v3.7.0，`assets/js/today.js`）：首頁大標＋兩個小標籤，句子只從資料算（GFS 台灣附近最大風速與蒲福風級、此刻與 7 天取樣比、近 2–4 小時增減、可用率、家戶）。

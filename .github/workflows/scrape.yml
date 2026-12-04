@@ -12,13 +12,56 @@ on:
 permissions:
   contents: write             # 需要寫入權限才能把 json commit 回 repo
 
-concurrency:
-  group: scrape-wind
-  cancel-in-progress: false
+# 不用整個 workflow 的 concurrency。台電工作若在等台灣的 self-hosted runner，排隊時間不計入
+# timeout-minutes，會把整次執行停在「執行中」；國外來源必須照常跑。台電工作改與 backfill.yml
+# 共用 scrape-wind，避免兩邊同時改 wind_history.json。見 DEPLOY.md「台灣的 self-hosted runner」。
 
 jobs:
-  scrape:
+  intl:
+    name: international
     runs-on: ubuntu-latest
+    concurrency:
+      group: scrape-intl
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install requests
+
+      - name: Run international scraper (Australia NEM, Alberta, Ontario; GB, NI, IE, DE, FR, DK, BE, PL, KR, BR, ERCOT, CAISO totals)
+        continue-on-error: true     # 國外來源失敗不影響台灣資料，也不把整次執行標成失敗
+        run: python intl_wind_scraper.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [ -f data/live/intl_realtime.json ] && git add data/live/intl_realtime.json || true
+          git diff --staged --quiet || git commit -m "chore: update wind data $(date -u +%FT%TZ)"
+          # 同一時間有別的推送（合併 PR、wind-now、台電工作、backfill）時會被拒，先拉新的再重推，最多 4 次
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed; retrying"; sleep $((i * 10))
+          done
+          exit 1
+
+  taipower:
+    name: taipower
+    # 未設定變數時用 GitHub 代管的 runner。2026-11-27 09:30 UTC 起台電開放資料主機對海外雲端
+    # 完成 TLS 之後不回資料，這一步會失敗，整次執行因此是紅的，而且不會改寫台灣的 json。
+    # 擁有者在台灣接上 runner 後，把 repository variable TAIPOWER_RUNS_ON 設成
+    # ["self-hosted","linux","taipower"]。見 DEPLOY.md。
+    runs-on: ${{ fromJSON(vars.TAIPOWER_RUNS_ON || '["ubuntu-latest"]') }}
+    timeout-minutes: 20
+    concurrency:
+      group: scrape-wind
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
 
@@ -30,37 +73,22 @@ jobs:
         run: pip install requests
 
       - name: Run scraper
-        id: tw
-        # 台電端點整段失效時（2026-11-27 起連續一天以上逾時＋403）不能讓國外來源一起停更：
-        # 這一步失敗時繼續跑國外來源並 commit，最後一步再讓整次執行標成失敗（狀態頁看得到）
-        continue-on-error: true
         env:
           CWA_API_KEY: ${{ secrets.CWA_API_KEY }}   # 中央氣象署風速授權碼(未設定則自動略過風速)
         run: python taipower_wind_scraper.py
 
-      - name: Run international scraper (Australia NEM, Alberta, Ontario; GB, NI, IE, DE, FR, DK, BE, PL, KR, BR, ERCOT, CAISO totals)
-        continue-on-error: true     # 國外來源失敗不影響台灣資料的更新
-        run: python intl_wind_scraper.py
-
       - name: Commit if changed
+        # 抓取失敗（上一步 exit 1）就不會執行：不把舊的 wind_realtime.json 當成新資料 commit。
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add wind_realtime.json wind_history.json
           [ -f data/archive/farm_daily.json ] && git add data/archive/farm_daily.json || true
           [ -f grid_status.json ] && git add grid_status.json || true
-          [ -f data/live/intl_realtime.json ] && git add data/live/intl_realtime.json || true
           git diff --staged --quiet || git commit -m "chore: update wind data $(date -u +%FT%TZ)"
-          # 同一時間有別的推送（合併 PR、wind-now、backfill）時會被拒（2026-11-24 07:30 UTC 那次就是），先拉新的再重推，最多 4 次
           for i in 1 2 3 4; do
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && exit 0
             git rebase --abort 2>/dev/null || true
             echo "push attempt $i failed; retrying"; sleep $((i * 10))
           done
-          exit 1
-
-      - name: Fail the run when Taipower failed
-        if: steps.tw.outcome == 'failure'
-        run: |
-          echo "::error::taipower_wind_scraper.py failed (Taiwan data not updated); international sources were still updated"
           exit 1

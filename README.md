@@ -202,7 +202,7 @@ GitHub Actions（每個 PR）── tools/smoke_test.js 等 ──► 自動檢�
 - `docs/` — 使用說明（`user-guide.md`）、資料覆蓋率報告（`data-coverage.md`）、資料清理紀錄（`data-cleanup.md`）、風場位置清單（`data-locations.md`）、水下基礎逐場清單（`foundations.md`）、
   重大事件與事故清單（`events.md`）與其他國家即時資料來源評估（`live-data-sources.md`），各有英文版 `.en.md`
 - `CLAUDE.md` — 專案慣例（文件中英對照、單檔版、資料更新、測試與版本），給之後的開發者與 AI 參考
-- `taipower_wind_scraper.py` — 約每 30 分鐘執行：抓台電開放資料、解析風力 30 機組 → `wind_realtime.json`；
+- `taipower_wind_scraper.py` — 約每 30 分鐘執行：抓台電開放資料、解析風力 30 機組 → `wind_realtime.json`（2026-11-27 起海外的 GitHub runner 拿不到這份資料，要在台灣接 runner，見 [DEPLOY.md](./DEPLOY.md)）；
   滾動累積 7 天歷史 → `wind_history.json`；累加各併網點的每日取樣 → `data/archive/farm_daily.json`；同時抓電力供需即時報表 → `grid_status.json`
 - `intl_wind_scraper.py` — 約每 30 分鐘執行：抓澳洲東部電網（AEMO）、亞伯達（AESO）、安大略（IESO）各風場的即時出力，
   以及大不列顛、北愛爾蘭、愛爾蘭、德國、法國、丹麥、比利時、波蘭、韓國、巴西、美國德州（ERCOT）、加州（CAISO）的風電總量 → `data/live/intl_realtime.json`
