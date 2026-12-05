@@ -1711,6 +1711,7 @@ CLEAN fix IND Belgaum wind farm 40.0
 CLEAN fix IND Belgaum wind farm 40.0
 CLEAN fix IND Belguppa (Adurjee) wind farm 15.0
 CLEAN fix IND Belguppa (Greenko) wind farm 101.0
+CLEAN fix IND Belguppa (Greenko) wind farm 101.0
 CLEAN fix IND Bharmasagar - Devangere wind farm 36.0
 CLEAN fix IND Bhu Kitta wind farm 52.0
 CLEAN fix IND Bhuj (Alfanar) wind farm 300.0
@@ -1718,10 +1719,13 @@ CLEAN fix IND Bhuj (Green Infra) wind farm 44.0
 CLEAN fix IND Bidadi wind farm 10.0
 CLEAN fix IND Bita-Valadiya wind farm 39.0
 CLEAN fix IND Borampalli (Renew) wind farm 197.0
+CLEAN fix IND Burgula (Mytrah) I wind farm 37.0
+CLEAN fix IND Burgula (Mytrah) II wind farm 11.0
 CLEAN fix IND Chandgarh (Oil India) wind farm 38.0
 CLEAN fix IND Chandragiri wind farm 250.0
 CLEAN fix IND Chandrodi wind farm 60.0
 CLEAN fix IND Chennai wind farm 11.0
+CLEAN fix IND Chilarewadi wind farm 52.0
 CLEAN fix IND Chitradurga (India Power) wind farm 10.0
 CLEAN fix IND Chitradurga (Jindal) wind farm 26.0
 CLEAN fix IND Chitradurga (NMDC) wind farm 11.0
@@ -1776,6 +1780,7 @@ CLEAN fix IND Jamanvada (GACL) III wind farm 21.0
 CLEAN fix IND Jamnagar (Green Infra) wind farm 41.0
 CLEAN fix IND Jamnagar (Green Infra) wind farm 41.0
 CLEAN fix IND Jaora wind farm 30.0
+CLEAN fix IND Jath (CLP) wind farm 60.0
 CLEAN fix IND Jath (NALCO) wind farm 50.0
 CLEAN fix IND Jed wind farm 24.0
 CLEAN fix IND Jodhpur (CEPCO) wind farm 39.0
@@ -1783,6 +1788,7 @@ CLEAN fix IND Jogmatti BSES wind farm 14.0
 CLEAN fix IND Kaladongar wind farm 76.0
 CLEAN fix IND Kaladunga wind farm 23.0
 CLEAN fix IND Kalorana wind farm 36.0
+CLEAN fix IND Kandimallayapalli wind farm 49.0
 CLEAN fix IND Karnataka (Green Infra) wind farm 54.6
 CLEAN fix IND Kasturi Rengapuram wind farm 10.0
 CLEAN fix IND Kayathar wind farm 50.0
@@ -1904,6 +1910,7 @@ CLEAN fix IND Ratlam 2 wind farm 100.0
 CLEAN fix IND Ratlam Etesian (Orix) wind farm 50.0
 CLEAN fix IND Ratnagiri wind farm 102.0
 CLEAN fix IND Rayabag wind farm · 2 42.0
+CLEAN fix IND Rayala wind farm · 2A 50.0
 CLEAN fix IND Rojmal (Adani) wind farm 30.0
 CLEAN fix IND Rojmal (Goenka) wind farm 70.0
 CLEAN fix IND Rojmal (Green Infra) wind farm 22.0
@@ -1919,12 +1926,14 @@ CLEAN fix IND Saipuram wind farm 105.0
 CLEAN fix IND Samana (Hindustan Zinc) wind farm 89.0
 CLEAN fix IND Sandala (Suzlon) I wind farm 15.0
 CLEAN fix IND Sandala (Suzlon) II wind farm 15.0
+CLEAN fix IND Sandla wind farm 50.0
 CLEAN fix IND Sangana wind farm 14.0
 CLEAN fix IND Satara (Berkely) wind farm 80.0
 CLEAN fix IND Satara (Bhilwara) wind farm 50.0
 CLEAN fix IND Satara (Jindal) wind farm 24.0
 CLEAN fix IND Satara (Panama) wind farm 71.0
 CLEAN fix IND Satara (RS India) wind farm 40.0
+CLEAN fix IND Savalsung wind farm 95.0
 CLEAN fix IND Shajapur wind farm 26.0
 CLEAN fix IND Shanay wind farm 21.0
 CLEAN fix IND Sipla (CLP) wind farm 50.0

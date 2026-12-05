@@ -1,0 +1,39 @@
+[
+ {
+  "farm": "IND Sandla wind farm",
+  "sources": [
+   {"url": "https://www.gem.wiki/Sandla_wind_farm", "quote": "Sandla, Andhra Pradesh, India"},
+   {"url": "https://cbonds.com/company/204681/", "quote": "to implement a 50.4-megawatt wind power project in Vidapanakallu, Anantapuram District, Andhra Pradesh"},
+   {"url": "https://projects.globalcarboncouncil.com/project/654", "quote": "Greenko Sandla Wind Project Private Limited- 50.4 MW"}
+  ],
+  "note": "GEM: Sandla, Greenko, 50 MW, Andhra Pradesh placeholder (14.822, 78.282). Company profile (Greenko Sandla Wind Project, formerly Sandla Wind Project): 50.4 MW in Vidapanakallu, Anantapuram district. Moved to Vidapanakal village (Wikidata Q3418855, 15.0667, 77.1833), approx."
+ },
+ {
+  "farm": "IND Kandimallayapalli wind farm",
+  "sources": [
+   {"url": "https://www.gem.wiki/Kandimallayapalli_wind_farm", "quote": "Kandimallayapalli, Andhra Pradesh, India"},
+   {"url": "https://www.eqmagpro.com/ptc-energy-commissions-wind-projects-in-karnataka-andhra/", "quote": "49.3 MW wind power project was commissioned at Kandimalayapalli in Kadapa district"},
+   {"url": "https://en.wikipedia.org/wiki/Brahmamgari_Matham", "quote": "Bramham gari mattam (Kandimallayapalle) is located 70 km away from Kadapa"}
+  ],
+  "note": "GEM: PTC India, 49 MW, Andhra Pradesh placeholder. PTI (via EQ Mag) 2017: PTC Energy's 49.3 MW at Kandimalayapalli, Kadapa district. Wikipedia: Brahmamgari Matham is Kandimallayapalle. Moved to Brahmamgari Matham (Wikidata Q6965517, 14.8414, 78.8803), approx."
+ },
+ {
+  "farm": "IND Burgula (Mytrah) I wind farm + Burgula (Mytrah) II wind farm",
+  "sources": [
+   {"url": "https://www.gem.wiki/Burgula_(Mytrah)_I_wind_farm", "quote": "Burgual, Andhra Pradesh, India"},
+   {"url": "https://www.gem.wiki/Burgula_(Mytrah)_II_wind_farm", "quote": "Burgual, Andhra Pradesh, India"},
+   {"url": "https://www.adb.org/sites/default/files/project-documents/47083/47083-004-sddr-en_125.pdf", "quote": "The project extended over three villages namely Racherla & Burgula of Peapully Mandal and Kunukuntla of Owk Mandal, Kurnool District in the State of Andhra Pradesh."},
+   {"url": "https://www.thewindpower.net/windfarm_en_9896_burgula.php", "quote": "City Burgula Wind farm type Onshore wind farm Key dates 37.4 MW commissioned 11 MW commissioned"}
+  ],
+  "note": "GEM: Mytrah, 37 MW (2014) and 11 MW (2018), both on the Andhra Pradesh placeholder. ADB/IIFCL ESDDR 2019: the 37.4 MW (44 x 0.85 MW) Burgula site is in Burgula and Racherla (Peapully mandal) and Kunukuntla (Owk mandal), Kurnool district; its coordinate line (15°19' N, 77°95' E) is malformed. The Wind Power lists Burgula with 37.4 MW and 11 MW commissioned. Both moved to Burugula village (Wikidata Q12442371, Peapally mandal, 15.136, 77.948), approx."
+ },
+ {
+  "farm": "IND Savalsung wind farm",
+  "sources": [
+   {"url": "https://www.gem.wiki/Savalsung_wind_farm", "quote": "Salasung, Karnataka, India"},
+   {"url": "https://www.adb.org/sites/default/files/project-documents/47083/47083-004-sddr-en_125.pdf", "quote": "Savalsang Site Project Coordinates Latitude : 15°19‟ N Longitude- 77°95‟ E Latitude : 17°06‟ N Longitude : 75°44‟ E Project Capacity 37.4 MW 95.2 MW"},
+   {"url": "https://www.adb.org/sites/default/files/project-documents/47083/47083-004-sddr-en_125.pdf", "quote": "the 112 WTGs are spread over in eight villages namely Hadalasang, Inchageri, Jigjivanagi, Kannur, Kolurgi, Inchageri, Mahaveeranagar, Satalago in District Bijapur"}
+  ],
+  "note": "GEM: Mytrah, 95 MW, 2015, Bengaluru placeholder (12.975, 77.726). ADB/IIFCL ESDDR 2019: the 95.2 MW (112 x 0.85 MW) Savalsang site in Bijapur district at 17°06' N, 75°44' E. Moved there (17.1, 75.7333), approx."
+ }
+]
