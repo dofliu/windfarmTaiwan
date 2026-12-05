@@ -14,6 +14,10 @@
 日期為台灣時間（UTC+8）。排程自動更新的即時資料、機器人自動重建的單檔版都不另外編版號。
 v2.6.1 之前的版本號是 2026-09-27 依 GitHub 的合併紀錄補上的。
 
+## v3.26.12 — 2026-12-05
+
+- 資料更正：印度卡納塔克邦「Bhimasamudra」（NSL Power，50 MW，2011 年）從班加羅爾附近的代用點移到契特拉杜爾加市（概略位置）——國際金融公司對 NSL Power 的揭露文件寫它的 50.4 MW 風電廠在 Bhimasamudra，The Wind Power 把該風場列在契特拉杜爾加；Bheemasamudra 村屬契特拉杜爾加縣，但村子本身沒有 CC0 座標，所以用縣治。引文以 `check_quotes.py` 核對（`tools/research/locations_2026-12-05.json`）。
+
 ## v3.26.11 — 2026-12-04
 
 - 資料更正：印度 5 筆營運中風場從邦的代用點移到所在地附近（仍為概略位置）——安得拉邦「Sandla」（50 MW；業主公司簡介寫 50.4 MW 風電在阿南塔布爾縣 Vidapanakallu，改到 Vidapanakal 村）、「Kandimallayapalli」（49 MW；PTI 2017 年報導 PTC Energy 在卡達帕縣 Kandimalayapalli 商轉 49.3 MW，改到 Kandimallayapalle，即 Brahmamgari Matham）、「Burgula (Mytrah) I」與「II」（37、11 MW；亞洲開發銀行／IIFCL 報告寫 Burgula 風場在庫爾努爾縣 Peapully 區的 Burgula、Racherla 與 Owk 區的 Kunukuntla 三村，改到 Burugula 村）；卡納塔克邦「Savalsung」（95 MW；同一份報告寫 Mytrah 的 Savalsang 風場在比賈布爾縣、座標北緯 17°06′、東經 75°44′，原在班加羅爾附近的代用點，偏離約 470 公里）。引文見 `tools/research/locations_2026-12-04.json`。

@@ -1,0 +1,12 @@
+[
+ {
+  "farm": "IND Bhimasamudra wind farm",
+  "sources": [
+   {"url": "https://gem.wiki/Bhimasamudra_wind_farm", "quote": "Bhimasudra, Karnataka, India"},
+   {"url": "https://disclosures.ifc.org/project-detail/SPI/29912/nsl-power", "quote": "the 50.4 MW wind power plant in Bhimasamudra"},
+   {"url": "https://www.thewindpower.net/windfarm_en_26916_bhimasamudra.php", "quote": "County/Zone Karnataka City Chitradurga"},
+   {"url": "https://www.power-technology.com/marketdata/power-plant-profile-bhimasamudra-india/", "quote": "Bhimasamudra is a 50.4MW onshore wind power project. It is located in Karnataka, India."}
+  ],
+  "note": "GEM: NSL Power, 50 MW, 2011, on the placeholder near Bengaluru (12.9753, 77.7258). IFC disclosure for NSL Power: its 50.4 MW wind plant is in Bhimasamudra (Karnataka). The Wind Power lists Bhimasamudra (Regen V77 units, matching GlobalData's Regen phases) in Chitradurga. Bheemasamudra village is in Chitradurga district (Wikidata Q69686778 post office chain; the village item Q4901644 has no coordinate), so moved to Chitradurga city (Wikidata Q46415, 14.2333, 76.4), approx.; the village itself has no CC0 coordinate."
+ }
+]

@@ -6,7 +6,7 @@ English (this page) ｜ [中文](data-cleanup.md)
 
 After the sources are merged, the farm list still had duplicates (the same farm taken from two sources, or a curated “whole area” total next to GEM’s farm-by-farm records), projects that were never built but marked as operating, and misplaced points. They are fixed with explicit rules: each rule names exactly one record, and the build fails if a rule no longer matches after an upstream update, so it gets checked again.
 
-- 986 rules: 274 records removed (49,518.1 MW of them operating), 712 records fixed. In addition, 1235 operating farms that sat on province- or country-centre placeholders were moved to the centre of the township or county named on their GEM project page (still approximate); see [data-locations.en.md](data-locations.en.md).
+- 987 rules: 274 records removed (49,518.1 MW of them operating), 713 records fixed. In addition, 1235 operating farms that sat on province- or country-centre placeholders were moved to the centre of the township or county named on their GEM project page (still approximate); see [data-locations.en.md](data-locations.en.md).
 - In addition, names are compared after converting Traditional to Simplified Chinese (the curated list uses Traditional, GEM Simplified), and zone codes (H6, zone K…) and onshore / offshore are compared too, so offshore farms listed twice in Jiangsu, Guangdong, Shandong and elsewhere are merged automatically; `GEM_KEEP` lists the exceptions with similar names that were confirmed to be different farms.
 - Actions: **duplicate** = the same farm as another record, removed and its owner and phases merged into that one; **removed** = never built, not found, or a duplicate aggregate; **fixed** = fields corrected.
 
@@ -29,7 +29,7 @@ After the sources are merged, the farm list still had duplicates (the same farm 
 | Finland | 1 | 30 | 2 |
 | France | 51 | 1,200.5 | 107 |
 | Germany | 11 | 265 | 29 |
-| India | 9 | 557 | 84 |
+| India | 9 | 557 | 85 |
 | Iran | 2 | 62 | 3 |
 | Ireland | 0 | 0 | 1 |
 | Israel | 1 | 21 | 1 |
@@ -759,6 +759,7 @@ After the sources are merged, the farm list still had duplicates (the same farm 
 | Burgula (Mytrah) I wind farm · 37 MW · 2014 | GEM | fixed: location | Point moved to Burugula village, Peapally mandal, Kurnool (now Nandyal) district (Wikidata Q12442371, 15.136 N, 77.948 E; approximate): GEM gives “Burgual, Andhra Pradesh” but placed it on the Andhra Pradesh placeholder. The 2019 ADB/IIFCL environmental and social due-diligence report puts Mytrah's Burgula farm (37.4 MW) in Racherla and Burgula of Peapully mandal and Kunukuntla of Owk mandal, Kurnool district; The Wind Power lists Burgula with 37.4 MW and 11 MW commissioned (this record is the 37.4 MW (44 × 0.85 MW)) | [link](https://www.adb.org/sites/default/files/project-documents/47083/47083-004-sddr-en_125.pdf) |
 | Burgula (Mytrah) II wind farm · 11 MW · 2018 | GEM | fixed: location | Point moved to Burugula village, Peapally mandal, Kurnool (now Nandyal) district (Wikidata Q12442371, 15.136 N, 77.948 E; approximate): GEM gives “Burgual, Andhra Pradesh” but placed it on the Andhra Pradesh placeholder. The 2019 ADB/IIFCL environmental and social due-diligence report puts Mytrah's Burgula farm (37.4 MW) in Racherla and Burgula of Peapully mandal and Kunukuntla of Owk mandal, Kurnool district; The Wind Power lists Burgula with 37.4 MW and 11 MW commissioned (this record is the further 11 MW) | [link](https://www.adb.org/sites/default/files/project-documents/47083/47083-004-sddr-en_125.pdf) |
 | Savalsung wind farm · 95 MW · 2015 | GEM | fixed: location | Point moved to the Savalsang site in Bijapur (Vijayapura) district (17°06′N, 75°44′E; approximate): GEM gives “Salasung, Karnataka” but placed it on the placeholder near Bengaluru, about 470 km off. The 2019 ADB/IIFCL environmental and social due-diligence report puts Mytrah's 95.2 MW Savalsang farm (112 × 0.85 MW) in eight villages of Bijapur district and gives this coordinate | [link](https://www.adb.org/sites/default/files/project-documents/47083/47083-004-sddr-en_125.pdf) |
+| Bhimasamudra wind farm · 50 MW · 2011 | GEM | fixed: location | Point moved to Chitradurga city (Wikidata Q46415, 14.233 N, 76.4 E; approximate): GEM gives “Bhimasudra, Karnataka” but placed it on the placeholder near Bengaluru. The IFC disclosure for the owner, NSL Power, puts its 50.4 MW wind plant in Bhimasamudra, and The Wind Power lists the Bhimasamudra farm at Chitradurga. Bheemasamudra village lies in Chitradurga district but has no CC0 coordinate of its own, so the district seat is used | [link](https://disclosures.ifc.org/project-detail/SPI/29912/nsl-power) |
 
 ## Iran (IRN)
 

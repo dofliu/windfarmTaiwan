@@ -15,6 +15,10 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.26.12 — 2026-12-05
+
+- Data fix: "Bhimasamudra" in Karnataka, India (NSL Power, 50 MW, 2011) moved from the placeholder near Bengaluru to Chitradurga city (approximate) — the IFC disclosure for NSL Power puts its 50.4 MW wind plant in Bhimasamudra, and The Wind Power lists the farm at Chitradurga; Bheemasamudra village lies in Chitradurga district but has no CC0 coordinate of its own, so the district seat is used. Quotes checked with `check_quotes.py` (`tools/research/locations_2026-12-05.json`).
+
 ## v3.26.11 — 2026-12-04
 
 - Data fixes: five operating farm records in India moved from state placeholders to their localities (still approximate) — in Andhra Pradesh, "Sandla" (50 MW; the owning company's profile puts its 50.4 MW wind project in Vidapanakallu, Anantapur district; moved to Vidapanakal village), "Kandimallayapalli" (49 MW; a 2017 PTI report says PTC Energy commissioned 49.3 MW at Kandimalayapalli in Kadapa district; moved to Kandimallayapalle, that is Brahmamgari Matham), "Burgula (Mytrah) I" and "II" (37 and 11 MW; an ADB/IIFCL report puts the Burgula farm in Burgula and Racherla (Peapully mandal) and Kunukuntla (Owk mandal), Kurnool district; moved to Burugula village); in Karnataka, "Savalsung" (95 MW; the same report puts Mytrah's Savalsang farm in Bijapur district at 17°06′N, 75°44′E, from the placeholder near Bengaluru about 470 km away). Quotes in `tools/research/locations_2026-12-04.json`.
