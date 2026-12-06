@@ -91,7 +91,7 @@
   - **國家概況**：歷年曲線、排名、10 年成長、最大與最早的風場、逐場資料覆蓋率、規劃中與水下基礎統計（台灣、日本附官方統計稽核標記）
   - **風場卡片**：人工核對的照片、維基百科簡介、水下基礎與按比例的剖面示意、離岸距離、實際或估計年發電量、國內排名、分期、附近與同開發商的風場、相關事件、即時出力、
     外部連結、「複製此風場連結」與「回報資料錯誤」；**實景視角**（`assets/js/scene.js`）：從風場的港口出海、幾秒內飛到風場，站在海面或空中看真實機位與尺寸的風機（網址 `f=名稱&sv=1`），「回到地球儀」回到原本的畫面
-  - **📊 發電表現**：台灣（台電自有 19 座）、美國（EIA-923，834 座）、澳洲（AEMO，64 座）與丹麥（54 座風場、約 1,800 部單獨計量的風機）逐場實測年發電量的排名與同機型比較；
+  - **📊 發電表現**：台灣（台電自有 19 座）、美國（EIA-923，834 座）、澳洲（AEMO，64 座）、英國（Elexon，99 座）與丹麥（54 座風場、約 1,800 部單獨計量的風機）逐場實測年發電量的排名與同機型比較；
     另有含民營風場的「台灣・即時取樣」（取樣估計，不與官方數字混排）
   - **圖層**：港口（23 國 142 個，⚓）、重大事件與事故（199 筆，⚑，[docs/events.md](./docs/events.md)）、離岸水下基礎（營運中離岸風場 342 座中 299 座已知型式、占容量 88.2%，
     [docs/foundations.md](./docs/foundations.md)）、此刻的風（NOAA GFS，每 6 小時）、海域（專屬經濟區界線、台灣 36 處潛力場址、日本 13 處促進區域、北海周邊 6 國的規劃區）、
@@ -166,9 +166,10 @@ GitHub Actions（每個 PR）── tools/smoke_test.js 等 ──► 自動檢�
 - `data/global/turbines_osm.json` — 其他國家的風機位置（OpenStreetMap；約 6,100 座風場、13.9 萬部），由 `tools/fetch_osm_turbines.py` 下載、`tools/build_turbines_osm.py` 對到本站風場；
   **這個檔案以開放資料庫授權 ODbL 1.0 分享（© OpenStreetMap 貢獻者）**，與網站其他資料的授權不同；點到美國以外的風場時才載入（德國以 MaStR、丹麥以能源署登記檔優先）
 - `data/global/generation.json` — 風場的實際年發電量與容量因數（美國 834 座：EIA-923，容量以 EIA-860M 登記的裝置容量計，公有領域；台灣 19 座台電自有風場：台電開放資料 17140；
-  丹麥 54 座：丹麥能源署風機登記檔，依位置歸到本站風場；澳洲 64 座：AEMO 每個機組每 5 分鐘的 SCADA 實測出力加總；風場只有一種機型時附機型，給「發電表現」的同機型比較），
-  由 `tools/build_generation.py`（丹麥的規則在 `tools/dk_output.py`，澳洲在 `tools/au_output.py`）產生，第一次打開風場卡片時才載入；
-  澳洲的來源彙整檔是 `data/global/sources/aemo_wind_monthly.json`（`python3 tools/au_output.py fetch` 下載 AEMO 月檔後產生）
+  丹麥 54 座：丹麥能源署風機登記檔，依位置歸到本站風場；澳洲 64 座：AEMO 每個機組每 5 分鐘的 SCADA 實測出力加總；英國 99 座：Elexon 各發電單元每半小時的實際計量電量（B1610）加總，容量以本站紀錄計；風場只有一種機型時附機型，給「發電表現」的同機型比較），
+  由 `tools/build_generation.py`（丹麥的規則在 `tools/dk_output.py`，澳洲在 `tools/au_output.py`，英國在 `tools/gb_output.py`）產生，第一次打開風場卡片時才載入；
+  澳洲的來源彙整檔是 `data/global/sources/aemo_wind_monthly.json`（`python3 tools/au_output.py fetch` 下載 AEMO 月檔後產生），
+  英國的是 `data/global/sources/elexon_wind_monthly.json`（`python3 tools/gb_output.py fetch` 下載 Elexon 計量資料後產生；發電單元與風場的對照表寫在同一支程式的 `UNITS`）
 - `data/global/turbine_output.json` — 丹麥單獨計量的 1,848 部風機的位置、規格與各年實測發電量（丹麥能源署；只有公司持有的風機有公布），
   與 `generation.json` 一起產生，「發電表現」選「丹麥・單部風機」時才載入
 - `data/global/lcoe_wind.json` — 全球風電均化發電成本（LCOE）逐年陸域與離岸（IRENA 經 Our World in Data，CC BY 4.0，固定 2025 年美元／度；`tools/build_lcoe.py` 從 `data/global/sources/owid_lcoe_wind.csv` 產生，`--fetch` 重新下載），知識頁「成本下降」教具用
@@ -319,6 +320,8 @@ python tools/build_turbines_osm.py osm_wind/
 curl -LO https://www.eia.gov/electricity/data/eia923/xls/f923_2025.zip   # 2023、2024 年在 .../eia923/archive/xls/
 curl -LO https://www.eia.gov/electricity/data/eia860m/xls/august_generator2026.xlsx   # EIA-860M：各機組的裝置容量與商轉、除役年（取最新一個月）
 #     澳洲：python tools/au_output.py fetch 2022-01 2025-12（AEMO MMSDM 月檔，每月約 30 MB、約 20 分鐘；新的一年把迄月往後延）
+#     英國：python tools/gb_output.py fetch 2022-01 2025-12（Elexon B1610，免金鑰，約 2 分鐘；python tools/gb_output.py units 列出還沒對到風場的風力機組）
+#     只更新澳洲或英國時不必重抓其他國家的原始檔：python tools/build_generation.py --update
 #     丹麥（選用）：從丹麥能源署 https://ens.dk/analyser-og-statistik/data-oversigt-over-energisektoren 下載「Vinddata」與「Parkproduktion」兩個 Excel（約每 2 個月更新），接在最後
 python tools/build_generation.py uswtdb_V9_1_20260928.csv f923_2023.zip f923_2024.zip f923_2025.zip august_generator2026.xlsx \
   data/global/sources/taipower_renewable_generation_17140.csv data/global/sources/taipower_wind_stations_17141.csv vinddata.xlsx parkproduktion.xlsx
@@ -449,7 +452,9 @@ python tools/build_generation.py uswtdb_V9_1_20260928.csv f923_2023.zip f923_202
   （政府資料開放平臺 17140、17141，政府資料開放授權條款）；丹麥能源署 [Energistyrelsen, Stamdataregister for vindkraftanlæg](https://ens.dk/analyser-og-statistik/data-oversigt-over-energisektoren)
   （Vinddata、Parkproduktion，2026 年 10 月取用；依[能源署資料使用條款](https://dataforsyningen.dk/asset/PDF/rettigheder_vilkaar/Energistyrelsen%20-%20Vilk%C3%A5r%20for%20brug%20af%20data.pdf)標示機關、資料集與取用時間）；
   澳洲能源市場營運機構 [AEMO, MMS Data Model](https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/)（DISPATCH_UNIT_SCADA、DUDETAIL 月檔；資料來源：Australian Energy Market Operator，
-  依 [AEMO 版權許可](https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions)標示）
+  依 [AEMO 版權許可](https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions)標示）；
+  英國 [Elexon BMRS, B1610 Actual Generation Output Per Generation Unit](https://bmrs.elexon.co.uk/actual-generation-output-per-generation-unit)（各發電單元每半小時的實際計量電量，2026 年 12 月取用；
+  Contains BMRS data © Elexon Limited copyright and database right 2026，依 [BMRS Data Licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/) 標示）
 - 風場照片：人工核對的 Wikimedia Commons 照片（`tools/farm_photos.py` → `tools/build_photos.py` → `data/global/photos.json`，每張的作者與授權寫在卡片上）；
   其餘風場與簡介瀏覽時即時查詢 Wikipedia／Wikimedia Commons（各圖授權依原頁面）
 - 程式庫：three.js r128（MIT）、Leaflet 1.9.4（BSD-2）

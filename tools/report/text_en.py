@@ -234,9 +234,9 @@ def build(D):
     t['c5_shot'] = 'The site\'s Output dialog: US farms ranked by measured capacity factor in 2025 (EIA-923).'
     t['c5_p'] = [
         f'Capacity is "the most a farm can produce"; the capacity factor is "what it actually produced". The site holds official per-farm generation for {D["gen_meta"]["farms"]} farms: '
-        f'{D["gen_meta"]["by_iso"]["USA"]} in the United States (EIA-923), {D["gen_meta"]["by_iso"]["AUS"]} in Australia (AEMO 5-minute measurements), '
+        f'{D["gen_meta"]["by_iso"]["USA"]} in the United States (EIA-923), {D["gen_meta"]["by_iso"]["AUS"]} in Australia (AEMO 5-minute measurements), {D["gen_meta"]["by_iso"]["GBR"]} in Great Britain (Elexon half-hourly metering), '
         f'{D["gen_meta"]["by_iso"]["DNK"]} in Denmark (Danish Energy Agency) and Taipower\'s own {D["gen_meta"]["by_iso"]["TWN"]}. Only full years are used, and the figures include curtailment.',
-        f'⟨fig:cfstrip⟩ shows each country\'s farms in their latest year. The medians are {cf["USA"]["med"]:.1f}% in the United States, {cf["AUS"]["med"]:.1f}% in Australia, {cf["DNK"]["med"]:.1f}% in Denmark and {cf["TWN"]["med"]:.1f}% in Taiwan; '
+        f'⟨fig:cfstrip⟩ shows each country\'s farms in their latest year. The medians are {cf["USA"]["med"]:.1f}% in the United States, {cf["AUS"]["med"]:.1f}% in Australia, {cf["GBR"]["med"]:.1f}% in Great Britain, {cf["DNK"]["med"]:.1f}% in Denmark and {cf["TWN"]["med"]:.1f}% in Taiwan; '
         f'the spread within a country is large — from {cf["USA"]["vals"][0]:.0f}% to {cf["USA"]["vals"][-1]:.0f}% in the United States. Taiwan\'s {cf["TWN"]["n"]} are mainly Taipower\'s early onshore farms; '
         f'Taipower Offshore Phase 1 had {twg["y"]["2025"][1]:.1f}% in 2025.',
         f'Newer farms generate more. Grouping US farms by commissioning year (⟨fig:cfper⟩), those from 2005–2009 have a median of {cfp[(2005, 2009)]["med"]:.1f}%, '
@@ -245,9 +245,9 @@ def build(D):
         'These are measured values, not estimates. Private farms in Taiwan have no official per-farm output; the site has "sample" estimates from Taipower\'s live data, but they are samples and are not compared here.',
     ]
     t['c5_fig10'] = 'Measured capacity factors of farms by country (latest year)'
-    t['c5_fig10_src'] = ('United States: EIA-923 / EIA-860M (2025); Australia: AEMO MMS Data Model; Denmark: Energistyrelsen, Stamdataregister for vindkraftanlæg '
+    t['c5_fig10_src'] = (f'United States: EIA-923 / EIA-860M (2025); Australia: AEMO MMS Data Model; Great Britain: Elexon BMRS B1610 ({D["gen_meta"]["gb_credit"]}); Denmark: Energistyrelsen, Stamdataregister for vindkraftanlæg '
                          f'(retrieved {D["gen_meta"]["dk_retrieved"]}, data to {D["gen_meta"]["dk_through"]}; company-owned turbines only); Taiwan: Taipower open data 17140/17141. One dot per farm; lines mark the medians.')
-    t['cty'] = {'USA': 'United States', 'AUS': 'Australia', 'DNK': 'Denmark', 'TWN': 'Taiwan'}
+    t['cty'] = {'USA': 'United States', 'AUS': 'Australia', 'GBR': 'Great Britain', 'DNK': 'Denmark', 'TWN': 'Taiwan'}
     t['c5_fig11'] = 'Capacity factor of US farms by commissioning year (medians)'
     t['c5_fig11_src'] = 'EIA-923 and EIA-860M, matched to the site\'s farms through USWTDB. Farms per group: '
     t['farms_n'] = '{n}'
@@ -355,7 +355,7 @@ def build(D):
             f'Foundation types of {D["foundations_n"]} offshore farms (OSPAR and per-farm sources), water depth, hub height and rotor diameter; as-built values only, with a second source wherever OSPAR differs or has no record.',
         ]),
         ('Measured output', [
-            'United States: EIA-923 and EIA-860M (public domain); Australia: AEMO MMS Data Model (credited under AEMO\'s copyright permissions); Denmark: Energistyrelsen, Stamdataregister for vindkraftanlæg '
+            f'United States: EIA-923 and EIA-860M (public domain); Australia: AEMO MMS Data Model (credited under AEMO\'s copyright permissions); Great Britain: Elexon BMRS B1610 ({D["gen_meta"]["gb_credit"]}, BMRS Data Licence); Denmark: Energistyrelsen, Stamdataregister for vindkraftanlæg '
             f'(retrieved {D["gen_meta"]["dk_retrieved"]}); Taiwan: Taipower open data 17140/17141 (Open Government Data License, version 1.0).',
             'Only full years and plants that lie wholly within one farm are used; capacity factors divide by the hours in the year (8,784 in leap years) and include curtailment.',
         ]),

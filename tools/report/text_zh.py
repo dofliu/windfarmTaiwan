@@ -239,9 +239,9 @@ def build(D):
     t['c5_shot'] = '網站的「發電表現」：美國風場 2025 年實測容量因數排名（EIA-923）。'
     t['c5_p'] = [
         f'容量是「最多能發多少」，容量因數才是「實際發了多少」。本站收錄了 {D["gen_meta"]["farms"]} 座風場的官方逐場發電量：'
-        f'美國 {D["gen_meta"]["by_iso"]["USA"]} 座（EIA-923）、澳洲 {D["gen_meta"]["by_iso"]["AUS"]} 座（AEMO 每 5 分鐘實測）、'
+        f'美國 {D["gen_meta"]["by_iso"]["USA"]} 座（EIA-923）、澳洲 {D["gen_meta"]["by_iso"]["AUS"]} 座（AEMO 每 5 分鐘實測）、英國 {D["gen_meta"]["by_iso"]["GBR"]} 座（Elexon 半小時計量）、'
         f'丹麥 {D["gen_meta"]["by_iso"]["DNK"]} 座（丹麥能源署）與台電自有的 {D["gen_meta"]["by_iso"]["TWN"]} 座。只列全年運轉的年份，數字含限電。',
-        f'⟨fig:cfstrip⟩是各國風場最新一年的容量因數。美國的中位數 {cf["USA"]["med"]:.1f}%、澳洲 {cf["AUS"]["med"]:.1f}%、丹麥 {cf["DNK"]["med"]:.1f}%、台灣 {cf["TWN"]["med"]:.1f}%；'
+        f'⟨fig:cfstrip⟩是各國風場最新一年的容量因數。美國的中位數 {cf["USA"]["med"]:.1f}%、澳洲 {cf["AUS"]["med"]:.1f}%、英國 {cf["GBR"]["med"]:.1f}%、丹麥 {cf["DNK"]["med"]:.1f}%、台灣 {cf["TWN"]["med"]:.1f}%；'
         f'同一國內差距也很大，美國從 {cf["USA"]["vals"][0]:.0f}% 到 {cf["USA"]["vals"][-1]:.0f}%。台灣這 {cf["TWN"]["n"]} 座以台電早期的陸域風場為主，'
         f'台電離岸一期 2025 年是 {twg["y"]["2025"][1]:.1f}%。',
         f'新風場發電更多。把美國風場依商轉年份分組（⟨fig:cfper⟩），2005–2009 年商轉的中位數 {cfp[(2005, 2009)]["med"]:.1f}%，'
@@ -250,9 +250,9 @@ def build(D):
         '這些是實測值，不是估計。民營風場在台灣沒有逐場的官方發電量，網站另有台電即時資料的「取樣」估計，但那是取樣，不放進這裡比較。',
     ]
     t['c5_fig10'] = '各國風場的實測容量因數（最新一年）'
-    t['c5_fig10_src'] = ('美國 EIA-923／EIA-860M（2025 年）；澳洲 AEMO MMS Data Model；丹麥 Energistyrelsen, Stamdataregister for vindkraftanlæg'
+    t['c5_fig10_src'] = (f'美國 EIA-923／EIA-860M（2025 年）；澳洲 AEMO MMS Data Model；英國 Elexon BMRS B1610（{D["gen_meta"]["gb_credit"]}）；丹麥 Energistyrelsen, Stamdataregister for vindkraftanlæg'
                          f'（取用 {D["gen_meta"]["dk_retrieved"]}，資料到 {D["gen_meta"]["dk_through"]}；只含公司持有的風機）；台灣 台電開放資料 17140／17141。每點一座風場，橫線為中位數。')
-    t['cty'] = {'USA': '美國', 'AUS': '澳洲', 'DNK': '丹麥', 'TWN': '台灣'}
+    t['cty'] = {'USA': '美國', 'AUS': '澳洲', 'GBR': '英國', 'DNK': '丹麥', 'TWN': '台灣'}
     t['c5_fig11'] = '美國風場的容量因數，依商轉年份（中位數）'
     t['c5_fig11_src'] = 'EIA-923 與 EIA-860M，經 USWTDB 對應到本站風場。各組風場數依序為：'
     t['farms_n'] = '{n} 座'
@@ -369,7 +369,7 @@ def build(D):
             f'{D["foundations_n"]} 座離岸風場的水下基礎型式（OSPAR 與各風場出處）、水深、輪轂高度與葉輪直徑；只採建成值，與 OSPAR 不符或沒有 OSPAR 紀錄的都附第二出處。',
         ]),
         ('實測發電', [
-            '美國：EIA-923 與 EIA-860M（公有領域）；澳洲：AEMO MMS Data Model（依 AEMO 版權許可標示）；丹麥：Energistyrelsen, Stamdataregister for vindkraftanlæg'
+            f'美國：EIA-923 與 EIA-860M（公有領域）；澳洲：AEMO MMS Data Model（依 AEMO 版權許可標示）；英國：Elexon BMRS B1610（{D["gen_meta"]["gb_credit"]}，BMRS Data Licence）；丹麥：Energistyrelsen, Stamdataregister for vindkraftanlæg'
             f'（取用 {D["gen_meta"]["dk_retrieved"]}）；台灣：台電開放資料 17140／17141（政府資料開放授權條款第 1 版）。',
             '只採全年運轉的年份與整座風場都在同一電廠代碼內的資料；容量因數的分母用一年的小時數（閏年 8,784 小時），含限電。',
         ]),
