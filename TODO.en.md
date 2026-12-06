@@ -5,13 +5,19 @@ English (this page) ｜ [中文](./TODO.md)
 Concrete, actionable tasks. Background, the reasons behind decisions and the phased plan are in
 [ROADMAP.en.md](./ROADMAP.en.md).
 
-## In progress (hand-off, 16 Nov 2026: v3.23.0, the owner approved two new features — the globe's "Vessels (illustrative)" layer is done (PR branch `claude/lucid-ride-84gpvo`), and five themed tour videos (Chinese and English, QR code in the exhibition edition) are listed under "Features the schedule may advance" below; all five videos were done by 19 Nov 2026; the 19995 grid fallback now runs to the end of October, so no switch to 25850 is needed; `scrape.yml` is still disabled by hand (the owner must re-enable it); the Betul duplicate is still open; from 20 Nov 2026 the weekly runs are back on data quality, v3.24.1 placed six placeholder farms and v3.24.2 five more; the next conversation starts here)
+## In progress (hand-off, 6 Dec 2026: v3.27.0, measured per-farm output for Great Britain is done — see the first paragraph of "Where things stand" below; the Taipower live fetch still waits for the owner's self-hosted runner. Earlier hand-off — 16 Nov 2026: v3.23.0, the owner approved two new features — the globe's "Vessels (illustrative)" layer is done (PR branch `claude/lucid-ride-84gpvo`), and five themed tour videos (Chinese and English, QR code in the exhibition edition) are listed under "Features the schedule may advance" below; all five videos were done by 19 Nov 2026; the 19995 grid fallback now runs to the end of October, so no switch to 25850 is needed; `scrape.yml` is still disabled by hand (the owner must re-enable it); the Betul duplicate is still open; from 20 Nov 2026 the weekly runs are back on data quality, v3.24.1 placed six placeholder farms and v3.24.2 five more; the next conversation starts here)
 
 Read this section first in a new session (see section 8 of CLAUDE.md); when you stop, rewrite it as the next piece of work in progress
 and move finished items to the topic lists below.
 The version-by-version work log and research leads from 28 Sep to 14 Oct 2026 moved to "Work log and research leads" at the bottom of this file; read them only when chasing a lead. Version details are in [CHANGELOG.en.md](./CHANGELOG.en.md).
 
 ### Where things stand (25 Oct 2026)
+
+**6 Dec 2026 (v3.27.0, the owner chose "measured per-farm output for the UK")**: the globe's Output dialog now has 99 farms in Great Britain (Elexon BMRS B1610, no key; `tools/gb_output.py`, rules in CLAUDE.md section 4). What can follow:
+- **Early 2027**: once all of 2026 is published, add 2026 to `YEARS` in `gb_output.py`, run `python3 tools/gb_output.py fetch 2022-01 2026-12` (the whole span) and `python3 tools/build_generation.py --update`; new farms such as Dogger Bank A, Moray West, Neart na Gaoithe, Benbrack and Limekiln can only pass "fully in service the year before" from then on.
+- **The 21 farms not written** (units mapped, peak check failed): A'Chruach, Arecleoch, Beinn Tharsuinn, Corriemoillie Forest, Galawhistle, Gordonbush · 2, Griffin, Hadyard Hill, Halsary, Moy and Whitelee peak at only 75–90% of the recorded capacity (the site's capacity is too high, the grid connection is limited, or the units do not cover the whole farm; each needs REPD and the operator's figures before changing the capacity or leaving it out); Greengairs East peaks at 147% of the record and Whiteside Hill at 105% (the site's capacity may be too low, or the unit holds another farm); Clachan Flats is erratic. Change a capacity in `wind_farms.json` only after checking; never move the thresholds to make a farm pass.
+- **46 wind BM Units without a match** (`python3 tools/gb_output.py units` lists them): mostly farms the site splits or merges differently (for example Kilgallioch, Sanquhar, North Kyle; Sofia is still being built); add them to `UNITS` only after confirming each.
+- Farms embedded in distribution networks (most small onshore farms and a few early offshore ones) have no BM Unit and no public per-farm metering; Ofgem's REGO certificates are not metered output and, per CLAUDE.md, are not used.
 
 **4 Dec 2026 (Taipower live fetch, waiting on the owner)**: every Taipower step of `scrape-taipower-wind` has failed since 09:30 UTC on 27 Nov 2026, and `wind_realtime.json` is still that day's 16:50 Taipei snapshot. It did not start on 2 Dec, and no run in between succeeded without writing Taiwan data. From an overseas cloud host, `service.taipower.com.tw` finishes TLS and then sends nothing, and `www.taipower.com.tw` is a CloudFront 403; different headers and longer timeouts do not help. The scraper now leaves the old file in place on failure instead of stamping `updated` with the current time. **The owner** needs a Linux self-hosted runner in Taiwan (labels `self-hosted`, `linux`, `taipower`) and the repository variable `TAIPOWER_RUNS_ON` set to `["self-hosted","linux","taipower"]` (steps in DEPLOY.en.md). Until that variable is set, the international sources keep updating, the Taipower step still fails, and the run stays red. `backfill.yml` uses the same variable.
 
@@ -191,7 +197,7 @@ Details in the topic lists of this file and in phases 2–3 of [ROADMAP.en.md](.
 2. **Yearly data updates (early 2027)**: see the last item of "Due soon" above.
 3. **Data quality**: on 10 Oct 2026 the owner decided to keep working on this when there is time; one round was done in v2.37.0, the rest is the data-quality item under "Left over from the last round" above.
 4. **Features not yet built (ROADMAP phases 2–3)**: ~~country comparison, more indicators, yearly additions~~ (v2.38.0) and ~~turbine makers and owners~~ (v2.39.0) are done; left are teaching interactives (power curve, capacity factor, wake effect, falling costs; medium),
-   farm details v2 (UK REPD and the Danish turbine register for positions, a common-model spec table, UK per-farm output), Taiwan's offshore phases (`ph` field), small onshore farms in Taiwan (GEM leaves out those under 10 MW) and maker coverage for China and India (a source first).
+   farm details v2 (UK REPD and the Danish turbine register for positions, a common-model spec table; UK per-farm output done in v3.27.0), Taiwan's offshore phases (`ph` field), small onshore farms in Taiwan (GEM leaves out those under 10 MW) and maker coverage for China and India (a source first).
    **Ask the owner first**: UK estimates and live data from NED (Netherlands) and ENTSO-E (free keys needed), a long-term archive and trend chart for the grid status, and the grid-status source's WAF 403 (needs another runtime, not a code fix). Other energy sources: the owner chose to defer.
 
 
@@ -384,7 +390,7 @@ the rules are in `tools/farm_cleanup.py`.
       from 2017, before any turbines stood, so do not use them.
 - [ ] The rest of farm details v2: other national registers (Danish turbine register, UK REPD; Germany's MaStR done in v2.22.0) could fill positions
       OSM lacks (OSM maps few turbines in China); a common turbine-model table
-      (only about 14% of capacity has a model string, so limited value); per-farm actual output elsewhere (UK REPD / Ofgem and others; Australia's AEMO done in v2.28.0)
+      (only about 14% of capacity has a model string, so limited value); per-farm actual output elsewhere (Australia's AEMO done in v2.28.0, Great Britain's Elexon B1610 in v3.27.0)
 
 ## Offshore foundation types (collected step by step, owner's decision of 2026-09-27; see item 2 of "Owner's new plans (Sep 2026)" in ROADMAP.en.md)
 

@@ -5,6 +5,10 @@
       data/global/sources/taipower_renewable_generation_17140.csv data/global/sources/taipower_wind_stations_17141.csv \
       vinddata.xlsx parkproduktion.xlsx          # 丹麥（選用；見 tools/dk_output.py）
   澳洲：自動讀 data/global/sources/aemo_wind_monthly.json（由 tools/au_output.py fetch 下載彙整；規則見 tools/au_output.py）
+  英國：自動讀 data/global/sources/elexon_wind_monthly.json（由 tools/gb_output.py fetch 下載彙整；規則見 tools/gb_output.py）
+
+  python3 tools/build_generation.py --update      # 只重算讀彙整檔的國家（澳洲、英國），其他國家沿用現有的 generation.json
+                                                  # （不必重新下載美國、台灣、丹麥的原始檔；重建風場層、改對照表或加抓月份後用）
 
 美國：EIA-923（美國能源資訊署，各電廠逐月淨發電量，公有領域）。USWTDB 每部風機都附 EIA 電廠代碼（tools/build_turbines.py 寫進
 turbines.json 的 eia 欄），所以本站風場→USWTDB 機組→EIA 電廠可以直接接上。寧可少配：
@@ -191,6 +195,75 @@ def first_sheet(xlsx):
         return ''
 
 
+NOTE = ('Keys are "ISO|farm name". y = {year: [net generation GWh, capacity factor %]}; mw = capacity used for the capacity factor '
+        '(US: EIA-860M nameplate of the plants\' wind generators in the latest year; Taiwan: Taipower station capacity; '
+        'Denmark: registered capacity of the turbines whose production the Danish Energy Agency publishes, matched to the farm; '
+        'Australia: AEMO registered capacity of the farm\'s units, output = 5-minute SCADA MW summed, incl. curtailment; '
+        'Great Britain: the site\'s installed capacity, used only when the peak of the farm\'s metered half-hourly output is 90–105% of it, '
+        'output = Elexon B1610 metered volumes of the farm\'s BM Units summed, incl. curtailment); '
+        'capacity factor = output / (capacity x hours in the year, 8,784 in leap years); '
+        'only full years (all turbines in service before the year) of plants wholly inside one farm. m = turbine model, only when the farm has a single model '
+        '(US: USWTDB manufacturer + model; hh = median hub height m, rd = rotor diameter m; Taiwan: site record, station capacity within 3%; '
+        'Denmark: Energistyrelsen register, mk = make|rotor m|unit kW used to group the same model; Great Britain: site record, offshore farms only).')
+REGISTERS = ('AUS', 'GBR')                 # 讀已彙整的月檔、可以單獨重算的國家 · countries rebuilt from committed monthly aggregates
+
+
+def load_farms():
+    fj = json.loads((ROOT / 'data/global/wind_farms.json').read_text(encoding='utf-8'))
+    return [dict(zip(fj['meta']['cols'], r)) for r in fj['rows']]
+
+
+def registers(farms):
+    """澳洲（AEMO）與英國（Elexon）：讀 data/global/sources/ 的月彙整檔 → (風場發電量, 這兩國的 meta 片段)"""
+    from au_output import SRC as AU_SRC, au_generation
+    from gb_output import SRC as GB_SRC, gb_generation
+    out, meta = {}, {'source': {}, 'url': {}, 'license': {}, 'credit': {}}
+    au_gen, au_st = au_generation(farms, tw_model)
+    out.update(au_gen)
+    if au_st:
+        print(f'Australia: {au_st["duids"]} AEMO wind units, months {au_st["months"][0]}–{au_st["months"][1]}, retrieved {au_st["retrieved"]}; '
+              f'{au_st["farms"]} site farms written; farm-years left out: ' + ', '.join(f'{k} {v}' for k, v in sorted(au_st['why'].items())), flush=True)
+        meta['source']['AUS'] = AU_SRC['name'] + ', ' + au_st['months'][0] + ' to ' + au_st['months'][1] + ', retrieved ' + au_st['retrieved']
+        meta['url']['AUS'] = AU_SRC['url']
+        meta['license']['AUS'] = 'AEMO Copyright Permissions (any purpose, with attribution of AEMO and the material): ' + AU_SRC['terms']
+    gb_gen, gb_st = gb_generation(farms, tw_model)
+    out.update(gb_gen)
+    if gb_st:
+        print(f'Great Britain: {gb_st["units"]} Elexon BM Units of {gb_st["farms_in_table"]} farms, months {gb_st["months"][0]}–{gb_st["months"][1]}, '
+              f'retrieved {gb_st["retrieved"]}; {gb_st["farms"]} site farms written; farm-years left out: ' +
+              ', '.join(f'{k} {v}' for k, v in sorted(gb_st['why'].items())), flush=True)
+        meta['source']['GBR'] = GB_SRC['name'] + ', ' + gb_st['months'][0] + ' to ' + gb_st['months'][1] + ', retrieved ' + gb_st['retrieved']
+        meta['url']['GBR'] = GB_SRC['url']
+        meta['license']['GBR'] = 'BMRS Data Licence (copying, distribution and commercial use, with the credit line): ' + GB_SRC['terms']
+        meta['credit']['GBR'] = gb_st['credit']
+    return out, meta
+
+
+def finish(meta, out, reg_meta):
+    """併入澳洲、英國的 meta，補上統計欄位後寫檔 · merge the register countries' meta, add the counts and write the file"""
+    for k in ('source', 'url', 'license', 'credit'):
+        d = {i: v for i, v in (meta.get(k) or {}).items() if i not in REGISTERS}
+        d.update(reg_meta[k])
+        if d:
+            meta[k] = d
+    for k in ('farms', 'by_iso', 'years', 'note'):
+        meta.pop(k, None)
+    meta.update(farms=len(out), by_iso=dict(collections.Counter(k.split('|')[0] for k in out)),
+                years=sorted({int(y) for v in out.values() for y in v['y']}), note=NOTE)
+    OUT.write_text(json.dumps({'meta': meta, 'farms': dict(sorted(out.items()))}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+
+def update():
+    """只重算澳洲與英國，其他國家沿用現有檔案 · rebuild Australia and Great Britain only, keeping the other countries as they are"""
+    J = json.loads(OUT.read_text(encoding='utf-8'))
+    out = {k: v for k, v in J['farms'].items() if k.split('|')[0] not in REGISTERS}
+    reg_out, reg_meta = registers(load_farms())
+    out.update(reg_out)
+    finish(J['meta'], out, reg_meta)
+    print(f'{len(out):,} farms with generation ({", ".join(f"{k} {v}" for k, v in sorted(collections.Counter(k.split("|")[0] for k in out).items()))}); '
+          f'{OUT.stat().st_size / 1e3:.0f} kB')
+
+
 def main(uswtdb_csv, *files):
     zips = [z for z in files if z.endswith('.zip')]
     xl = {x: first_sheet(x) for x in files if x.endswith('.xlsx')}
@@ -253,8 +326,7 @@ def main(uswtdb_csv, *files):
             if len({(t[0], t[1]) for t in tbs}) == 1 and ' ' in tbs[0][0] and tbs[0][1]:     # 一種型號、一種單機容量
                 hh = sorted(t[2] for t in tbs if t[2] and t[2] > 0)
                 out['USA|' + name].update(m=tbs[0][0], hh=round(hh[len(hh) // 2]) if hh else None, rd=round(tbs[0][3]) if tbs[0][3] and tbs[0][3] > 0 else None)
-    fj = json.loads((ROOT / 'data/global/wind_farms.json').read_text(encoding='utf-8'))
-    farms = [dict(zip(fj['meta']['cols'], r)) for r in fj['rows']]
+    farms = load_farms()
     if tw:
         gen_csv = next(c for c in tw if '17140' in c or 'd693001' in c)
         cap_csv = next(c for c in tw if '17141' in c or 'd693002' in c)
@@ -286,41 +358,28 @@ def main(uswtdb_csv, *files):
                               s['yr'], s['y']] for s in singles]}},
             ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
         print(f'{TOUT.relative_to(ROOT)}: {len(singles)} turbines, {TOUT.stat().st_size / 1e3:.0f} kB', flush=True)
-    from au_output import SRC as AU_SRC, au_generation
-    au_gen, au_st = au_generation(farms, tw_model)
-    out.update(au_gen)
-    if au_st:
-        print(f'Australia: {au_st["duids"]} AEMO wind units, months {au_st["months"][0]}–{au_st["months"][1]}, retrieved {au_st["retrieved"]}; '
-              f'{au_st["farms"]} site farms written; farm-years left out: ' + ', '.join(f'{k} {v}' for k, v in sorted(au_st['why'].items())), flush=True)
+    reg_out, reg_meta = registers(farms)
+    out.update(reg_out)
     meta = {
         'source': {'USA': 'U.S. Energy Information Administration, Form EIA-923 (net generation by plant), years ' + ', '.join(map(str, years)) +
                           '; capacity from EIA-860M (Preliminary Monthly Electric Generator Inventory)',
                    'TWN': 'Taiwan Power Company, net generation of its own renewable stations (data.gov.tw 17140) and station capacity (17141)',
-                   **({'DNK': dk_meta['name'] + ', retrieved ' + dk_meta['retrieved'] + ', monthly data through ' + str(dk_meta['through'])} if dk_meta else {}),
-                   **({'AUS': AU_SRC['name'] + ', ' + au_st['months'][0] + ' to ' + au_st['months'][1] + ', retrieved ' + au_st['retrieved']} if au_st else {})},
-        'url': {'USA': 'https://www.eia.gov/electricity/data/eia923/', 'TWN': TW_URL, **({'DNK': dk_meta['url']} if dk_meta else {}),
-                **({'AUS': AU_SRC['url']} if au_st else {})},
+                   **({'DNK': dk_meta['name'] + ', retrieved ' + dk_meta['retrieved'] + ', monthly data through ' + str(dk_meta['through'])} if dk_meta else {})},
+        'url': {'USA': 'https://www.eia.gov/electricity/data/eia923/', 'TWN': TW_URL, **({'DNK': dk_meta['url']} if dk_meta else {})},
         'license': {'USA': 'Public domain (U.S. Government work)', 'TWN': 'Open Government Data License, version 1.0 (Taiwan)',
-                    **({'DNK': "Danish Energy Agency data terms (free reuse; credit Energistyrelsen, the dataset and the retrieval date): " + dk_meta['terms']} if dk_meta else {}),
-                    **({'AUS': 'AEMO Copyright Permissions (any purpose, with attribution of AEMO and the material): ' + AU_SRC['terms']} if au_st else {})},
+                    **({'DNK': "Danish Energy Agency data terms (free reuse; credit Energistyrelsen, the dataset and the retrieval date): " + dk_meta['terms']} if dk_meta else {})},
         **({'retrieved': {'DNK': dk_meta['retrieved']}, 'through': {'DNK': dk_meta['through']}} if dk_meta else {}),
-        'farms': len(out), 'by_iso': dict(collections.Counter(k.split('|')[0] for k in out)), 'years': sorted({int(y) for v in out.values() for y in v['y']}),
-        'note': 'Keys are "ISO|farm name". y = {year: [net generation GWh, capacity factor %]}; mw = capacity used for the capacity factor '
-                '(US: EIA-860M nameplate of the plants\' wind generators in the latest year; Taiwan: Taipower station capacity; '
-                'Denmark: registered capacity of the turbines whose production the Danish Energy Agency publishes, matched to the farm; '
-                'Australia: AEMO registered capacity of the farm\'s units, output = 5-minute SCADA MW summed, incl. curtailment); '
-                'capacity factor = output / (capacity x hours in the year, 8,784 in leap years); '
-                'only full years (all turbines in service before the year) of plants wholly inside one farm. m = turbine model, only when the farm has a single model '
-                '(US: USWTDB manufacturer + model; hh = median hub height m, rd = rotor diameter m; Taiwan: site record, station capacity within 3%; '
-                'Denmark: Energistyrelsen register, mk = make|rotor m|unit kW used to group the same model).',
     }
-    OUT.write_text(json.dumps({'meta': meta, 'farms': dict(sorted(out.items()))}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    finish(meta, out, reg_meta)
     print(f'{len(out):,} farms with generation; skipped {skipped_shared} farms sharing an EIA plant, {skipped_cap} farm-years whose USWTDB and '
           f'EIA-860M capacities differ by 10%+, {skipped_cf} farm-years outside '
           f'{CF_MIN:.0%}–{CF_MAX:.0%}; {OUT.stat().st_size / 1e3:.0f} kB')
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 3:
+    if sys.argv[1:] == ['--update']:
+        update()
+    elif len(sys.argv) < 3:
         sys.exit(__doc__)
-    main(sys.argv[1], *sys.argv[2:])
+    else:
+        main(sys.argv[1], *sys.argv[2:])

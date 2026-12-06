@@ -291,7 +291,7 @@ def build(lang):
 
     # 05 實測發電
     cf = D['cf']
-    figst = ch.strips([(t['cty'][i], cf[i]['vals'], cf[i]['med']) for i in ('USA', 'AUS', 'DNK', 'TWN')], t['c5_fig10'], '%', h=290)
+    figst = ch.strips([(t['cty'][i], cf[i]['vals'], cf[i]['med']) for i in ('USA', 'AUS', 'GBR', 'DNK', 'TWN')], t['c5_fig10'], '%', h=290)
     cp = D['cf_us_period']
     figcp = ch.bars([f'{a}–{str(b)[2:]}' if a != 1980 else f'–{b}' for a, b in (r['period'] for r in cp)], [r['med'] for r in cp], t['c5_fig11'], '%', h=190,
                     valfmt=lambda v: f'{v:.1f}%', right=20)

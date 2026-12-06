@@ -224,9 +224,11 @@ Open it from "📊 Output" in the toolbar's or the panel's Analyse menu, "Output
   - Taiwan · official yearly (19 Taipower-owned farms, Taipower open data)
   - Taiwan · live samples (every grid unit including private farms, sampled from Taipower's live data about every 30 minutes, every 2 hours before 22 Oct 2026; last 30 days, last 90 days or everything)
   - USA (EIA-923, 834 farms) and Australia (AEMO 5-minute measurements, 64 farms, curtailment included)
+  - United Kingdom (Elexon's half-hourly metering of each generation unit, 99 farms, curtailment included; only farms with generation units of their own in Elexon's register, so not Northern Ireland or most small farms embedded in distribution networks)
   - Denmark · farms (Danish Energy Agency, 54 farms) and Denmark · single turbines (about 1,800 individually metered turbines; the same-model view draws a distribution)
 - **Three views**: total output (average output for samples), capacity factor, and same turbine model (one model's capacity factor across farms). Pick the year, high→low or low→high; search when there are more than 20 rows.
 - Clicking a row closes the dialog and flies to the farm.
+- **Read curtailed countries with care**: the Australian and British figures are the electricity actually delivered to the grid. Wind farms in Great Britain are often turned down when the grid is congested, above all in Scotland, so some farms (Seagreen, Moray East and Viking, for example) show capacity factors far below what the local wind could deliver; that says nothing about the wind or the turbines.
 - **Samples are not measurements**: "Taiwan · live samples" are estimates from instantaneous output, with seasonality; they are never mixed into the official yearly ranking or turned into yearly generation. Private farms have no official farm-level figures.
 
 ### 4.8a Country comparison and indicators
@@ -267,7 +269,7 @@ Press "▶ Tour":
 
 ### 4.10 Sources
 
-"Sources" in the toolbar lists the source, licence, data time and record count of each dataset, with the required credits (e.g. © OpenStreetMap contributors, AEMO, Energistyrelsen).
+"Sources" in the toolbar lists the source, licence, data time and record count of each dataset, with the required credits (e.g. © OpenStreetMap contributors, AEMO, Elexon, Energistyrelsen).
 
 At the top of the dialog, "Limits of the data and open questions" lists, computed from the data now loaded, how many farms share placeholder points or have approximate locations, the farms with no known start year, the countries whose farm records fall furthest short of the national figure, the offshore farms whose foundation type or hub height is not yet checked, the countries with no port listed yet, the events not yet linked to a farm and the state of the photos, and says which figures are estimates. The attribution line under the globe also says the data is still being checked and not fully accurate.
 
@@ -349,7 +351,7 @@ The eight stops, by year:
 | Taiwan daily samples per grid unit | each unit's daily average output, capacity factor and sample count (the site's sampled estimates) | Taipower live data (Open Government Data License) |
 | Taiwan daily total output | each day's average total and highest sample | same |
 | National capacity by year 1980–2025 | year-end cumulative, onshore and offshore | Energy Administration, JWPA, IRENA (via Our World in Data) |
-| Measured yearly farm output | farms with official per-farm figures: generation and capacity factor | EIA-923, Taipower, the Danish Energy Agency, AEMO |
+| Measured yearly farm output | farms with official per-farm figures: generation and capacity factor | EIA-923, Taipower, the Danish Energy Agency, AEMO, Elexon |
 | Operating wind farms | name, position, capacity, start year, type | Global Energy Monitor, USWTDB, MaStR, the site's own records |
 | Offshore foundations and dimensions | foundation type, water depth, hub height, rotor diameter, a source per row | OSPAR and the site's farm-by-farm checks |
 | Global wind LCOE 1984–2025 | global weighted average onshore and offshore (constant 2025 US$ per kWh) | IRENA via Our World in Data |
@@ -465,7 +467,7 @@ Both are HTML files you save and open in a browser, with no web server, publishe
 | Wind now | Every 6 hours |
 | National capacity | Year-end 1980–2025; 2026 (latest available) updated by hand every quarter |
 | Farm by farm | GEM February 2026, plus Germany's MaStR and the site's checked corrections |
-| Measured yearly output | The latest complete year from each of US EIA-923, Taipower, the Danish Energy Agency and Australia's AEMO |
+| Measured yearly output | The latest complete year from each of US EIA-923, Taipower, the Danish Energy Agency, Australia's AEMO and Great Britain's Elexon |
 
 When reading the figures:
 

@@ -25,7 +25,7 @@ On 17 Oct 2026 the globe layout redesign was completed (v2.40.0–v3.0.0, seven 
 - Real turbine positions and models (v2.18.0–v2.22.x): the US from USWTDB, Germany from MaStR (which also adds the onshore farms GEM lacks; farm-level coverage 96%) and other countries from OpenStreetMap (ODbL, about 6,100 farms);
   a "2026 (latest available)" point on the timeline (official figures for 8 countries, the rest carry end-2025, marked); farm cards add distance to shore and estimated yearly output; France 2025 from SDES.
 - v2.20.0–v2.28.0 "Output": rankings and same-model comparisons of measured yearly output for Taiwan (19 Taipower-owned farms), the US
-  (EIA-923, 834 farms), Australia (AEMO, 64 farms) and Denmark (54 farms and 1,848 individually metered turbines), plus "Taiwan · live
+  (EIA-923, 834 farms), Australia (AEMO, 64 farms) and Denmark (54 farms and 1,848 individually metered turbines), Great Britain added in v3.27.0 (Elexon B1610, 99 farms), plus "Taiwan · live
   samples" including private farms (an estimate from samples, never mixed with the official figures); the `pr-check` workflow on every PR.
 - v2.21.0 a mean wind speed basemap on the globe (Global Wind Atlas at 100 m); v2.25.0 "Wind now" (NOAA GFS 10 m wind, refreshed every 6 hours by a schedule).
 - v2.23.0–v2.24.x: four story tours (Taiwan's road to offshore wind, Europe offshore, China's rise, Floating wind; 11 stops each with
@@ -269,7 +269,7 @@ Taiwan, Australia and Canada also show live output. It could also show:
 - Live and historical output: Taiwan already has it; the UK, Australia and others can be done per farm
   (see phase 2); annual generation and capacity factor (US EIA-923 monthly plant data, Taiwan's
   dataset 37331, ENTSO-E). **Measured yearly output done**: US EIA-923, Taipower-owned farms, Denmark, Australia's AEMO
-  (the Output dialog, v2.20.0–v2.28.0)
+  (the Output dialog, v2.20.0–v2.28.0) and Great Britain's Elexon B1610 (99 farms, v3.27.0)
 - Offshore farms: distance to shore, water depth (GEBCO), foundation type. **Done**: distance to shore (v2.18.0), foundation types
   (being collected step by step), water depth / hub height / rotor diameter (sourced farm by farm, not estimated from GEBCO)
 

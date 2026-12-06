@@ -112,7 +112,7 @@ Four pages in the nav bar (hash routes, so every view can be shared as a link). 
     yearly output, national rank, phases, nearby and same-developer farms, related events, live output, external links, "Copy link to this
     farm" and "Report a data error"; the **sea-level view** (`assets/js/scene.js`): sail out from the farm's port, reach the farm in a few seconds and look at the turbines at their real positions and sizes from the sea or the air (`f=name&sv=1`), with "Back to the globe" restoring the previous view
   - **📊 Output**: rankings and same-model comparisons of measured yearly output for Taiwan (19 Taipower-owned farms), the US (EIA-923, 834 farms),
-    Australia (AEMO, 64 farms) and Denmark (54 farms and about 1,800 individually metered turbines); plus "Taiwan · live samples" including
+    Australia (AEMO, 64 farms), Great Britain (Elexon, 99 farms) and Denmark (54 farms and about 1,800 individually metered turbines); plus "Taiwan · live samples" including
     private farms (an estimate from samples, never mixed with the official figures)
   - **Layers**: ports (142 in 23 countries, ⚓), major events and incidents (199, ⚑, [docs/events.en.md](./docs/events.en.md)), offshore
     foundations (299 of the 342 operating offshore farms have a known type, 88.2% of capacity, [docs/foundations.en.md](./docs/foundations.en.md)),
@@ -208,9 +208,10 @@ output and sea zones load only when needed.
   non-US farm is selected (Germany prefers MaStR, Denmark the Energy Agency's register)
 - `data/global/generation.json` — actual yearly output and capacity factor of farms (834 in the US from EIA-923 with the nameplate capacity registered in EIA-860M, public domain;
   19 Taipower-owned farms in Taiwan from Taipower open data 17140; 54 Danish farms from the Danish Energy Agency's turbine register, matched by location;
-  64 Australian farms from AEMO's 5-minute SCADA output per unit; the turbine model when a farm has only one, for the Output dialog's same-model comparison),
-  built by `tools/build_generation.py` (the Danish rules are in `tools/dk_output.py`, the Australian ones in `tools/au_output.py`) and loaded when a farm card first opens;
-  the Australian source aggregate is `data/global/sources/aemo_wind_monthly.json` (made by `python3 tools/au_output.py fetch` from AEMO's monthly files)
+  64 Australian farms from AEMO's 5-minute SCADA output per unit; 99 British farms from Elexon's half-hourly metered volumes per generation unit (B1610), on the site's installed capacity; the turbine model when a farm has only one, for the Output dialog's same-model comparison),
+  built by `tools/build_generation.py` (the Danish rules are in `tools/dk_output.py`, the Australian ones in `tools/au_output.py`, the British ones in `tools/gb_output.py`) and loaded when a farm card first opens;
+  the Australian source aggregate is `data/global/sources/aemo_wind_monthly.json` (made by `python3 tools/au_output.py fetch` from AEMO's monthly files),
+  the British one `data/global/sources/elexon_wind_monthly.json` (made by `python3 tools/gb_output.py fetch` from Elexon's metered data; the table linking generation units to farms is `UNITS` in the same tool)
 - `data/global/turbine_output.json` — position, specs and measured yearly output of 1,848 individually metered Danish turbines (Danish Energy Agency;
   production is published for company-owned turbines only), built with `generation.json` and loaded when the Output dialog shows "Denmark · single turbines"
 - `data/global/lcoe_wind.json` — global wind LCOE by year, onshore and offshore (IRENA via Our World in Data, CC BY 4.0, constant 2025 US$ per kWh; built by `tools/build_lcoe.py` from `data/global/sources/owid_lcoe_wind.csv`, `--fetch` re-downloads), for the "falling costs" panel in Learn
@@ -399,6 +400,8 @@ python tools/build_turbines_osm.py osm_wind/
 curl -LO https://www.eia.gov/electricity/data/eia923/xls/f923_2025.zip   # 2023 and 2024 are under .../eia923/archive/xls/
 curl -LO https://www.eia.gov/electricity/data/eia860m/xls/august_generator2026.xlsx   # EIA-860M: generator capacity and in-service/retirement years (take the latest month)
 #     Australia: python tools/au_output.py fetch 2022-01 2025-12 (AEMO MMSDM monthly files, about 30 MB a month and 20 minutes; move the last month on for a new year)
+#     Great Britain: python tools/gb_output.py fetch 2022-01 2025-12 (Elexon B1610, no key, about 2 minutes; python tools/gb_output.py units lists wind units not yet linked to a farm)
+#     To refresh only Australia or Great Britain without the other countries' raw files: python tools/build_generation.py --update
 #     Denmark (optional): download the "Vinddata" and "Parkproduktion" workbooks from the Danish Energy Agency, https://ens.dk/analyser-og-statistik/data-oversigt-over-energisektoren (updated about every 2 months), and add them last
 python tools/build_generation.py uswtdb_V9_1_20260928.csv f923_2023.zip f923_2024.zip f923_2025.zip august_generator2026.xlsx \
   data/global/sources/taipower_renewable_generation_17140.csv data/global/sources/taipower_wind_stations_17141.csv vinddata.xlsx parkproduktion.xlsx
@@ -588,7 +591,9 @@ python tools/build_generation.py uswtdb_V9_1_20260928.csv f923_2023.zip f923_202
   [Energistyrelsen, Stamdataregister for vindkraftanlæg](https://ens.dk/analyser-og-statistik/data-oversigt-over-energisektoren) (Vinddata and Parkproduktion, retrieved October 2026; credited with the agency,
   the dataset and the retrieval date as the [agency's terms of use](https://dataforsyningen.dk/asset/PDF/rettigheder_vilkaar/Energistyrelsen%20-%20Vilk%C3%A5r%20for%20brug%20af%20data.pdf) require);
   [AEMO, MMS Data Model](https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/) (monthly DISPATCH_UNIT_SCADA and DUDETAIL; source: Australian Energy Market Operator,
-  credited under [AEMO's copyright permissions](https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions))
+  credited under [AEMO's copyright permissions](https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions));
+  Great Britain: [Elexon BMRS, B1610 Actual Generation Output Per Generation Unit](https://bmrs.elexon.co.uk/actual-generation-output-per-generation-unit) (metered volume of every generation unit per half hour, retrieved December 2026;
+  Contains BMRS data © Elexon Limited copyright and database right 2026, credited under the [BMRS Data Licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/))
 - Farm photos: hand-checked Wikimedia Commons photos (`tools/farm_photos.py` → `tools/build_photos.py` → `data/global/photos.json`, each
   photo's author and licence shown on the card); other farms and summaries are looked up live from Wikipedia / Wikimedia Commons (per-image licences)
 - Libraries: three.js r128 (MIT), Leaflet 1.9.4 (BSD-2)
