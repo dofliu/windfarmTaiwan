@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T04:30:39+08:00",
+  "updated": "2026-12-07T05:01:32+08:00",
   "interval_min": 15,
   "points": [
     {
@@ -353,39 +353,39 @@
       "total": 1947.9
     },
     {
-      "t": "2026-12-07T04:20:00",
+      "t": "2026-12-07T04:50:00",
       "farms": {
         "guanyuan": 0.0,
         "taichungport": 0.0,
-        "wanggong": 0.1,
-        "changgong": 0.4,
+        "wanggong": 0.4,
+        "changgong": 1.5,
         "yunmai": 0.0,
         "sihu": 0.0,
-        "tpc-other-on": 2.7,
+        "tpc-other-on": 2.5,
         "dapeng": 0.0,
-        "luwei": 0.6,
+        "luwei": 1.7,
         "guanwei": 0.1,
-        "zhongwei": 1.4,
+        "zhongwei": 1.2,
         "chuangwei": 0.0,
-        "xinyuan": 0.0,
+        "xinyuan": 0.4,
         "changpin": 0.0,
-        "ppa-other-on": 2.1,
+        "ppa-other-on": 2.0,
         "offshore1": 0.0,
         "offshore2": 0.0,
         "formosa1": 0.0,
-        "formosa2": 9.4,
-        "wo1": 399.0,
-        "wo2": 220.9,
-        "wo4": 321.1,
-        "wonan": 225.8,
-        "fang1": 7.6,
-        "fang2": 66.4,
-        "yunhu": 18.5,
-        "yunxi": 11.2,
-        "zhongneng": 16.2,
-        "longA": 227.3,
-        "longB": 136.0,
-        "longC": 420.8
+        "formosa2": 3.4,
+        "wo1": 444.4,
+        "wo2": 235.5,
+        "wo4": 317.4,
+        "wonan": 224.6,
+        "fang1": 11.8,
+        "fang2": 68.9,
+        "yunhu": 15.1,
+        "yunxi": 13.7,
+        "zhongneng": 19.0,
+        "longA": 253.6,
+        "longB": 140.5,
+        "longC": 428.7
       },
       "wind": {
         "guanyuan": 1.5,
@@ -420,7 +420,7 @@
         "longB": 5.5,
         "longC": 5.5
       },
-      "total": 2087.6
+      "total": 2186.4
     }
   ]
 }
