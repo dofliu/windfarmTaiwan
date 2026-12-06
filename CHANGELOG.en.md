@@ -15,6 +15,18 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.26.12 — 2026-12-05
+
+- Data fix: "Bhimasamudra" in Karnataka, India (NSL Power, 50 MW, 2011) moved from the placeholder near Bengaluru to Chitradurga city (approximate) — the IFC disclosure for NSL Power puts its 50.4 MW wind plant in Bhimasamudra, and The Wind Power lists the farm at Chitradurga; Bheemasamudra village lies in Chitradurga district but has no CC0 coordinate of its own, so the district seat is used. Quotes checked with `check_quotes.py` (`tools/research/locations_2026-12-05.json`).
+
+## v3.26.11 — 2026-12-04
+
+- Data fixes: five operating farm records in India moved from state placeholders to their localities (still approximate) — in Andhra Pradesh, "Sandla" (50 MW; the owning company's profile puts its 50.4 MW wind project in Vidapanakallu, Anantapur district; moved to Vidapanakal village), "Kandimallayapalli" (49 MW; a 2017 PTI report says PTC Energy commissioned 49.3 MW at Kandimalayapalli in Kadapa district; moved to Kandimallayapalle, that is Brahmamgari Matham), "Burgula (Mytrah) I" and "II" (37 and 11 MW; an ADB/IIFCL report puts the Burgula farm in Burgula and Racherla (Peapully mandal) and Kunukuntla (Owk mandal), Kurnool district; moved to Burugula village); in Karnataka, "Savalsung" (95 MW; the same report puts Mytrah's Savalsang farm in Bijapur district at 17°06′N, 75°44′E, from the placeholder near Bengaluru about 470 km away). Quotes in `tools/research/locations_2026-12-04.json`.
+
+## v3.26.10 — 2026-12-03
+
+- Data fixes: four operating farms in India moved from state placeholders to their localities (still approximate) — in Maharashtra, "Jath (CLP)" (60 MW; Gamesa's 2013 order places CLP India's turbines at the Jath wind farm in Sangli district; moved to GEM's own Jath point shared with the site's Jath (Tata) and Jath (NSL), from the Pune placeholder about 250 km north-west) and "Chilarewadi" (52 MW; IFC's NSL Wind project is in Chilarwadi village, Man tehsil, Satara district; moved to Mhaswad, the nearest town); in Andhra Pradesh, "Belguppa (Greenko)" (101 MW; an ADB report is titled for a 100.8 MW wind project in Beluguppa, Anantapur district; moved to Beluguppa village) and "Rayala · 2A" (50 MW; moved to the point of the same Rayala farm's other phases). Quotes in `tools/research/locations_2026-12-03.json`.
+
 ## v3.26.9 — 2026-12-02
 
 - Data fixes: three operating farms in Rajasthan, India moved from the state-centre placeholder (near Jodhpur) to the Jaisalmer district centre (still approximate, about 290 km west) — "Tejuva (CLP)" (101 MW; Suzlon's commissioning release says it is "located at Tejuva in Jaisalmer" and The Wind Power's 100.8 MW Tejuva part is also at Jaisalmer, the same point as the site's two other Tejuva records), "Jaisalmer (Adani) I" and "Jaisalmer (Adani) III" (100 MW each; for their 2022 commissioning GEM cites Adani Green's 600 MW wind-solar hybrid plant in Jaisalmer). Quotes in `tools/research/locations_2026-12-02.json`.

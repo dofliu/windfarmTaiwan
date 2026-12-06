@@ -1,0 +1,42 @@
+[
+ {
+  "farm": "IND Jath (CLP) wind farm",
+  "sources": [
+   {"url": "https://www.gem.wiki/Jath_(CLP)_wind_farm", "quote": "Jath (CLP) wind farm is an operating wind farm in Maharashtra, India."},
+   {"url": "https://www.windtech-international.com/editorial-features/gamesa-signs-agreements-for-230mw-in-india", "quote": "For CLP India, Gamesa will take on the supply, installation and commissioning of 65 G97-2.0MW WTGs at the Jath wind farm in the Sangli district of the state of Maharashtra."},
+   {"url": "https://thewindpower.net/windfarm_en_20062_jath-iii.php", "quote": "Nearby wind farms Jath (NALCO) (0 km) Jath (Tata) (0 km) Jath (Equis) (0 km) Jath II (0 km)"},
+   {"url": "https://www.gem.wiki/Jath_(Tata)_Wind_Power", "quote": "Jath, Sangli, Maharashtra, India [ 1 ] 17.0490, 75.2177 (approximate)"}
+  ],
+  "note": "GEM gives only 'Maharashtra, India' (Pune placeholder 18.635, 73.849). Gamesa's 2013 order places CLP India's Jath wind farm in Sangli district; The Wind Power lists it next to the other Jath farms (0 km). Moved to GEM's own Jath point (used for Jath (Tata) and Jath (NSL)), approx."
+ },
+ {
+  "farm": "IND Chilarewadi wind farm",
+  "sources": [
+   {"url": "https://www.gem.wiki/Chilarewadi_wind_farm", "quote": "Chilarewadi wind farm is an operating wind farm in Chilarewadi, Maharashtra, India."},
+   {"url": "https://disclosures.ifc.org/project-detail/SPI/30596/nsl-wind", "quote": "NRPPL intends to set up a wind power project of 75 MW in Chilarwadi village of Man Tehsil, Satara District of Maharashtra, India"},
+   {"url": "https://disclosures.ifc.org/project-detail/SPI/30596/nsl-wind", "quote": "The Project area falls in three villages viz. Chilarwadi, Puklewadi and Virli of Man & Khatav tehsil in Satara District of Maharashtra State of India."},
+   {"url": "https://villagemaps.in/maharashtra/chillarwadi-man-satara-563448", "quote": "Nearest town Mhaswad (22 km)"},
+   {"url": "https://www.wikidata.org/wiki/Q2445514", "quote": "17°38'1\"N, 74°47'16\"E"}
+  ],
+  "note": "GEM owner NSL Power, 52 MW, 2015; IFC's NSL Wind project is at Chilarwadi village, Man tehsil, Satara. The village itself has no coordinate (census code 563448); moved to Mhaswad, the nearest town (22 km), Wikidata Q2445514, approx."
+ },
+ {
+  "farm": "IND Belguppa (Greenko) wind farm",
+  "sources": [
+   {"url": "https://www.gem.wiki/Belguppa_(Greenko)_wind_farm", "quote": "Belguppa (Greenko) wind farm is an operating wind farm in Belguppa, Andhra Pradesh, India."},
+   {"url": "https://landmatrix.org/investor/47179/data-sources/", "quote": "Environment Due Diligence Report 100.8 MW Wind Project in Beluguppa, Anantapur District, Andhra Pradesh"},
+   {"url": "https://www.thewindpower.net/windfarm_en_26906_beluguppa.php", "quote": "Beluguppa (India) Operational (100,8 MW)"},
+   {"url": "https://www.thewindpower.net/windfarm_en_26906_beluguppa.php", "quote": "Latitude 14° 42' 55.1\" - Longitude 77° 8' 7.1\" Precise localization No"},
+   {"url": "https://www.wikidata.org/wiki/Q3422472", "quote": "coordinate location 14°43'N, 77°8'E"}
+  ],
+  "note": "GEM point is the Andhra Pradesh placeholder (14.8221, 78.2817), about 125 km east. Beluguppa village (Wikidata Q3422472) in Anantapur district; The Wind Power's 100.8 MW Beluguppa farm sits at the same place. Moved to the Wikidata village point, approx."
+ },
+ {
+  "farm": "IND Rayala wind farm · 2A",
+  "sources": [
+   {"url": "https://www.gem.wiki/Rayala_wind_farm", "quote": "1B Rayala, Andhra Pradesh, India [ 4 ] 14.6771, 77.5975 (approximate) [ 4 ] 2A Rayala, Andhra Pradesh, India [ 1 ] 14.8221, 78.2817 (approximate)"},
+   {"url": "https://greenkogroup.com/rayala-wind-farm.php", "quote": "operates a capacity of 179.2 MW Wind farm with more in pipeline, covering six villages of Anantapur District."}
+  ],
+  "note": "Phase 2A of the same GEM Rayala farm sits on the Andhra Pradesh placeholder while phases 1A, 1B, 2C and 3 use 14.6771, 77.5975; Greenko says the farm covers six villages of Anantapur district. Moved to the other phases' point, approx."
+ }
+]
