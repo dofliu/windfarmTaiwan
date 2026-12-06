@@ -14,6 +14,10 @@
 日期為台灣時間（UTC+8）。排程自動更新的即時資料、機器人自動重建的單檔版都不另外編版號。
 v2.6.1 之前的版本號是 2026-09-27 依 GitHub 的合併紀錄補上的。
 
+## v3.26.13 — 2026-12-06
+
+- 資料更正：印度坦米爾納德邦 3 筆營運中風場從邦中部的代用點移到蒂魯布爾縣（Tiruppur）馬德圖庫拉姆 taluk 的中心（概略位置）——「Poolavadi (Tata)」（99 MW）、「Poolavadi (Ramco)」（20 MW）與「Gudimangalam」（21 MW）。GEM 寫的村名 Poolavadi、Gudimangalam，依 2011 年人口普查資料都在馬德圖庫拉姆 taluk（兩村相距約 4.7 km）；The Wind Power 的 Poolavadi 頁面也列有 100 MW 的一段、旁邊 6 km 是 Gudimangalam。村子本身沒有 CC0 座標，所以取 taluk 中心。引文以 `check_quotes.py` 核對（`tools/research/locations_2026-12-06.json`）。
+
 ## v3.26.12 — 2026-12-05
 
 - 資料更正：印度卡納塔克邦「Bhimasamudra」（NSL Power，50 MW，2011 年）從班加羅爾附近的代用點移到契特拉杜爾加市（概略位置）——國際金融公司對 NSL Power 的揭露文件寫它的 50.4 MW 風電廠在 Bhimasamudra，The Wind Power 把該風場列在契特拉杜爾加；Bheemasamudra 村屬契特拉杜爾加縣，但村子本身沒有 CC0 座標，所以用縣治。引文以 `check_quotes.py` 核對（`tools/research/locations_2026-12-05.json`）。

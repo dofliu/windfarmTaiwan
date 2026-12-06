@@ -1,0 +1,16 @@
+[
+ {"farm": "IND Poolavadi (Tata) wind farm", "sources": [
+  {"url": "https://www.gem.wiki/Poolavadi_(Tata)_wind_farm", "quote": "Poolavadi (Tata) wind farm is an operating wind farm in Poolavadi, Tamil Nadu, India."},
+  {"url": "https://www.thewindpower.net/windfarm_en_3345_poolavadi-chettinad.php", "quote": "Part #3 City Poolavadi Turbine(s) (manufacturer name not available) Total nominal power 100,000 kW Status Operational"},
+  {"url": "https://www.thewindpower.net/windfarm_en_3345_poolavadi-chettinad.php", "quote": "Nearby wind farms Gujdimangalam (6 km)"},
+  {"url": "https://www.census2011.co.in/data/village/644887-poolavadi-tamil-nadu.html", "quote": "Poolavadi is a large village located in Madathukulam Taluka of Tiruppur district, Tamil Nadu"}
+ ]},
+ {"farm": "IND Poolavadi (Ramco) wind farm", "sources": [
+  {"url": "https://gem.wiki/Poolavadi_(Ramco)_wind_farm", "quote": "Poolavadi (Ramco) wind farm is an operating wind farm in Poolavadi, Tamil Nadu, India."},
+  {"url": "https://villagemaps.in/tamil-nadu/poolavadi-madathukulam-tiruppur-644887", "quote": "Quick answer: Poolavadi is in Madathukulam Taluk, Tiruppur, Tamil Nadu, India."}
+ ]},
+ {"farm": "IND Gudimangalam wind farm", "sources": [
+  {"url": "https://gem.wiki/Gudimangalam_wind_farm", "quote": "Gudimangalam wind farm is an operating wind farm in Gudimangalam, Tamil Nadu, India."},
+  {"url": "https://villagemaps.in/tamil-nadu/poolavadi-madathukulam-tiruppur-644887", "quote": "Gudimangalam about 4.7 km | S | Madathukulam"}
+ ]}
+]

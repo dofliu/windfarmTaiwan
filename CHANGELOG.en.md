@@ -15,6 +15,10 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.26.13 — 2026-12-06
+
+- Data fix: three operating farms in Tamil Nadu, India, moved from a central placeholder to the centre of Madathukulam taluk, Tiruppur district (approximate) — "Poolavadi (Tata)" (99 MW), "Poolavadi (Ramco)" (20 MW) and "Gudimangalam" (21 MW). The villages GEM names, Poolavadi and Gudimangalam, both lie in Madathukulam taluk according to the 2011 census data (about 4.7 km apart), and The Wind Power's Poolavadi page lists a 100 MW part with Gudimangalam 6 km away. The villages have no CC0 coordinates of their own, so the taluk centre is used. Quotes checked with `check_quotes.py` (`tools/research/locations_2026-12-06.json`).
+
 ## v3.26.12 — 2026-12-05
 
 - Data fix: "Bhimasamudra" in Karnataka, India (NSL Power, 50 MW, 2011) moved from the placeholder near Bengaluru to Chitradurga city (approximate) — the IFC disclosure for NSL Power puts its 50.4 MW wind plant in Bhimasamudra, and The Wind Power lists the farm at Chitradurga; Bheemasamudra village lies in Chitradurga district but has no CC0 coordinate of its own, so the district seat is used. Quotes checked with `check_quotes.py` (`tools/research/locations_2026-12-05.json`).
