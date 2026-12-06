@@ -106,7 +106,7 @@ function wake(host) {
 
 /* ---------- 3. 容量因數（實測） ---------- */
 const CF = { key: 'TWN|Dayuan Guanyuan', pct: 35 };
-const CO = { TWN: ['台灣（台電自有）', 'Taiwan (Taipower-owned)'], DNK: ['丹麥', 'Denmark'], AUS: ['澳洲', 'Australia'], USA: ['美國', 'United States'] };
+const CO = { TWN: ['台灣（台電自有）', 'Taiwan (Taipower-owned)'], DNK: ['丹麥', 'Denmark'], AUS: ['澳洲', 'Australia'], GBR: ['英國', 'United Kingdom'], USA: ['美國', 'United States'] };
 function cfList() {                                  // 台灣全部；其他國家各取容量最大的 6 座
   const all = Object.entries(GEN.farms).map(([k, v]) => { const ys = Object.keys(v.y).sort(); return { k, iso: k.split('|')[0], name: k.split('|')[1], mw: v.mw, y: +ys[ys.length - 1], r: v.y[ys[ys.length - 1]] }; }).filter(x => CO[x.iso] && x.r);
   const out = [];
@@ -133,7 +133,7 @@ function cf(host) {
     out.innerHTML = chip(L('裝置容量', 'Capacity'), f1(x.mw) + ' MW') + chip(L(x.y + ' 年實際發電', 'Generated in ' + x.y), f1(gen) + ' GWh' + L('（' + f0(gen * 1e6) + ' 度）', '')) +
       chip(L('容量因數', 'Capacity factor'), `${f1(gen)} ÷ (${f1(x.mw)} × ${f0(hrs)} h) = ${cfv}%`) + chip(L(`整年以 ${CF.pct}% 運轉會發`, `At ${CF.pct}% all year`), f1(what) + ' GWh');
     const M = GEN.meta, s = M.source && M.source[x.iso];
-    src.innerHTML = esc(L('實測值來源：', 'Measured output: ') + (s || '')) + (M.license && M.license[x.iso] ? ' · ' + esc(M.license[x.iso]) : '') + esc(L(' · 只列整年運轉的年份；澳洲含限電。全國平均值與台灣即時頁的「可用率」（瞬間值）不是同一個東西。', ' · full years only; Australia includes curtailment. A national average, or the instantaneous "availability" on the live page, is not the same thing.'));
+    src.innerHTML = esc(L('實測值來源：', 'Measured output: ') + (s || '')) + (M.license && M.license[x.iso] ? ' · ' + esc(M.license[x.iso]) : '') + esc(L(' · 只列整年運轉的年份；澳洲與英國含限電（英國有些風場因輸電壅塞常被要求降載，容量因數會明顯偏低）。全國平均值與台灣即時頁的「可用率」（瞬間值）不是同一個東西。', ' · full years only; Australia and the United Kingdom include curtailment (some UK farms are often turned down when the grid is congested, which lowers their factor markedly). A national average, or the instantaneous "availability" on the live page, is not the same thing.'));
   };
   host.querySelector('#cf-sel').onchange = e => { CF.key = e.target.value; const x = list.find(q => q.k === CF.key); CF.pct = Math.round(x.r[1]); host.querySelector('#cf-pct').value = CF.pct; host.querySelector('#cf-pct-o').textContent = F.pct(CF.pct); draw(); };
   bind(host, CF, F, draw); draw();

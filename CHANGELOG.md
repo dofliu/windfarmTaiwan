@@ -14,6 +14,15 @@
 日期為台灣時間（UTC+8）。排程自動更新的即時資料、機器人自動重建的單檔版都不另外編版號。
 v2.6.1 之前的版本號是 2026-09-27 依 GitHub 的合併紀錄補上的。
 
+## v3.27.0 — 2026-12-06
+
+- 新資料來源：英國（大不列顛）逐場實測發電量——地球儀「發電表現」加上第五個國家，99 座風場（其中離岸 29 座，合計 19,282 MW）有 2023–2025 年的年發電量與容量因數，風場卡片、容量因數排名、同機型比較（25 座離岸風場）、知識頁「容量因數」教具、資料下載頁與觀察報告都會用到。資料是 Elexon BMRS 的 B1610「Actual Generation Output Per Generation Unit」（每個 BM Unit 每半小時的計量電量，免金鑰），由 `tools/gb_output.py` 下載彙整成 `data/global/sources/elexon_wind_monthly.json`；列進排名的風場合計 2023 年 53.2、2024 年 52.3、2025 年 54.5 TWh。
+- 對照規則（寧可少列）：BM Unit 對到本站風場的對照表寫在 `gb_output.py` 的 `UNITS`（120 座風場、182 個機組），只列 Elexon 登記的機組名稱或登記者名稱寫得出是哪一座風場的，名稱只是代碼的 5 列另註明依據；另有 46 個風力機組沒有對照（本站紀錄拆併方式不同或名稱無法確認），不猜。容量因數的分母是本站紀錄的裝置容量——Elexon 登記的「發電容量」是業者申報的結算參數（有的風場每個機組都申報整場的數字），不能當分母；改用計量資料檢查：一年裡半小時出力第 99 百分位最高的月份要在本站容量的 90%–105%，前一年也要達 90%，另要求商轉年早於當年、沒有當年以後的分期、半小時資料至少 98%。因此有 21 座對到機組的風場沒有寫進去（例如還在分批併網的 Dogger Bank A、Moray West，以及峰值只有紀錄容量八成多的 Griffin、Hadyard Hill、Whitelee）。
+- 實測值含限電：英國的風電在輸電壅塞時常被調度降載（蘇格蘭尤其多），卡片、「發電表現」視窗、資料來源與使用說明都寫明這是「實際送出」的電量，不是風場可發的電量；例如 Seagreen 2025 年的容量因數只有 16.8%。機型欄只寫離岸風場（陸域紀錄的機型沒有逐筆查證）。
+- 授權標示：依 BMRS Data Licence 在資料旁標示「Contains BMRS data © Elexon Limited copyright and database right 2026」，年份由建置程式寫進 `generation.json` 的 `meta.credit.GBR`，網站從那裡讀。
+- 建置：`tools/build_generation.py` 新增 `--update`，只重算澳洲與英國（由已存進 repo 的彙整檔計算），美國、台灣、丹麥沿用現有檔，不必重新下載原始檔；這次其他國家的數字完全沒變。`generation.json` 由 144 kB 增為 158 kB。
+- 文件：README、使用說明（發電表現、資料下載）、ROADMAP、TODO 與 CLAUDE.md 一起更新。
+
 ## v3.26.12 — 2026-12-05
 
 - 資料更正：印度卡納塔克邦「Bhimasamudra」（NSL Power，50 MW，2011 年）從班加羅爾附近的代用點移到契特拉杜爾加市（概略位置）——國際金融公司對 NSL Power 的揭露文件寫它的 50.4 MW 風電廠在 Bhimasamudra，The Wind Power 把該風場列在契特拉杜爾加；Bheemasamudra 村屬契特拉杜爾加縣，但村子本身沒有 CC0 座標，所以用縣治。引文以 `check_quotes.py` 核對（`tools/research/locations_2026-12-05.json`）。

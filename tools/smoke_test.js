@@ -197,6 +197,12 @@ const ROUTES = [
     const n = document.querySelectorAll('.gana .oout .orow').length;
     return n > 10 ? '' : 'Output dialog (Australia): ' + n + ' rows';
   }],
+  ['#/global?out=GBR.cf', 15000, () => {
+    // 英國（Elexon）：要有排名，授權標示要從資料檔讀出來 · Great Britain: rows, and the BMRS credit read from the data file
+    const n = document.querySelectorAll('.gana .oout .orow').length;
+    if (n <= 10) return 'Output dialog (Great Britain): ' + n + ' rows';
+    return /Contains BMRS data © Elexon Limited/.test(document.querySelector('.gana .oout').textContent) ? '' : 'Output dialog (Great Britain): BMRS credit missing';
+  }],
   ['#/global?r=TWN&zones=1', 15000, () => {
     const l = document.querySelector('#g-zoneLegend');
     return l && !l.hidden ? '' : 'sea zones: legend missing';

@@ -185,7 +185,8 @@ def compute():
     pers = [(1980, 1999), (2000, 2004), (2005, 2009), (2010, 2014), (2015, 2019), (2020, 2025)]
     D['cf_us_period'] = [dict(period=p, n=len(s), med=st.median(s)) for p in pers for s in [[c for y, c in us if p[0] <= y <= p[1]]] if s]
     D['gen_meta'] = dict(years=GEN['meta']['years'], by_iso=GEN['meta']['by_iso'], farms=GEN['meta']['farms'],
-                         dk_retrieved=GEN['meta'].get('retrieved', {}).get('DNK'), dk_through=GEN['meta'].get('through', {}).get('DNK'))
+                         dk_retrieved=GEN['meta'].get('retrieved', {}).get('DNK'), dk_through=GEN['meta'].get('through', {}).get('DNK'),
+                         gb_credit=GEN['meta'].get('credit', {}).get('GBR'))
 
     # ── 六、廠牌與業主 ──
     MK = MS['makers']

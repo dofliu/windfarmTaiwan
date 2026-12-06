@@ -204,7 +204,7 @@ function planSH() {
     [L('論證', 'Argument'), L('主張、證據、推理齊全且一致', 'Claim, evidence and reasoning present and consistent'), L('缺一項', 'One missing'), L('只有主張', 'Claim only')],
     [L('資料限制', 'Limits of the data'), L('說出限電、年份或樣本等至少兩項', 'Names at least two (curtailment, year, sample)'), L('一項', 'One'), L('沒有', 'None')]
   ]);
-  const notes = `<ul class="tlist"><li>${L('只用官方實測值：美國（EIA-923）、台灣台電自有風場（台電開放資料）、丹麥（能源署）、澳洲（AEMO，含限電）。台灣民營風場沒有逐場官方數字，本站的「即時取樣」是估計，不能拿來當實測。', 'Use only official measured values: USA (EIA-923), Taipower-owned farms (Taipower open data), Denmark (the energy agency), Australia (AEMO, curtailment included). Private Taiwanese farms have no official per-farm figures; the site\'s live samples are estimates, not measurements.')}</li>
+  const notes = `<ul class="tlist"><li>${L('只用官方實測值：美國（EIA-923）、台灣台電自有風場（台電開放資料）、丹麥（能源署）、澳洲（AEMO，含限電）、英國（Elexon，含限電）。台灣民營風場沒有逐場官方數字，本站的「即時取樣」是估計，不能拿來當實測。', 'Use only official measured values: USA (EIA-923), Taipower-owned farms (Taipower open data), Denmark (the energy agency), Australia (AEMO, curtailment included), Great Britain (Elexon, curtailment included). Private Taiwanese farms have no official per-farm figures; the site\'s live samples are estimates, not measurements.')}</li>
     <li>${L('時數：平年 8,760、閏年 8,784。網站只列整年運轉的年份。', 'Hours: 8,760 in a common year, 8,784 in a leap year. The site lists full years only.')}</li>
     <li>${cfRange()}</li>
     <li>${L('延伸題的「台灣風電總容量」用台灣即時儀表的「裝置容量」；比例對照用同一頁的「占全國發電」。', 'For the extension use "installed capacity" on the live dashboard and compare with its "share of national generation".')}</li></ul>`;

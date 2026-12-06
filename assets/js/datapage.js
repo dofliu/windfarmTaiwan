@@ -40,7 +40,7 @@ const SETS = () => [
     cols: [['iso', 'ISO 3166-1'], ['country', L('國家', 'country')], ['year', L('年', 'year')], ['onshore_mw', L('陸域 MW', 'onshore MW')], ['offshore_mw', L('離岸 MW', 'offshore MW')], ['total_mw', L('合計 MW', 'total MW')]],
     build: async () => { const D = await WW.globalData(), rows = []; D.countries.forEach(c => D.years.forEach((y, i) => { if (c.on[i] || c.off[i]) rows.push([c.iso, c.name, y, c.on[i], c.off[i], Math.round((c.on[i] + c.off[i]) * 10) / 10]); })); return { rows, src: { source: D.meta.title + ' — ' + D.meta.based_on } }; } },
   { id: 'farm_generation', zh: '風場實測年發電量與容量因數', en: 'Measured yearly farm output and capacity factor', raw: WW.DATA.generation,
-    desc: L('有官方逐場數字的風場：美國（EIA-923）、台灣台電自有風場（台電開放資料）、丹麥（能源署）、澳洲（AEMO，含限電）。只列整年運轉的年份；容量因數的分母用當年時數。', 'Farms with official per-farm figures: USA (EIA-923), Taipower-owned farms (Taipower open data), Denmark (the energy agency), Australia (AEMO, curtailment included). Full years only; the factor uses the hours in the year.'),
+    desc: L('有官方逐場數字的風場：美國（EIA-923）、台灣台電自有風場（台電開放資料）、丹麥（能源署）、澳洲（AEMO，含限電）、英國（Elexon，含限電）。只列整年運轉的年份；容量因數的分母用當年時數。', 'Farms with official per-farm figures: USA (EIA-923), Taipower-owned farms (Taipower open data), Denmark (the energy agency), Australia (AEMO, curtailment included), Great Britain (Elexon, curtailment included). Full years only; the factor uses the hours in the year.'),
     cols: [['iso', 'ISO'], ['farm', L('風場', 'farm')], ['year', L('年', 'year')], ['generation_gwh', L('年發電量 GWh', 'generation GWh')], ['capacity_factor_pct', L('容量因數 %', 'capacity factor %')], ['capacity_mw', L('計算用容量 MW', 'capacity used MW')], ['model', L('機型（整場單一型號才寫）', 'model (only when one model)')]],
     build: async () => { const J = await WW.getJSON(WW.DATA.generation), rows = []; Object.entries(J.farms).forEach(([k, f]) => Object.keys(f.y).sort().forEach(y => rows.push([k.slice(0, 3), k.slice(4), y, f.y[y][0], f.y[y][1], f.mw, f.m || '']))); return { rows, src: J.meta }; } },
   { id: 'farms_operating', zh: '營運中風場清單', en: 'Operating wind farms', raw: WW.DATA.farmPoints,
@@ -66,6 +66,7 @@ function srcText(s, set) {
   const flat = v => typeof v === 'string' ? v : v && typeof v === 'object' ? Object.entries(v).map(([k, x]) => k + ': ' + x).join(' · ') : '';
   if (s.source) parts.push(flat(s.source));
   if (s.license || s.licence) parts.push(flat(s.license || s.licence));
+  if (s.credit) parts.push(flat(s.credit));                      // 授權要求的標示文字（例：Elexon 的「Contains BMRS data © …」）
   if (s.retrieved) parts.push(L('取用 ', 'retrieved ') + flat(s.retrieved));
   return parts.join(' — ');
 }
