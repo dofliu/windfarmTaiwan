@@ -114,6 +114,7 @@
 #globe[data-gt="light"] #g-legStack>#g-fdLegend,#globe[data-gt="light"] #g-legStack>#g-windLegend,#globe[data-gt="light"] #g-legStack>#g-flowLegend,#globe[data-gt="light"] #g-legStack>#g-pipeLegend,#globe[data-gt="light"] #g-legStack>#g-liveLegend{border:1px solid var(--gline);background-color:rgba(247,249,252,.84);background-image:none}
 #globe[data-gt="light"] #g-legStack>#g-shipLegend{border:1px solid var(--gline);background-color:rgba(247,249,252,.84);background-image:none;color:var(--ink-2)}
 #globe[data-gt="light"] #g-legStack>#g-shipLegend b{color:var(--ink)}
+#globe[data-gt="light"] #g-shipLegend .slt .gcar::after{color:var(--ink-2)}
 #globe[data-gt="light"] #g-zoneLegend,#globe[data-gt="light"] #g-cvgLegend{color:var(--ink-2);background-color:rgba(247,249,252,.84);background-image:none;border:1px solid var(--gline)}
 #globe[data-gt="light"] #g-cvgLegend .wlh b{color:var(--ink)}
 #globe[data-gt="light"] #g-cvgLegend .cvt{color:var(--ginkm)}
@@ -508,6 +509,7 @@
 #globe[data-gt="comic"] #g-legStack>#g-fdLegend,#globe[data-gt="comic"] #g-legStack>#g-windLegend,#globe[data-gt="comic"] #g-legStack>#g-flowLegend,#globe[data-gt="comic"] #g-legStack>#g-pipeLegend,#globe[data-gt="comic"] #g-legStack>#g-liveLegend{border:1px solid var(--gline);background-color:rgba(247,249,252,.84);background-image:none}
 #globe[data-gt="comic"] #g-legStack>#g-shipLegend{border:1px solid var(--gline);background-color:rgba(247,249,252,.84);background-image:none;color:var(--ink-2)}
 #globe[data-gt="comic"] #g-legStack>#g-shipLegend b{color:var(--ink)}
+#globe[data-gt="comic"] #g-shipLegend .slt .gcar::after{color:var(--ink-2)}
 #globe[data-gt="comic"] #g-zoneLegend,#globe[data-gt="comic"] #g-cvgLegend{color:var(--ink-2);background-color:rgba(247,249,252,.84);background-image:none;border:1px solid var(--gline)}
 #globe[data-gt="comic"] #g-cvgLegend .wlh b{color:var(--ink)}
 #globe[data-gt="comic"] #g-cvgLegend .cvt{color:var(--ginkm)}

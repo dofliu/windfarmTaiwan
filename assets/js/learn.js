@@ -250,7 +250,8 @@ function paintFoundations() {
       table: { head: [L('分組', 'Group'), L('座數', 'Farms'), L('容量 MW', 'Capacity MW')], rows: gs.map(g => [fdGroupName(g), WW.int(n[g]), WW.int(mw[g])]) }
     });
     // 各年新增離岸容量依分組（含已除役；年份不明者不計）
-    const y0 = Math.min(...farms.filter(f => !f.yu && f.year > 0).map(f => f.year).concat([Y1])), X = [];   // 含已除役（Vindeby 1991） for (let y = y0; y <= Y1; y++) X.push(y);
+    const y0 = Math.min(...farms.filter(f => !f.yu && f.year > 0).map(f => f.year).concat([Y1])), X = [];   // 含已除役（Vindeby 1991）
+    for (let y = y0; y <= Y1; y++) X.push(y);
     const add = {}; FD_GROUPS.forEach(g => { add[g] = X.map(() => 0); });
     farms.filter(f => !f.yu && f.year >= y0 && f.year <= Y1).forEach(f => {
       const last = Math.min(Y1, f.end ? f.end - 1 : Y1);

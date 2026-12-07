@@ -76,7 +76,7 @@ const I18N = {
     sceneOff: '🚢 從港口出海看風場', sceneOn: '🧭 走進風場看看', sceneT: '實景視角：幾秒內從港口（或外海）飛到風場，站在海面或空中看真實排列的風機；「回到地球儀」會回到現在的畫面',
     copyLink: '複製此風場連結', copyLinkMs: '複製此里程碑連結', copied: '已複製連結 ✓', copyFail: '無法自動複製，請手動複製下方連結',
     report: '回報資料錯誤', reportT: '在 GitHub 開一則 issue（需登入），已預填名稱、座標與連結',
-    btnSearch: '🔍 搜尋', btnShips: '船隻（示意）', shipLegT: '⛴ 船隻為示意，不是即時船位', shipLegB: '施工船（自升式安裝船、運輸駁船、拖船）在興建中的離岸風場；CTV 往返本站登錄的運維港（沒有登錄就在場內）；400 MW 以上、運維港遠於 40 km 或不詳的風場另有一艘 SOV', btnPorts: '⚓ 港口', portsTab: '港口', btnNear: '📍 我附近', nearT: '找離你最近的營運中風場（位置只在這台瀏覽器裡計算，不會傳出去，也不會存下來）', youHere: '📍 你在這裡',
+    btnSearchL: '搜尋', btnShips: '船隻（示意）', shipLegT: '⛴ 船隻為示意：不是即時船位，大小不按比例', shipLegB: '施工船（自升式安裝船、運輸駁船、拖船）在興建中的離岸風場；CTV 往返本站登錄的運維港（沒有登錄就在場內）；400 MW 以上、運維港遠於 40 km 或不詳的風場另有一艘 SOV', btnPorts: '⚓ 港口', portsTab: '港口', btnNearL: '我附近', nearT: '找離你最近的營運中風場（位置只在這台瀏覽器裡計算，不會傳出去，也不會存下來）', youHere: '📍 你在這裡',
     nearWait: '定位中…', nearOk: (n, d) => `離你最近的營運中風場：${n}，約 ${d} km`, nearDeny: '沒有取得定位權限：可以在瀏覽器的網站設定允許「位置」後再按一次', nearErr: '暫時無法定位，請稍後再試',
     btnOut: '📊 發電表現', outTitle: '風場發電表現', outGen: '總發電量', outCf: '容量因數', outModel: '同機型比較', outYear: '年份',
     outHigh: '高→低', outLow: '低→高', outByN: '依座數', outByMed: '依中位數', outPh: '找風場、機型…', outMed: '中位數', outMedM: '虛線＝該機型的中位數',
@@ -213,7 +213,7 @@ const I18N = {
     sceneOff: '🚢 Sail out to the farm', sceneOn: '🧭 Walk into the farm', sceneT: 'Sea-level view: fly from the port (or open water) to the farm in a few seconds and look at the real layout from the sea or the air; "Back to the globe" returns to this view',
     copyLink: 'Copy link to this farm', copyLinkMs: 'Copy link to this milestone', copied: 'Link copied ✓', copyFail: 'Could not copy automatically — copy the link below',
     report: 'Report a data error', reportT: 'Opens a GitHub issue (sign-in needed) pre-filled with the name, coordinates and link',
-    btnSearch: '🔍 Search', btnShips: 'Vessels (illustrative)', shipLegT: '⛴ Vessels are illustrative, not live positions', shipLegB: 'Construction vessels (jack-up installer, feeder barge, tugs) at offshore farms under construction; CTVs shuttle to the O&M port the site lists for the farm (inside the farm when none is listed); farms of 400 MW+ whose O&M port is over 40 km away or unknown also get an SOV', btnPorts: '⚓ Ports', portsTab: 'Ports', btnNear: '📍 Near me', nearT: 'Find the operating wind farm nearest to you (your position is used only in this browser; it is never sent anywhere or stored)', youHere: '📍 You are here',
+    btnSearchL: 'Search', btnShips: 'Vessels (illustrative)', shipLegT: '⛴ Vessels are illustrative: not live positions, not to scale', shipLegB: 'Construction vessels (jack-up installer, feeder barge, tugs) at offshore farms under construction; CTVs shuttle to the O&M port the site lists for the farm (inside the farm when none is listed); farms of 400 MW+ whose O&M port is over 40 km away or unknown also get an SOV', btnPorts: '⚓ Ports', portsTab: 'Ports', btnNearL: 'Near me', nearT: 'Find the operating wind farm nearest to you (your position is used only in this browser; it is never sent anywhere or stored)', youHere: '📍 You are here',
     nearWait: 'Finding you…', nearOk: (n, d) => `Nearest operating wind farm: ${n}, about ${d} km away`, nearDeny: 'Location permission was not given: allow location for this site in your browser settings and try again', nearErr: 'Could not get your location; please try again later',
     btnOut: '📊 Output', outTitle: 'Wind farm output', outGen: 'Total output', outCf: 'Capacity factor', outModel: 'Same turbine model', outYear: 'Year',
     outHigh: 'High → low', outLow: 'Low → high', outByN: 'By farm count', outByMed: 'By median', outPh: 'Find a farm or model…', outMed: 'Median', outMedM: 'Dashed line = median for the model',
@@ -300,8 +300,8 @@ host.innerHTML = `
 <div id="g-top">
   <span class="gtitle" data-gi="title"></span>
   <div class="ggrp"><label for="g-regionSel" data-gi="region"></label><select id="g-regionSel" aria-label="範圍 · Focus"></select></div>
-  <button id="g-btnSearch" type="button" data-gi="btnSearch"></button>
-  <button id="g-btnNear" type="button" data-gi="btnNear" hidden></button>
+  <button id="g-btnSearch" type="button"><span aria-hidden="true">🔍</span><span class="gbl" data-gi="btnSearchL"></span></button>
+  <button id="g-btnNear" type="button" hidden><span aria-hidden="true">📍</span><span class="gbl" data-gi="btnNearL"></span></button>
   <span class="gmenu gphx"><button id="g-mView" type="button" class="gmb" aria-haspopup="true" aria-expanded="false" aria-controls="g-pView"><span data-gi="mView"></span><i class="gcar"></i></button>
     <div id="g-pView" class="gmp" hidden>
       <div class="gmrow"><span class="gml" data-gi="mLayout"></span><div class="gseg" id="g-viewSeg" role="group"><button data-view="map" class="active" data-gi="vMap"></button><button data-view="split" data-gi="vSplit"></button><button data-view="bars" data-gi="vBars"></button></div></div>
@@ -979,7 +979,7 @@ function buildSymbols() {
   hubGeo = new THREE.SphereGeometry(0.045, 10, 8);
   bladeGeo = new THREE.BoxGeometry(0.035, 0.52, 0.012); bladeGeo.translate(0, 0.28, 0);
   ringGeo = new THREE.RingGeometry(0.75, 1, 48); ringGeo.rotateX(-Math.PI / 2);
-  thinRingGeo = new THREE.RingGeometry(0.982, 1, 96);   // 細環：大風場的半徑可達十幾公里，環寬取半徑的 1.8% thinRingGeo.rotateX(-Math.PI / 2);
+  thinRingGeo = new THREE.RingGeometry(0.982, 1, 96); thinRingGeo.rotateX(-Math.PI / 2);   // 細環：大風場的半徑可達十幾公里，環寬取半徑的 1.8%
   discGeo = new THREE.CircleGeometry(0.75, 48); discGeo.rotateX(-Math.PI / 2);
   rotorGeo = mergeGeos([[hubGeo, new THREE.Matrix4()], ...[0, 1, 2].map(i => [bladeGeo, new THREE.Matrix4().makeRotationZ(i * Math.PI * 2 / 3)])]);
   // 規劃中專案：虛線環（尚未蓋好，不畫風機）
@@ -1655,7 +1655,7 @@ let labelsEl, labelPool = [];
 const labRects = [];
 function dotsUnderLabels() {
   const cov = (o, keep) => {
-    const hide = !!(o._vis && o._far && !keep && labRects.length && labRects.some(r => o._qx > r[0] - 4 && o._qx < r[2] + 4 && o._qy > r[1] - 4 && o._qy < r[3] + 4));
+    const hide = !!(o._vis && (o._far || o._mid) && !keep && labRects.length && labRects.some(r => o._qx > r[0] - 4 && o._qx < r[2] + 4 && o._qy > r[1] - 4 && o._qy < r[3] + 4));
     if (o._cov !== hide) { o._cov = hide; o._el.classList.toggle('cov', hide); }
   };
   if (portsReady) PORTS.forEach(p => cov(p, p === focusPort));
@@ -1827,7 +1827,7 @@ function frame(now) {
   });
 
   if (S.you) cands.push({ cat: 'm', pri: 3e9, pos: posAt(S.you.lon, S.you.lat, 0, new THREE.Vector3()).applyMatrix4(surfaceRoot.matrixWorld), name: T('youHere'), val: '', cls: 'you', key: 'you' });
-  updatePorts(alt, cands); updateEvents(alt, cands); zoneLabels(alt, cands);
+  midOcc.clear(); updatePorts(alt, cands); updateEvents(alt, cands); zoneLabels(alt, cands);
   let li = 0;
   if (S.density > 0 || TOUR) {
     const rects = [];
@@ -2137,10 +2137,10 @@ function tipPort(p) {
 let PT_ORDER = null;
 function updatePorts(alt, cands) {
   if (!portsReady) return;
-  const show = S.ports && S.view !== 'bars' && !TOUR, far = alt > 60;
+  const show = S.ports && S.view !== 'bars' && !TOUR, far = alt > 60, mid = !far && alt > MID_ALT;
   const scoped = S.region === 'WORLD' || S.region.startsWith('C:');
   if (!PT_ORDER || PT_ORDER.length !== PORTS.length) PT_ORDER = PORTS.slice().sort((a, b) => ((a.status === 'operating') ? 0 : 1) - ((b.status === 'operating') ? 0 : 1) || (b.farms || []).length - (a.farms || []).length);
-  const occ = far ? new Set() : null;
+  const occ = far ? new Set() : mid ? midOcc : null, cell = far ? OCC : MID_OCC;
   for (const p of PT_ORDER) {
     let vis = show && (scoped ? inScope(p.iso) : (p.iso === S.region || alt < 25 || p === focusPort));
     if (vis) {
@@ -2149,16 +2149,19 @@ function updatePorts(alt, cands) {
       if (vis) {
         const q = project(tmpW);
         vis = q.z <= 1 && q.x > -12 && q.x < W + 12 && q.y > -12 && q.y < H + 12;
-        if (vis && occ && p !== focusPort) { const k = ((q.x / OCC) | 0) + ',' + ((q.y / OCC) | 0); if (occ.has(k)) vis = false; else occ.add(k); }
+        if (vis && occ && p !== focusPort) { const k = ((q.x / cell) | 0) + ',' + ((q.y / cell) | 0); if (occ.has(k)) vis = false; else occ.add(k); }
         if (vis) {
           p._el.style.transform = 'translate(' + (q.x | 0) + 'px,' + (q.y | 0) + 'px) translate(-50%,-50%)'; p._qx = q.x; p._qy = q.y;
-          if (!far || p === focusPort) cands.push({ cat: 'p', pri: p === focusPort ? 2e9 : 5e7 + p.roles.length * 1e5, pos: tmpW.clone(), dy: 12,
+          // 名稱：拉近時排在風場前面；國家視角只寫範圍內的港口、排在大風場後面（約 100 MW 以上的風場先寫）
+          // names: before farms when zoomed in; in the country view only ports of the selected country, after the big farms
+          if ((!far && !(mid && !scoped && p.iso !== S.region)) || p === focusPort) cands.push({ cat: 'p', pri: p === focusPort ? 2e9 : mid ? 60 + p.roles.length * 10 : 5e7 + p.roles.length * 1e5, pos: tmpW.clone(), dy: mid && p !== focusPort ? 8 : 12,
             name: '⚓ ' + pname(p), val: portRoles(p, 2), cls: 'port' + (p === focusPort ? ' focus' : ''), key: 'p' + p.id });
         }
       }
     }
     if (p._vis !== vis) { p._vis = vis; p._el.style.display = vis ? '' : 'none'; }
     const small = far && p !== focusPort; if (p._far !== small) { p._far = small; p._el.classList.toggle('far', small); }
+    const md = mid && p !== focusPort; if (p._mid !== md) { p._mid = md; p._el.classList.toggle('mid', md); }
     const sel = p === focusPort; if (p._sel !== sel) { p._sel = sel; p._el.classList.toggle('sel', sel); }
   }
 }
@@ -2374,12 +2377,16 @@ function updateShips(now, dt, alt, farmScale) {
   });
   shipsShown = shown;
 }
+/* 圖例只留一行但書（示意、不是即時船位、大小不按比例），規則說明點開才顯示，瀏覽器記住 · one caveat line; the rules open on demand */
+let shipLegOpen = WW.store.get('ww_globe_shipleg', '0') === '1';
 function renderShipLegend() {
   const lg = $('g-shipLegend'); if (!lg) return;
   const show = shipsShown > 0 && S.ships && S.view !== 'bars';
   if (lg.hidden === !show && lg._lang === lang) return;
   lg.hidden = !show; lg._lang = lang;
-  if (show) lg.innerHTML = '<b>' + esc(T('shipLegT')) + '</b><span>' + esc(T('shipLegB')) + '</span>';
+  if (show) lg.innerHTML = '<button type="button" class="slt" aria-expanded="' + shipLegOpen + '" aria-controls="g-shipLegB"><b>' + esc(T('shipLegT')) + '</b><i class="gcar"></i></button>' +
+    '<span id="g-shipLegB"' + (shipLegOpen ? '' : ' hidden') + '>' + esc(T('shipLegB')) + '</span>';
+  lg.onclick = e => { if (!e.target.closest('.slt')) return; shipLegOpen = !shipLegOpen; WW.store.set('ww_globe_shipleg', shipLegOpen ? '1' : '0'); lg._lang = null; renderShipLegend(); };
 }
 const portStatusTag = p => p.status === 'developing' ? '<span class="gtag p2">' + esc(T('portDev')) + '</span>' : p.status === 'former' ? '<span class="gtag ret">' + esc(T('portOld')) + '</span>' : '';
 const portRowHTML = p => '<button type="button" class="msItem port' + (p.status === 'developing' ? ' pipe' : p.status === 'former' ? ' gone' : '') + '" data-port="' + esc(p.id) + '"><span class="y">⚓</span><span class="n">' + esc(pname(p)) + '</span>' +
@@ -2457,13 +2464,14 @@ function tipEvent(e) {
 /* 每一格：標記跟著地球轉；背面、畫面外或時間軸還沒到就藏起來。全球視角縮成小點，拉近、剛發生或被選取時才有圖示與標籤 */
 let EV_ORDER = null;
 const OCC = 22;                                                     // 全球視角的小點：同一格只留一個 · far dots: one per 22 px cell
+const MID_ALT = 8, MID_OCC = 16, midOcc = new Set();   // 國家視角（鏡頭約 8–60）：港口與事件畫成可點的小點，兩層共用一個 16 px 格子、互不重疊 · country view: clickable dots sharing one grid
 const STK = 26;                                                     // 拉近時兩個記號中心相距不到 26 px 就疊成一個 · closer than 26 px when zoomed in: stack
 function updateEvents(alt, cands) {
   if (!eventsReady) return;
-  const show = S.events && S.view !== 'bars' && !TOUR, far = alt > 60;
+  const show = S.events && S.view !== 'bars' && !TOUR, far = alt > 60, mid = !far && alt > MID_ALT;
   const scoped = S.region === 'WORLD' || S.region.startsWith('C:');
   if (!EV_ORDER || EV_ORDER.length !== EVENTS.length) EV_ORDER = EVENTS.slice().sort((a, b) => (a.pri - b.pri) || ((b.cat === 'inc') - (a.cat === 'inc')) || (b.year - a.year));
-  const occ = far ? new Set() : null;
+  const occ = far ? new Set() : mid ? midOcc : null, cell = far ? OCC : MID_OCC;
   const shown = [];               // 拉近時重疊的記號只畫一個，其餘數量標在角上 · overlapping markers (not far): draw one, badge the rest
   for (const e of EV_ORDER) {
     e._stk = 0;
@@ -2474,7 +2482,7 @@ function updateEvents(alt, cands) {
       if (vis) {
         const q = project(tmpW);
         vis = q.z <= 1 && q.x > -12 && q.x < W + 12 && q.y > -12 && q.y < H + 12;
-        if (vis && occ && e !== focusEvent) { const k = ((q.x / OCC) | 0) + ',' + ((q.y / OCC) | 0); if (occ.has(k)) vis = false; else occ.add(k); }
+        if (vis && occ && e !== focusEvent) { const k = ((q.x / cell) | 0) + ',' + ((q.y / cell) | 0); if (occ.has(k)) vis = false; else occ.add(k); }
         if (vis && !occ && e !== focusEvent) {
           const top = shown.find(o => Math.abs(o._qx - q.x) < STK && Math.abs(o._qy - q.y) < STK);
           if (top) { top._stk++; vis = false; }
@@ -2491,10 +2499,11 @@ function updateEvents(alt, cands) {
     }
     if (e._vis !== vis) { e._vis = vis; e._el.style.display = vis ? '' : 'none'; }
     const small = far && e !== focusEvent; if (e._far !== small) { e._far = small; e._el.classList.toggle('far', small); }
+    const md = mid && e !== focusEvent; if (e._mid !== md) { e._mid = md; e._el.classList.toggle('mid', md); }
     const sel = e === focusEvent; if (e._sel !== sel) { e._sel = sel; e._el.classList.toggle('sel', sel); }
   }
   for (const e of EVENTS) {
-    const n = e._vis && !e._far ? e._stk : 0;
+    const n = e._vis && !e._far && !e._mid ? e._stk : 0;
     if (e._stkShown !== n) { e._stkShown = n; e._el.classList.toggle('stk', n > 0); if (n) e._el.dataset.n = '+' + n; else delete e._el.dataset.n; }
   }
 }
@@ -5581,6 +5590,9 @@ function phoneSetup() {
   $('g-bottom').hidden = true;
   const top = $('g-top'), sp = $('g-speedSel').parentNode; sp.classList.add('gphx'); top.insertBefore(sp, $('g-btnSources'));   // 速度選單收進 ⋯
   $('g-btnMore').onclick = e => { const on = top.classList.toggle('more'); e.currentTarget.setAttribute('aria-expanded', on ? 'true' : 'false'); menuOpen(null, false); };
+  // 圖例與提示放在浮動工具列下面：工具列換行或展開 ⋯ 時跟著往下 · legends and notices sit below the floating toolbar, whatever its height
+  const topH = () => $('globe').style.setProperty('--gtopH', top.offsetHeight + 'px');
+  if (window.ResizeObserver) new ResizeObserver(topH).observe(top); topH();
   let y0 = null, h0 = 0, dragT = 0;
   const toggle = () => { if (Date.now() - dragT < 400) return; drawerSet(drawerHv ? 0 : 1); };   // 拖完接著的 click 不算
   dr.querySelector('.gdgrip').onclick = toggle;

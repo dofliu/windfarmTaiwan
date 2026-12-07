@@ -166,6 +166,13 @@ const ROUTES = [
     if (document.getElementById('g-btnNear').hidden) return 'globe: Near me button hidden';
     if (c.querySelectorAll('details.fscale .sctile').length !== 3 || !c.querySelector('details.fscale svg.scfig .scr')) return 'farm card: no turbine scale panel';
     if (innerWidth <= 640) { const d = document.querySelector('#g-drawer'); if (!d || !d.classList.contains('h1')) return 'phone: the card did not open the drawer half way'; }
+    // 手機工具列一行放得下（範圍、🔍、📍、圖層、⋯）· the phone toolbar fits on one row
+    if (innerWidth <= 640 && document.getElementById('g-top').offsetHeight > 50) return 'phone: the globe toolbar wraps to a second row';
+    // 近看的風場外圈要平躺在地面上（2026-12 曾因一行程式被併進註解而立起來，畫面多出兩條直線）· the close-up ring must lie flat
+    for (const g of WW.globe.api().clusters.values()) {
+      const r = g.userData.ring; if (!r) continue; r.geometry.computeBoundingBox(); const b = r.geometry.boundingBox;
+      if (b.max.y - b.min.y > 1e-6) return 'farm close-up: the outer ring stands upright';
+    }
     // 暫停時地球上只畫形狀：事件標題與里程碑名不出現 · shapes only while paused
     const shown = [...document.querySelectorAll('#g-labels .lbl.ev, #g-labels .lbl.ms')].filter(l => l.style.display !== 'none');
     if (shown.length) return 'labels: ' + shown.length + ' event/milestone labels shown while paused';
@@ -243,6 +250,9 @@ const ROUTES = [
     if (![...ls].every(l => l.querySelector('.lplot svg') && l.querySelector('.lout .lchip'))) return 'learn: a lesson has no plot or readout';
     const r = document.querySelector('#cv-v'), before = document.querySelector('[data-k="curve"] .lout').textContent; r.value = 12; r.dispatchEvent(new Event('input'));
     if (document.querySelector('[data-k="curve"] .lout').textContent === before) return 'learn: the power-curve slider changes nothing';
+    // 各年新增離岸容量（依水下基礎）不能是空圖（2026-12 曾因年份迴圈被併進註解而整張是 0）· the offshore-additions chart must not be empty
+    const fy = document.querySelector('[data-chart="fdyears"]');
+    if (!fy || !/\d,\d{3}/.test(fy.textContent)) return 'learn: the offshore additions by foundation chart is empty';
     return '';
   }],
   ['#/learn/asia', 3500, () => {

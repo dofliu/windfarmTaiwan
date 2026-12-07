@@ -15,6 +15,15 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.27.2 — 2026-12-07
+
+- Fix: zoomed in on a farm in the latest year, two teal lines dropped from the sky across the globe when the farm had live data — the statement that lays the close-up ring flat had ended up inside a comment, so the ring always stood upright; it now lies on the edge of the farm's area (green with live data).
+- Fix: the "offshore capacity added worldwide each year by foundation type" chart in the Learn foundations chapter was all zeros (its year loop had also ended up inside a comment); it now draws 1991–2025. The smoke test checks both.
+- A less crowded country view on the globe: ports and events in a country view (Taiwan or Denmark selected, for example) are now slightly larger dots you can tap, sharing one grid so they never overlap, without "+10"-style badges over the labels; they become icons when you zoom in further. Port names in the country view are limited to the selected country and come after the large farms, so farm names show more readily.
+- A smaller legend at the lower left: the vessel note is one line, "Vessels are illustrative: not live positions, not to scale" ("not to scale" added); click it to open the rules, and the browser remembers.
+- Phones: Search and Near me on the globe toolbar are icon-only (screen readers still read their names), so the toolbar fits on one row, and legends and notices now sit below the toolbar whatever its height instead of covering "⋯".
+- User guide (both languages) updated for the phone toolbar, ports, vessels and events.
+
 ## v3.27.1 — 2026-12-07
 
 - Data fixes (year-end offshore check of 17 farms; 85 quoted passages confirmed with `check_quotes.py`, kept in `tools/research/yearend_2026-12-07.json`):
