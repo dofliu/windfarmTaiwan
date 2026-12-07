@@ -297,6 +297,16 @@ const ROUTES = [
     if (!/Vindeby/.test(g.cap) || (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(g.ripples > 0))) return 'growth: ' + JSON.stringify(g);
     return '';
   }],
+  ['#/global?mode=flat', 8000, async () => {
+    // 2.5D 平面拉近再切回 3D：高解析圖磚的抬高要歸零（2026-12 曾因沒歸零，圖磚蓋住風機下半截與國界）· back from 2.5D the close-up patch must not keep its lift
+    const A = WW.globe.api(), pause = ms => new Promise(r => setTimeout(r, ms));
+    if (A.S.mode !== 'flat') return 'mode: the URL did not switch to 2.5D';
+    A.flyToLonLat(120.3, 24.6, 40, 0.05); await pause(1200);
+    const s0 = A.patchState(); if (!s0.visible || !(s0.shift > 0)) return 'flat: no lifted close-up patch: ' + JSON.stringify({ visible: s0.visible, shift: s0.shift });
+    A.setMode('globe'); await pause(1800);
+    const s1 = A.patchState().shift; if (A.S.mode !== 'globe' || s1 > 1e-9) return 'globe: the close-up patch kept its 2.5D lift: ' + s1;
+    return '';
+  }],
   ['#/learn', 3500, () => {
     // 動手試試看：四個教具都要畫出來，拉滑桿要改變讀數 · the four hands-on lessons must render and respond to a slider
     const ls = document.querySelectorAll('#page-learn .lesson'); if (ls.length !== 4) return 'learn: ' + ls.length + ' lessons (expected 4)';

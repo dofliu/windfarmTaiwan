@@ -15,9 +15,14 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
-## v3.30.1 — 2026-12-07
+## v3.30.2 — 2026-12-07
 
 - Offshore foundations: CTG Yangjiang Qingzhou 5 and 7 (fully connected in December 2026) are now in the table, both on four-pile jackets — built under one EPC contract by CEEC’s Guangdong institute, which finished piling for “all 162 turbine foundations” in March 2026 (GEDI, CEEC, China Power); reports give 163 turbines for the two farms and do not explain the remaining one, which the card says. Qingzhou 7 also gets its water depth of 46–53 m (Sina Finance). The share of operating offshore capacity with a known foundation type is back from 86.9% to 88.9% (`docs/foundations*.md` regenerated).
+
+## v3.30.1 — 2026-12-07
+
+- Fixed the globe's close-up basemap staying out of place after zooming in on the 2.5D map and switching back to the 3D globe: it stayed shifted along the polar axis and, in the northern hemisphere, sat above the lower half of the turbines, their base rings and the borders (as if a layer covered the turbines), with the coast out of line with the turbines.
+- The smoke test gains a check: after zooming in on the 2.5D map and switching back to 3D, the close-up basemap must not keep its 2.5D lift.
 
 ## v3.30.0 — 2026-12-07
 
