@@ -278,6 +278,25 @@ const ROUTES = [
     if (document.documentElement.classList.contains('ww-kiosk') || A.kiosk().on) return 'kiosk: kiosk=0 did not turn it off';
     A.S.lastInput = performance.now(); return '';
   }],
+  ['#/global?night=1', 6000, async () => {
+    // 晨昏線與夜間燈光：網址打開、圖例與出處寫明 Black Marble、燈光圖載入、夜側漸亮；網址不改瀏覽器記住的選擇 · day/night and city lights
+    const A = WW.globe.api(), pause = ms => new Promise(r => setTimeout(r, ms)), lg = document.getElementById('g-nightLegend');
+    if (!A.night) return 'night: no api';
+    for (let i = 0; i < 30 && !A.night().lights; i++) await pause(200);
+    const n = A.night();
+    if (!n.on || !n.lights || !(n.k > 0.5) || !n.sun || Math.abs(n.sun.lat) > 23.5) return 'night: not on or lights missing: ' + JSON.stringify(n);
+    if (lg.hidden || !/Black Marble/.test(lg.textContent) || !/Black Marble/.test(document.getElementById('g-attr').textContent)) return 'night: legend or credit missing';
+    if (WW.store.get('ww_globe_night', '0') === '1') return 'night: the URL parameter was stored';
+    A.setNight(false, true); await pause(1500);
+    if (A.night().on || !lg.hidden || A.night().k !== 0) return 'night: did not turn off';
+    // 播放時的成長效果：1991 年要有漣漪與 Vindeby 字幕 · growth effects: ripples and the Vindeby caption in 1991
+    if (A.S.region !== 'WORLD') A.setRegion('WORLD');
+    A.S.year = 1990.97; A.S.speed = 0.25; if (!A.S.playing) document.getElementById('g-play').click();
+    await pause(700);
+    const g = A.grow(); if (A.S.playing) document.getElementById('g-play').click();
+    if (!/Vindeby/.test(g.cap) || (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(g.ripples > 0))) return 'growth: ' + JSON.stringify(g);
+    return '';
+  }],
   ['#/learn', 3500, () => {
     // 動手試試看：四個教具都要畫出來，拉滑桿要改變讀數 · the four hands-on lessons must render and respond to a slider
     const ls = document.querySelectorAll('#page-learn .lesson'); if (ls.length !== 4) return 'learn: ' + ls.length + ' lessons (expected 4)';

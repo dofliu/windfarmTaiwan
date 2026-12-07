@@ -241,6 +241,16 @@
 #g-nav #g-zWorld span{font-size:16px}
 @media (min-width:901px){#g-mapPane:has(#g-msPanel:not(.collapsed)) #g-nav,#g-mapPane.carded #g-nav{right:364px}}
 #globe.touring #g-nav{right:364px}
+/* 播放時的里程碑字幕與年份亮光 · milestone captions and the year flash while playing */
+#g-cap{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;width:max-content;max-width:min(560px,calc(100% - 460px));display:flex;flex-direction:column;gap:6px;pointer-events:none;opacity:0;transition:opacity .4s}
+#g-cap.show{opacity:1}
+#g-cap .gcap{padding:8px 14px;border-radius:10px;background:rgba(10,17,30,.86);border:1px solid rgba(240,200,106,.55);box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#g-cap .gcap b{display:block;font-size:13px;color:var(--acc)}
+#g-cap .gcap span{display:block;font-size:12.5px;line-height:1.45;color:var(--ink);margin-top:2px}
+#g-yearBig.gpulse{animation:gypulse .7s ease-out}
+@keyframes gypulse{0%{text-shadow:0 0 22px rgba(240,200,106,.95),0 2px 12px rgba(0,0,0,.6)}100%{text-shadow:0 2px 12px rgba(0,0,0,.6)}}
+@media (prefers-reduced-motion:reduce){#g-cap{transition:none}#g-yearBig.gpulse{animation:none}}
+#g-legStack>#g-nightLegend{position:static;width:100%;box-sizing:border-box;border:1px solid var(--gline);border-radius:10px;background:rgba(7,13,24,.84);padding:7px 10px;font-size:11px;line-height:1.45;color:var(--ink-2)}
 /* 展覽待機模式 · exhibition idle mode */
 #g-kiosk{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 24px;border-radius:999px;background:rgba(10,17,30,.86);border:1px solid rgba(240,200,106,.6);box-shadow:0 4px 24px rgba(0,0,0,.45);pointer-events:none;text-align:center;white-space:nowrap;animation:gkpulse 2.6s ease-in-out infinite}
 #g-kiosk[hidden]{display:none}
@@ -751,6 +761,7 @@
   #globe #g-nav button{width:32px;height:32px;font-size:17px}
   #g-stage:has(#g-drawer.h2) #g-nav{display:none}
   #g-kiosk{bottom:auto;top:calc(var(--gtopH,36px) + 52px);max-width:calc(100% - 24px);white-space:normal}
+  #g-cap{top:calc(var(--gtopH,36px) + 6px);left:8px;transform:none;max-width:calc(100% - 64px)}
   #g-stage:has(#g-drawer.h2) #g-legStack{display:none}
   #g-drawer{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;flex-direction:column;box-sizing:border-box;background:rgba(10,17,30,.96);border-top:1px solid rgba(255,255,255,.14);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.45);overflow:hidden;transition:height .25s}
   #g-drawer.h0{height:auto}

@@ -15,6 +15,12 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.30.0 — 2026-12-07
+
+- Growth effects while the globe plays: at each new year the farms finished that year (within the focus and the type shown, the 18 largest) send out a ring of light, "Added this year" counts up from zero and the year flashes; the year's milestones appear as captions at the top (two at most, about 4.5 seconds). Under "reduce motion" only the captions remain.
+- View gains "Day/night and city lights (now)" (off by default, URL `night=1`): the night side of the basemap is dimmed for the browser's current time and the cities light up (NASA Earth Observatory's Black Marble 2016, reduced to 2048×1024, about 80 kB, by `tools/build_night_lights.py` and loaded only when switched on); the legend gives the time used, and the attribution line and sources dialog credit it. It is background only, not wind data: turbines, markers and labels are never dimmed.
+- User guide (both languages): View, the timeline and the URL parameter table updated; the smoke test gains two checks.
+
 ## v3.29.0 — 2026-12-07
 
 - Exhibition idle mode on the globe (`kiosk=1`): it loops through the world's growth and the four story tours with the toolbar hidden and "Touch the screen to explore" at the bottom; any input stops it, and after 60 seconds without input (`kiosk=SECONDS` sets 20–900) it closes dialogs and cards, returns to the starting language and loops again. Site navigation, Share and Near me are hidden, visitors who wander to another page are brought back, and browsers with Screen Wake Lock keep the screen on.

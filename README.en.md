@@ -379,6 +379,8 @@ python tools/build_foundations.py # foundations: checks the per-farm table (farm
 python tools/build_basemaps.py world.topo.bathy.200412.3x5400x2700.jpg GRAY_50M_SR_OB.tif assets/img/globe
 #    Wind speed basemap (needs rasterio; reads only the overview of the Global Wind Atlas cloud GeoTIFF, not the whole 14 GB file; needs relief_4k.jpg first)
 python tools/build_wind_resource.py
+#    Night lights (downloads NASA Black Marble 2016 and reduces it to night_2k.jpg; needs Pillow)
+python tools/build_night_lights.py
 # 5. Single-file edition and the public global wind map (written to standalone/, not in git; Actions rebuilds and uploads them after pushes to main)
 python tools/build_standalone.py
 python tools/build_globe_lite.py
@@ -571,7 +573,8 @@ python tools/build_generation.py uswtdb_V9_1_20260928.csv f923_2023.zip f923_202
   trade press) are in [docs/foundations.en.md](./docs/foundations.en.md)
 - Major events and incidents, ports: each row cites a regulator, owner or trade press source ([docs/events.en.md](./docs/events.en.md), `data/global/ports.json`)
 - Borders, state and province borders, and relief: Natural Earth (public domain); satellite basemap: NASA Earth Observatory Blue
-  Marble Next Generation (public domain)
+  Marble Next Generation (public domain); city lights for the globe's "Day/night and city lights": NASA Earth Observatory Black Marble 2016
+  (Suomi NPP VIIRS, public domain; background only, not wind data)
 - Wind speed basemap: Global Wind Atlas 3 (DTU Wind Energy / World Bank Group, CC BY 4.0)
 - Sea zones: EEZ boundaries from the Flanders Marine Institute (VLIZ) [Marine Regions](https://www.marineregions.org/) Maritime Boundaries Geodatabase v12
   (2023, CC BY 4.0, simplified, no legal value); Taiwan's offshore wind potential sites from the Energy Administration's

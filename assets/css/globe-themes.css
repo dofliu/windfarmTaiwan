@@ -123,6 +123,10 @@
 #globe[data-gt="light"] #g-qsFoot .qsall{color:var(--ink-2)}
 #globe[data-gt="light"] #g-nav button{background-color:rgba(245,247,251,.84);background-image:none;border-color:rgba(18,50,74,.18);box-shadow:0 1px 4px rgba(18,50,74,0.18)}
 #globe[data-gt="light"] #g-nav button:hover{background-color:rgba(233,238,244,.95);background-image:none}
+#globe[data-gt="light"] #g-cap .gcap{background-color:rgba(245,247,251,.86);background-image:none;border:1px solid rgba(171,124,13,.55);box-shadow:0 4px 18px rgba(18,50,74,0.18)}
+#globe[data-gt="light"] #g-cap .gcap b{color:var(--acc)}
+#globe[data-gt="light"] #g-cap .gcap span{color:var(--ink)}
+#globe[data-gt="light"] #g-legStack>#g-nightLegend{border:1px solid var(--gline);background-color:rgba(247,249,252,.84);background-image:none;color:var(--ink-2)}
 #globe[data-gt="light"] #g-kiosk{background-color:rgba(245,247,251,.86);background-image:none;border:1px solid rgba(171,124,13,.6);box-shadow:0 4px 24px rgba(18,50,74,0.203)}
 #globe[data-gt="light"] #g-kiosk b{color:var(--ink)}
 #globe[data-gt="light"] #g-kiosk span{color:var(--ink-2)}
@@ -534,6 +538,10 @@
 #globe[data-gt="comic"] #g-qsFoot .qsall{color:var(--ink-2)}
 #globe[data-gt="comic"] #g-nav button{background-color:rgba(245,247,251,.84);background-image:none;border-color:rgba(18,50,74,.18);box-shadow:0 1px 4px rgba(18,50,74,0.18)}
 #globe[data-gt="comic"] #g-nav button:hover{background-color:rgba(233,238,244,.95);background-image:none}
+#globe[data-gt="comic"] #g-cap .gcap{background-color:rgba(245,247,251,.86);background-image:none;border:1px solid rgba(171,124,13,.55);box-shadow:0 4px 18px rgba(18,50,74,0.18)}
+#globe[data-gt="comic"] #g-cap .gcap b{color:var(--acc)}
+#globe[data-gt="comic"] #g-cap .gcap span{color:var(--ink)}
+#globe[data-gt="comic"] #g-legStack>#g-nightLegend{border:1px solid var(--gline);background-color:rgba(247,249,252,.84);background-image:none;color:var(--ink-2)}
 #globe[data-gt="comic"] #g-kiosk{background-color:rgba(245,247,251,.86);background-image:none;border:1px solid rgba(171,124,13,.6);box-shadow:0 4px 24px rgba(18,50,74,0.203)}
 #globe[data-gt="comic"] #g-kiosk b{color:var(--ink)}
 #globe[data-gt="comic"] #g-kiosk span{color:var(--ink-2)}
