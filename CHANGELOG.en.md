@@ -15,6 +15,13 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.28.0 — 2026-12-07
+
+- Map buttons on the globe (bottom right; top right on phones): ＋ zoom in, − zoom out, a compass to re-centre (frames the open farm, or else the current focus, north up; in the flat view its needle follows the heading) and 🌐 back to the whole world — no more relying on the wheel or a pinch with trackpads, one-handed phones, presenters or exhibition touch screens.
+- "🔍 Search" on the toolbar is now a unified search: one box for countries and continents, farms, ports, events, milestones and tours (Chinese or English names), grouped results, ↑↓ and Enter; the last row takes the text to the Wind farms tab's filtered search (status, type, capacity, year). The `/` key opens it.
+- Keyboard: `?` lists every shortcut; new `+` `-` (zoom) and `Home` (back to the whole world).
+- User guide sections 4.1–4.3 updated in both languages; the smoke test checks the map buttons, the unified search and the shortcut list.
+
 ## v3.27.2 — 2026-12-07
 
 - Fix: zoomed in on a farm in the latest year, two teal lines dropped from the sky across the globe when the farm had live data — the statement that lays the close-up ring flat had ended up inside a comment, so the ring always stood upright; it now lies on the edge of the farm's area (green with live data).

@@ -105,7 +105,7 @@ Clicking a farm in any tab opens the details on the right:
 ### 4.1 Layout
 
 - **Toolbar at the top**: Focus and Search, then the three menus View, Layers and Analyse, with Tour and Sources on the right (4.3).
-- **Centre**: the globe or flat map; the readout at the top left shows the big year, the scope's cumulative capacity (onshore / offshore) and the year's additions; the legend panel at the bottom left lists only the layers and colourings that are on. The globe draws shapes only: event markers and milestone stars show their titles when hovered, selected or just reached while playing, while country and farm names follow the label density in View.
+- **Centre**: the globe or flat map; the readout at the top left shows the big year, the scope's cumulative capacity (onshore / offshore) and the year's additions; the legend panel at the bottom left lists only the layers and colourings that are on; the **map buttons** at the bottom right are ＋ zoom in, − zoom out, the compass "re-centre" (frames the open farm, or else the current focus, north up; in the flat view its needle follows the heading) and 🌐 back to the whole world (left of the side panel or card while they are open; on phones at the top right, below the toolbar). The globe draws shapes only: event markers and milestone stars show their titles when hovered, selected or just reached while playing, while country and farm names follow the label density in View.
 - **Side panel (context panel)**: a breadcrumb "World › continent › country" at the top (click an earlier step to go back), then "Profile", "Lists ▾" (Milestones, Farms, Pipeline, Ports and Events, each with its count in the current focus) and "Analyse ▾" (Output, Compare, Makers & owners; 4.5); collapse it with "–/+".
 - **Timeline at the bottom**: play button, year slider and speed (4.4).
 - **Card**: opens for a farm, port, event or milestone; on desktop it takes the side panel's place (the panel steps aside) and the panel returns when you close it with ✕ (4.6). On phones the card lives in the bottom drawer.
@@ -116,15 +116,18 @@ Clicking a farm in any tab opens the details on the right:
 | Action | Mouse | Touch | Keyboard |
 |---|---|---|---|
 | Rotate | Drag | One-finger drag | |
-| Zoom | Wheel | Pinch | |
+| Zoom | Wheel, map buttons ＋ − | Pinch, map buttons ＋ − | `+` `-` |
+| Re-centre | The compass map button | Same | |
+| Back to the whole world | Map button 🌐 | Same | `Home` |
 | Pick a country | Click it (Focus follows) | Tap | |
 | Open a card | Click a farm, port, event or milestone | Tap | |
 | Search | "🔍 Search" | "🔍 Search" | `/` |
 | Play / pause | ▶ | ▶ | Space |
 | Year back / forward | Drag the timeline | Drag the timeline | `←` `→` |
 | Close | ✕ | ✕ | `Esc` (closes a dialog, then ends a tour, then closes the card) |
+| Keyboard shortcuts | | | `?` |
 
-Clicking empty ground zooms in there. Click the map once before using the keys; they do nothing while the cursor is in a box or menu.
+Clicking empty ground zooms in there. Click the map once before using the keys; they do nothing while the cursor is in a box, on a button or in a menu. Press `?` for the full list at any time.
 The browser's or phone's Back button first closes a card, the sources dialog or a maximised analysis you opened (analyses always open as a window on phones); press it again to leave. For a card opened from a shared link, Back returns to the previous view.
 
 ### 4.3 Toolbar
@@ -134,7 +137,7 @@ The toolbar keeps two primary controls; everything else sits in three drop-down 
 | Control | What it does |
 |---|---|
 | **Focus** | The world, a continent or one country (sorted by 2026 capacity); picking a country flies there and draws all its farms |
-| **🔍 Search** | Opens the search in the Farms tab (4.5) |
+| **🔍 Search** | One box for countries and continents, farms, ports, events, milestones and tours (Chinese or English names), with results in groups; ↑↓ to choose, Enter to open, Esc to close. Farms rank by a name that starts with the text, then operating first, then capacity. The last row, "Search the Wind farms list…", takes the text to the Farms tab, where status, type, capacity and year filters apply (4.5) |
 | **📍 Near me** | Uses the browser's location to find the operating farm nearest to you: the timeline moves to the latest year, the map flies between you and the farm, its card opens and the map marks "📍 You are here". Your position is used only in this browser; it is never sent anywhere or stored |
 | **View ▾** | **Layout**: the map alone, the map with country bars, or only the bar race (always in MW); **Projection**: 3D globe or 2.5D map; **Colours**: follow the site (☀/☾ in the header), dark, or light (daytime): a sky background, a relief basemap with pale green land and light blue sea, dark labels with white halos, dark Wind now particles and darker data colours that read on a light map (the same hues, checked for colour blindness and contrast), with the sea-level view's panels following, remembered by the browser , or **comic** (in the kids edition's style: bright blue sea, cream land, bold navy borders, bold rounded panels and a yellow accent) (URL parameter `gt`); **Basemap**: Relief, Satellite, Plain or Wind speed (Global Wind Atlas at 100 m; zooming in adds sharper Esri tiles automatically, not on Wind speed; the light colours use a light version of the relief); **Labels**: Off, Minimal, Standard, Detailed; **Auto-rotate** |
 | **Layers ▾** | Seven layer toggles, each with its legend colour and the record count in the current focus; the number on the button is how many layers are on. **Pipeline** (dashed rings, brighter when closer to completion; on by default), **⚓ Ports** (on by default), **Vessels (illustrative)** (on by default, 4.7), **⚑ Events** (on by default), **Sea zones**, **Live data**, **Wind now** (the latest NOAA GFS 10 m wind as flowing particles, refreshed every 6 hours; white particles get brighter and thicker with speed over a translucent colour wash; the legend switches the wash between **Speed** (more magenta = stronger) and **Turbines** (grey below 3 m/s = barely turning, blue-green 3–12 = output rising, bright green 12–25 = full output, magenta above 25 = shut down; indicative, from 10 m wind, which is weaker than at hub height, and models differ); today's weather, not tied to the timeline). Two menus below them: **Show** (onshore + offshore, onshore only, offshore only, Offshore: foundations) and **Colour by** (year-end capacity, per capita, wind share of generation, capacity factor or added this year; the bar race ranks by it too, 4.8a) |

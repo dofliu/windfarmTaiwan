@@ -149,6 +149,24 @@ const ROUTES = [
     if (!card.classList.contains('show') || !(history.state && history.state.wwLayer === 'g-infoCard')) return 'card: no history entry for Back';
     history.back(); await new Promise(r => setTimeout(r, 800));
     if (card.classList.contains('show') || document.body.dataset.page !== 'global') return 'card: Back did not close it on the page';
+    // 地圖按鈕、統一搜尋與 ? 快捷鍵說明 · map buttons, unified search and the ? list
+    const nav = document.getElementById('g-nav'), pause = ms => new Promise(r => setTimeout(r, ms));
+    if (!nav || !nav.offsetWidth || nav.querySelectorAll('button[aria-label]').length !== 4) return 'globe: map buttons missing or unnamed';
+    const a0 = A.curAlt(); document.getElementById('g-zIn').click(); await pause(900);
+    if (!(A.curAlt() < a0 * 0.8)) return 'globe: the zoom-in button did not zoom: ' + a0.toFixed(1) + ' -> ' + A.curAlt().toFixed(1);
+    document.getElementById('g-btnSearch').click(); await pause(200);
+    const qs = document.getElementById('g-qs');
+    if (document.getElementById('g-pSearch').hidden || document.activeElement !== qs) return 'search: the panel did not open with the box focused';
+    qs.value = 'Horns Rev'; qs.dispatchEvent(new Event('input')); await pause(300);
+    if (!/Horns Rev/.test([...document.querySelectorAll('#g-qsList .qso')].map(o => o.textContent).join('|'))) return 'search: Horns Rev is not among the results';
+    qs.value = 'Denmark'; qs.dispatchEvent(new Event('input'));
+    qs.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await pause(600);
+    if (A.S.region !== 'DNK' || !document.getElementById('g-pSearch').hidden) return 'search: Enter on a country did not focus it: ' + A.S.region;
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '?', bubbles: true }));
+    const keys = document.getElementById('g-keys');
+    if (keys.hidden || keys.querySelectorAll('kbd').length < 6) return 'globe: ? did not show the shortcut list';
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    if (!keys.hidden) return 'globe: Esc did not close the shortcut list';
     if (innerWidth > 640) return '';
     // 手機：底部抽屜三段高度（把手列／半開／全開），半開時側欄看得到 · phone drawer heights
     const d = document.querySelector('#g-drawer'); if (!d) return 'phone: no drawer';
