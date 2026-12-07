@@ -15,6 +15,34 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.30.0 — 2026-12-07
+
+- Growth effects while the globe plays: at each new year the farms finished that year (within the focus and the type shown, the 18 largest) send out a ring of light, "Added this year" counts up from zero and the year flashes; the year's milestones appear as captions at the top (two at most, about 4.5 seconds). Under "reduce motion" only the captions remain.
+- View gains "Day/night and city lights (now)" (off by default, URL `night=1`): the night side of the basemap is dimmed for the browser's current time and the cities light up (NASA Earth Observatory's Black Marble 2016, reduced to 2048×1024, about 80 kB, by `tools/build_night_lights.py` and loaded only when switched on); the legend gives the time used, and the attribution line and sources dialog credit it. It is background only, not wind data: turbines, markers and labels are never dimmed.
+- User guide (both languages): View, the timeline and the URL parameter table updated; the smoke test gains two checks.
+
+## v3.29.0 — 2026-12-07
+
+- Exhibition idle mode on the globe (`kiosk=1`): it loops through the world's growth and the four story tours with the toolbar hidden and "Touch the screen to explore" at the bottom; any input stops it, and after 60 seconds without input (`kiosk=SECONDS` sets 20–900) it closes dialogs and cards, returns to the starting language and loops again. Site navigation, Share and Near me are hidden, visitors who wander to another page are brought back, and browsers with Screen Wake Lock keep the screen on.
+- "📷 Save as image (PNG)" in View: the current map with its labels and port and event markers, the year and figures at the top left, and a footer with the focus, the year, the legend and the full credits (basemap and version; USWTDB, MaStR, Danish Energy Agency or OpenStreetMap credits when the close-up uses their turbine positions; the "illustrative" note when vessels are shown). Works in the dark, light and comic colours.
+- User guide (both languages): new section 4.9a, View and the URL table updated; the smoke test checks saving an image and the idle mode.
+
+## v3.28.0 — 2026-12-07
+
+- Map buttons on the globe (bottom right; top right on phones): ＋ zoom in, − zoom out, a compass to re-centre (frames the open farm, or else the current focus, north up; in the flat view its needle follows the heading) and 🌐 back to the whole world — no more relying on the wheel or a pinch with trackpads, one-handed phones, presenters or exhibition touch screens.
+- "🔍 Search" on the toolbar is now a unified search: one box for countries and continents, farms, ports, events, milestones and tours (Chinese or English names), grouped results, ↑↓ and Enter; the last row takes the text to the Wind farms tab's filtered search (status, type, capacity, year). The `/` key opens it.
+- Keyboard: `?` lists every shortcut; new `+` `-` (zoom) and `Home` (back to the whole world).
+- User guide sections 4.1–4.3 updated in both languages; the smoke test checks the map buttons, the unified search and the shortcut list.
+
+## v3.27.2 — 2026-12-07
+
+- Fix: zoomed in on a farm in the latest year, two teal lines dropped from the sky across the globe when the farm had live data — the statement that lays the close-up ring flat had ended up inside a comment, so the ring always stood upright; it now lies on the edge of the farm's area (green with live data).
+- Fix: the "offshore capacity added worldwide each year by foundation type" chart in the Learn foundations chapter was all zeros (its year loop had also ended up inside a comment); it now draws 1991–2025. The smoke test checks both.
+- A less crowded country view on the globe: ports and events in a country view (Taiwan or Denmark selected, for example) are now slightly larger dots you can tap, sharing one grid so they never overlap, without "+10"-style badges over the labels; they become icons when you zoom in further. Port names in the country view are limited to the selected country and come after the large farms, so farm names show more readily.
+- A smaller legend at the lower left: the vessel note is one line, "Vessels are illustrative: not live positions, not to scale" ("not to scale" added); click it to open the rules, and the browser remembers.
+- Phones: Search and Near me on the globe toolbar are icon-only (screen readers still read their names), so the toolbar fits on one row, and legends and notices now sit below the toolbar whatever its height instead of covering "⋯".
+- User guide (both languages) updated for the phone toolbar, ports, vessels and events.
+
 ## v3.27.1 — 2026-12-07
 
 - Data fixes (year-end offshore check of 17 farms; 85 quoted passages confirmed with `check_quotes.py`, kept in `tools/research/yearend_2026-12-07.json`):

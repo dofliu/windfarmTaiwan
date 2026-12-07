@@ -24,7 +24,7 @@ const I18N = {
     fdStep: '逐步收集中：歐洲、全球浮動式風場與台灣、日本、韓國、美國已完成；中國、越南進行中，還沒查明的暫列型式不詳', fdProf: '水下基礎（營運中離岸風場，依容量）',
     dimDepth: '水深', dimHub: '輪轂高度', dimTower: '塔高', dimRotor: '葉輪直徑', fdScaled: '依該場的水深、輪轂高度與葉輪直徑等比例繪製；近景風機的塔與葉輪比例也依此。', fdPartScaled: '有數值的部分（{v}）按比例，其餘為示意。', fdDimSrc: '尺寸出處', portArcs: '地圖上以淺藍弧線連到這些風場',
     fdYears: '各年新增離岸容量（依水下基礎型式）', fdYearsNote: '以商轉年計，分期風場依各期；已除役的也算入當年新增',
-    hint: '拖曳旋轉 · 滾輪縮放（可一路放大到風場） · 點國家或風場直接飛過去 · 空白鍵播放/暫停',
+    hint: '拖曳旋轉 · 滾輪縮放（可一路放大到風場） · 點國家或風場直接飛過去 · 空白鍵播放/暫停 · ? 快捷鍵',
     hintTouch: '單指旋轉 · 雙指縮放 · 點國家或風場直接飛過去',
     barTitle: '累計裝置容量排名（MW）', onshore: '陸域', offshore: '離岸', total: '合計',
     barFoot: '年底累計（MW）· 點長條聚焦該國 · 資料：IRENA / OWID、GWEC、WFO、EWEA、BTM Consult（1980–99 為估算）',
@@ -76,7 +76,7 @@ const I18N = {
     sceneOff: '🚢 從港口出海看風場', sceneOn: '🧭 走進風場看看', sceneT: '實景視角：幾秒內從港口（或外海）飛到風場，站在海面或空中看真實排列的風機；「回到地球儀」會回到現在的畫面',
     copyLink: '複製此風場連結', copyLinkMs: '複製此里程碑連結', copied: '已複製連結 ✓', copyFail: '無法自動複製，請手動複製下方連結',
     report: '回報資料錯誤', reportT: '在 GitHub 開一則 issue（需登入），已預填名稱、座標與連結',
-    btnSearch: '🔍 搜尋', btnShips: '船隻（示意）', shipLegT: '⛴ 船隻為示意，不是即時船位', shipLegB: '施工船（自升式安裝船、運輸駁船、拖船）在興建中的離岸風場；CTV 往返本站登錄的運維港（沒有登錄就在場內）；400 MW 以上、運維港遠於 40 km 或不詳的風場另有一艘 SOV', btnPorts: '⚓ 港口', portsTab: '港口', btnNear: '📍 我附近', nearT: '找離你最近的營運中風場（位置只在這台瀏覽器裡計算，不會傳出去，也不會存下來）', youHere: '📍 你在這裡',
+    btnSearchL: '搜尋', night: '晨昏線與夜間燈光（現在時間）', nightLeg: t => '🌙 日夜依現在時間（' + t + '）· 城市燈光：NASA Black Marble 2016 · 只是背景，不是風電資料', attrNight: '夜間燈光：NASA Earth Observatory（Black Marble 2016）', shot: '存成圖片（PNG）', shotBars: '長條圖檢視沒有地圖；請先在「檢視」切回地圖或地圖＋長條。', shotDone: n => '已存成 ' + n, shotFail: '這個瀏覽器無法存成圖片。', shotOsm: '風機位置 © OpenStreetMap 貢獻者（ODbL）', shotUs: '風機位置：USWTDB（美國地質調查所等，公有領域）', kioskT: '觸碰螢幕，自己探索', zIn: '拉近', zOut: '拉遠', zHome: '回正：重新對準目前的範圍或打開的風場，朝北', zWorld: '回到全世界', navG: '地圖操作', qsPh: '找國家、風場、港口、事件…', qsLabel: '搜尋國家、風場、港口、事件、里程碑與導覽', qsList: '搜尋結果', qsGroups: { ctry: '國家與洲', farm: '風場', port: '港口', ev: '事件', ms: '里程碑', tour: '導覽' }, qsNone: '找不到符合的項目。', qsAll: q => `在「風場」清單搜尋「${q}」，再依狀態、類型、容量或年份篩選…`, qsAdv: '在「風場」清單依狀態、類型、容量或年份篩選…', qsHint: '中英文名稱都可以；↑↓ 選擇、Enter 打開、Esc 關閉', qsLoading: '風場資料載入中，先列出國家、港口與事件…', keysT: '鍵盤快捷鍵', keys: [['/', '搜尋'], ['空白鍵', '播放／暫停（導覽中暫停導覽）'], ['← →', '前後一年（導覽中換站）'], ['+ −', '拉近／拉遠'], ['Home', '回到全世界'], ['Esc', '依序關掉視窗、結束導覽、關卡片'], ['?', '打開或關閉這個說明']], keysNote: '鍵盤操作要先點一下地圖；游標在輸入框、按鈕或選單上時不作用。', btnShips: '船隻（示意）', shipLegT: '⛴ 船隻為示意：不是即時船位，大小不按比例', shipLegB: '施工船（自升式安裝船、運輸駁船、拖船）在興建中的離岸風場；CTV 往返本站登錄的運維港（沒有登錄就在場內）；400 MW 以上、運維港遠於 40 km 或不詳的風場另有一艘 SOV', btnPorts: '⚓ 港口', portsTab: '港口', btnNearL: '我附近', nearT: '找離你最近的營運中風場（位置只在這台瀏覽器裡計算，不會傳出去，也不會存下來）', youHere: '📍 你在這裡',
     nearWait: '定位中…', nearOk: (n, d) => `離你最近的營運中風場：${n}，約 ${d} km`, nearDeny: '沒有取得定位權限：可以在瀏覽器的網站設定允許「位置」後再按一次', nearErr: '暫時無法定位，請稍後再試',
     btnOut: '📊 發電表現', outTitle: '風場發電表現', outGen: '總發電量', outCf: '容量因數', outModel: '同機型比較', outYear: '年份',
     outHigh: '高→低', outLow: '低→高', outByN: '依座數', outByMed: '依中位數', outPh: '找風場、機型…', outMed: '中位數', outMedM: '虛線＝該機型的中位數',
@@ -161,7 +161,7 @@ const I18N = {
     fdStep: 'Collected step by step: Europe, floating farms worldwide and Taiwan, Japan, Korea and the USA are done; China and Vietnam are under way, and farms not yet checked show as type unknown', fdProf: 'Foundations (operating offshore farms, by capacity)',
     dimDepth: 'Water depth', dimHub: 'Hub height', dimTower: 'Tower height', dimRotor: 'Rotor diameter', fdScaled: 'Drawn to scale from this farm’s water depth, hub height and rotor diameter; the close-up turbines use the same tower-to-rotor ratio.', fdPartScaled: 'Known values ({v}) to scale, the rest schematic.', fdDimSrc: 'dimension source', portArcs: 'Light-blue arcs on the map link the port to these farms',
     fdYears: 'Offshore capacity added per year (by foundation type)', fdYearsNote: 'By commissioning year, phased farms by phase; decommissioned farms still count in their year',
-    hint: 'Drag to rotate · scroll to zoom (down to farms) · click a country or farm to fly there · Space = play/pause',
+    hint: 'Drag to rotate · scroll to zoom (down to farms) · click a country or farm to fly there · Space = play/pause · ? = shortcuts',
     hintTouch: 'One finger to rotate · pinch to zoom · tap a country or farm to fly there',
     barTitle: 'Cumulative capacity ranking (MW)', onshore: 'Onshore', offshore: 'Offshore', total: 'Total',
     barFoot: 'Year-end cumulative (MW) · click a bar to focus · Data: IRENA / OWID, GWEC, WFO, EWEA, BTM Consult (1980–99 estimated)',
@@ -213,7 +213,7 @@ const I18N = {
     sceneOff: '🚢 Sail out to the farm', sceneOn: '🧭 Walk into the farm', sceneT: 'Sea-level view: fly from the port (or open water) to the farm in a few seconds and look at the real layout from the sea or the air; "Back to the globe" returns to this view',
     copyLink: 'Copy link to this farm', copyLinkMs: 'Copy link to this milestone', copied: 'Link copied ✓', copyFail: 'Could not copy automatically — copy the link below',
     report: 'Report a data error', reportT: 'Opens a GitHub issue (sign-in needed) pre-filled with the name, coordinates and link',
-    btnSearch: '🔍 Search', btnShips: 'Vessels (illustrative)', shipLegT: '⛴ Vessels are illustrative, not live positions', shipLegB: 'Construction vessels (jack-up installer, feeder barge, tugs) at offshore farms under construction; CTVs shuttle to the O&M port the site lists for the farm (inside the farm when none is listed); farms of 400 MW+ whose O&M port is over 40 km away or unknown also get an SOV', btnPorts: '⚓ Ports', portsTab: 'Ports', btnNear: '📍 Near me', nearT: 'Find the operating wind farm nearest to you (your position is used only in this browser; it is never sent anywhere or stored)', youHere: '📍 You are here',
+    btnSearchL: 'Search', night: 'Day/night and city lights (now)', nightLeg: t => '🌙 Day and night for the current time (' + t + ') · City lights: NASA Black Marble 2016 · background only, not wind data', attrNight: 'City lights: NASA Earth Observatory (Black Marble 2016)', shot: 'Save as image (PNG)', shotBars: 'The bar view has no map; switch View back to Map or Map + bars first.', shotDone: n => 'Saved ' + n, shotFail: 'This browser could not save the image.', shotOsm: 'Turbine positions © OpenStreetMap contributors (ODbL)', shotUs: 'Turbine positions: USWTDB (USGS et al., public domain)', kioskT: 'Touch the screen to explore', zIn: 'Zoom in', zOut: 'Zoom out', zHome: 'Re-centre on the current focus or the open farm, north up', zWorld: 'Back to the whole world', navG: 'Map controls', qsPh: 'Find a country, farm, port, event…', qsLabel: 'Search countries, farms, ports, events, milestones and tours', qsList: 'Search results', qsGroups: { ctry: 'Countries & continents', farm: 'Wind farms', port: 'Ports', ev: 'Events', ms: 'Milestones', tour: 'Tours' }, qsNone: 'Nothing matches.', qsAll: q => `Search the Wind farms list for “${q}” and filter by status, type, capacity or year…`, qsAdv: 'Filter the Wind farms list by status, type, capacity or year…', qsHint: 'Chinese or English names; ↑↓ to choose, Enter to open, Esc to close', qsLoading: 'Farm data still loading; countries, ports and events first…', keysT: 'Keyboard shortcuts', keys: [['/', 'Search'], ['Space', 'Play / pause (pauses a tour)'], ['← →', 'Previous / next year (stops during a tour)'], ['+ −', 'Zoom in / out'], ['Home', 'Back to the whole world'], ['Esc', 'Closes dialogs, ends a tour, closes the card, in that order'], ['?', 'Show or hide this help']], keysNote: 'Click the map once first; the keys do nothing while the cursor is in a text box, on a button or in a menu.', btnShips: 'Vessels (illustrative)', shipLegT: '⛴ Vessels are illustrative: not live positions, not to scale', shipLegB: 'Construction vessels (jack-up installer, feeder barge, tugs) at offshore farms under construction; CTVs shuttle to the O&M port the site lists for the farm (inside the farm when none is listed); farms of 400 MW+ whose O&M port is over 40 km away or unknown also get an SOV', btnPorts: '⚓ Ports', portsTab: 'Ports', btnNearL: 'Near me', nearT: 'Find the operating wind farm nearest to you (your position is used only in this browser; it is never sent anywhere or stored)', youHere: '📍 You are here',
     nearWait: 'Finding you…', nearOk: (n, d) => `Nearest operating wind farm: ${n}, about ${d} km away`, nearDeny: 'Location permission was not given: allow location for this site in your browser settings and try again', nearErr: 'Could not get your location; please try again later',
     btnOut: '📊 Output', outTitle: 'Wind farm output', outGen: 'Total output', outCf: 'Capacity factor', outModel: 'Same turbine model', outYear: 'Year',
     outHigh: 'High → low', outLow: 'Low → high', outByN: 'By farm count', outByMed: 'By median', outPh: 'Find a farm or model…', outMed: 'Median', outMedM: 'Dashed line = median for the model',
@@ -300,8 +300,9 @@ host.innerHTML = `
 <div id="g-top">
   <span class="gtitle" data-gi="title"></span>
   <div class="ggrp"><label for="g-regionSel" data-gi="region"></label><select id="g-regionSel" aria-label="範圍 · Focus"></select></div>
-  <button id="g-btnSearch" type="button" data-gi="btnSearch"></button>
-  <button id="g-btnNear" type="button" data-gi="btnNear" hidden></button>
+  <span class="gmenu"><button id="g-btnSearch" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="g-pSearch"><span aria-hidden="true">🔍</span><span class="gbl" data-gi="btnSearchL"></span></button>
+    <div id="g-pSearch" class="gmp" hidden><input type="search" id="g-qs" role="combobox" aria-expanded="false" aria-controls="g-qsList" aria-autocomplete="list" autocomplete="off" spellcheck="false"><div id="g-qsList" role="listbox"></div><div id="g-qsFoot"></div></div></span>
+  <button id="g-btnNear" type="button" hidden><span aria-hidden="true">📍</span><span class="gbl" data-gi="btnNearL"></span></button>
   <span class="gmenu gphx"><button id="g-mView" type="button" class="gmb" aria-haspopup="true" aria-expanded="false" aria-controls="g-pView"><span data-gi="mView"></span><i class="gcar"></i></button>
     <div id="g-pView" class="gmp" hidden>
       <div class="gmrow"><span class="gml" data-gi="mLayout"></span><div class="gseg" id="g-viewSeg" role="group"><button data-view="map" class="active" data-gi="vMap"></button><button data-view="split" data-gi="vSplit"></button><button data-view="bars" data-gi="vBars"></button></div></div>
@@ -310,6 +311,8 @@ host.innerHTML = `
       <div class="gmrow"><label class="gml" for="g-themeSel" data-gi="gtheme"></label><select id="g-themeSel"><option value="auto" data-gi="gtAuto"></option><option value="dark" data-gi="gtDark"></option><option value="light" data-gi="gtLight"></option><option value="comic" data-gi="gtComic"></option></select></div>
       <div class="gmrow"><label class="gml" for="g-densSel" data-gi="labels"></label><select id="g-densSel"><option value="0"></option><option value="1" selected></option><option value="2"></option><option value="3"></option></select></div>
       <button id="g-btnRotate" type="button" class="gmt" aria-pressed="false"><i class="gtk"></i><span data-gi="rotate"></span></button>
+      <button id="g-btnNight" type="button" class="gmt" aria-pressed="false"><i class="gtk"></i><span data-gi="night"></span></button>
+      <button id="g-btnShot" type="button" class="gmt"><span aria-hidden="true">📷</span><span data-gi="shot"></span></button>
     </div></span>
   <span class="gmenu gphl"><button id="g-mLayers" type="button" class="gmb" aria-haspopup="true" aria-expanded="false" aria-controls="g-pLayers"><span data-gi="mLayers"></span><b class="gmc" id="g-layerCount" hidden></b><i class="gcar"></i></button>
     <div id="g-pLayers" class="gmp" hidden>
@@ -354,8 +357,12 @@ host.innerHTML = `
       <div class="gpbody" id="g-evList" hidden></div>
       <div class="gpbody gana" id="g-anaBody" hidden></div>
     </div>
-    <div id="g-legStack"><div id="g-fdLegend" hidden></div><div id="g-indLegend" hidden></div><div id="g-cvgLegend" hidden></div><div id="g-zoneLegend" hidden></div><div id="g-flowLegend" hidden></div><div id="g-windLegend" hidden></div><div id="g-pipeLegend" hidden></div><div id="g-shipLegend" hidden></div><div id="g-liveLegend" hidden></div></div><div id="g-hint"></div><div id="g-attr"></div><div id="g-notice" role="status"></div><div id="g-tip"></div>
+    <div id="g-legStack"><div id="g-fdLegend" hidden></div><div id="g-indLegend" hidden></div><div id="g-cvgLegend" hidden></div><div id="g-zoneLegend" hidden></div><div id="g-flowLegend" hidden></div><div id="g-windLegend" hidden></div><div id="g-pipeLegend" hidden></div><div id="g-shipLegend" hidden></div><div id="g-liveLegend" hidden></div><div id="g-nightLegend" hidden></div></div><div id="g-hint"></div><div id="g-attr"></div><div id="g-notice" role="status"></div><div id="g-tip"></div>
     <div id="g-welcome" hidden></div>
+    <div id="g-nav" role="group"><button type="button" id="g-zIn">＋</button><button type="button" id="g-zOut">−</button><button type="button" id="g-zHome"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 11 8H5z" fill="#e2574c"/><path d="M8 14.5 5 8h6z" fill="currentColor"/></svg></button><button type="button" id="g-zWorld"><span aria-hidden="true">🌐</span></button></div>
+    <div id="g-keys" hidden></div>
+    <div id="g-kiosk" hidden><b></b><span></span></div>
+    <div id="g-cap" aria-live="polite"></div>
     <div id="g-infoCard" role="dialog" aria-label="風場、里程碑、港口或事件的資訊卡 · Farm, milestone, port or event card"><button class="gx" type="button" aria-label="close">✕</button><div class="cb"></div>
       <div id="g-tourBar"><button class="tprev" type="button" aria-label="previous">⏮</button><button class="tp" type="button" aria-label="pause">❚❚</button><button class="tnext" type="button" aria-label="next">⏭</button><span class="cnt"></span><div class="prog"><i></i></div><button class="tx" type="button" aria-label="exit">✕</button></div>
     </div>
@@ -631,6 +638,7 @@ function buildBase() {
   globe = new THREE.Mesh(new THREE.SphereGeometry(R, 160, 100), new THREE.MeshPhongMaterial({ map: landTex, shininess: 8, specular: 0x223344 })); scene.add(globe);
   atmo = new THREE.Mesh(new THREE.SphereGeometry(R * 1.03, 64, 48), new THREE.MeshBasicMaterial({ color: GTP[GT].atmo, transparent: true, opacity: GTP[GT].atmoOp, side: THREE.BackSide, depthWrite: false })); scene.add(atmo);
   plane = new THREE.Mesh(new THREE.PlaneGeometry(360 * FS, 180 * FS), new THREE.MeshPhongMaterial({ map: landTex, shininess: 6, specular: 0x223344 }));
+  nightPatch(globe.material, NIGHT_U.geoW); nightPatch(plane.material, NIGHT_U.geoW);
   plane.rotation.x = -Math.PI / 2; plane.visible = false; scene.add(plane);
 }
 function drawBaseTexture() {   // 向量繪製的陸地遮罩（「簡潔」底圖）
@@ -681,6 +689,7 @@ function updateAttr() {
   const tiles = patch && patch.visible && S.base !== 'plain' && tileAttrOn;
   const parts = [T('credit') + ' · v' + WW.VERSION, T('attrCaveat'), S.base === 'relief' ? T('attrRelief') : S.base === 'sat' ? T('attrSat') : S.base === 'wind' ? T('attrWind') : T('attrPlain')];
   if (S.flow) parts.push(L('風：NOAA GFS', 'Wind: NOAA GFS'));
+  if (NIGHT.on) parts.push(T('attrNight'));
   if (S.zones) parts.push(L('海域：Marine Regions（CC BY 4.0）、能源署與各國規劃單位（見「資料來源」）', 'Sea zones: Marine Regions (CC BY 4.0), Energy Administration and national planning bodies (see Sources)'));
   if (tiles) parts.push(S.base === 'sat' ? T('attrTileSat') : T('attrTileRelief'));
   $('g-attr').textContent = parts.join(' · ');
@@ -920,6 +929,7 @@ function updatePatch(now) {
     patchCanvas = document.createElement('canvas'); patchCanvas.width = PW; patchCanvas.height = PH;
     patchTex = new THREE.CanvasTexture(patchCanvas); patchTex.anisotropy = 4;
     patchMat = new THREE.MeshPhongMaterial({ map: patchTex, shininess: 8, specular: 0x223344 });
+    nightPatch(patchMat, NIGHT_U.geoP);
   }
   if (patchDirty) { patchTex.needsUpdate = true; patchDirty = false; }
   if (modeAnim) { if (patch) patch.visible = false; return; }
@@ -934,6 +944,7 @@ function updatePatch(now) {
   lastPatchT = now;
   const lat0 = clamp(fc.lat - latSpan / 2, -89.5, 89.5 - latSpan), lon0 = fc.lon - lonSpan / 2;
   patchInfo = { mode: S.mode, base: S.base, clat: fc.lat, clon: fc.lon, latSpan, lonSpan };
+  NIGHT_U.geoP.value.set(lon0, lat0, lonSpan, latSpan);
   drawPatch(lon0, lat0, lonSpan, latSpan);
   let geo;
   if (S.mode === 'globe') geo = new THREE.SphereGeometry(R, 72, 72, (lon0 + 180) * D2R, lonSpan * D2R, (90 - (lat0 + latSpan)) * D2R, latSpan * D2R);
@@ -979,7 +990,7 @@ function buildSymbols() {
   hubGeo = new THREE.SphereGeometry(0.045, 10, 8);
   bladeGeo = new THREE.BoxGeometry(0.035, 0.52, 0.012); bladeGeo.translate(0, 0.28, 0);
   ringGeo = new THREE.RingGeometry(0.75, 1, 48); ringGeo.rotateX(-Math.PI / 2);
-  thinRingGeo = new THREE.RingGeometry(0.982, 1, 96);   // 細環：大風場的半徑可達十幾公里，環寬取半徑的 1.8% thinRingGeo.rotateX(-Math.PI / 2);
+  thinRingGeo = new THREE.RingGeometry(0.982, 1, 96); thinRingGeo.rotateX(-Math.PI / 2);   // 細環：大風場的半徑可達十幾公里，環寬取半徑的 1.8%
   discGeo = new THREE.CircleGeometry(0.75, 48); discGeo.rotateX(-Math.PI / 2);
   rotorGeo = mergeGeos([[hubGeo, new THREE.Matrix4()], ...[0, 1, 2].map(i => [bladeGeo, new THREE.Matrix4().makeRotationZ(i * Math.PI * 2 / 3)])]);
   // 規劃中專案：虛線環（尚未蓋好，不畫風機）
@@ -1095,6 +1106,82 @@ function farmMwAt(f, y) {
   let s = 0; for (const p of f.ph) { if (!p[0] || p[0] - BUILD <= y) s += p[1]; }
   return s || f.ph[0][1];
 }
+/* ================= 晨昏線與夜間燈光（預設關閉；「檢視」裡的開關或網址 night=1） =================
+   依瀏覽器的現在時間算太陽直射點（近似公式，誤差約 1°，畫晨昏線夠用），夜側把底圖壓暗、疊上城市燈光（NASA Black Marble 2016，
+   tools/build_night_lights.py → night_2k.jpg，第一次打開才載入）。直接改地球、平面與近看貼圖三種材質的著色器，所以風機、記號與
+   標籤不會被壓暗；燈光只是背景，壓暗的幅度有限，不能搶過風機；拉近時燈光調淡（原圖約 20 km 一格，放大只會糊成一片）。它是此刻的日夜，不隨時間軸變動，圖例寫出所用的時間，每分鐘更新。
+   Day/night and city lights (off by default; View, or night=1): the subsolar point for the browser's current time (an approximation
+   good to about 1°, enough for the terminator); the night side of the basemap is dimmed and city lights from NASA's Black Marble 2016
+   (tools/build_night_lights.py → night_2k.jpg, loaded on first use) shine through. The globe, flat-map and close-up materials are
+   patched, so turbines, markers and labels are never dimmed, and the dimming stays mild so the lights never outshine the turbines;
+   the lights also fade when zoomed in, where their coarse pixels would only blur.
+   It shows the present, not the timeline year; the legend gives the time used and refreshes every minute. */
+const NIGHT = { on: false, sun: null, sunT: 0, img: null, tex: null };
+const NIGHT_U = { uSun: { value: new THREE.Vector3(1, 0, 0) }, uNight: { value: 0 }, uLights: { value: null }, uLightK: { value: 1 }, geoW: { value: new THREE.Vector4(-180, -90, 360, 180) }, geoP: { value: new THREE.Vector4(0, 0, 1, 1) } };
+function nightBlank() { if (!NIGHT_U.uLights.value) { const t = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); t.needsUpdate = true; NIGHT_U.uLights.value = t; } }
+function nightPatch(mat, geo) {
+  nightBlank();
+  mat.onBeforeCompile = sh => {
+    sh.uniforms.uSun = NIGHT_U.uSun; sh.uniforms.uNight = NIGHT_U.uNight; sh.uniforms.uLights = NIGHT_U.uLights; sh.uniforms.uLightK = NIGHT_U.uLightK; sh.uniforms.uGeo = geo;
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uSun; uniform float uNight; uniform sampler2D uLights; uniform float uLightK; uniform vec4 uGeo;')
+      .replace('#include <tonemapping_fragment>', [
+        '#ifdef USE_MAP',
+        'if (uNight > 0.001) {',
+        '  vec2 ll = uGeo.xy + vUv * uGeo.zw; float lo = radians(ll.x), la = radians(ll.y);',
+        '  float cz = dot(vec3(cos(la) * cos(lo), cos(la) * sin(lo), sin(la)), uSun);',
+        '  float n = smoothstep(0.08, -0.10, cz) * uNight;',
+        '  vec3 cl = texture2D(uLights, vec2((ll.x + 180.0) / 360.0, (ll.y + 90.0) / 180.0)).rgb;',
+        '  gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * vec3(0.30, 0.34, 0.50), n * 0.8) + cl * vec3(1.0, 0.80, 0.50) * n * 0.85 * uLightK;',
+        '}',
+        '#endif',
+        '#include <tonemapping_fragment>'].join('\n'));
+  };
+  mat.needsUpdate = true;
+}
+function sunLL(ms) {                        // 太陽直射點（度） · subsolar point in degrees
+  const d = ms / 864e5 - 10957.5, g = (357.529 + 0.98560028 * d) * D2R, q = 280.459 + 0.98564736 * d;
+  const Ls = (q + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * D2R, e = (23.439 - 0.00000036 * d) * D2R;
+  const dec = Math.asin(Math.sin(e) * Math.sin(Ls)), ra = Math.atan2(Math.cos(e) * Math.sin(Ls), Math.cos(Ls)) / D2R;
+  const gmst = ((18.697374558 + 24.06570982441908 * d) % 24 + 24) % 24;
+  let lon = ra - gmst * 15; lon = ((lon + 540) % 360) - 180;
+  return { lat: dec / D2R, lon };
+}
+function nightSun() {
+  const now = Date.now(); NIGHT.sunT = now; NIGHT.sun = sunLL(now);
+  const la = NIGHT.sun.lat * D2R, lo = NIGHT.sun.lon * D2R;
+  NIGHT_U.uSun.value.set(Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la));
+  renderNightLegend();
+}
+function renderNightLegend() {
+  const el = $('g-nightLegend'); if (!el) return;
+  if (!NIGHT.on || !renderer || S.view === 'bars') { el.hidden = true; return; }
+  const t = new Date(NIGHT.sunT || Date.now()).toLocaleString(lang === 'zh' ? 'zh-TW' : 'en-GB', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+  el.textContent = T('nightLeg')(t); el.hidden = false;
+}
+function setNight(on, silent) {
+  NIGHT.on = !!on && !!renderer;
+  if (!silent) WW.store.set('ww_globe_night', NIGHT.on ? '1' : '0');
+  const b = $('g-btnNight'); if (b) { b.classList.toggle('active', NIGHT.on); b.setAttribute('aria-pressed', NIGHT.on ? 'true' : 'false'); }
+  if (NIGHT.on) {
+    nightSun();
+    if (!NIGHT.img) {
+      NIGHT.img = new Image(); NIGHT.img.decoding = 'async';
+      NIGHT.img.onload = () => { const t = new THREE.Texture(NIGHT.img); t.needsUpdate = true; NIGHT.tex = t; NIGHT_U.uLights.value = t; };
+      NIGHT.img.onerror = () => { console.warn('night lights failed to load'); NIGHT.img = null; };
+      NIGHT.img.src = WW.asset('assets/img/globe/night_2k.jpg');
+    }
+  }
+  if (reduced()) NIGHT_U.uNight.value = NIGHT.on ? 1 : 0;
+  renderNightLegend(); updateAttr();
+}
+function nightStep(dt) {
+  const want = NIGHT.on ? 1 : 0, u = NIGHT_U.uNight;
+  if (u.value !== want) u.value = Math.abs(want - u.value) < 0.02 ? want : u.value + (want - u.value) * Math.min(1, dt * 4);
+  if (NIGHT.on && Date.now() - NIGHT.sunT > 60e3) nightSun();
+  if (NIGHT.on) NIGHT_U.uLightK.value = clamp((curAlt() - 5) / 145, 0.4, 1);     // 燈光圖只有約 20 km 一格：拉近時調淡，不搶風機 · the light map is ~20 km per pixel, so it fades when zoomed in
+}
+const RMQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+const reduced = () => !!(RMQ && RMQ.matches);
 function farmActive(f, y) {
   if (f.pipe) return S.pipe && y >= Y1 - 0.02;
   return fAge(f, y) >= 0 && !(f.end && y >= f.end);
@@ -1655,7 +1742,7 @@ let labelsEl, labelPool = [];
 const labRects = [];
 function dotsUnderLabels() {
   const cov = (o, keep) => {
-    const hide = !!(o._vis && o._far && !keep && labRects.length && labRects.some(r => o._qx > r[0] - 4 && o._qx < r[2] + 4 && o._qy > r[1] - 4 && o._qy < r[3] + 4));
+    const hide = !!(o._vis && (o._far || o._mid) && !keep && labRects.length && labRects.some(r => o._qx > r[0] - 4 && o._qx < r[2] + 4 && o._qy > r[1] - 4 && o._qy < r[3] + 4));
     if (o._cov !== hide) { o._cov = hide; o._el.classList.toggle('cov', hide); }
   };
   if (portsReady) PORTS.forEach(p => cov(p, p === focusPort));
@@ -1692,7 +1779,7 @@ function frame(now) {
   if (now - S.lastT < IDLE_FRAME && isIdle(now)) return;
   const dt = Math.min(0.25, (now - S.lastT) / 1000 || 0); S.lastT = now; S.frames = (S.frames || 0) + 1;
 
-  if (S.playing) { S.year += dt * S.speed; if (S.year >= Y1) { S.year = Y1; setPlaying(false); } syncYearUI(); }
+  if (S.playing) { const y0 = Math.floor(S.year); S.year += dt * S.speed; if (S.year >= Y1) { S.year = Y1; setPlaying(false); } syncYearUI(); if (Math.floor(S.year) !== y0) growYear(Math.floor(S.year)); }
   if (TOUR) tourTick(dt);
   if (S.flow && (S.frames & 1)) {             // 隔一格更新一次：畫布貼圖每次都要整張上傳到顯示卡，減半負擔
     try { flowTick(dt * 2, now); } catch (e) { console.error(e); toggleFlow(false); }   // 出錯就關掉，不拖累風場層的繪製
@@ -1721,6 +1808,7 @@ function frame(now) {
   zoomFix();
   S.lastDist = vcam.position.length();
   syncRenderCamera(dt);
+  navNeedle(); nightStep(dt); growStep(now);
   const alt = curAlt();
 
   updatePatch(now);
@@ -1827,13 +1915,13 @@ function frame(now) {
   });
 
   if (S.you) cands.push({ cat: 'm', pri: 3e9, pos: posAt(S.you.lon, S.you.lat, 0, new THREE.Vector3()).applyMatrix4(surfaceRoot.matrixWorld), name: T('youHere'), val: '', cls: 'you', key: 'you' });
-  updatePorts(alt, cands); updateEvents(alt, cands); zoneLabels(alt, cands);
+  midOcc.clear(); updatePorts(alt, cands); updateEvents(alt, cands); zoneLabels(alt, cands);
   let li = 0;
   if (S.density > 0 || TOUR) {
     const rects = [];
     const pr = $('g-mapPane').getBoundingClientRect();
     // 標籤要避開的區塊；手機另有底部抽屜與浮動工具列 · label keep-out areas (phone: drawer and floating toolbar too)
-    ['g-hud', 'g-legStack', 'g-msPanel', 'g-infoCard', 'g-drawer', 'g-top'].forEach(id => { const el = $(id); if (!el || el.offsetParent === null) return; const b = el.getBoundingClientRect(); if (b.width) rects.push([b.left - pr.left, b.top - pr.top, b.right - pr.left, b.bottom - pr.top]); });
+    ['g-hud', 'g-legStack', 'g-msPanel', 'g-infoCard', 'g-drawer', 'g-top', 'g-nav'].forEach(id => { const el = $(id); if (!el || el.offsetParent === null) return; const b = el.getBoundingClientRect(); if (b.width) rects.push([b.left - pr.left, b.top - pr.top, b.right - pr.left, b.bottom - pr.top]); });
     const used = { c: 0, f: 0, m: 0, n: 0, p: 0, e: 0, z: 0 }; labRects.length = 0;
     const lim = S.density > 0 ? dens : { c: 0, f: 0, m: 1, n: 0, p: 0, e: 0, z: 0 };
     cands.sort((a, b) => b.pri - a.pri);
@@ -1856,7 +1944,7 @@ function frame(now) {
   if (li === 0) labRects.length = 0;
   dotsUnderLabels();
 
-  if (S.view !== 'bars') renderer.render(scene, camera);
+  if (S.view !== 'bars') { renderer.render(scene, camera); if (shotWant) shotTake(); }
   updateHUD();
   if (now - (S.lastBar || 0) > 90) { S.lastBar = now; updateBars(false); }
 }
@@ -1879,7 +1967,7 @@ function updateHUD() {
     (S.region === 'WORLD' ? '<div>' + (S.nWith || C.filter(c => capOf(c, S.year).tot > 0.5).length) + ' ' + T('countriesWith') + '</div>' : '');
   if (yr > Y0 && S.layer !== 'fd') {                                 // 當年新增（範圍內各國年底累計的逐年差；除役多於新建的年份為負）
     const add = C.filter(inRegion).reduce((t, c) => { const d = addOf(c, yr); return d ? t + (S.layer === 'on' ? d.on : S.layer === 'off' ? d.off : d.tot) : t; }, 0);
-    html += '<div>' + T('profAdd') + ' <b class="hadd">' + (add < 0 ? '−' : '+') + fmtMW(Math.abs(add)) + '</b></div>';
+    html += '<div>' + T('profAdd') + ' <b class="hadd">' + (add < 0 ? '−' : '+') + fmtMW(Math.abs(add) * growAddK()) + '</b></div>';     // 播放到新的一年時從 0 數上來 · counts up at each new year while playing
   }
   if (byIso[S.region]) {
     if (!farmsReady) html += '<div style="margin-top:4px;color:var(--ginkm)">' + T('farmsLoading') + '</div>';
@@ -2085,7 +2173,351 @@ function renderFarmResults(force) {
   }
 }
 function expandPanel() { const pn = $('g-msPanel'); if (pn.classList.contains('collapsed')) { pn.classList.remove('collapsed'); $('g-msToggle').textContent = '–'; } if (PHONE && drawerHv === 0) drawerSet(1); }
-function openSearch() {                        // 工具列「搜尋」與 / 鍵
+/* ================= 地圖按鈕：拉近、拉遠、回正、回到全世界 =================
+   觸控板、單手拿手機、簡報筆與展覽觸控螢幕都不方便用滾輪或雙指；鍵盤是 + − Home。回正：有打開的風場就重新對準那座風場，
+   否則對準目前的範圍，一律朝北（平面模式的指針跟著方位轉）。
+   Map buttons for trackpads, one-handed phones, presenters and touch screens (keys + − Home). Re-centre frames the open farm, or else
+   the current focus, north up; in the flat view the needle follows the heading. */
+function zoomBy(k) {
+  if (!renderer || S.view === 'bars') return;
+  if (TOUR && !TOUR.paused) tourPause(true);
+  framedFarm = null;
+  if (S.mode === 'globe') { const a = clamp(curAlt() * k, G_MIN_ALT, G_MAX_ALT); tweenTo(vcam.position.clone().setLength(R + a), new THREE.Vector3(), 0.45); }
+  else { const t = controls.target.clone(), off = vcam.position.clone().sub(t); off.setLength(clamp(off.length() * k, controls.minDistance, controls.maxDistance)); tweenTo(t.clone().add(off), t, 0.45); }
+}
+function recentre() {
+  if (!renderer || S.view === 'bars') return;
+  if (TOUR && !TOUR.paused) tourPause(true);
+  if (cardItem && focusFarm && !focusFarm.pseudo) flyToFarm(focusFarm, 0.9); else flyToRegion();
+}
+function goWorld() {
+  if (TOUR) tourEnd(false);
+  closeCard();
+  if (S.region === 'WORLD') flyToRegion(); else setRegion('WORLD');
+}
+let needleEl = null;
+function navNeedle() {
+  if (!needleEl) { needleEl = host.querySelector('#g-zHome svg'); if (!needleEl) return; }
+  let deg = 0;
+  if (S.mode === 'flat') { const dx = vcam.position.x - controls.target.x, dz = vcam.position.z - controls.target.z; if (dx * dx + dz * dz > 1e-8) deg = Math.atan2(dx, dz) * 180 / Math.PI; }
+  if (Math.abs(deg - (needleEl._deg || 0)) > 0.5) { needleEl._deg = deg; needleEl.style.transform = 'rotate(' + deg.toFixed(1) + 'deg)'; }
+}
+/* ================= 播放時的成長效果 =================
+   播放時每到新的一年：當年加入的風場（目前範圍內、依容量取前 18 座）在地面泛起一圈亮光、「當年新增」從 0 數到當年的數字、
+   年份亮一下，當年的里程碑在畫面上方出現字幕（4.5 秒）。「減少動態效果」時只留字幕，不播亮光、數字與年份的動畫。
+   Growth effects while playing: at each new year the farms added that year (within the focus, the 18 largest) send out a ring of
+   light, "Added this year" counts up from zero, the year flashes, and the year's milestones appear as captions at the top for 4.5 s.
+   Under "reduce motion" only the captions remain. */
+const GROW = { live: [], pool: [], addT: 0, capT: 0 };
+let rippleGeo = null;
+function growYear(y) {
+  const calm = reduced();
+  if (!calm) {
+    GROW.addT = performance.now();
+    const yb = $('g-yearBig'); yb.classList.remove('gpulse'); void yb.offsetWidth; yb.classList.add('gpulse');
+    if (farmsReady && renderer && S.view !== 'bars') {
+      const fs = D.farms.filter(f => !f.pipe && !f.yu && f.year === y && byIso[f.iso] && inRegion(byIso[f.iso]) && (S.layer === 'both' || S.layer === 'fd' || (S.layer === 'on') === (f.type === 'onshore')));
+      fs.sort((a, b) => b.mw - a.mw).slice(0, 18).forEach((f, i) => rippleAt(f, i * 60));
+    }
+  }
+  const ms = D.milestones.filter(m => m.year === y && (!byIso[m.iso] || inRegion(byIso[m.iso]))).slice(0, 2);
+  if (ms.length) {
+    const cut = t => t && t.length > 120 ? t.slice(0, 118) + '…' : (t || '');
+    $('g-cap').innerHTML = ms.map(m => '<div class="gcap"><b>★ ' + m.year + ' · ' + esc(m.name) + (byIso[m.iso] ? ' · ' + esc(cname(byIso[m.iso])) : '') + '</b><span>' + esc(cut(m[lang] || m.en)) + '</span></div>').join('');
+    $('g-cap').classList.add('show'); GROW.capT = performance.now();
+  }
+}
+function rippleAt(f, delay) {
+  if (!rippleGeo) rippleGeo = new THREE.RingGeometry(0.72, 1, 48);
+  const light = GT === 'light' || GT === 'comic';
+  let m = GROW.pool.pop();
+  if (!m) { m = new THREE.Mesh(rippleGeo, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 5; scene.add(m); }
+  m.material.color.setHex(f.type === 'onshore' ? (light ? COL.on : COL.onB) : (light ? COL.off : COL.offB));
+  m.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending; m.material.needsUpdate = true;
+  posAt(f.lon, f.lat, 0.01, m.position);
+  const nrm = S.mode === 'flat' ? _gv.set(0, 1, 0) : _gv.copy(m.position).normalize();
+  m.lookAt(_gv.multiplyScalar(10).add(m.position));
+  m.userData.t0 = performance.now() + delay;
+  m.userData.size = clamp(curAlt() * 0.05, 0.05, 16) * (0.55 + 0.45 * Math.sqrt(Math.min(1, f.mw / 400)));
+  m.scale.setScalar(1e-4); m.material.opacity = 0; m.visible = true;
+  GROW.live.push(m);
+}
+const _gv = new THREE.Vector3();
+function growStep(now) {
+  for (let i = GROW.live.length - 1; i >= 0; i--) {
+    const m = GROW.live[i], k = (now - m.userData.t0) / 1600;
+    if (k < 0) continue;
+    if (k >= 1 || S.view === 'bars') { m.visible = false; GROW.live.splice(i, 1); GROW.pool.push(m); continue; }
+    m.scale.setScalar(m.userData.size * (0.12 + 0.88 * (1 - Math.pow(1 - k, 3))));
+    m.material.opacity = 0.9 * Math.pow(1 - k, 1.4);
+  }
+  if (GROW.capT && now - GROW.capT > 4500) { GROW.capT = 0; $('g-cap').classList.remove('show'); }
+}
+function growAddK() {
+  if (!GROW.addT) return 1;
+  const k = (performance.now() - GROW.addT) / 700;
+  if (k >= 1) { GROW.addT = 0; return 1; }
+  return 1 - Math.pow(1 - k, 3);
+}
+/* ================= 存成圖片 =================
+   目前的地圖連同名稱標籤、港口與事件記號存成 PNG；下方加上本站、範圍與年份、圖例與完整出處（底圖與版本、近景風機位置的來源、
+   船隻示意的說明），與畫面上的出處列一致。WebGL 畫完這一格就複製，不必開 preserveDrawingBuffer。
+   Save as image: the map with its labels and port/event markers, plus a footer with the site, focus, year, legend and the full
+   credits (basemap and version, the source of close-up turbine positions, the illustrative-vessels note). The WebGL frame is
+   copied right after it is drawn, so preserveDrawingBuffer stays off. */
+let shotWant = null;
+function shotStart(cb) {
+  if (!renderer || S.view === 'bars') { notice(T('shotBars'), 3000); return false; }
+  menuOpen(null, false);
+  shotWant = cb || true;
+  return true;
+}
+function bgOf(el) {
+  for (; el; el = el.parentElement) { const c = getComputedStyle(el).backgroundColor; if (c && c !== 'transparent' && !/,\s*0\)$/.test(c)) return c; }
+  return '#07101d';
+}
+function shotCredits() {
+  const cr = [$('g-attr').textContent], seen = new Set();
+  clusters.forEach((g, f) => { const tb = g.visible && tbOf(f); if (tb) seen.add(tb.src); });
+  if (seen.has('us')) cr.push(T('shotUs'));
+  if (seen.has('de')) cr.push(T('tbDeCr'));
+  if (seen.has('dk') && TBK) cr.push(TBK.meta.credit);
+  if (seen.has('osm')) cr.push(T('shotOsm'));
+  const sl = $('g-shipLegend'); if (sl && !sl.hidden) cr.push(T('shipLegT'));
+  return cr.join(' · ');
+}
+function shotTake() {
+  const want = shotWant; shotWant = null;
+  const gl = renderer.domElement, r0 = gl.getBoundingClientRect(), W = gl.width, H = gl.height, k = W / Math.max(1, r0.width);
+  const cs = getComputedStyle(host), font = cs.fontFamily || 'sans-serif', v = n => cs.getPropertyValue(n).trim();
+  const ink = v('--ink') || '#eaf1f8', ink2 = v('--ink-2') || '#a9b7c9', bg = bgOf(gl.parentElement);
+  const c = document.createElement('canvas'), x = c.getContext('2d'), pad = 14 * k, F = (px, w) => (w || '') + ' ' + (px * k) + 'px ' + font;
+  const wrap = (t, w) => {
+    const out = []; let rest = t.trim();
+    while (rest) {
+      if (x.measureText(rest).width <= w) { out.push(rest); break; }
+      let lo = 1, hi = rest.length; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (x.measureText(rest.slice(0, m)).width <= w) lo = m; else hi = m - 1; }
+      let cut = lo; const br = Math.max(rest.lastIndexOf(' ', lo), rest.lastIndexOf('·', lo), rest.lastIndexOf('、', lo)); if (br > lo - 24 && br > 0) cut = br + 1;
+      out.push(rest.slice(0, cut).trim()); rest = rest.slice(cut).trim();
+    }
+    return out;
+  };
+  const sel = $('g-regionSel'), focusName = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : S.region, yr = Math.floor(S.year);
+  const title = '風電風情 Taiwan Wind Watch · ' + focusName + ' · ' + yr;
+  const leg = S.layer === 'fd' ? [] : [['on', T('onshore')], ['off', T('offshore')]].filter(([kk]) => S.layer === 'both' || S.layer === kk);
+  x.font = F(11); const cred = wrap(shotCredits(), W - pad * 2), lh = 15 * k;
+  const footH = pad * 2 + 18 * k + 8 * k + cred.length * lh;
+  c.width = W; c.height = Math.round(H + footH);
+  x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(gl, 0, 0);
+  const rel = el => { const r = el.getBoundingClientRect(); return { x: (r.left - r0.left) * k, y: (r.top - r0.top) * k, w: r.width * k, h: r.height * k }; };
+  const shown = el => { if (!el.offsetWidth) return null; const st = getComputedStyle(el); return st.display === 'none' || st.visibility === 'hidden' || +st.opacity < 0.05 ? null : st; };
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  host.querySelectorAll('#g-ports .pmk, #g-events .emk').forEach(el => {           // 港口與事件記號 · port and event markers
+    const st = shown(el); if (!st) return; const q = rel(el); if (q.x + q.w < 0 || q.y + q.h < 0 || q.x > W || q.y > H) return;
+    const rad = Math.min(q.w, q.h) / 2, rr = Math.min(rad, (parseFloat(st.borderTopLeftRadius) || 0) * k), bw = (parseFloat(st.borderTopWidth) || 0) * k;
+    x.save(); x.globalAlpha = +st.opacity || 1; x.beginPath(); x.roundRect(q.x, q.y, q.w, q.h, rr);
+    x.fillStyle = st.backgroundColor; x.fill(); if (bw) { x.lineWidth = bw; x.strokeStyle = st.borderTopColor; x.stroke(); }
+    const fs = parseFloat(st.fontSize) || 0, t = el.textContent.trim();
+    if (fs > 0 && t) { x.font = F(fs); x.fillStyle = st.color; x.fillText(t, q.x + q.w / 2, q.y + q.h / 2 + k); }
+    x.restore();
+  });
+  x.save(); x.shadowBlur = 4 * k;                                                // 名稱標籤（光暈顏色依各主題的 text-shadow） · labels, halo from each theme's text-shadow
+  for (const el of labelsEl.children) {
+    if (el.style.display !== 'block') continue; const st = shown(el); if (!st) continue;
+    const sc = /rgba?\([^)]*\)|#[0-9a-f]{3,8}/i.exec(st.textShadow || ''); x.shadowColor = sc ? sc[0] : 'transparent';
+    if (el.classList.contains('ctry')) { const q = rel(el); x.save(); x.shadowBlur = 0; x.fillStyle = st.backgroundColor; x.beginPath(); x.roundRect(q.x, q.y, q.w, q.h, 7 * k); x.fill(); x.restore(); }
+    for (const part of el.children) { const q = rel(part), ps = getComputedStyle(part); x.font = F(parseFloat(ps.fontSize) || 11, part.tagName === 'B' ? 'bold' : ''); x.fillStyle = ps.color; x.fillText(part.textContent, q.x + q.w / 2, q.y + q.h / 2); }
+  }
+  x.restore();
+  const yb = $('g-yearBig'), sub = yb && yb.querySelector('small'), stat = $('g-worldStat');          // 年份與範圍數字 · year and figures
+  const lines = [sub ? sub.textContent.trim() : ''].concat(stat ? stat.innerText.split('\n').map(t => t.trim()).filter(Boolean).slice(0, 3) : []).filter(Boolean);
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.font = F(11);
+  const pw = Math.max(110 * k, ...lines.map(t => x.measureText(t).width)) + pad * 1.6, ph = 52 * k + lines.length * 16 * k + 10 * k;
+  x.save(); x.globalAlpha = 0.82; x.fillStyle = bg; x.beginPath(); x.roundRect(10 * k, 10 * k, Math.min(pw, W * 0.6), ph, 10 * k); x.fill(); x.restore();
+  x.fillStyle = ink; x.font = F(40, '800'); x.fillText(String(yr), 10 * k + pad * 0.8, 10 * k + 46 * k);
+  x.font = F(11); lines.forEach((t, i) => { x.fillStyle = i ? ink : ink2; x.fillText(t, 10 * k + pad * 0.8, 10 * k + 70 * k + i * 16 * k, W * 0.6 - pad * 2); });
+  const fy = H; x.fillStyle = bg; x.fillRect(0, fy, W, footH);                     // 頁尾：本站、範圍、年份、圖例、出處 · footer
+  x.fillStyle = 'rgba(128,140,160,.35)'; x.fillRect(0, fy, W, Math.max(1, k));
+  x.font = F(14, 'bold'); x.fillStyle = ink; x.fillText(title, pad, fy + pad + 13 * k);
+  let lx = pad + x.measureText(title).width + 18 * k; x.font = F(12);
+  leg.forEach(([kk, name]) => { x.fillStyle = v('--' + kk) || (kk === 'on' ? '#B8892F' : '#3B8FE0'); x.fillRect(lx, fy + pad + 3 * k, 11 * k, 11 * k); x.fillStyle = ink; x.fillText(name, lx + 16 * k, fy + pad + 13 * k); lx += 16 * k + x.measureText(name).width + 14 * k; });
+  x.font = F(11); x.fillStyle = ink2; cred.forEach((t, i) => x.fillText(t, pad, fy + pad + 18 * k + 8 * k + (i + 0.8) * lh));
+  if (typeof want === 'function') { want(c); return; }
+  const name = 'windfarm-' + S.region.replace(/[^A-Za-z0-9]+/g, '') + '-' + yr + '.png';
+  try {
+    c.toBlob(b => {
+      if (!b) { notice(T('shotFail'), 3000); return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000); notice(T('shotDone')(name), 2500);
+    }, 'image/png');
+  } catch (e) { console.warn(e); notice(T('shotFail'), 3000); }
+}
+/* ================= 展覽待機模式（網址 kiosk=1，或 kiosk=秒數，kiosk=0 關閉） =================
+   沒人操作一段時間（預設 60 秒，可設 20–900）就關掉視窗、卡片與選單，輪流播放：全球成長（從第一年播到最新年份、地球慢慢轉）與故事導覽；
+   有人碰螢幕、按鍵或移動滑鼠就停下，讓觀眾自己操作。站內導覽、分享與「我附近」隱藏；觀眾若從卡片連到站內別頁，待機時也會回到這裡。
+   能用 Screen Wake Lock 的瀏覽器會保持螢幕不關。
+   Exhibition idle mode (kiosk=1, kiosk=SECONDS, kiosk=0 to turn off): after a quiet spell (60 s by default, 20–900) it closes
+   dialogs, cards and menus and cycles through the world's growth (first year to latest, slowly spinning) and the story tours;
+   any touch, key or mouse move hands control back to the visitor. Site navigation, Share and Near me are hidden, the page
+   comes back here when idle if a visitor followed a link elsewhere, and the screen is kept awake where Wake Lock exists. */
+const KIOSK = { on: false, sec: 60, step: -1, attract: false, wait: 0, timer: 0, lock: null, lang: null, mx: null };
+const kioskSeq = () => LITE ? ['play'] : ['play', 'tw', 'eu', 'play', 'cn', 'fl'];
+function kioskSet(val) {
+  const on = val != null && val !== '0' && val !== 'false';
+  if (!on) {
+    if (!KIOSK.on) return;
+    KIOSK.on = false; kioskStop(); clearInterval(KIOSK.timer); KIOSK.timer = 0;
+    document.documentElement.classList.remove('ww-kiosk');
+    if (KIOSK.lock) { KIOSK.lock.release().catch(() => {}); KIOSK.lock = null; }
+    return;
+  }
+  KIOSK.sec = clamp(+val > 1 ? Math.round(+val) : 60, 20, 900);
+  if (KIOSK.on) return;
+  KIOSK.on = true; KIOSK.lang = WW.lang;
+  S.lastInput = performance.now() - KIOSK.sec * 1000 + 4000;        // 打開網頁約 4 秒後就開始輪播 · start the loop a few seconds after load
+  document.documentElement.classList.add('ww-kiosk');
+  welcomeHide();
+  kioskWake();
+  KIOSK.timer = setInterval(kioskTick, 1000);
+}
+function kioskWake() {
+  if (!KIOSK.on || KIOSK.lock || !navigator.wakeLock || document.visibilityState !== 'visible') return;
+  navigator.wakeLock.request('screen').then(l => { KIOSK.lock = l; l.addEventListener('release', () => { KIOSK.lock = null; }); }).catch(() => {});
+}
+function kioskHash() { return WW.hashFor('global', null, { kiosk: KIOSK.sec === 60 ? '1' : String(KIOSK.sec) }); }
+function kioskTick() {
+  if (!KIOSK.on) return;
+  const idle = performance.now() - (S.lastInput || 0) > KIOSK.sec * 1000;
+  if (!KIOSK.attract) {
+    if (!idle) return;
+    if (!active || WW.currentPage() !== 'global') { S.lastInput = performance.now() - KIOSK.sec * 1000 + 3000; location.hash = kioskHash(); return; }
+    kioskBegin(); return;
+  }
+  const k = kioskSeq()[KIOSK.step];
+  if (k === 'play' ? S.playing : TOUR) { KIOSK.wait = 0; return; }
+  if (++KIOSK.wait >= (k === 'play' ? 8 : 4)) kioskNext();          // 播完停 8 秒、導覽結束停 4 秒再換下一段 · pause between pieces
+}
+function kioskReset() {
+  welcomeHide(); keysShow(false); menuOpen(null, false);
+  if (WW.scene && WW.scene.isOpen && WW.scene.isOpen()) WW.scene.close();
+  if (ANA.kind) anaClose();
+  $('g-modal').classList.remove('show');
+  if (TOUR) tourEnd(false);
+  closeCard();
+  if (KIOSK.lang && WW.lang !== KIOSK.lang) WW.setLang(KIOSK.lang);
+}
+function kioskBegin() {
+  if (!KIOSK.on || !active) return;
+  kioskReset();
+  KIOSK.attract = true; KIOSK.step = -1; KIOSK.mx = null; host.classList.add('kattract');
+  const h = $('g-kiosk'), other = I18N[lang === 'zh' ? 'en' : 'zh'].kioskT;
+  h.querySelector('b').textContent = '👆 ' + T('kioskT'); h.querySelector('span').textContent = other; h.hidden = false;
+  kioskNext();
+}
+function setRotate(on) { S.rotate = on; const b = $('g-btnRotate'); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+function kioskNext() {
+  const seq = kioskSeq();
+  KIOSK.step = (KIOSK.step + 1) % seq.length; KIOSK.wait = 0;
+  let k = seq[KIOSK.step];
+  if (k !== 'play' && !farmsReady) { KIOSK.step = 0; k = 'play'; }
+  if (k === 'play') {
+    if (TOUR) tourEnd(false);
+    closeCard();
+    if (S.region !== 'WORLD') setRegion('WORLD'); else flyToRegion();
+    S.year = Y0; syncYearUI(); setPlaying(true); setRotate(true);
+  } else { setRotate(false); tourStart(k); }
+}
+function kioskStop() {
+  if (!KIOSK.attract) return;
+  KIOSK.attract = false; $('g-kiosk').hidden = true; host.classList.remove('kattract');
+  setRotate(false);
+}
+function kioskInput(e) {
+  if (!KIOSK.attract) return;
+  if (e.type === 'pointermove') {                                    // 滑鼠要真的移動才算（畫面變動不算） · only a real mouse move counts
+    if (e.pointerType !== 'mouse') return;
+    if (!KIOSK.mx) { KIOSK.mx = [e.clientX, e.clientY]; return; }
+    if (Math.hypot(e.clientX - KIOSK.mx[0], e.clientY - KIOSK.mx[1]) < 12) return;
+  }
+  kioskStop();
+}
+/* ================= 鍵盤快捷鍵說明（按 ?）· the ? shortcut list ================= */
+function keysShow(on) {
+  const k = $('g-keys'); if (!k) return;
+  if (on == null) on = k.hidden;
+  if (!on) { if (!k.hidden) { k.hidden = true; canvas.focus(); } return; }
+  welcomeHide(); menuOpen(null, false);
+  k.innerHTML = '<div class="kbox" role="dialog" aria-modal="true" aria-labelledby="g-keysT"><button type="button" class="kx" aria-label="' + esc(L('關閉', 'Close')) + '">✕</button>' +
+    '<h2 id="g-keysT">' + esc(T('keysT')) + '</h2><table>' + T('keys').map(([a, b]) => '<tr><th scope="row"><kbd>' + esc(a) + '</kbd></th><td>' + esc(b) + '</td></tr>').join('') + '</table>' +
+    '<p class="gnote">' + esc(T('keysNote')) + '</p></div>';
+  k.hidden = false;
+  k.querySelector('.kx').onclick = () => keysShow(false);
+  k.onclick = e => { if (e.target === k) keysShow(false); };
+  k.querySelector('.kx').focus();
+}
+/* ================= 工具列的統一搜尋 =================
+   一個輸入框同時找國家與洲、風場、港口、事件、里程碑與導覽（中英文名稱都可以），↑↓ 選、Enter 打開；最後一列把文字帶進
+   「風場」分頁的進階搜尋（依狀態、類型、容量、年份篩選）。風場依名稱開頭相符、營運中、容量排序。
+   Unified search: one box for countries and continents, farms, ports, events, milestones and tours (Chinese or English names);
+   the last row hands the text to the Wind farms tab's filtered search. Farms rank by a name that starts with the text, then
+   operating first, then capacity. */
+const QS = { q: '', items: [], act: -1, t: 0 };
+function qsOpen() {
+  if (TOUR) tourEnd(false);
+  keysShow(false);
+  menuOpen('g-btnSearch', true);
+  const q = $('g-qs'); q.value = QS.q; qsRender(); q.focus(); q.select();
+}
+function qsFind(text) {
+  const toks = fold(text).split(/\s+/).filter(Boolean); if (!toks.length) return [];
+  const hit = h => toks.every(t => h.includes(t));
+  const pre = (...names) => names.some(n => n && fold(n).startsWith(toks[0]));
+  const out = [], ZH = I18N.zh, EN = I18N.en;
+  Object.keys(EN.cont).filter(k => hit(fold(ZH.cont[k] + ' | ' + EN.cont[k]))).forEach(k => out.push({ g: 'ctry', label: T('cont')[k], meta: '', go: () => { closeCard(); setRegion('C:' + k); } }));
+  C.filter(c => hit(fold([c.name, c.zh, c.iso].join(' | ')))).sort((a, b) => pre(b.name, b.zh) - pre(a.name, a.zh) || capOf(b, Y1).tot - capOf(a, Y1).tot).slice(0, 5)
+    .forEach(c => out.push({ g: 'ctry', label: cname(c), meta: (T('cont')[c.cont] || '') + ' · ' + fmtMW(capOf(c, Y1).tot), go: () => { closeCard(); setRegion(c.iso); } }));
+  if (farmsReady) {
+    const fs = D.farms.filter(f => hit(hayOf(f)));
+    fs.sort((a, b) => pre(b.name, b.zh) - pre(a.name, a.zh) || (a.pipe ? 1 : 0) - (b.pipe ? 1 : 0) || b.mw - a.mw);
+    fs.slice(0, 6).forEach(f => out.push({ g: 'farm', label: fname(f), meta: [byIso[f.iso] ? cname(byIso[f.iso]) : f.iso, f.pipe ? T('st')[f.st] : (f.yu ? '' : f.year), fmtMW(f.mw), T('type')[f.type]].filter(Boolean).join(' · '), go: () => selectFarm(f) }));
+  }
+  if (portsReady) PORTS.filter(p => hit(fold([p.name, p.zh, p.iso, byIso[p.iso] && byIso[p.iso].name, byIso[p.iso] && byIso[p.iso].zh].filter(Boolean).join(' | ')))).slice(0, 4)
+    .forEach(p => out.push({ g: 'port', label: '⚓ ' + pname(p), meta: (byIso[p.iso] ? cname(byIso[p.iso]) + ' · ' : '') + portRoles(p, 2), go: () => selectPort(p) }));
+  if (eventsReady) EVENTS.filter(e => hit(fold([].concat(e.title || [], e.project || [], e.id).join(' | ')))).sort((a, b) => b.year - a.year).slice(0, 4)
+    .forEach(e => out.push({ g: 'ev', label: EV_ICON[e.cat] + ' ' + evTitle(e), meta: evDate(e) + (byIso[e.iso] ? ' · ' + cname(byIso[e.iso]) : ''), go: () => selectEvent(e) }));
+  D.milestones.filter(m => hit(fold(m.name))).slice(0, 3)
+    .forEach(m => out.push({ g: 'ms', label: '★ ' + m.name, meta: m.year + (byIso[m.iso] ? ' · ' + cname(byIso[m.iso]) : ''), go: () => openStop(msStop(m)) }));
+  if (!LITE) Object.keys(STORIES).filter(k => hit(fold([ZH.tourStory[k], EN.tourStory[k], '導覽 故事 tour story'].join(' | '))))
+    .forEach(k => out.push({ g: 'tour', label: '★ ' + T('tourStory')[k], meta: T('tourStoryT')[k] || '', go: () => tourStart(k) }));
+  return out;
+}
+function qsRender() {
+  const q = $('g-qs'), box = $('g-qsList'), foot = $('g-qsFoot'); if (!q) return;
+  const text = q.value.trim(); QS.q = text;
+  QS.items = qsFind(text); QS.act = QS.items.length ? 0 : -1;
+  const G = T('qsGroups'); let html = '';
+  ['ctry', 'farm', 'port', 'ev', 'ms', 'tour'].forEach(g => {
+    const its = QS.items.map((it, i) => [it, i]).filter(([it]) => it.g === g); if (!its.length) return;
+    html += '<div role="group" aria-label="' + esc(G[g]) + '"><div class="qsh" aria-hidden="true">' + esc(G[g]) + '</div>' +
+      its.map(([it, i]) => '<div role="option" id="g-qso' + i + '" class="qso' + (i === QS.act ? ' act' : '') + '" data-i="' + i + '" aria-selected="' + (i === QS.act) + '"><b>' + esc(it.label) + '</b>' + (it.meta ? '<span>' + esc(it.meta) + '</span>' : '') + '</div>').join('') + '</div>';
+  });
+  box.innerHTML = html;
+  box.hidden = !html;
+  q.setAttribute('aria-expanded', html ? 'true' : 'false');
+  if (QS.act >= 0) q.setAttribute('aria-activedescendant', 'g-qso' + QS.act); else q.removeAttribute('aria-activedescendant');
+  const note = !text ? T('qsHint') : !QS.items.length ? T('qsNone') : !farmsReady ? T('qsLoading') : '';
+  foot.innerHTML = (note ? '<div class="gnote">' + esc(note) + '</div>' : '') + '<button type="button" class="gmt qsall">' + esc(text ? T('qsAll')(text) : T('qsAdv')) + '</button>';
+  foot.querySelector('.qsall').onclick = qsAll;
+}
+function qsMark() {
+  const q = $('g-qs');
+  $('g-qsList').querySelectorAll('.qso').forEach(o => { const on = +o.dataset.i === QS.act; o.classList.toggle('act', on); o.setAttribute('aria-selected', on ? 'true' : 'false'); if (on) o.scrollIntoView({ block: 'nearest' }); });
+  if (QS.act >= 0) q.setAttribute('aria-activedescendant', 'g-qso' + QS.act); else q.removeAttribute('aria-activedescendant');
+}
+function qsGo(i) { const it = QS.items[i]; if (!it) return; menuOpen(null, false); it.go(); }
+function qsAll() { menuOpen(null, false); SQ.q = QS.q; fsChanged(); openSearch(); }
+function openSearch() {                        // 「風場」分頁的進階搜尋（統一搜尋的最後一列） · the Wind farms tab's filtered search
   if (TOUR) tourEnd(false);
   if (cardItem && window.innerWidth <= 900) closeCard();            // 手機：資訊卡會蓋住面板
   expandPanel();
@@ -2137,10 +2569,10 @@ function tipPort(p) {
 let PT_ORDER = null;
 function updatePorts(alt, cands) {
   if (!portsReady) return;
-  const show = S.ports && S.view !== 'bars' && !TOUR, far = alt > 60;
+  const show = S.ports && S.view !== 'bars' && !TOUR, far = alt > 60, mid = !far && alt > MID_ALT;
   const scoped = S.region === 'WORLD' || S.region.startsWith('C:');
   if (!PT_ORDER || PT_ORDER.length !== PORTS.length) PT_ORDER = PORTS.slice().sort((a, b) => ((a.status === 'operating') ? 0 : 1) - ((b.status === 'operating') ? 0 : 1) || (b.farms || []).length - (a.farms || []).length);
-  const occ = far ? new Set() : null;
+  const occ = far ? new Set() : mid ? midOcc : null, cell = far ? OCC : MID_OCC;
   for (const p of PT_ORDER) {
     let vis = show && (scoped ? inScope(p.iso) : (p.iso === S.region || alt < 25 || p === focusPort));
     if (vis) {
@@ -2149,16 +2581,19 @@ function updatePorts(alt, cands) {
       if (vis) {
         const q = project(tmpW);
         vis = q.z <= 1 && q.x > -12 && q.x < W + 12 && q.y > -12 && q.y < H + 12;
-        if (vis && occ && p !== focusPort) { const k = ((q.x / OCC) | 0) + ',' + ((q.y / OCC) | 0); if (occ.has(k)) vis = false; else occ.add(k); }
+        if (vis && occ && p !== focusPort) { const k = ((q.x / cell) | 0) + ',' + ((q.y / cell) | 0); if (occ.has(k)) vis = false; else occ.add(k); }
         if (vis) {
           p._el.style.transform = 'translate(' + (q.x | 0) + 'px,' + (q.y | 0) + 'px) translate(-50%,-50%)'; p._qx = q.x; p._qy = q.y;
-          if (!far || p === focusPort) cands.push({ cat: 'p', pri: p === focusPort ? 2e9 : 5e7 + p.roles.length * 1e5, pos: tmpW.clone(), dy: 12,
+          // 名稱：拉近時排在風場前面；國家視角只寫範圍內的港口、排在大風場後面（約 100 MW 以上的風場先寫）
+          // names: before farms when zoomed in; in the country view only ports of the selected country, after the big farms
+          if ((!far && !(mid && !scoped && p.iso !== S.region)) || p === focusPort) cands.push({ cat: 'p', pri: p === focusPort ? 2e9 : mid ? 60 + p.roles.length * 10 : 5e7 + p.roles.length * 1e5, pos: tmpW.clone(), dy: mid && p !== focusPort ? 8 : 12,
             name: '⚓ ' + pname(p), val: portRoles(p, 2), cls: 'port' + (p === focusPort ? ' focus' : ''), key: 'p' + p.id });
         }
       }
     }
     if (p._vis !== vis) { p._vis = vis; p._el.style.display = vis ? '' : 'none'; }
     const small = far && p !== focusPort; if (p._far !== small) { p._far = small; p._el.classList.toggle('far', small); }
+    const md = mid && p !== focusPort; if (p._mid !== md) { p._mid = md; p._el.classList.toggle('mid', md); }
     const sel = p === focusPort; if (p._sel !== sel) { p._sel = sel; p._el.classList.toggle('sel', sel); }
   }
 }
@@ -2374,12 +2809,16 @@ function updateShips(now, dt, alt, farmScale) {
   });
   shipsShown = shown;
 }
+/* 圖例只留一行但書（示意、不是即時船位、大小不按比例），規則說明點開才顯示，瀏覽器記住 · one caveat line; the rules open on demand */
+let shipLegOpen = WW.store.get('ww_globe_shipleg', '0') === '1';
 function renderShipLegend() {
   const lg = $('g-shipLegend'); if (!lg) return;
   const show = shipsShown > 0 && S.ships && S.view !== 'bars';
   if (lg.hidden === !show && lg._lang === lang) return;
   lg.hidden = !show; lg._lang = lang;
-  if (show) lg.innerHTML = '<b>' + esc(T('shipLegT')) + '</b><span>' + esc(T('shipLegB')) + '</span>';
+  if (show) lg.innerHTML = '<button type="button" class="slt" aria-expanded="' + shipLegOpen + '" aria-controls="g-shipLegB"><b>' + esc(T('shipLegT')) + '</b><i class="gcar"></i></button>' +
+    '<span id="g-shipLegB"' + (shipLegOpen ? '' : ' hidden') + '>' + esc(T('shipLegB')) + '</span>';
+  lg.onclick = e => { if (!e.target.closest('.slt')) return; shipLegOpen = !shipLegOpen; WW.store.set('ww_globe_shipleg', shipLegOpen ? '1' : '0'); lg._lang = null; renderShipLegend(); };
 }
 const portStatusTag = p => p.status === 'developing' ? '<span class="gtag p2">' + esc(T('portDev')) + '</span>' : p.status === 'former' ? '<span class="gtag ret">' + esc(T('portOld')) + '</span>' : '';
 const portRowHTML = p => '<button type="button" class="msItem port' + (p.status === 'developing' ? ' pipe' : p.status === 'former' ? ' gone' : '') + '" data-port="' + esc(p.id) + '"><span class="y">⚓</span><span class="n">' + esc(pname(p)) + '</span>' +
@@ -2457,13 +2896,14 @@ function tipEvent(e) {
 /* 每一格：標記跟著地球轉；背面、畫面外或時間軸還沒到就藏起來。全球視角縮成小點，拉近、剛發生或被選取時才有圖示與標籤 */
 let EV_ORDER = null;
 const OCC = 22;                                                     // 全球視角的小點：同一格只留一個 · far dots: one per 22 px cell
+const MID_ALT = 8, MID_OCC = 16, midOcc = new Set();   // 國家視角（鏡頭約 8–60）：港口與事件畫成可點的小點，兩層共用一個 16 px 格子、互不重疊 · country view: clickable dots sharing one grid
 const STK = 26;                                                     // 拉近時兩個記號中心相距不到 26 px 就疊成一個 · closer than 26 px when zoomed in: stack
 function updateEvents(alt, cands) {
   if (!eventsReady) return;
-  const show = S.events && S.view !== 'bars' && !TOUR, far = alt > 60;
+  const show = S.events && S.view !== 'bars' && !TOUR, far = alt > 60, mid = !far && alt > MID_ALT;
   const scoped = S.region === 'WORLD' || S.region.startsWith('C:');
   if (!EV_ORDER || EV_ORDER.length !== EVENTS.length) EV_ORDER = EVENTS.slice().sort((a, b) => (a.pri - b.pri) || ((b.cat === 'inc') - (a.cat === 'inc')) || (b.year - a.year));
-  const occ = far ? new Set() : null;
+  const occ = far ? new Set() : mid ? midOcc : null, cell = far ? OCC : MID_OCC;
   const shown = [];               // 拉近時重疊的記號只畫一個，其餘數量標在角上 · overlapping markers (not far): draw one, badge the rest
   for (const e of EV_ORDER) {
     e._stk = 0;
@@ -2474,7 +2914,7 @@ function updateEvents(alt, cands) {
       if (vis) {
         const q = project(tmpW);
         vis = q.z <= 1 && q.x > -12 && q.x < W + 12 && q.y > -12 && q.y < H + 12;
-        if (vis && occ && e !== focusEvent) { const k = ((q.x / OCC) | 0) + ',' + ((q.y / OCC) | 0); if (occ.has(k)) vis = false; else occ.add(k); }
+        if (vis && occ && e !== focusEvent) { const k = ((q.x / cell) | 0) + ',' + ((q.y / cell) | 0); if (occ.has(k)) vis = false; else occ.add(k); }
         if (vis && !occ && e !== focusEvent) {
           const top = shown.find(o => Math.abs(o._qx - q.x) < STK && Math.abs(o._qy - q.y) < STK);
           if (top) { top._stk++; vis = false; }
@@ -2491,10 +2931,11 @@ function updateEvents(alt, cands) {
     }
     if (e._vis !== vis) { e._vis = vis; e._el.style.display = vis ? '' : 'none'; }
     const small = far && e !== focusEvent; if (e._far !== small) { e._far = small; e._el.classList.toggle('far', small); }
+    const md = mid && e !== focusEvent; if (e._mid !== md) { e._mid = md; e._el.classList.toggle('mid', md); }
     const sel = e === focusEvent; if (e._sel !== sel) { e._sel = sel; e._el.classList.toggle('sel', sel); }
   }
   for (const e of EVENTS) {
-    const n = e._vis && !e._far ? e._stk : 0;
+    const n = e._vis && !e._far && !e._mid ? e._stk : 0;
     if (e._stkShown !== n) { e._stkShown = n; e._el.classList.toggle('stk', n > 0); if (n) e._el.dataset.n = '+' + n; else delete e._el.dataset.n; }
   }
 }
@@ -3857,7 +4298,7 @@ function storyStops(key) {
 }
 /* 工具列的三個下拉選單（檢視／圖層／分析）：一次只開一個，固定定位貼在按鈕下方（手機的工具列可橫向捲動，會裁掉絕對定位的選單）；
    點外面或按 Esc 關閉。「圖層」按鈕上的數字是目前開著的圖層數，選單裡每個圖層旁是範圍內的筆數。 · Toolbar menus */
-const MENUS = [['g-mView', 'g-pView'], ['g-mLayers', 'g-pLayers'], ['g-mAna', 'g-pAna'], ['g-tabList', 'g-pList'], ['g-tabAna', 'g-pAna2']];
+const MENUS = [['g-btnSearch', 'g-pSearch'], ['g-mView', 'g-pView'], ['g-mLayers', 'g-pLayers'], ['g-mAna', 'g-pAna'], ['g-tabList', 'g-pList'], ['g-tabAna', 'g-pAna2']];
 function menuOpen(id, show) {
   MENUS.forEach(([b, p]) => {
     const btn = $(b), pan = $(p); if (!btn || !pan) return;
@@ -4455,6 +4896,12 @@ function applyI18n() {
   buildRegionSelect(); renderCrumb(); setPanelTab(panelTab);
   hudCache = ''; msRendered = -1; renderMilestones(true); renderFarmList(true); renderProfile(); renderPipeList(true); renderPortList(); renderEventList(true); updateAttr();
   $('g-btnSearch').title = T('fsKey'); $('g-btnNear').title = T('nearT');
+  $('g-qs').placeholder = T('qsPh'); $('g-qs').setAttribute('aria-label', T('qsLabel')); $('g-qsList').setAttribute('aria-label', T('qsList'));
+  $('g-nav').setAttribute('aria-label', T('navG'));
+  [['g-zIn', 'zIn'], ['g-zOut', 'zOut'], ['g-zHome', 'zHome'], ['g-zWorld', 'zWorld']].forEach(([id, k]) => { $(id).title = T(k); $(id).setAttribute('aria-label', T(k)); });
+  if (!$('g-keys').hidden) keysShow(true);
+  renderNightLegend();
+  if (!$('g-pSearch').hidden) qsRender();
   $('g-pipeLegend').hidden = true;      // 下一個 HUD 更新時依新語言重畫圖例
   $('g-shipLegend')._lang = null;
   renderWindLegend(); renderZoneLegend(); renderCvgLegend(); renderIndLegend();
@@ -4645,7 +5092,7 @@ function showSources() {
       '</li><li><a href="https://data.gov.tw/dataset/36681" target="_blank" rel="noopener">' + (zh ? '經濟部能源署「台灣離岸風電潛力場址地理資訊」' : 'Energy Administration, Taiwan offshore wind potential sites') + '</a>' +
       (zh ? '（政府資料開放平臺 36681，政府資料開放授權條款）：2015 年公告的 36 處潛力場址，TWD97 座標轉成經緯度；檔案只列頂點，每一處都用公告面積核對：先照檔案順序，不合時試依檔案順序分成兩塊或外框加挖空（新竹縣場址是外框扣掉中間一塊），最後才試重排點位，順序無法唯一確定的不畫。'
         : ' (data.gov.tw 36681, Open Government Data License): the 36 potential sites published in 2015, TWD97 coordinates converted to latitude and longitude; the file lists vertices only, so each site is checked against its published area: file order first, then two rings in file order (two parts, or an outer ring with a hole, as for the Hsinchu County site), and only then a reordering, which must be unique; otherwise the site is not drawn.') + '</li>' + zoneAreaSources(zh) + '</ul>' +
-    '<h4>' + (zh ? '底圖與元件' : 'Basemaps & libraries') + '</h4><ul><li>Natural Earth 1:50m Admin-0 & Gray Earth shaded relief (public domain) · NASA Blue Marble Next Generation with topography & bathymetry (public domain) · ' + (zh ? '平均風速：' : 'Wind speed: ') + '<a href="https://globalwindatlas.info/" target="_blank" rel="noopener">Global Wind Atlas 3</a> (DTU Wind Energy / World Bank Group, CC BY 4.0)' + (zh ? '，離地 100 m 年平均風速，取 1/32 縮圖層（約 9 km）依 1 m/s 分級（tools/build_wind_resource.py）' : ', mean wind speed at 100 m, 1/32 overview (about 9 km) binned at 1 m/s (tools/build_wind_resource.py)') + '</li><li>Esri World Imagery (Esri, Vantor, Earthstar Geographics) · Esri World Hillshade (Esri, USGS, NASA et al.) — zoomed-in detail</li><li>three.js r128 (MIT) · Wikimedia Commons ' + (zh ? '照片（各張作者與授權寫在卡片上，連到原檔案頁）' : 'photos (author and licence of each on the card, linked to the file page)') + ' · Wikipedia (live lookup)</li><li>' + (zh ? '此刻的風：' : 'Wind now: ') + '<a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast" target="_blank" rel="noopener">NOAA/NCEP Global Forecast System (GFS)</a>' + (zh ? '（公有領域）離地 10 m 風場，1° 解析度，取最新一次預報的分析場，排程每 6 小時更新（tools/fetch_gfs_wind.py）；粒子的移動速度是示意，亮度對應風速' : ' (public domain) 10 m wind at 1°, the analysis of the newest cycle, refreshed every 6 hours by a schedule (tools/fetch_gfs_wind.py); particle speed is illustrative, brightness follows wind speed') + '</li></ul>' +
+    '<h4>' + (zh ? '底圖與元件' : 'Basemaps & libraries') + '</h4><ul><li>Natural Earth 1:50m Admin-0 & Gray Earth shaded relief (public domain) · NASA Blue Marble Next Generation with topography & bathymetry (public domain) · ' + (zh ? '平均風速：' : 'Wind speed: ') + '<a href="https://globalwindatlas.info/" target="_blank" rel="noopener">Global Wind Atlas 3</a> (DTU Wind Energy / World Bank Group, CC BY 4.0)' + (zh ? '，離地 100 m 年平均風速，取 1/32 縮圖層（約 9 km）依 1 m/s 分級（tools/build_wind_resource.py）' : ', mean wind speed at 100 m, 1/32 overview (about 9 km) binned at 1 m/s (tools/build_wind_resource.py)') + (zh ? '；晨昏線與夜間燈光（預設關閉）：太陽位置依瀏覽器的現在時間計算（近似公式，約 1°），城市燈光是 NASA Earth Observatory 的 Black Marble 2016（Suomi NPP VIIRS，美國政府著作；tools/build_night_lights.py），只是背景，不是風電資料' : '; Day/night and city lights (off by default): the sun position from the browser\'s current time (an approximation good to about 1°), city lights from NASA Earth Observatory\'s Black Marble 2016 (Suomi NPP VIIRS, US Government work; tools/build_night_lights.py), background only, not wind data') + '</li><li>Esri World Imagery (Esri, Vantor, Earthstar Geographics) · Esri World Hillshade (Esri, USGS, NASA et al.) — zoomed-in detail</li><li>three.js r128 (MIT) · Wikimedia Commons ' + (zh ? '照片（各張作者與授權寫在卡片上，連到原檔案頁）' : 'photos (author and licence of each on the card, linked to the file page)') + ' · Wikipedia (live lookup)</li><li>' + (zh ? '此刻的風：' : 'Wind now: ') + '<a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast" target="_blank" rel="noopener">NOAA/NCEP Global Forecast System (GFS)</a>' + (zh ? '（公有領域）離地 10 m 風場，1° 解析度，取最新一次預報的分析場，排程每 6 小時更新（tools/fetch_gfs_wind.py）；粒子的移動速度是示意，亮度對應風速' : ' (public domain) 10 m wind at 1°, the analysis of the newest cycle, refreshed every 6 hours by a schedule (tools/fetch_gfs_wind.py); particle speed is illustrative, brightness follows wind speed') + '</li></ul>' +
     '<h4>' + (zh ? '開發者與版權' : 'Developer & copyright') + '</h4><p>國立勤益科技大學 智慧自動化工程系 劉瑞弘研究室<br>National Chin-Yi University of Technology, Dept. Intelligent Automation Engineering, Dof Lab by Juihung Liu<br>' +
     (zh ? '網站程式、設計與文字 © 2026 劉瑞弘研究室；各項資料依上列來源的授權使用。' : 'Site code, design and text © 2026 Dof Lab; each dataset is used under the licence of its source listed above.') +
     '<br><a href="https://github.com/dofliu/windfarmTaiwan" target="_blank" rel="noopener">GitHub · dofliu/windfarmTaiwan</a> · <a href="https://github.com/dofliu/windfarmTaiwan/releases/download/standalone/windfarmTaiwan-standalone.html">' + (zh ? '下載單檔版 HTML' : 'Download the single-file HTML') + '</a> · <a href="https://github.com/dofliu/windfarmTaiwan/releases/download/standalone/windfarmTaiwan-globe.html">' + (zh ? '下載全球風電地圖公開版（只有地球儀）' : 'Download the public global wind map (globe only)') + '</a>' +
@@ -5304,6 +5751,7 @@ function renderMk() {
 
 function stateParams() {
   const p = {};
+  if (KIOSK.on) p.kiosk = KIOSK.sec === 60 ? '1' : String(KIOSK.sec);
   if (S.region !== 'WORLD') p.r = S.region;
   if (!S.playing && Math.floor(S.year) !== Y1) p.y = Math.floor(S.year);
   if (S.view !== 'map') p.v = S.view;
@@ -5342,8 +5790,10 @@ function syncURL() {
 let pendingParams = null;
 function applyParams(p, fromFarms) {
   if (!p) return;
+  if (p.kiosk != null) kioskSet(p.kiosk);
   if (TOUR && p.tour !== '1' && !STORIES[p.tour]) tourEnd(false);     // 導覽中打開分享連結（或按上一頁）：結束導覽，與點地球、換範圍、搜尋一致
   if (p.base && ['relief', 'sat', 'plain', 'wind'].includes(p.base)) setBase(p.base);
+  if (p.night != null) setNight(p.night === '1', true);      // 網址只影響這次，不改瀏覽器記住的選擇 · the URL applies to this visit only
   if ('gt' in p) { gtUrl = GT_OK.includes(p.gt) ? p.gt : null; applyTheme(); }      // 風場資料載入後的第二次套用不帶 gt，不能因此清掉 · the second pass after farms load has no gt
   if (p.mode === 'flat' || p.mode === 'globe') setMode(p.mode);
   if (p.v && ['map', 'split', 'bars'].includes(p.v)) setView(p.v);
@@ -5487,11 +5937,24 @@ function wireUI() {
   toggleShips(S.ships);
   $('g-btnEvents').onclick = () => { toggleEvents(); if (S.events) setPanelTab('events'); };
   toggleEvents(S.events);
-  $('g-btnSearch').onclick = openSearch;
+  $('g-btnSearch').onclick = () => { if (!$('g-pSearch').hidden) menuOpen(null, false); else qsOpen(); };
+  $('g-qs').oninput = () => { clearTimeout(QS.t); QS.t = setTimeout(qsRender, 90); };
+  $('g-qs').onkeydown = e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (QS.items.length) { QS.act = (QS.act + (e.key === 'ArrowDown' ? 1 : -1) + QS.items.length) % QS.items.length; qsMark(); } }
+    else if (e.key === 'Enter') { e.preventDefault(); clearTimeout(QS.t); if ($('g-qs').value.trim() !== QS.q || !QS.items.length) qsRender(); if (QS.act >= 0) qsGo(QS.act); else if (QS.q) qsAll(); }
+  };
+  $('g-qsList').onclick = e => { const o = e.target.closest('.qso'); if (o) qsGo(+o.dataset.i); };
+  $('g-qsList').onmousemove = e => { const o = e.target.closest('.qso'); if (o && +o.dataset.i !== QS.act) { QS.act = +o.dataset.i; qsMark(); } };
+  $('g-btnShot').onclick = () => shotStart();
+  $('g-btnNight').onclick = () => setNight(!NIGHT.on);
+  setNight(WW.store.get('ww_globe_night', '0') === '1', true);
+  ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach(t => window.addEventListener(t, kioskInput, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', kioskWake);
+  $('g-zIn').onclick = () => zoomBy(0.5); $('g-zOut').onclick = () => zoomBy(2); $('g-zHome').onclick = recentre; $('g-zWorld').onclick = goWorld;
   if (navigator.geolocation) { $('g-btnNear').hidden = false; $('g-btnNear').onclick = nearMe; }
   document.querySelectorAll('#g-viewSeg button').forEach(b => b.onclick = () => setView(b.dataset.view));
   document.querySelectorAll('#g-modeSeg button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
-  $('g-btnRotate').onclick = e => { S.rotate = !S.rotate; e.currentTarget.classList.toggle('active', S.rotate); e.currentTarget.setAttribute('aria-pressed', S.rotate ? 'true' : 'false'); };
+  $('g-btnRotate').onclick = () => setRotate(!S.rotate);
   $('g-btnSources').onclick = showSources;
   $('g-modalClose').onclick = () => { $('g-modal').classList.remove('show'); if (ANA.big) ANA.kind = null; syncURL(); };
   /* 返回鍵先關掉資訊卡與視窗：自己點開的才記一筆上一頁（導覽中、或由網址打開的不記）；用 ✕／Esc 關掉時退掉那一筆
@@ -5509,8 +5972,9 @@ function wireUI() {
   $('g-modal').onclick = e => { if (e.target.id === 'g-modal') { e.target.classList.remove('show'); if (ANA.big) ANA.kind = null; syncURL(); } };
   window.addEventListener('keydown', e => {
     if (!active || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'Escape') {        // Esc 不論焦點在哪都有效：先關任務卡，再關工具列選單，再關來源說明，再關資訊卡／導覽
+    if (e.key === 'Escape') {        // Esc 不論焦點在哪都有效：先關任務卡與快捷鍵說明，再關工具列選單，再關來源說明，再關資訊卡／導覽
       if (welcomeHide()) return;
+      if (!$('g-keys').hidden) { keysShow(false); return; }
       if (menuOpenId()) { const b = menuOpenId(); menuOpen(null, false); $(b).focus(); return; }
       if ($('g-modal').classList.contains('show')) { const wasOut = outShown(), wasCmp = cmpShown(), wasMk = mkShown(); $('g-modal').classList.remove('show'); if (ANA.big) ANA.kind = null; $('g-' + (wasOut ? 'btnOut' : wasCmp ? 'btnCmp' : wasMk ? 'btnMk' : 'btnSources')).focus(); syncURL(); return; }
       if (ANA.kind && !ANA.big && panelTab === 'ana') { anaClose(); return; }
@@ -5518,7 +5982,11 @@ function wireUI() {
     }
     const tg = e.target.tagName;
     if (tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA' || tg === 'BUTTON' || tg === 'A') return;
-    if (e.key === '/') { e.preventDefault(); openSearch(); return; }
+    if (e.key === '/') { e.preventDefault(); qsOpen(); return; }
+    if (e.key === '?') { e.preventDefault(); keysShow(); return; }
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomBy(0.5); return; }
+    if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomBy(2); return; }
+    if (e.key === 'Home') { e.preventDefault(); goWorld(); return; }
     if (e.code === 'Space') { e.preventDefault(); if (TOUR) tourPause(!TOUR.paused); else setPlaying(!S.playing); }
     if (e.key === 'ArrowRight') { if (TOUR) tourShowStop(TOUR.i + 1); else { S.year = Math.min(Y1, Math.floor(S.year) + 1); syncYearUI(); } }
     if (e.key === 'ArrowLeft') { if (TOUR) tourShowStop(TOUR.i - 1); else { S.year = Math.max(Y0, Math.ceil(S.year) - 1); syncYearUI(); } }
@@ -5581,6 +6049,9 @@ function phoneSetup() {
   $('g-bottom').hidden = true;
   const top = $('g-top'), sp = $('g-speedSel').parentNode; sp.classList.add('gphx'); top.insertBefore(sp, $('g-btnSources'));   // 速度選單收進 ⋯
   $('g-btnMore').onclick = e => { const on = top.classList.toggle('more'); e.currentTarget.setAttribute('aria-expanded', on ? 'true' : 'false'); menuOpen(null, false); };
+  // 圖例與提示放在浮動工具列下面：工具列換行或展開 ⋯ 時跟著往下 · legends and notices sit below the floating toolbar, whatever its height
+  const topH = () => $('globe').style.setProperty('--gtopH', top.offsetHeight + 'px');
+  if (window.ResizeObserver) new ResizeObserver(topH).observe(top); topH();
   let y0 = null, h0 = 0, dragT = 0;
   const toggle = () => { if (Date.now() - dragT < 400) return; drawerSet(drawerHv ? 0 : 1); };   // 拖完接著的 click 不算
   dr.querySelector('.gdgrip').onclick = toggle;
@@ -5618,6 +6089,8 @@ WW.globe = {
   leave() { if (WW.scene && WW.scene.isOpen()) WW.scene.close(); active = false; clearTimeout(urlT); clearInterval(intlTimer); intlTimer = null; stop(); setPlaying(false); if (TOUR) tourPause(true); hideTip(); },
   api: () => ({ S, D, setRegion, selectFarm, tourStart, setMode, setBase, drawerSet, welcomeShow, flyToLonLat, curAlt, FL, clusters, get portArcs() { return portArcs; }, get TOUR() { return TOUR; },
     cam: () => { const f = focusLonLat(); return { lon: +f.lon.toFixed(3), lat: +f.lat.toFixed(3), alt: +curAlt().toFixed(1), frames: S.frames || 0, rotate: S.rotate }; },
+    night: () => ({ on: NIGHT.on, k: NIGHT_U.uNight.value, sun: NIGHT.sun, lights: !!NIGHT.tex }), setNight, growYear, grow: () => ({ ripples: GROW.live.length, cap: $('g-cap').classList.contains('show') ? $('g-cap').textContent : '' }),
+    shot: () => new Promise(res => { if (!shotStart(res)) res(null); }), shotCredits, kiosk: () => ({ on: KIOSK.on, sec: KIOSK.sec, attract: KIOSK.attract, step: KIOSK.step }), kioskBegin, kioskSet,
     patchState: () => ({ info: patchInfo, tiles: tileAttrOn, visible: !!(patch && patch.visible), cache: tileCache.size, ok: [...tileCache.values()].filter(t => t.ok).length }) })
 };
 WW.onLang(l => { lang = l; if (D) { applyI18n(); updateBars(true); if (cardItem) renderCard(cardItem); } });

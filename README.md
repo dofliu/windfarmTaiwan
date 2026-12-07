@@ -299,6 +299,8 @@ python tools/build_foundations.py # 水下基礎：檢查逐場對照（風場�
 python tools/build_basemaps.py world.topo.bathy.200412.3x5400x2700.jpg GRAY_50M_SR_OB.tif assets/img/globe
 #    平均風速底圖（需 rasterio；直接讀 Global Wind Atlas 雲端 GeoTIFF 的縮圖層，不用下載整個 14 GB 檔；要先有 relief_4k.jpg）
 python tools/build_wind_resource.py
+#    夜間燈光（NASA Black Marble 2016，下載後縮成 night_2k.jpg；需 Pillow）
+python tools/build_night_lights.py
 # 5. 單檔版與全球風電地圖公開版（輸出到 standalone/，不進 git；push 到 main 後 Actions 會自動重建並上傳到 Release）
 python tools/build_standalone.py
 python tools/build_globe_lite.py
@@ -435,7 +437,7 @@ python tools/build_generation.py uswtdb_V9_1_20260928.csv f923_2023.zip f923_202
   其他國家 © [OpenStreetMap](https://www.openstreetmap.org/copyright) 貢獻者（ODbL 1.0，衍生的 `data/global/turbines_osm.json` 同樣以 ODbL 分享）
 - 水下基礎：OSPAR Offshore Renewable Energy Developments 2024（CC0）；其他逐場出處（開發商、施工廠商、政府文件、產業新聞）寫在 [docs/foundations.md](./docs/foundations.md)
 - 重大事件與事故、港口：逐筆附主管機關、業主或產業新聞的出處（[docs/events.md](./docs/events.md)、`data/global/ports.json`）
-- 國界、州省界線與地形：Natural Earth（公有領域）；衛星底圖：NASA Earth Observatory Blue Marble Next Generation（公有領域）
+- 國界、州省界線與地形：Natural Earth（公有領域）；衛星底圖：NASA Earth Observatory Blue Marble Next Generation（公有領域）；地球儀「晨昏線與夜間燈光」的城市燈光：NASA Earth Observatory Black Marble 2016（Suomi NPP VIIRS，公有領域；只是背景，不是風電資料）
 - 平均風速底圖：Global Wind Atlas 3（DTU 丹麥技術大學、世界銀行集團，CC BY 4.0）
 - 海域：專屬經濟區界線取自 Flanders Marine Institute（VLIZ）[Marine Regions](https://www.marineregions.org/) Maritime Boundaries Geodatabase 第 12 版（2023，CC BY 4.0，已簡化，不具法律效力）；
   台灣離岸風電潛力場址取自經濟部能源署[台灣離岸風電潛力場址地理資訊](https://data.gov.tw/dataset/36681)（政府資料開放授權條款）；

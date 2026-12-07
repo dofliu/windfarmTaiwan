@@ -213,6 +213,65 @@
 #g-legStack>#g-shipLegend{position:static;width:100%;box-sizing:border-box;border:1px solid var(--gline);border-radius:10px;background:rgba(7,13,24,.84);padding:7px 10px;font-size:11px;line-height:1.45;color:var(--ink-2);display:flex;flex-direction:column;gap:2px}
 #g-legStack>#g-shipLegend b{color:var(--ink);font-weight:600}
 #g-legStack>#g-shipLegend[hidden]{display:none}
+#globe #g-shipLegend .slt{display:flex;align-items:flex-start;gap:6px;width:100%;margin:0;padding:0;background:none;border:0;border-radius:4px;color:inherit;font-size:11px;line-height:1.45;text-align:left;white-space:normal;cursor:pointer}
+#globe #g-shipLegend .slt:hover{background:none}
+#globe #g-shipLegend .slt:hover b{text-decoration:underline}
+#g-shipLegend .slt b{flex:1}
+#g-shipLegend .slt .gcar::after{content:'▾';font-style:normal;font-size:10px;color:var(--ink-2)}
+#g-shipLegend .slt[aria-expanded="true"] .gcar::after{content:'▴'}
+#g-top .gbl{margin-left:4px}
+/* 統一搜尋 · unified search */
+#globe #g-pSearch.gmp{width:min(440px,calc(100vw - 16px));max-width:none;gap:6px}
+#globe #g-pSearch input{width:100%;box-sizing:border-box;font-size:14px;padding:8px 10px}
+#g-qsList{display:flex;flex-direction:column;gap:2px}
+#g-qsList[hidden]{display:none}
+#g-qsList .qsh{font-size:11px;font-weight:700;color:var(--ginkm);margin:6px 6px 2px;letter-spacing:.02em}
+#g-qsList .qso{display:flex;flex-direction:column;gap:1px;padding:6px 8px;border-radius:7px;border:1px solid transparent;cursor:pointer}
+#g-qsList .qso b{font-size:13px;font-weight:600;color:var(--ink)}
+#g-qsList .qso span{font-size:11.5px;color:var(--ink-2)}
+#g-qsList .qso.act{background:rgba(240,200,106,.14);border-color:rgba(240,200,106,.5)}
+#g-qsFoot{display:flex;flex-direction:column;gap:4px}
+#g-qsFoot .gnote{margin:2px 6px}
+#globe #g-qsFoot .qsall{white-space:normal;color:var(--ink-2)}
+/* 地圖按鈕 · map buttons */
+#g-nav{position:absolute;right:12px;bottom:40px;z-index:4;display:flex;flex-direction:column;gap:4px}
+#globe #g-nav button{width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:18px;line-height:1;background:rgba(10,17,30,.84);border-color:rgba(255,255,255,.18);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+#globe #g-nav button:hover{background:rgba(30,42,62,.95)}
+#g-nav svg{width:18px;height:18px}
+#g-nav #g-zWorld span{font-size:16px}
+@media (min-width:901px){#g-mapPane:has(#g-msPanel:not(.collapsed)) #g-nav,#g-mapPane.carded #g-nav{right:364px}}
+#globe.touring #g-nav{right:364px}
+/* 播放時的里程碑字幕與年份亮光 · milestone captions and the year flash while playing */
+#g-cap{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;width:max-content;max-width:min(560px,calc(100% - 460px));display:flex;flex-direction:column;gap:6px;pointer-events:none;opacity:0;transition:opacity .4s}
+#g-cap.show{opacity:1}
+#g-cap .gcap{padding:8px 14px;border-radius:10px;background:rgba(10,17,30,.86);border:1px solid rgba(240,200,106,.55);box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#g-cap .gcap b{display:block;font-size:13px;color:var(--acc)}
+#g-cap .gcap span{display:block;font-size:12.5px;line-height:1.45;color:var(--ink);margin-top:2px}
+#g-yearBig.gpulse{animation:gypulse .7s ease-out}
+@keyframes gypulse{0%{text-shadow:0 0 22px rgba(240,200,106,.95),0 2px 12px rgba(0,0,0,.6)}100%{text-shadow:0 2px 12px rgba(0,0,0,.6)}}
+@media (prefers-reduced-motion:reduce){#g-cap{transition:none}#g-yearBig.gpulse{animation:none}}
+#g-legStack>#g-nightLegend{position:static;width:100%;box-sizing:border-box;border:1px solid var(--gline);border-radius:10px;background:rgba(7,13,24,.84);padding:7px 10px;font-size:11px;line-height:1.45;color:var(--ink-2)}
+/* 展覽待機模式 · exhibition idle mode */
+#g-kiosk{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 24px;border-radius:999px;background:rgba(10,17,30,.86);border:1px solid rgba(240,200,106,.6);box-shadow:0 4px 24px rgba(0,0,0,.45);pointer-events:none;text-align:center;white-space:nowrap;animation:gkpulse 2.6s ease-in-out infinite}
+#g-kiosk[hidden]{display:none}
+#g-kiosk b{font-size:19px;color:var(--ink)}
+#g-kiosk span{font-size:13px;color:var(--ink-2)}
+@keyframes gkpulse{0%,100%{opacity:.78}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#g-kiosk{animation:none}}
+.ww-kiosk .topbar .mainnav,.ww-kiosk #sharebtn,.ww-kiosk #feed,.ww-kiosk #g-btnNear{display:none!important}
+.ww-kiosk .topbar .brand{pointer-events:none}
+#globe.kattract #g-top,#globe.kattract #g-nav,#globe.kattract #g-hint{visibility:hidden}
+/* 鍵盤快捷鍵說明 · keyboard shortcuts */
+#g-keys{position:absolute;inset:0;z-index:12;display:grid;place-items:center;padding:16px;background:rgba(3,7,14,.55)}
+#g-keys[hidden]{display:none}
+#g-keys .kbox{position:relative;width:100%;max-width:460px;box-sizing:border-box;padding:18px 20px 12px;background:rgba(10,17,30,.97);border:1px solid var(--gline);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#g-keys h2{font-size:17px;margin:0 0 10px;padding-right:30px}
+#g-keys table{width:100%;border-collapse:collapse;font-size:13px}
+#g-keys th{width:1%;padding:5px 12px 5px 0;text-align:left;white-space:nowrap;font-weight:400}
+#g-keys td{padding:5px 0;color:var(--ink-2)}
+#g-keys kbd{display:inline-block;min-width:22px;padding:2px 7px;box-sizing:border-box;text-align:center;font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.3);border-bottom-width:2px;border-radius:5px}
+#g-keys .gnote{margin:10px 0 0;font-size:11.5px;color:var(--ginkm)}
+#globe #g-keys .kx{position:absolute;top:10px;right:10px;width:30px;height:30px;padding:0}
 #g-legStack:empty{display:none}
 #g-zoneLegend,#g-cvgLegend{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--ink-2);background:rgba(7,13,24,.84);border:1px solid var(--gline);border-radius:10px;padding:7px 10px;max-width:100%;box-sizing:border-box}
 #g-zoneLegend[hidden],#g-cvgLegend[hidden]{display:none}
@@ -376,6 +435,8 @@
 #g-ports .pmk.dev{background:rgba(10,17,30,.8);color:var(--port);border:1.5px dashed var(--port)}
 #g-ports .pmk.old{background:#6b7686;color:#1a1f27;border-color:rgba(255,255,255,.45)}
 #g-ports .pmk.far{width:8px;height:8px;font-size:0;border-width:1px}
+#g-ports .pmk.mid{width:12px;height:12px;font-size:0;border-width:1.5px}
+#g-ports .pmk.mid::before,#g-events .emk.mid::before{content:'';position:absolute;inset:-6px}
 #g-ports .pmk.cov,#g-events .emk.cov{opacity:0;pointer-events:none}
 #g-ports .pmk.sel{width:26px;height:26px;font-size:14px;border-color:#fff;box-shadow:0 0 0 3px rgba(255,138,91,.45),0 1px 6px rgba(0,0,0,.7)}
 #globe .lbl.port{color:#ffc2a8}
@@ -463,7 +524,6 @@
   #g-mapPane:has(#g-infoCard.show) #g-msPanel{display:none}
   #g-attr{bottom:auto;top:6px;right:8px;max-width:60%}
   #g-legStack{bottom:auto;top:120px;left:8px;width:min(280px,calc(100% - 16px));max-height:calc(100% - 200px)}
-  #g-legStack>#g-shipLegend span{display:none}
   @media (max-width:640px){#g-legStack{top:64px;max-height:45%}}
   #g-hud{left:8px;top:8px;gap:4px}
   #g-yearBig{font-size:40px}
@@ -473,6 +533,7 @@
   #g-pipeLegend{display:none!important}
   #g-liveLegend{display:none!important}
   #g-fdLegend{padding:6px 8px}
+  #g-nav,#g-mapPane:has(#g-msPanel:not(.collapsed)) #g-nav,#g-mapPane.carded #g-nav{top:48px;bottom:auto;right:8px}
   #g-fdLegend .fdn{display:none}
   #g-mapPane:has(#g-infoCard.show) #g-legStack,#g-mapPane:has(#g-msPanel:not(.collapsed)) #g-legStack{display:none}
   #globe .brow{grid-template-columns:78px 1fr 92px;gap:6px}
@@ -539,6 +600,7 @@
 #g-events .emk:hover{filter:brightness(1.12)}
 #g-events .emk.stk::after{content:attr(data-n);position:absolute;top:-8px;right:-11px;min-width:15px;height:14px;padding:0 3px;border-radius:7px;background:#0b1424;color:#fff;border:1px solid rgba(255,255,255,.75);font-size:9.5px;font-weight:700;line-height:12px;text-align:center;pointer-events:none}
 #g-events .emk.far{width:8px;height:8px;font-size:0;border-width:1px}
+#g-events .emk.mid{width:12px;height:12px;font-size:0;border-width:1.5px}
 #g-events .emk.sel{width:26px;height:26px;font-size:15px;border-color:#fff;box-shadow:0 0 0 3px rgba(255,107,122,.4),0 1px 6px rgba(0,0,0,.7)}
 #globe .msItem.ev{border-left-color:var(--ev-ms)}
 #globe .msItem.ev.inc{border-left-color:var(--ev-inc)}
@@ -692,8 +754,14 @@
   #g-top.more>.gphx{display:inline-flex}
   #g-top .ggrp.gphx>label{display:inline}
   #g-hud{display:none}
-  #g-notice{top:44px}
-  #g-legStack{top:42px;max-height:40%}
+  #g-notice{top:calc(var(--gtopH,36px) + 8px)}
+  #g-legStack{top:calc(var(--gtopH,36px) + 6px);max-height:40%}
+  #g-top .gbl{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #g-nav,#g-mapPane:has(#g-msPanel:not(.collapsed)) #g-nav,#g-mapPane.carded #g-nav{top:calc(var(--gtopH,36px) + 6px);right:6px;bottom:auto}
+  #globe #g-nav button{width:32px;height:32px;font-size:17px}
+  #g-stage:has(#g-drawer.h2) #g-nav{display:none}
+  #g-kiosk{bottom:auto;top:calc(var(--gtopH,36px) + 52px);max-width:calc(100% - 24px);white-space:normal}
+  #g-cap{top:calc(var(--gtopH,36px) + 6px);left:8px;transform:none;max-width:calc(100% - 64px)}
   #g-stage:has(#g-drawer.h2) #g-legStack{display:none}
   #g-drawer{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;flex-direction:column;box-sizing:border-box;background:rgba(10,17,30,.96);border-top:1px solid rgba(255,255,255,.14);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.45);overflow:hidden;transition:height .25s}
   #g-drawer.h0{height:auto}

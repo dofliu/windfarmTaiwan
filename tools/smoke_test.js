@@ -149,6 +149,24 @@ const ROUTES = [
     if (!card.classList.contains('show') || !(history.state && history.state.wwLayer === 'g-infoCard')) return 'card: no history entry for Back';
     history.back(); await new Promise(r => setTimeout(r, 800));
     if (card.classList.contains('show') || document.body.dataset.page !== 'global') return 'card: Back did not close it on the page';
+    // 地圖按鈕、統一搜尋與 ? 快捷鍵說明 · map buttons, unified search and the ? list
+    const nav = document.getElementById('g-nav'), pause = ms => new Promise(r => setTimeout(r, ms));
+    if (!nav || !nav.offsetWidth || nav.querySelectorAll('button[aria-label]').length !== 4) return 'globe: map buttons missing or unnamed';
+    const a0 = A.curAlt(); document.getElementById('g-zIn').click(); await pause(900);
+    if (!(A.curAlt() < a0 * 0.8)) return 'globe: the zoom-in button did not zoom: ' + a0.toFixed(1) + ' -> ' + A.curAlt().toFixed(1);
+    document.getElementById('g-btnSearch').click(); await pause(200);
+    const qs = document.getElementById('g-qs');
+    if (document.getElementById('g-pSearch').hidden || document.activeElement !== qs) return 'search: the panel did not open with the box focused';
+    qs.value = 'Horns Rev'; qs.dispatchEvent(new Event('input')); await pause(300);
+    if (!/Horns Rev/.test([...document.querySelectorAll('#g-qsList .qso')].map(o => o.textContent).join('|'))) return 'search: Horns Rev is not among the results';
+    qs.value = 'Denmark'; qs.dispatchEvent(new Event('input'));
+    qs.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await pause(600);
+    if (A.S.region !== 'DNK' || !document.getElementById('g-pSearch').hidden) return 'search: Enter on a country did not focus it: ' + A.S.region;
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '?', bubbles: true }));
+    const keys = document.getElementById('g-keys');
+    if (keys.hidden || keys.querySelectorAll('kbd').length < 6) return 'globe: ? did not show the shortcut list';
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    if (!keys.hidden) return 'globe: Esc did not close the shortcut list';
     if (innerWidth > 640) return '';
     // 手機：底部抽屜三段高度（把手列／半開／全開），半開時側欄看得到 · phone drawer heights
     const d = document.querySelector('#g-drawer'); if (!d) return 'phone: no drawer';
@@ -159,13 +177,24 @@ const ROUTES = [
     WW.globe.api().drawerSet(0);
     return '';
   }],
-  ['#/global?f=Sweetwater', 15000, () => {
+  ['#/global?f=Sweetwater', 15000, async () => {
     const c = document.querySelector('#g-infoCard');
     if (!(c && c.classList.contains('show') && c.innerText.trim().length > 50)) return 'farm card did not open';
     // 風機有多大：USWTDB 有輪轂高度與葉輪直徑，卡片要有三張比較卡與足球場圖 · the scale panel from USWTDB hub height and rotor
     if (document.getElementById('g-btnNear').hidden) return 'globe: Near me button hidden';
     if (c.querySelectorAll('details.fscale .sctile').length !== 3 || !c.querySelector('details.fscale svg.scfig .scr')) return 'farm card: no turbine scale panel';
     if (innerWidth <= 640) { const d = document.querySelector('#g-drawer'); if (!d || !d.classList.contains('h1')) return 'phone: the card did not open the drawer half way'; }
+    // 手機工具列一行放得下（範圍、🔍、📍、圖層、⋯）· the phone toolbar fits on one row
+    if (innerWidth <= 640 && document.getElementById('g-top').offsetHeight > 50) return 'phone: the globe toolbar wraps to a second row';
+    // 近看的風場外圈要平躺在地面上（2026-12 曾因一行程式被併進註解而立起來，畫面多出兩條直線）· the close-up ring must lie flat
+    for (const g of WW.globe.api().clusters.values()) {
+      const r = g.userData.ring; if (!r) continue; r.geometry.computeBoundingBox(); const b = r.geometry.boundingBox;
+      if (b.max.y - b.min.y > 1e-6) return 'farm close-up: the outer ring stands upright';
+    }
+    // 存成圖片：地圖下方加出處，近景用 USWTDB 的機位時要標示 · save as image: footer credits, USWTDB named for its turbine positions
+    const shot = await WW.globe.api().shot();
+    if (!shot || shot.width < 300 || shot.height <= document.getElementById('g-gl').height) return 'save as image: no image or no footer';
+    if (!/Natural Earth/.test(WW.globe.api().shotCredits()) || !/USWTDB/.test(WW.globe.api().shotCredits())) return 'save as image: credits incomplete: ' + WW.globe.api().shotCredits();
     // 暫停時地球上只畫形狀：事件標題與里程碑名不出現 · shapes only while paused
     const shown = [...document.querySelectorAll('#g-labels .lbl.ev, #g-labels .lbl.ms')].filter(l => l.style.display !== 'none');
     if (shown.length) return 'labels: ' + shown.length + ' event/milestone labels shown while paused';
@@ -237,12 +266,46 @@ const ROUTES = [
     const l = document.querySelector('#g-indLegend');
     return l && !l.hidden && l.querySelector('.ilr') ? '' : 'indicator: legend missing';
   }],
+  ['#/global?kiosk=30', 9000, async () => {
+    // 展覽待機模式：隱藏站內導覽與「我附近」，約 4 秒後開始輪播並顯示提示，一碰就停；最後關掉 · exhibition idle mode
+    const A = WW.globe.api(), pause = ms => new Promise(r => setTimeout(r, ms)), hint = document.getElementById('g-kiosk');
+    if (!document.documentElement.classList.contains('ww-kiosk') || getComputedStyle(document.querySelector('.mainnav')).display !== 'none') return 'kiosk: site navigation not hidden';
+    if (!A.kiosk().attract) A.kioskBegin();
+    if (!A.kiosk().attract || hint.hidden || !A.S.playing || getComputedStyle(document.getElementById('g-top')).visibility !== 'hidden') return 'kiosk: the loop did not start: ' + JSON.stringify(A.kiosk());
+    window.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    if (A.kiosk().attract || !hint.hidden || getComputedStyle(document.getElementById('g-top')).visibility === 'hidden') return 'kiosk: input did not stop the loop';
+    A.kioskSet('0'); await pause(100);
+    if (document.documentElement.classList.contains('ww-kiosk') || A.kiosk().on) return 'kiosk: kiosk=0 did not turn it off';
+    A.S.lastInput = performance.now(); return '';
+  }],
+  ['#/global?night=1', 6000, async () => {
+    // 晨昏線與夜間燈光：網址打開、圖例與出處寫明 Black Marble、燈光圖載入、夜側漸亮；網址不改瀏覽器記住的選擇 · day/night and city lights
+    const A = WW.globe.api(), pause = ms => new Promise(r => setTimeout(r, ms)), lg = document.getElementById('g-nightLegend');
+    if (!A.night) return 'night: no api';
+    for (let i = 0; i < 30 && !A.night().lights; i++) await pause(200);
+    const n = A.night();
+    if (!n.on || !n.lights || !(n.k > 0.5) || !n.sun || Math.abs(n.sun.lat) > 23.5) return 'night: not on or lights missing: ' + JSON.stringify(n);
+    if (lg.hidden || !/Black Marble/.test(lg.textContent) || !/Black Marble/.test(document.getElementById('g-attr').textContent)) return 'night: legend or credit missing';
+    if (WW.store.get('ww_globe_night', '0') === '1') return 'night: the URL parameter was stored';
+    A.setNight(false, true); await pause(1500);
+    if (A.night().on || !lg.hidden || A.night().k !== 0) return 'night: did not turn off';
+    // 播放時的成長效果：1991 年要有漣漪與 Vindeby 字幕 · growth effects: ripples and the Vindeby caption in 1991
+    if (A.S.region !== 'WORLD') A.setRegion('WORLD');
+    A.S.year = 1990.97; A.S.speed = 0.25; if (!A.S.playing) document.getElementById('g-play').click();
+    await pause(700);
+    const g = A.grow(); if (A.S.playing) document.getElementById('g-play').click();
+    if (!/Vindeby/.test(g.cap) || (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(g.ripples > 0))) return 'growth: ' + JSON.stringify(g);
+    return '';
+  }],
   ['#/learn', 3500, () => {
     // 動手試試看：四個教具都要畫出來，拉滑桿要改變讀數 · the four hands-on lessons must render and respond to a slider
     const ls = document.querySelectorAll('#page-learn .lesson'); if (ls.length !== 4) return 'learn: ' + ls.length + ' lessons (expected 4)';
     if (![...ls].every(l => l.querySelector('.lplot svg') && l.querySelector('.lout .lchip'))) return 'learn: a lesson has no plot or readout';
     const r = document.querySelector('#cv-v'), before = document.querySelector('[data-k="curve"] .lout').textContent; r.value = 12; r.dispatchEvent(new Event('input'));
     if (document.querySelector('[data-k="curve"] .lout').textContent === before) return 'learn: the power-curve slider changes nothing';
+    // 各年新增離岸容量（依水下基礎）不能是空圖（2026-12 曾因年份迴圈被併進註解而整張是 0）· the offshore-additions chart must not be empty
+    const fy = document.querySelector('[data-chart="fdyears"]');
+    if (!fy || !/\d,\d{3}/.test(fy.textContent)) return 'learn: the offshore additions by foundation chart is empty';
     return '';
   }],
   ['#/learn/asia', 3500, () => {
