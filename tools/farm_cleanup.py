@@ -631,11 +631,13 @@ RULES = [
         'Point moved to the water about 9 km north-west of Jaeun-do (approximate; the old one was about 19 km to the south-east)',
         'https://cop.dk/jeonnam-1-offshore-wind-project-begins-commercial-operations/', lat=34.97, lon=125.95, approx=True),
     fix('KOR', 'Yeonggwang Nakwol', C,
-        '2025 年 12 月起部分商轉（年底只裝好 7 部風機）；2026 年 8 月 64 座單樁完成、47 部豎立、33 部商轉，預定 2026 年 12 月全面商轉。機組是 Vensys 5.7 MW（原本寫斗山）',
+        '2025 年 12 月起部分商轉（年底只裝好 7 部風機）；2026 年 8 月 64 座單樁完成、47 部豎立、33 部商轉；11 月 17 日通過韓國電氣安全公社連續通電試驗、18 日起全部 64 部（364.8 MW）供電，'
+        '全部風機完成商業運轉（Impact On），以 2026 年營運中計；韓國電力交易所的最終系統檢查排在 2026 年 12 月。機組是 Vensys 5.7 MW（原本寫斗山）',
         'Partial commercial operation began in December 2025 (only 7 turbines were up at the end of the year); by August 2026 all 64 '
-        'monopiles were in, 47 turbines stood and 33 were in commercial operation, with full operation planned for December 2026. The '
-        'turbines are Vensys 5.7 MW (they were listed as Doosan)',
-        'https://www.mt.co.kr/industry/2026/08/24/2026082407272061046', st=1, year=2026, turbine='64 x Vensys 5.7 MW', note=True),
+        'monopiles were in, 47 turbines stood and 33 were in commercial operation; on 17 November 2026 it passed the continuous energisation test of the Korea Electrical Safety Corporation '
+        'and from 18 November all 64 turbines (364.8 MW) supply the grid in commercial operation (Impact On), so it counts as operating from 2026; the Korea Power Exchange\'s final system '
+        'inspection is scheduled for December 2026. The turbines are Vensys 5.7 MW (they were listed as Doosan)',
+        'https://www.impacton.net/news/articleView.html?idxno=30773', st=0, year=2026, turbine='64 x Vensys 5.7 MW', note=True),
     fix('KOR', 'Jeju Woljeong test (Doosan)', C,
         '第二部是 STX 重工 2 MW（能源技術研究院，2011–12 年），不是 2015 年的曉星；該部 2016 年 6 月起停機，荷蘭 RVO 2021 年說試驗場沒有運轉（現況待查證）',
         'The second unit is an STX Heavy Industries 2 MW turbine (KIER, 2011–12), not a 2015 Hyosung; it has been idle since June 2016, '
@@ -782,16 +784,16 @@ RULES = [
         'http://www.news.cn/fortune/2023-12/13/c_1130023531.htm', rename='CGN Huizhou Gangkou I & II', zhname='中廣核惠州港口一、二', mw=1000, year=2021, ph=[[2021, 250], [2023, 750]]),
     # ------------------------------------------------ 2026-09-30 陽江深水場址時效核對（出處原文已以 check_quotes 核對）
     fix('CHN', 'CTG Yangjiang Qingzhou 5', C,
-        '青洲五是 1,000 MW（原寫 500）、2021 年 11 月開工、預計 2026 年 12 月投產（陽江市 2025 年重點建設項目）；青洲五、七共 163 部、2,000 MW，'
-        '2026 年 9 月 27 日才首批 5 部併網（陽江市政府），改為興建中',
-        'Qingzhou 5 is 1,000 MW (was 500), started November 2021 and is due in December 2026 (Yangjiang’s 2025 key-project list); Qingzhou 5 and 7 '
-        'together have 163 turbines and 2,000 MW and connected their first 5 turbines only on 27 September 2026 (Yangjiang city government), so it goes back to under construction',
-        'https://www.yangjiang.gov.cn/yj/ywdt/bmzx/content/post_984170.html', mw=1000, st=1, year=2026),
+        '青洲五是 1,000 MW（原寫 500）、2021 年 11 月開工；青洲五、七共 163 部 12–16 MW 機組、2,000 MW，2026 年 9 月 27 日首批 5 部併網，'
+        '12 月 2 日陽江市發展改革局宣布全容量併網（陽江日報），以 2026 年營運中計（原寫 2025 年營運）',
+        'Qingzhou 5 is 1,000 MW (was 500) and started in November 2021; Qingzhou 5 and 7 together have 163 turbines of 12–16 MW and 2,000 MW, connected their first 5 turbines on '
+        '27 September 2026, and on 2 December 2026 the Yangjiang development and reform bureau announced full-capacity grid connection (Yangjiang Daily), so it counts as operating from 2026 (was operating since 2025)',
+        'https://www.yjrb.com.cn/content/c357858.html', mw=1000, st=0, year=2026),
     fix('CHN', 'CTG Yangjiang Qingzhou 7', C,
-        '青洲七 1,000 MW，2021 年 11 月開工、預計 2026 年 12 月投產；與青洲五共 163 部，2026 年 9 月 27 日首批 5 部併網，改為興建中（原寫 2025 年營運）',
-        'Qingzhou 7 (1,000 MW) started November 2021 and is due in December 2026; with Qingzhou 5 it has 163 turbines, the first 5 connected on 27 September 2026, '
-        'so it goes back to under construction (was operating since 2025)',
-        'https://www.yangjiang.gov.cn/yj/ywdt/bmzx/content/post_984170.html', st=1, year=2026),
+        '青洲七 1,000 MW，2021 年 11 月開工；與青洲五共 163 部，2026 年 9 月 27 日首批 5 部併網，12 月 2 日陽江市發展改革局宣布全容量併網（陽江日報），以 2026 年營運中計（原寫 2025 年營運）',
+        'Qingzhou 7 (1,000 MW) started November 2021; with Qingzhou 5 it has 163 turbines, the first 5 connected on 27 September 2026, and on 2 December 2026 the Yangjiang development '
+        'and reform bureau announced full-capacity grid connection (Yangjiang Daily), so it counts as operating from 2026 (was operating since 2025)',
+        'https://www.yjrb.com.cn/content/c357858.html', st=0, year=2026),
     dup('CHN', 'Guangdong Yangjiang Qingzhou V Offshore wind farm', G, ('CTG Yangjiang Qingzhou 5', C),
         '同一座風場（三峽陽江青洲五，1,000 MW）', 'Same farm (CTG Yangjiang Qingzhou 5, 1,000 MW)', 'https://www.gdshe.org/article/24026.html'),
     dup('CHN', 'Guangdong Yangjiang Qingzhou VII Offshore wind farm', G, ('CTG Yangjiang Qingzhou 7', C),
@@ -1074,6 +1076,12 @@ RULES = [
         '薄寮三期尚未完工：Mekong ASEAN 2025-04-24 報導 2025 年 4 月才恢復安裝首台機組，容量 141 MW、47 座金風 3 MW 無齒輪箱機組，2025 年內預計僅安裝 99 MW；越通社 2026-03-18 報導 47 座中完成 33 座，目標 2026 年第二季送電運轉，故改為興建中、預計 2026 年。',
         'Bac Lieu phase 3 is not finished: Mekong ASEAN (2025-04-24) reported the first turbine was only installed in April 2025 after a stoppage, 141 MW with 47 Goldwind 3 MW gearless turbines and only 99 MW planned for 2025; VietnamPlus (2026-03-18) reports 33 of 47 turbines completed and a target of energisation in Q2 2026, so status is under construction, expected 2026.',
         'https://mekongasean.vn/tiep-tuc-trien-khai-lap-dat-nha-may-dien-gio-bac-lieu-giai-doan-3-40791.html', st=1, year=2026, mw=141, turbine='47x Goldwind 3 MW'),
+    # 2026-12-07 年底核對（出處原文以 check_quotes.py 核對）
+    fix('VNM', 'Bac Lieu Phase 3', C,
+        '業主 SUPER 向泰國證交所申報：2026 年 10 月 16 日起第一期 99 MW 開始商轉，購電合約共 141 MW；其餘部分尚未商轉，維持興建中',
+        'The owner SUPER told the Stock Exchange of Thailand that a first phase of 99 MW began commercial operation on 16 October 2026 under a 141 MW power purchase agreement; '
+        'the rest is not yet in commercial operation, so the record stays under construction',
+        'https://www.kaohoon.com/news/873041', note=True),
     fix('VNM', 'Soc Trang 1 Phase 1 (Cong Ly)', C,
         '越通社 2018-01-30 開工報導：朔莊公理風電廠由 Công ty Cổ phần Super Wind Energy Công Lý Sóc Trăng 投資（業主），一期原規劃 15 座、每座 2 MW、共 30 MW（建成為 10 部 3 MW，見 2026-10-07 第五批之二）。',
         'VietnamPlus (2018-01-30 groundbreaking): the Cong Ly Soc Trang wind plant is invested by Super Wind Energy Cong Ly Soc Trang JSC, phase 1 planned with 15 turbines of 2 MW each (30 MW; built with 10 × 3 MW, see the second part of the 7 Oct 2026 fifth batch).',
@@ -1289,24 +1297,24 @@ RULES = [
     # 2026-10 時間軸延伸到「2026（最新可得）」時核對的興建中離岸風場（出處原文以 check_quotes.py 核對）
     fix('TWN', 'Hai Long 2 & 3', C,
         '分期併網：2025 年 6 月首度併網，海龍 2A 的 21 部（14 MW，294 MW）2025 年底「如期完工併網」（海龍 2026-03 說明；Northland 2026 年 2 月：37 部已裝、20 部發電）；'
-        '2026 年 10 月 15 日 Northland 宣布 73 部全部安裝並發電，最終許可預計 2027 年上半年取得。容量依經濟部「海龍二號 518 MW＋海龍三號 504 MW」改為 1,022 MW（73 × 14）；原列興建中、1,044 MW',
+        '2026 年 10 月 15 日 Northland 宣布 73 部全部安裝並發電，11 月 17 日海龍宣布 73 座全數完工併網，最終許可預計 2027 年上半年取得、2027 年全面商轉。容量依經濟部「海龍二號 518 MW＋海龍三號 504 MW」改為 1,022 MW（73 × 14）；原列興建中、1,044 MW',
         'Connected in phases: first power June 2025; Hai Long 2A\'s 21 turbines (14 MW each, 294 MW) were complete and grid-connected by the end of 2025 (Hai Long, March 2026; '
-        'Northland in February 2026: 37 installed, 20 generating); on 15 October 2026 Northland announced all 73 turbines installed and generating, with final permitting '
-        'approvals expected in H1 2027. Capacity changed to 1,022 MW (73 × 14) per the economics ministry\'s "Hai Long 2 518 MW + Hai Long 3 504 MW"; the record said under construction, 1,044 MW',
+        'Northland in February 2026: 37 installed, 20 generating); on 15 October 2026 Northland announced all 73 turbines installed and generating, on 17 November Hai Long declared all 73 '
+        'complete and grid-connected, with final permitting approvals expected in H1 2027 and full commercial operation in 2027. Capacity changed to 1,022 MW (73 × 14) per the economics ministry\'s "Hai Long 2 518 MW + Hai Long 3 504 MW"; the record said under construction, 1,044 MW',
         'https://northlandpower.com/northlands-hai-long-offshore-wind-project-reaches-major-milestone-all-73-turbines-installed-and-generating-power/',
         st=0, year=2025, mw=1022, ph=[[2025, 294], [2026, 728]], note=True),
     fix('TWN', 'Taipower Offshore Phase 2', C,
-        '2026 年 6 月經濟部長表示整體進度逾九成、只剩風機安裝，盼年底裝完、2027 年上半年併聯；10 月台電表示已接管船隊安裝風機、目標年底完工',
-        'In June 2026 the economy minister said over 90% was done with only turbine installation left, aiming to finish by year-end and connect in H1 2027; in October Taipower said it had taken over the vessels and aims to finish by year-end',
-        'https://www.cna.com.tw/news/afe/202606170184.aspx', year=2027),
+        '原訂 2025 年底前完工併網，因疫情、颱風與承包商富崴能源履約爭議申請展延；2026 年 12 月 3 日經濟部長表示工程延後數個月，若天候允許，預計 2027 年第 1 季大致完工',
+        'Originally due to be complete and connected by the end of 2025, extended after the pandemic, typhoons and the dispute with the contractor Fuwei; on 3 December 2026 the economy minister said the works were delayed by several months and should be largely complete in Q1 2027 if the weather allows',
+        'https://www.cna.com.tw/news/afe/202612030185.aspx', year=2027),
     # 2026-10-06 時效核對（出處原文以 check_quotes.py 核對）
     fix('TWN', 'Greater Changhua 2b & 4', C,
         '分期併網：2025 年 7 月首度併網，2025 年底大彰化 4 已開始爬升發電（2b 的輸出海纜受損）；年底發電機組數沒有公布，依能源署手冊 2025 年底離岸 3,586.9 MW 減其他風場推算約 252 MW（18 部 × 14 MW，估計）。'
-        '2026 年 1 月 66 部全部安裝完成、上半年大彰化 4 全部完成試運轉；2b（337.1 MW，台電即時資料的「沃南風」）2026-09-18 起列入台電裝置容量；4（583 MW，「沃四風」）至 10 月底仍標示註10（試運轉），全案尚未宣布全面商轉；原列興建中',
+        '2026 年 1 月 66 部全部安裝完成、上半年大彰化 4 全部完成試運轉；2b（337.1 MW，台電即時資料的「沃南風」）2026-09-18 起列入台電裝置容量；4（583 MW，「沃四風」）至 12 月初仍標示註10（試運轉），沃旭 11 月 5 日表示最後兩部風機試運轉中、預計第四季全面完成試運轉，全案尚未宣布全面商轉；原列興建中',
         'Connected in phases: first power July 2025; by the end of 2025 Greater Changhua 4 was ramping up (2b\'s export cable was damaged); the number generating at year-end was not published, '
         'so about 252 MW (18 × 14 MW, an estimate) is taken from the handbook\'s end-2025 offshore capacity of 3,586.9 MW less the other farms. All 66 turbines were installed by January 2026 and '
         'every Greater Changhua 4 turbine commissioned in H1 2026; 2b (337.1 MW, “沃南風” in Taipower’s live data) has been counted in Taipower’s installed capacity since 18 Sep 2026, while 4 (583 MW, '
-        '“沃四風”) still carried note 10 (trial operation) at the end of October, with full commercial operation not yet announced; the record said under construction',
+        '“沃四風”) still carried note 10 (trial operation) in early December, with Ørsted saying on 5 November that the final two turbines were being commissioned and full commissioning was expected in Q4; full commercial operation not yet announced; the record said under construction',
         'https://cdn.orsted.com/-/media/q22026/orsted-interim-financial-report-h1-2026.pdf?rev=fe628c8206314f60ab55d20d65ef3819&hash=542EBD9B4368B6FF9958864DE74C28DC',
         st=0, year=2025, ph=[[2025, 252], [2026, 668]], note=True),
     # 台灣離岸風場分期併網（2026-10-31，使用者要求時間軸依分期顯示；每年的數字取最接近能源署手冊「登記容量」口徑的出處，查不到年底數的寫明是估計；引文以 check_quotes.py 核對）
@@ -1354,10 +1362,10 @@ RULES = [
         '31 turbines of 9.5 MW, 294.5 MW in total; the record said 294 MW',
         'https://technews.tw/2022/11/03/taipower-offshore-wind2/', mw=294.5),
     fix('TWN', 'Taipower Offshore Phase 2', C,
-        '31 座水下基礎與海纜都已完工；台電船機 2026-09-28 出海裝機（原訂 9/25），31 部風機已裝 1 部，台電力拚年底前完工、2027 年上半年併聯',
-        'All 31 foundations and the cables are in; Taipower’s vessel sailed on 28 Sep 2026 to install turbines (planned for 25 Sep) with 1 of 31 installed, '
-        'and Taipower aims to finish by year-end and connect in H1 2027',
-        'https://www.cna.com.tw/news/afe/202610020045.aspx', note=True),
+        '31 座水下基礎、3 條輸出海纜與 34 條陣列海纜都已完工；台電船機 2026-09-28 出海裝機，12 月 3 日 31 部風機已裝 6 部、25 部待裝，經濟部長表示若天候允許，2027 年第 1 季大致完工',
+        'All 31 foundations, 3 export cables and 34 array cables are in; Taipower’s vessel sailed on 28 Sep 2026 to install turbines, on 3 December 6 of 31 were installed with 25 to go, '
+        'and the economy minister expects the works to be largely complete in Q1 2027 if the weather allows',
+        'https://www.cna.com.tw/news/afe/202612030185.aspx', note=True),
     fix('GBR', 'Dogger Bank wind farm · B, C', G,
         'B 期 2026 年 6 月才裝了 20 部，風機安裝持續到約 2027 年第二季，C 期在 B 期之後',
         'Only 20 turbines of phase B were in by June 2026 and installation runs to about Q2 2027, with phase C after B',
