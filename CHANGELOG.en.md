@@ -15,6 +15,14 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.27.1 — 2026-12-07
+
+- Data fixes (year-end offshore check of 17 farms; 85 quoted passages confirmed with `check_quotes.py`, kept in `tools/research/yearend_2026-12-07.json`):
+  - Now operating: CTG Yangjiang Qingzhou 5 and 7 (1,000 MW each, 163 turbines of 12–16 MW together; full-capacity grid connection announced by the Yangjiang development and reform bureau on 2 December, Yangjiang Daily) and Yeonggwang Nakwol in Korea (364.8 MW, 64 Vensys 5.7 MW; passed the continuous energisation test on 17 November and fully in commercial operation from the 18th, Impact On).
+  - Progress notes updated (status unchanged): Taipower Offshore Phase 2 (6 of 31 turbines installed on 3 December; the economy minister expects it largely complete in Q1 2027 if the weather allows, CNA), Greater Changhua 4 "Wo-4" (Ørsted expected full commissioning in Q4 on 5 November; Taipower's live data still showed trial operation on 7 December), Hai Long (all 73 turbines declared complete and grid-connected on 17 November, full commercial operation in 2027) and Bac Lieu 3 in Vietnam (a first 99 MW in commercial operation from 16 October, 141 MW in all). The farm timelines on the Taiwan live page are updated to match.
+  - Checked but still without a full-operation notice, so still under construction: Baltic Power, Dieppe-Le Tréport, Sofia, Ecowende and Windanker (all turbines installed, commissioning), East Anglia THREE, Danzhou CZ3 site 2 and Hebei Xiangyun Island; Huanyang (Blue Sea Changhua) and YouDe are still in the termination process and stay listed for now.
+- After rebuilding the farm layer, the foundation, coverage, farm-point and makers & owners (`market_shares.json`) outputs were regenerated; the share of operating offshore farms with a known foundation type moves from 88.7% to 86.9% (Qingzhou 5 and 7 still to be researched).
+
 ## v3.27.0 — 2026-12-06
 
 - New data source: measured per-farm output for Great Britain — the globe's Output dialog gains a fifth country, with yearly generation and capacity factors for 2023–2025 at 99 wind farms (29 offshore; 19,282 MW in all), used by the farm cards, the capacity-factor ranking, the same-model comparison (25 offshore farms), the capacity-factor panel in Learn, the data page and the observation report. The data is Elexon BMRS B1610 "Actual Generation Output Per Generation Unit" (each BM Unit's metered half-hourly volume, no key), downloaded by `tools/gb_output.py` into `data/global/sources/elexon_wind_monthly.json`; the ranked farms add up to 53.2 TWh in 2023, 52.3 in 2024 and 54.5 in 2025.

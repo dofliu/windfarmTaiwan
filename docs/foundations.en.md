@@ -28,11 +28,11 @@ This page shows the results of steps 1–4 and the part of step 5 done so far. O
 
 ## Progress by country (operating offshore farms)
 
-Total: type known for 293 of 335 farms, 88.7% of their capacity (floating farms are known to be floating; their sub-types are under “Floating farms” below).
+Total: type known for 294 of 338 farms, 86.9% of their capacity (floating farms are known to be floating; their sub-types are under “Floating farms” below).
 
 | Country | Operating | Type known | Share of MW | Monopile | Steel frame | Floating | Other fixed |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| China | 141 | 107 | 77% | 56 | 14 | 6 | 31 |
+| China | 143 | 107 | 74% | 56 | 14 | 6 | 31 |
 | United Kingdom | 44 | 44 | 100% | 33 | 8 | 2 | 1 |
 | Germany | 35 | 35 | 100% | 25 | 5 |  | 5 |
 | Netherlands | 13 | 13 | 100% | 12 |  |  | 1 |
@@ -42,8 +42,8 @@ Total: type known for 293 of 335 farms, 88.7% of their capacity (floating farms 
 | France | 8 | 8 | 100% | 2 | 1 | 4 | 1 |
 | United States of America | 5 | 5 | 100% | 4 | 1 |  |  |
 | Vietnam | 20 | 15 | 78% | 3 |  |  | 12 |
+| South Korea | 7 | 6 | 95% | 2 | 4 |  |  |
 | Japan | 12 | 11 | 99% | 5 | 2 | 3 | 1 |
-| South Korea | 6 | 5 | 89% | 1 | 4 |  |  |
 | Sweden | 4 | 4 | 100% | 1 |  |  | 3 |
 | Norway | 3 | 3 | 100% |  |  | 3 |  |
 | Finland | 1 | 1 | 100% |  |  |  | 1 |
