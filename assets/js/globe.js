@@ -1817,7 +1817,10 @@ function frame(now) {
   if (!modeAnim) {
     if (S.mode === 'globe') {
       const s = r => (R + r) / R;
-      if (patch) patch.scale.setScalar(s(lift)); bordersG.scale.setScalar(s(lift * 1.7)); if (hiLines) hiLines.scale.setScalar(s(lift * 1.9));
+      // 高解析圖磚與高亮線兩種模式共用：平面時以 position.y 抬高，回到球面要歸零，否則圖磚沿地軸偏移、在北半球蓋住風機下半截與國界
+      // the patch and highlight lines are shared by both modes; flat mode lifts them with position.y, so reset it here or the patch
+      // stays shifted along the polar axis and, in the northern hemisphere, covers the lower turbines and the borders
+      if (patch) { patch.scale.setScalar(s(lift)); patch.position.set(0, 0, 0); } bordersG.scale.setScalar(s(lift * 1.7)); if (hiLines) { hiLines.scale.setScalar(s(lift * 1.9)); hiLines.position.set(0, 0, 0); }
       if (ZONE_G) ZONE_G.g.scale.setScalar(s(lift * 1.8));
       if (CVG) CVG.mg.scale.setScalar(s(lift * 1.15));        // 在高解析圖磚（lift）之上、風場符號（lift × 1.3）之下
       surfaceRoot.scale.setScalar(s(lift * 1.3)); surfaceRoot.position.set(0, 0, 0);
@@ -6091,7 +6094,7 @@ WW.globe = {
     cam: () => { const f = focusLonLat(); return { lon: +f.lon.toFixed(3), lat: +f.lat.toFixed(3), alt: +curAlt().toFixed(1), frames: S.frames || 0, rotate: S.rotate }; },
     night: () => ({ on: NIGHT.on, k: NIGHT_U.uNight.value, sun: NIGHT.sun, lights: !!NIGHT.tex }), setNight, growYear, grow: () => ({ ripples: GROW.live.length, cap: $('g-cap').classList.contains('show') ? $('g-cap').textContent : '' }),
     shot: () => new Promise(res => { if (!shotStart(res)) res(null); }), shotCredits, kiosk: () => ({ on: KIOSK.on, sec: KIOSK.sec, attract: KIOSK.attract, step: KIOSK.step }), kioskBegin, kioskSet,
-    patchState: () => ({ info: patchInfo, tiles: tileAttrOn, visible: !!(patch && patch.visible), cache: tileCache.size, ok: [...tileCache.values()].filter(t => t.ok).length }) })
+    patchState: () => ({ info: patchInfo, tiles: tileAttrOn, visible: !!(patch && patch.visible), shift: patch ? patch.position.length() : 0, cache: tileCache.size, ok: [...tileCache.values()].filter(t => t.ok).length }) })
 };
 WW.onLang(l => { lang = l; if (D) { applyI18n(); updateBars(true); if (cardItem) renderCard(cardItem); } });
 if (WW.live) WW.live.onUpdate(() => { farmLayerDirty = true; if (active && panelTab === 'prof' && S.region === 'TWN') renderProfile(); if (active && cardItem && cardItem.iso === 'TWN') refreshLiveBox(); });

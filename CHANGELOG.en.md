@@ -15,6 +15,11 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.30.1 — 2026-12-07
+
+- Fixed the globe's close-up basemap staying out of place after zooming in on the 2.5D map and switching back to the 3D globe: it stayed shifted along the polar axis and, in the northern hemisphere, sat above the lower half of the turbines, their base rings and the borders (as if a layer covered the turbines), with the coast out of line with the turbines.
+- The smoke test gains a check: after zooming in on the 2.5D map and switching back to 3D, the close-up basemap must not keep its 2.5D lift.
+
 ## v3.30.0 — 2026-12-07
 
 - Growth effects while the globe plays: at each new year the farms finished that year (within the focus and the type shown, the 18 largest) send out a ring of light, "Added this year" counts up from zero and the year flashes; the year's milestones appear as captions at the top (two at most, about 4.5 seconds). Under "reduce motion" only the captions remain.
