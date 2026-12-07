@@ -76,7 +76,7 @@ const I18N = {
     sceneOff: '🚢 從港口出海看風場', sceneOn: '🧭 走進風場看看', sceneT: '實景視角：幾秒內從港口（或外海）飛到風場，站在海面或空中看真實排列的風機；「回到地球儀」會回到現在的畫面',
     copyLink: '複製此風場連結', copyLinkMs: '複製此里程碑連結', copied: '已複製連結 ✓', copyFail: '無法自動複製，請手動複製下方連結',
     report: '回報資料錯誤', reportT: '在 GitHub 開一則 issue（需登入），已預填名稱、座標與連結',
-    btnSearchL: '搜尋', zIn: '拉近', zOut: '拉遠', zHome: '回正：重新對準目前的範圍或打開的風場，朝北', zWorld: '回到全世界', navG: '地圖操作', qsPh: '找國家、風場、港口、事件…', qsLabel: '搜尋國家、風場、港口、事件、里程碑與導覽', qsList: '搜尋結果', qsGroups: { ctry: '國家與洲', farm: '風場', port: '港口', ev: '事件', ms: '里程碑', tour: '導覽' }, qsNone: '找不到符合的項目。', qsAll: q => `在「風場」清單搜尋「${q}」，再依狀態、類型、容量或年份篩選…`, qsAdv: '在「風場」清單依狀態、類型、容量或年份篩選…', qsHint: '中英文名稱都可以；↑↓ 選擇、Enter 打開、Esc 關閉', qsLoading: '風場資料載入中，先列出國家、港口與事件…', keysT: '鍵盤快捷鍵', keys: [['/', '搜尋'], ['空白鍵', '播放／暫停（導覽中暫停導覽）'], ['← →', '前後一年（導覽中換站）'], ['+ −', '拉近／拉遠'], ['Home', '回到全世界'], ['Esc', '依序關掉視窗、結束導覽、關卡片'], ['?', '打開或關閉這個說明']], keysNote: '鍵盤操作要先點一下地圖；游標在輸入框、按鈕或選單上時不作用。', btnShips: '船隻（示意）', shipLegT: '⛴ 船隻為示意：不是即時船位，大小不按比例', shipLegB: '施工船（自升式安裝船、運輸駁船、拖船）在興建中的離岸風場；CTV 往返本站登錄的運維港（沒有登錄就在場內）；400 MW 以上、運維港遠於 40 km 或不詳的風場另有一艘 SOV', btnPorts: '⚓ 港口', portsTab: '港口', btnNearL: '我附近', nearT: '找離你最近的營運中風場（位置只在這台瀏覽器裡計算，不會傳出去，也不會存下來）', youHere: '📍 你在這裡',
+    btnSearchL: '搜尋', shot: '存成圖片（PNG）', shotBars: '長條圖檢視沒有地圖；請先在「檢視」切回地圖或地圖＋長條。', shotDone: n => '已存成 ' + n, shotFail: '這個瀏覽器無法存成圖片。', shotOsm: '風機位置 © OpenStreetMap 貢獻者（ODbL）', shotUs: '風機位置：USWTDB（美國地質調查所等，公有領域）', kioskT: '觸碰螢幕，自己探索', zIn: '拉近', zOut: '拉遠', zHome: '回正：重新對準目前的範圍或打開的風場，朝北', zWorld: '回到全世界', navG: '地圖操作', qsPh: '找國家、風場、港口、事件…', qsLabel: '搜尋國家、風場、港口、事件、里程碑與導覽', qsList: '搜尋結果', qsGroups: { ctry: '國家與洲', farm: '風場', port: '港口', ev: '事件', ms: '里程碑', tour: '導覽' }, qsNone: '找不到符合的項目。', qsAll: q => `在「風場」清單搜尋「${q}」，再依狀態、類型、容量或年份篩選…`, qsAdv: '在「風場」清單依狀態、類型、容量或年份篩選…', qsHint: '中英文名稱都可以；↑↓ 選擇、Enter 打開、Esc 關閉', qsLoading: '風場資料載入中，先列出國家、港口與事件…', keysT: '鍵盤快捷鍵', keys: [['/', '搜尋'], ['空白鍵', '播放／暫停（導覽中暫停導覽）'], ['← →', '前後一年（導覽中換站）'], ['+ −', '拉近／拉遠'], ['Home', '回到全世界'], ['Esc', '依序關掉視窗、結束導覽、關卡片'], ['?', '打開或關閉這個說明']], keysNote: '鍵盤操作要先點一下地圖；游標在輸入框、按鈕或選單上時不作用。', btnShips: '船隻（示意）', shipLegT: '⛴ 船隻為示意：不是即時船位，大小不按比例', shipLegB: '施工船（自升式安裝船、運輸駁船、拖船）在興建中的離岸風場；CTV 往返本站登錄的運維港（沒有登錄就在場內）；400 MW 以上、運維港遠於 40 km 或不詳的風場另有一艘 SOV', btnPorts: '⚓ 港口', portsTab: '港口', btnNearL: '我附近', nearT: '找離你最近的營運中風場（位置只在這台瀏覽器裡計算，不會傳出去，也不會存下來）', youHere: '📍 你在這裡',
     nearWait: '定位中…', nearOk: (n, d) => `離你最近的營運中風場：${n}，約 ${d} km`, nearDeny: '沒有取得定位權限：可以在瀏覽器的網站設定允許「位置」後再按一次', nearErr: '暫時無法定位，請稍後再試',
     btnOut: '📊 發電表現', outTitle: '風場發電表現', outGen: '總發電量', outCf: '容量因數', outModel: '同機型比較', outYear: '年份',
     outHigh: '高→低', outLow: '低→高', outByN: '依座數', outByMed: '依中位數', outPh: '找風場、機型…', outMed: '中位數', outMedM: '虛線＝該機型的中位數',
@@ -213,7 +213,7 @@ const I18N = {
     sceneOff: '🚢 Sail out to the farm', sceneOn: '🧭 Walk into the farm', sceneT: 'Sea-level view: fly from the port (or open water) to the farm in a few seconds and look at the real layout from the sea or the air; "Back to the globe" returns to this view',
     copyLink: 'Copy link to this farm', copyLinkMs: 'Copy link to this milestone', copied: 'Link copied ✓', copyFail: 'Could not copy automatically — copy the link below',
     report: 'Report a data error', reportT: 'Opens a GitHub issue (sign-in needed) pre-filled with the name, coordinates and link',
-    btnSearchL: 'Search', zIn: 'Zoom in', zOut: 'Zoom out', zHome: 'Re-centre on the current focus or the open farm, north up', zWorld: 'Back to the whole world', navG: 'Map controls', qsPh: 'Find a country, farm, port, event…', qsLabel: 'Search countries, farms, ports, events, milestones and tours', qsList: 'Search results', qsGroups: { ctry: 'Countries & continents', farm: 'Wind farms', port: 'Ports', ev: 'Events', ms: 'Milestones', tour: 'Tours' }, qsNone: 'Nothing matches.', qsAll: q => `Search the Wind farms list for “${q}” and filter by status, type, capacity or year…`, qsAdv: 'Filter the Wind farms list by status, type, capacity or year…', qsHint: 'Chinese or English names; ↑↓ to choose, Enter to open, Esc to close', qsLoading: 'Farm data still loading; countries, ports and events first…', keysT: 'Keyboard shortcuts', keys: [['/', 'Search'], ['Space', 'Play / pause (pauses a tour)'], ['← →', 'Previous / next year (stops during a tour)'], ['+ −', 'Zoom in / out'], ['Home', 'Back to the whole world'], ['Esc', 'Closes dialogs, ends a tour, closes the card, in that order'], ['?', 'Show or hide this help']], keysNote: 'Click the map once first; the keys do nothing while the cursor is in a text box, on a button or in a menu.', btnShips: 'Vessels (illustrative)', shipLegT: '⛴ Vessels are illustrative: not live positions, not to scale', shipLegB: 'Construction vessels (jack-up installer, feeder barge, tugs) at offshore farms under construction; CTVs shuttle to the O&M port the site lists for the farm (inside the farm when none is listed); farms of 400 MW+ whose O&M port is over 40 km away or unknown also get an SOV', btnPorts: '⚓ Ports', portsTab: 'Ports', btnNearL: 'Near me', nearT: 'Find the operating wind farm nearest to you (your position is used only in this browser; it is never sent anywhere or stored)', youHere: '📍 You are here',
+    btnSearchL: 'Search', shot: 'Save as image (PNG)', shotBars: 'The bar view has no map; switch View back to Map or Map + bars first.', shotDone: n => 'Saved ' + n, shotFail: 'This browser could not save the image.', shotOsm: 'Turbine positions © OpenStreetMap contributors (ODbL)', shotUs: 'Turbine positions: USWTDB (USGS et al., public domain)', kioskT: 'Touch the screen to explore', zIn: 'Zoom in', zOut: 'Zoom out', zHome: 'Re-centre on the current focus or the open farm, north up', zWorld: 'Back to the whole world', navG: 'Map controls', qsPh: 'Find a country, farm, port, event…', qsLabel: 'Search countries, farms, ports, events, milestones and tours', qsList: 'Search results', qsGroups: { ctry: 'Countries & continents', farm: 'Wind farms', port: 'Ports', ev: 'Events', ms: 'Milestones', tour: 'Tours' }, qsNone: 'Nothing matches.', qsAll: q => `Search the Wind farms list for “${q}” and filter by status, type, capacity or year…`, qsAdv: 'Filter the Wind farms list by status, type, capacity or year…', qsHint: 'Chinese or English names; ↑↓ to choose, Enter to open, Esc to close', qsLoading: 'Farm data still loading; countries, ports and events first…', keysT: 'Keyboard shortcuts', keys: [['/', 'Search'], ['Space', 'Play / pause (pauses a tour)'], ['← →', 'Previous / next year (stops during a tour)'], ['+ −', 'Zoom in / out'], ['Home', 'Back to the whole world'], ['Esc', 'Closes dialogs, ends a tour, closes the card, in that order'], ['?', 'Show or hide this help']], keysNote: 'Click the map once first; the keys do nothing while the cursor is in a text box, on a button or in a menu.', btnShips: 'Vessels (illustrative)', shipLegT: '⛴ Vessels are illustrative: not live positions, not to scale', shipLegB: 'Construction vessels (jack-up installer, feeder barge, tugs) at offshore farms under construction; CTVs shuttle to the O&M port the site lists for the farm (inside the farm when none is listed); farms of 400 MW+ whose O&M port is over 40 km away or unknown also get an SOV', btnPorts: '⚓ Ports', portsTab: 'Ports', btnNearL: 'Near me', nearT: 'Find the operating wind farm nearest to you (your position is used only in this browser; it is never sent anywhere or stored)', youHere: '📍 You are here',
     nearWait: 'Finding you…', nearOk: (n, d) => `Nearest operating wind farm: ${n}, about ${d} km away`, nearDeny: 'Location permission was not given: allow location for this site in your browser settings and try again', nearErr: 'Could not get your location; please try again later',
     btnOut: '📊 Output', outTitle: 'Wind farm output', outGen: 'Total output', outCf: 'Capacity factor', outModel: 'Same turbine model', outYear: 'Year',
     outHigh: 'High → low', outLow: 'Low → high', outByN: 'By farm count', outByMed: 'By median', outPh: 'Find a farm or model…', outMed: 'Median', outMedM: 'Dashed line = median for the model',
@@ -311,6 +311,7 @@ host.innerHTML = `
       <div class="gmrow"><label class="gml" for="g-themeSel" data-gi="gtheme"></label><select id="g-themeSel"><option value="auto" data-gi="gtAuto"></option><option value="dark" data-gi="gtDark"></option><option value="light" data-gi="gtLight"></option><option value="comic" data-gi="gtComic"></option></select></div>
       <div class="gmrow"><label class="gml" for="g-densSel" data-gi="labels"></label><select id="g-densSel"><option value="0"></option><option value="1" selected></option><option value="2"></option><option value="3"></option></select></div>
       <button id="g-btnRotate" type="button" class="gmt" aria-pressed="false"><i class="gtk"></i><span data-gi="rotate"></span></button>
+      <button id="g-btnShot" type="button" class="gmt"><span aria-hidden="true">📷</span><span data-gi="shot"></span></button>
     </div></span>
   <span class="gmenu gphl"><button id="g-mLayers" type="button" class="gmb" aria-haspopup="true" aria-expanded="false" aria-controls="g-pLayers"><span data-gi="mLayers"></span><b class="gmc" id="g-layerCount" hidden></b><i class="gcar"></i></button>
     <div id="g-pLayers" class="gmp" hidden>
@@ -359,6 +360,7 @@ host.innerHTML = `
     <div id="g-welcome" hidden></div>
     <div id="g-nav" role="group"><button type="button" id="g-zIn">＋</button><button type="button" id="g-zOut">−</button><button type="button" id="g-zHome"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 11 8H5z" fill="#e2574c"/><path d="M8 14.5 5 8h6z" fill="currentColor"/></svg></button><button type="button" id="g-zWorld"><span aria-hidden="true">🌐</span></button></div>
     <div id="g-keys" hidden></div>
+    <div id="g-kiosk" hidden><b></b><span></span></div>
     <div id="g-infoCard" role="dialog" aria-label="風場、里程碑、港口或事件的資訊卡 · Farm, milestone, port or event card"><button class="gx" type="button" aria-label="close">✕</button><div class="cb"></div>
       <div id="g-tourBar"><button class="tprev" type="button" aria-label="previous">⏮</button><button class="tp" type="button" aria-label="pause">❚❚</button><button class="tnext" type="button" aria-label="next">⏭</button><span class="cnt"></span><div class="prog"><i></i></div><button class="tx" type="button" aria-label="exit">✕</button></div>
     </div>
@@ -1860,7 +1862,7 @@ function frame(now) {
   if (li === 0) labRects.length = 0;
   dotsUnderLabels();
 
-  if (S.view !== 'bars') renderer.render(scene, camera);
+  if (S.view !== 'bars') { renderer.render(scene, camera); if (shotWant) shotTake(); }
   updateHUD();
   if (now - (S.lastBar || 0) > 90) { S.lastBar = now; updateBars(false); }
 }
@@ -2117,6 +2119,189 @@ function navNeedle() {
   let deg = 0;
   if (S.mode === 'flat') { const dx = vcam.position.x - controls.target.x, dz = vcam.position.z - controls.target.z; if (dx * dx + dz * dz > 1e-8) deg = Math.atan2(dx, dz) * 180 / Math.PI; }
   if (Math.abs(deg - (needleEl._deg || 0)) > 0.5) { needleEl._deg = deg; needleEl.style.transform = 'rotate(' + deg.toFixed(1) + 'deg)'; }
+}
+/* ================= 存成圖片 =================
+   目前的地圖連同名稱標籤、港口與事件記號存成 PNG；下方加上本站、範圍與年份、圖例與完整出處（底圖與版本、近景風機位置的來源、
+   船隻示意的說明），與畫面上的出處列一致。WebGL 畫完這一格就複製，不必開 preserveDrawingBuffer。
+   Save as image: the map with its labels and port/event markers, plus a footer with the site, focus, year, legend and the full
+   credits (basemap and version, the source of close-up turbine positions, the illustrative-vessels note). The WebGL frame is
+   copied right after it is drawn, so preserveDrawingBuffer stays off. */
+let shotWant = null;
+function shotStart(cb) {
+  if (!renderer || S.view === 'bars') { notice(T('shotBars'), 3000); return false; }
+  menuOpen(null, false);
+  shotWant = cb || true;
+  return true;
+}
+function bgOf(el) {
+  for (; el; el = el.parentElement) { const c = getComputedStyle(el).backgroundColor; if (c && c !== 'transparent' && !/,\s*0\)$/.test(c)) return c; }
+  return '#07101d';
+}
+function shotCredits() {
+  const cr = [$('g-attr').textContent], seen = new Set();
+  clusters.forEach((g, f) => { const tb = g.visible && tbOf(f); if (tb) seen.add(tb.src); });
+  if (seen.has('us')) cr.push(T('shotUs'));
+  if (seen.has('de')) cr.push(T('tbDeCr'));
+  if (seen.has('dk') && TBK) cr.push(TBK.meta.credit);
+  if (seen.has('osm')) cr.push(T('shotOsm'));
+  const sl = $('g-shipLegend'); if (sl && !sl.hidden) cr.push(T('shipLegT'));
+  return cr.join(' · ');
+}
+function shotTake() {
+  const want = shotWant; shotWant = null;
+  const gl = renderer.domElement, r0 = gl.getBoundingClientRect(), W = gl.width, H = gl.height, k = W / Math.max(1, r0.width);
+  const cs = getComputedStyle(host), font = cs.fontFamily || 'sans-serif', v = n => cs.getPropertyValue(n).trim();
+  const ink = v('--ink') || '#eaf1f8', ink2 = v('--ink-2') || '#a9b7c9', bg = bgOf(gl.parentElement);
+  const c = document.createElement('canvas'), x = c.getContext('2d'), pad = 14 * k, F = (px, w) => (w || '') + ' ' + (px * k) + 'px ' + font;
+  const wrap = (t, w) => {
+    const out = []; let rest = t.trim();
+    while (rest) {
+      if (x.measureText(rest).width <= w) { out.push(rest); break; }
+      let lo = 1, hi = rest.length; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (x.measureText(rest.slice(0, m)).width <= w) lo = m; else hi = m - 1; }
+      let cut = lo; const br = Math.max(rest.lastIndexOf(' ', lo), rest.lastIndexOf('·', lo), rest.lastIndexOf('、', lo)); if (br > lo - 24 && br > 0) cut = br + 1;
+      out.push(rest.slice(0, cut).trim()); rest = rest.slice(cut).trim();
+    }
+    return out;
+  };
+  const sel = $('g-regionSel'), focusName = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : S.region, yr = Math.floor(S.year);
+  const title = '風電風情 Taiwan Wind Watch · ' + focusName + ' · ' + yr;
+  const leg = S.layer === 'fd' ? [] : [['on', T('onshore')], ['off', T('offshore')]].filter(([kk]) => S.layer === 'both' || S.layer === kk);
+  x.font = F(11); const cred = wrap(shotCredits(), W - pad * 2), lh = 15 * k;
+  const footH = pad * 2 + 18 * k + 8 * k + cred.length * lh;
+  c.width = W; c.height = Math.round(H + footH);
+  x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(gl, 0, 0);
+  const rel = el => { const r = el.getBoundingClientRect(); return { x: (r.left - r0.left) * k, y: (r.top - r0.top) * k, w: r.width * k, h: r.height * k }; };
+  const shown = el => { if (!el.offsetWidth) return null; const st = getComputedStyle(el); return st.display === 'none' || st.visibility === 'hidden' || +st.opacity < 0.05 ? null : st; };
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  host.querySelectorAll('#g-ports .pmk, #g-events .emk').forEach(el => {           // 港口與事件記號 · port and event markers
+    const st = shown(el); if (!st) return; const q = rel(el); if (q.x + q.w < 0 || q.y + q.h < 0 || q.x > W || q.y > H) return;
+    const rad = Math.min(q.w, q.h) / 2, rr = Math.min(rad, (parseFloat(st.borderTopLeftRadius) || 0) * k), bw = (parseFloat(st.borderTopWidth) || 0) * k;
+    x.save(); x.globalAlpha = +st.opacity || 1; x.beginPath(); x.roundRect(q.x, q.y, q.w, q.h, rr);
+    x.fillStyle = st.backgroundColor; x.fill(); if (bw) { x.lineWidth = bw; x.strokeStyle = st.borderTopColor; x.stroke(); }
+    const fs = parseFloat(st.fontSize) || 0, t = el.textContent.trim();
+    if (fs > 0 && t) { x.font = F(fs); x.fillStyle = st.color; x.fillText(t, q.x + q.w / 2, q.y + q.h / 2 + k); }
+    x.restore();
+  });
+  x.save(); x.shadowBlur = 4 * k;                                                // 名稱標籤（光暈顏色依各主題的 text-shadow） · labels, halo from each theme's text-shadow
+  for (const el of labelsEl.children) {
+    if (el.style.display !== 'block') continue; const st = shown(el); if (!st) continue;
+    const sc = /rgba?\([^)]*\)|#[0-9a-f]{3,8}/i.exec(st.textShadow || ''); x.shadowColor = sc ? sc[0] : 'transparent';
+    if (el.classList.contains('ctry')) { const q = rel(el); x.save(); x.shadowBlur = 0; x.fillStyle = st.backgroundColor; x.beginPath(); x.roundRect(q.x, q.y, q.w, q.h, 7 * k); x.fill(); x.restore(); }
+    for (const part of el.children) { const q = rel(part), ps = getComputedStyle(part); x.font = F(parseFloat(ps.fontSize) || 11, part.tagName === 'B' ? 'bold' : ''); x.fillStyle = ps.color; x.fillText(part.textContent, q.x + q.w / 2, q.y + q.h / 2); }
+  }
+  x.restore();
+  const yb = $('g-yearBig'), sub = yb && yb.querySelector('small'), stat = $('g-worldStat');          // 年份與範圍數字 · year and figures
+  const lines = [sub ? sub.textContent.trim() : ''].concat(stat ? stat.innerText.split('\n').map(t => t.trim()).filter(Boolean).slice(0, 3) : []).filter(Boolean);
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.font = F(11);
+  const pw = Math.max(110 * k, ...lines.map(t => x.measureText(t).width)) + pad * 1.6, ph = 52 * k + lines.length * 16 * k + 10 * k;
+  x.save(); x.globalAlpha = 0.82; x.fillStyle = bg; x.beginPath(); x.roundRect(10 * k, 10 * k, Math.min(pw, W * 0.6), ph, 10 * k); x.fill(); x.restore();
+  x.fillStyle = ink; x.font = F(40, '800'); x.fillText(String(yr), 10 * k + pad * 0.8, 10 * k + 46 * k);
+  x.font = F(11); lines.forEach((t, i) => { x.fillStyle = i ? ink : ink2; x.fillText(t, 10 * k + pad * 0.8, 10 * k + 70 * k + i * 16 * k, W * 0.6 - pad * 2); });
+  const fy = H; x.fillStyle = bg; x.fillRect(0, fy, W, footH);                     // 頁尾：本站、範圍、年份、圖例、出處 · footer
+  x.fillStyle = 'rgba(128,140,160,.35)'; x.fillRect(0, fy, W, Math.max(1, k));
+  x.font = F(14, 'bold'); x.fillStyle = ink; x.fillText(title, pad, fy + pad + 13 * k);
+  let lx = pad + x.measureText(title).width + 18 * k; x.font = F(12);
+  leg.forEach(([kk, name]) => { x.fillStyle = v('--' + kk) || (kk === 'on' ? '#B8892F' : '#3B8FE0'); x.fillRect(lx, fy + pad + 3 * k, 11 * k, 11 * k); x.fillStyle = ink; x.fillText(name, lx + 16 * k, fy + pad + 13 * k); lx += 16 * k + x.measureText(name).width + 14 * k; });
+  x.font = F(11); x.fillStyle = ink2; cred.forEach((t, i) => x.fillText(t, pad, fy + pad + 18 * k + 8 * k + (i + 0.8) * lh));
+  if (typeof want === 'function') { want(c); return; }
+  const name = 'windfarm-' + S.region.replace(/[^A-Za-z0-9]+/g, '') + '-' + yr + '.png';
+  try {
+    c.toBlob(b => {
+      if (!b) { notice(T('shotFail'), 3000); return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000); notice(T('shotDone')(name), 2500);
+    }, 'image/png');
+  } catch (e) { console.warn(e); notice(T('shotFail'), 3000); }
+}
+/* ================= 展覽待機模式（網址 kiosk=1，或 kiosk=秒數，kiosk=0 關閉） =================
+   沒人操作一段時間（預設 60 秒，可設 20–900）就關掉視窗、卡片與選單，輪流播放：全球成長（從第一年播到最新年份、地球慢慢轉）與故事導覽；
+   有人碰螢幕、按鍵或移動滑鼠就停下，讓觀眾自己操作。站內導覽、分享與「我附近」隱藏；觀眾若從卡片連到站內別頁，待機時也會回到這裡。
+   能用 Screen Wake Lock 的瀏覽器會保持螢幕不關。
+   Exhibition idle mode (kiosk=1, kiosk=SECONDS, kiosk=0 to turn off): after a quiet spell (60 s by default, 20–900) it closes
+   dialogs, cards and menus and cycles through the world's growth (first year to latest, slowly spinning) and the story tours;
+   any touch, key or mouse move hands control back to the visitor. Site navigation, Share and Near me are hidden, the page
+   comes back here when idle if a visitor followed a link elsewhere, and the screen is kept awake where Wake Lock exists. */
+const KIOSK = { on: false, sec: 60, step: -1, attract: false, wait: 0, timer: 0, lock: null, lang: null, mx: null };
+const kioskSeq = () => LITE ? ['play'] : ['play', 'tw', 'eu', 'play', 'cn', 'fl'];
+function kioskSet(val) {
+  const on = val != null && val !== '0' && val !== 'false';
+  if (!on) {
+    if (!KIOSK.on) return;
+    KIOSK.on = false; kioskStop(); clearInterval(KIOSK.timer); KIOSK.timer = 0;
+    document.documentElement.classList.remove('ww-kiosk');
+    if (KIOSK.lock) { KIOSK.lock.release().catch(() => {}); KIOSK.lock = null; }
+    return;
+  }
+  KIOSK.sec = clamp(+val > 1 ? Math.round(+val) : 60, 20, 900);
+  if (KIOSK.on) return;
+  KIOSK.on = true; KIOSK.lang = WW.lang;
+  S.lastInput = performance.now() - KIOSK.sec * 1000 + 4000;        // 打開網頁約 4 秒後就開始輪播 · start the loop a few seconds after load
+  document.documentElement.classList.add('ww-kiosk');
+  welcomeHide();
+  kioskWake();
+  KIOSK.timer = setInterval(kioskTick, 1000);
+}
+function kioskWake() {
+  if (!KIOSK.on || KIOSK.lock || !navigator.wakeLock || document.visibilityState !== 'visible') return;
+  navigator.wakeLock.request('screen').then(l => { KIOSK.lock = l; l.addEventListener('release', () => { KIOSK.lock = null; }); }).catch(() => {});
+}
+function kioskHash() { return WW.hashFor('global', null, { kiosk: KIOSK.sec === 60 ? '1' : String(KIOSK.sec) }); }
+function kioskTick() {
+  if (!KIOSK.on) return;
+  const idle = performance.now() - (S.lastInput || 0) > KIOSK.sec * 1000;
+  if (!KIOSK.attract) {
+    if (!idle) return;
+    if (!active || WW.currentPage() !== 'global') { S.lastInput = performance.now() - KIOSK.sec * 1000 + 3000; location.hash = kioskHash(); return; }
+    kioskBegin(); return;
+  }
+  const k = kioskSeq()[KIOSK.step];
+  if (k === 'play' ? S.playing : TOUR) { KIOSK.wait = 0; return; }
+  if (++KIOSK.wait >= (k === 'play' ? 8 : 4)) kioskNext();          // 播完停 8 秒、導覽結束停 4 秒再換下一段 · pause between pieces
+}
+function kioskReset() {
+  welcomeHide(); keysShow(false); menuOpen(null, false);
+  if (WW.scene && WW.scene.isOpen && WW.scene.isOpen()) WW.scene.close();
+  if (ANA.kind) anaClose();
+  $('g-modal').classList.remove('show');
+  if (TOUR) tourEnd(false);
+  closeCard();
+  if (KIOSK.lang && WW.lang !== KIOSK.lang) WW.setLang(KIOSK.lang);
+}
+function kioskBegin() {
+  if (!KIOSK.on || !active) return;
+  kioskReset();
+  KIOSK.attract = true; KIOSK.step = -1; KIOSK.mx = null; host.classList.add('kattract');
+  const h = $('g-kiosk'), other = I18N[lang === 'zh' ? 'en' : 'zh'].kioskT;
+  h.querySelector('b').textContent = '👆 ' + T('kioskT'); h.querySelector('span').textContent = other; h.hidden = false;
+  kioskNext();
+}
+function setRotate(on) { S.rotate = on; const b = $('g-btnRotate'); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+function kioskNext() {
+  const seq = kioskSeq();
+  KIOSK.step = (KIOSK.step + 1) % seq.length; KIOSK.wait = 0;
+  let k = seq[KIOSK.step];
+  if (k !== 'play' && !farmsReady) { KIOSK.step = 0; k = 'play'; }
+  if (k === 'play') {
+    if (TOUR) tourEnd(false);
+    closeCard();
+    if (S.region !== 'WORLD') setRegion('WORLD'); else flyToRegion();
+    S.year = Y0; syncYearUI(); setPlaying(true); setRotate(true);
+  } else { setRotate(false); tourStart(k); }
+}
+function kioskStop() {
+  if (!KIOSK.attract) return;
+  KIOSK.attract = false; $('g-kiosk').hidden = true; host.classList.remove('kattract');
+  setRotate(false);
+}
+function kioskInput(e) {
+  if (!KIOSK.attract) return;
+  if (e.type === 'pointermove') {                                    // 滑鼠要真的移動才算（畫面變動不算） · only a real mouse move counts
+    if (e.pointerType !== 'mouse') return;
+    if (!KIOSK.mx) { KIOSK.mx = [e.clientX, e.clientY]; return; }
+    if (Math.hypot(e.clientX - KIOSK.mx[0], e.clientY - KIOSK.mx[1]) < 12) return;
+  }
+  kioskStop();
 }
 /* ================= 鍵盤快捷鍵說明（按 ?）· the ? shortcut list ================= */
 function keysShow(on) {
@@ -5426,6 +5611,7 @@ function renderMk() {
 
 function stateParams() {
   const p = {};
+  if (KIOSK.on) p.kiosk = KIOSK.sec === 60 ? '1' : String(KIOSK.sec);
   if (S.region !== 'WORLD') p.r = S.region;
   if (!S.playing && Math.floor(S.year) !== Y1) p.y = Math.floor(S.year);
   if (S.view !== 'map') p.v = S.view;
@@ -5464,6 +5650,7 @@ function syncURL() {
 let pendingParams = null;
 function applyParams(p, fromFarms) {
   if (!p) return;
+  if (p.kiosk != null) kioskSet(p.kiosk);
   if (TOUR && p.tour !== '1' && !STORIES[p.tour]) tourEnd(false);     // 導覽中打開分享連結（或按上一頁）：結束導覽，與點地球、換範圍、搜尋一致
   if (p.base && ['relief', 'sat', 'plain', 'wind'].includes(p.base)) setBase(p.base);
   if ('gt' in p) { gtUrl = GT_OK.includes(p.gt) ? p.gt : null; applyTheme(); }      // 風場資料載入後的第二次套用不帶 gt，不能因此清掉 · the second pass after farms load has no gt
@@ -5617,11 +5804,14 @@ function wireUI() {
   };
   $('g-qsList').onclick = e => { const o = e.target.closest('.qso'); if (o) qsGo(+o.dataset.i); };
   $('g-qsList').onmousemove = e => { const o = e.target.closest('.qso'); if (o && +o.dataset.i !== QS.act) { QS.act = +o.dataset.i; qsMark(); } };
+  $('g-btnShot').onclick = () => shotStart();
+  ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach(t => window.addEventListener(t, kioskInput, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', kioskWake);
   $('g-zIn').onclick = () => zoomBy(0.5); $('g-zOut').onclick = () => zoomBy(2); $('g-zHome').onclick = recentre; $('g-zWorld').onclick = goWorld;
   if (navigator.geolocation) { $('g-btnNear').hidden = false; $('g-btnNear').onclick = nearMe; }
   document.querySelectorAll('#g-viewSeg button').forEach(b => b.onclick = () => setView(b.dataset.view));
   document.querySelectorAll('#g-modeSeg button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
-  $('g-btnRotate').onclick = e => { S.rotate = !S.rotate; e.currentTarget.classList.toggle('active', S.rotate); e.currentTarget.setAttribute('aria-pressed', S.rotate ? 'true' : 'false'); };
+  $('g-btnRotate').onclick = () => setRotate(!S.rotate);
   $('g-btnSources').onclick = showSources;
   $('g-modalClose').onclick = () => { $('g-modal').classList.remove('show'); if (ANA.big) ANA.kind = null; syncURL(); };
   /* 返回鍵先關掉資訊卡與視窗：自己點開的才記一筆上一頁（導覽中、或由網址打開的不記）；用 ✕／Esc 關掉時退掉那一筆
@@ -5756,6 +5946,7 @@ WW.globe = {
   leave() { if (WW.scene && WW.scene.isOpen()) WW.scene.close(); active = false; clearTimeout(urlT); clearInterval(intlTimer); intlTimer = null; stop(); setPlaying(false); if (TOUR) tourPause(true); hideTip(); },
   api: () => ({ S, D, setRegion, selectFarm, tourStart, setMode, setBase, drawerSet, welcomeShow, flyToLonLat, curAlt, FL, clusters, get portArcs() { return portArcs; }, get TOUR() { return TOUR; },
     cam: () => { const f = focusLonLat(); return { lon: +f.lon.toFixed(3), lat: +f.lat.toFixed(3), alt: +curAlt().toFixed(1), frames: S.frames || 0, rotate: S.rotate }; },
+    shot: () => new Promise(res => { if (!shotStart(res)) res(null); }), shotCredits, kiosk: () => ({ on: KIOSK.on, sec: KIOSK.sec, attract: KIOSK.attract, step: KIOSK.step }), kioskBegin, kioskSet,
     patchState: () => ({ info: patchInfo, tiles: tileAttrOn, visible: !!(patch && patch.visible), cache: tileCache.size, ok: [...tileCache.values()].filter(t => t.ok).length }) })
 };
 WW.onLang(l => { lang = l; if (D) { applyI18n(); updateBars(true); if (cardItem) renderCard(cardItem); } });

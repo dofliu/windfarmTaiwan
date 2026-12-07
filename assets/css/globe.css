@@ -241,6 +241,16 @@
 #g-nav #g-zWorld span{font-size:16px}
 @media (min-width:901px){#g-mapPane:has(#g-msPanel:not(.collapsed)) #g-nav,#g-mapPane.carded #g-nav{right:364px}}
 #globe.touring #g-nav{right:364px}
+/* 展覽待機模式 · exhibition idle mode */
+#g-kiosk{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 24px;border-radius:999px;background:rgba(10,17,30,.86);border:1px solid rgba(240,200,106,.6);box-shadow:0 4px 24px rgba(0,0,0,.45);pointer-events:none;text-align:center;white-space:nowrap;animation:gkpulse 2.6s ease-in-out infinite}
+#g-kiosk[hidden]{display:none}
+#g-kiosk b{font-size:19px;color:var(--ink)}
+#g-kiosk span{font-size:13px;color:var(--ink-2)}
+@keyframes gkpulse{0%,100%{opacity:.78}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#g-kiosk{animation:none}}
+.ww-kiosk .topbar .mainnav,.ww-kiosk #sharebtn,.ww-kiosk #feed,.ww-kiosk #g-btnNear{display:none!important}
+.ww-kiosk .topbar .brand{pointer-events:none}
+#globe.kattract #g-top,#globe.kattract #g-nav,#globe.kattract #g-hint{visibility:hidden}
 /* 鍵盤快捷鍵說明 · keyboard shortcuts */
 #g-keys{position:absolute;inset:0;z-index:12;display:grid;place-items:center;padding:16px;background:rgba(3,7,14,.55)}
 #g-keys[hidden]{display:none}
@@ -740,6 +750,7 @@
   #g-nav,#g-mapPane:has(#g-msPanel:not(.collapsed)) #g-nav,#g-mapPane.carded #g-nav{top:calc(var(--gtopH,36px) + 6px);right:6px;bottom:auto}
   #globe #g-nav button{width:32px;height:32px;font-size:17px}
   #g-stage:has(#g-drawer.h2) #g-nav{display:none}
+  #g-kiosk{bottom:auto;top:calc(var(--gtopH,36px) + 52px);max-width:calc(100% - 24px);white-space:normal}
   #g-stage:has(#g-drawer.h2) #g-legStack{display:none}
   #g-drawer{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;flex-direction:column;box-sizing:border-box;background:rgba(10,17,30,.96);border-top:1px solid rgba(255,255,255,.14);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.45);overflow:hidden;transition:height .25s}
   #g-drawer.h0{height:auto}

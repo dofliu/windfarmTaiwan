@@ -177,7 +177,7 @@ const ROUTES = [
     WW.globe.api().drawerSet(0);
     return '';
   }],
-  ['#/global?f=Sweetwater', 15000, () => {
+  ['#/global?f=Sweetwater', 15000, async () => {
     const c = document.querySelector('#g-infoCard');
     if (!(c && c.classList.contains('show') && c.innerText.trim().length > 50)) return 'farm card did not open';
     // 風機有多大：USWTDB 有輪轂高度與葉輪直徑，卡片要有三張比較卡與足球場圖 · the scale panel from USWTDB hub height and rotor
@@ -191,6 +191,10 @@ const ROUTES = [
       const r = g.userData.ring; if (!r) continue; r.geometry.computeBoundingBox(); const b = r.geometry.boundingBox;
       if (b.max.y - b.min.y > 1e-6) return 'farm close-up: the outer ring stands upright';
     }
+    // 存成圖片：地圖下方加出處，近景用 USWTDB 的機位時要標示 · save as image: footer credits, USWTDB named for its turbine positions
+    const shot = await WW.globe.api().shot();
+    if (!shot || shot.width < 300 || shot.height <= document.getElementById('g-gl').height) return 'save as image: no image or no footer';
+    if (!/Natural Earth/.test(WW.globe.api().shotCredits()) || !/USWTDB/.test(WW.globe.api().shotCredits())) return 'save as image: credits incomplete: ' + WW.globe.api().shotCredits();
     // 暫停時地球上只畫形狀：事件標題與里程碑名不出現 · shapes only while paused
     const shown = [...document.querySelectorAll('#g-labels .lbl.ev, #g-labels .lbl.ms')].filter(l => l.style.display !== 'none');
     if (shown.length) return 'labels: ' + shown.length + ' event/milestone labels shown while paused';
@@ -261,6 +265,18 @@ const ROUTES = [
   ['#/global?ind=share', 15000, () => {
     const l = document.querySelector('#g-indLegend');
     return l && !l.hidden && l.querySelector('.ilr') ? '' : 'indicator: legend missing';
+  }],
+  ['#/global?kiosk=30', 9000, async () => {
+    // 展覽待機模式：隱藏站內導覽與「我附近」，約 4 秒後開始輪播並顯示提示，一碰就停；最後關掉 · exhibition idle mode
+    const A = WW.globe.api(), pause = ms => new Promise(r => setTimeout(r, ms)), hint = document.getElementById('g-kiosk');
+    if (!document.documentElement.classList.contains('ww-kiosk') || getComputedStyle(document.querySelector('.mainnav')).display !== 'none') return 'kiosk: site navigation not hidden';
+    if (!A.kiosk().attract) A.kioskBegin();
+    if (!A.kiosk().attract || hint.hidden || !A.S.playing || getComputedStyle(document.getElementById('g-top')).visibility !== 'hidden') return 'kiosk: the loop did not start: ' + JSON.stringify(A.kiosk());
+    window.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    if (A.kiosk().attract || !hint.hidden || getComputedStyle(document.getElementById('g-top')).visibility === 'hidden') return 'kiosk: input did not stop the loop';
+    A.kioskSet('0'); await pause(100);
+    if (document.documentElement.classList.contains('ww-kiosk') || A.kiosk().on) return 'kiosk: kiosk=0 did not turn it off';
+    A.S.lastInput = performance.now(); return '';
   }],
   ['#/learn', 3500, () => {
     // 動手試試看：四個教具都要畫出來，拉滑桿要改變讀數 · the four hands-on lessons must render and respond to a slider

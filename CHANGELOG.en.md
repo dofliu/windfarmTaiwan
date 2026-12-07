@@ -15,6 +15,12 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.29.0 — 2026-12-07
+
+- Exhibition idle mode on the globe (`kiosk=1`): it loops through the world's growth and the four story tours with the toolbar hidden and "Touch the screen to explore" at the bottom; any input stops it, and after 60 seconds without input (`kiosk=SECONDS` sets 20–900) it closes dialogs and cards, returns to the starting language and loops again. Site navigation, Share and Near me are hidden, visitors who wander to another page are brought back, and browsers with Screen Wake Lock keep the screen on.
+- "📷 Save as image (PNG)" in View: the current map with its labels and port and event markers, the year and figures at the top left, and a footer with the focus, the year, the legend and the full credits (basemap and version; USWTDB, MaStR, Danish Energy Agency or OpenStreetMap credits when the close-up uses their turbine positions; the "illustrative" note when vessels are shown). Works in the dark, light and comic colours.
+- User guide (both languages): new section 4.9a, View and the URL table updated; the smoke test checks saving an image and the idle mode.
+
 ## v3.28.0 — 2026-12-07
 
 - Map buttons on the globe (bottom right; top right on phones): ＋ zoom in, − zoom out, a compass to re-centre (frames the open farm, or else the current focus, north up; in the flat view its needle follows the heading) and 🌐 back to the whole world — no more relying on the wheel or a pinch with trackpads, one-handed phones, presenters or exhibition touch screens.
