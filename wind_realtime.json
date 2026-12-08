@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-08T18:00:58+08:00",
-  "source_time": "2026-12-08T17:50:00",
-  "wind_total_mw": 5.6,
-  "system_total_mw": 34030.96,
+  "updated": "2026-12-08T18:31:36+08:00",
+  "source_time": "2026-12-08T18:20:00",
+  "wind_total_mw": 7.1,
+  "system_total_mw": 33635.0,
   "farm_wind": {
     "guanyuan": {
       "mps": 2.4,
@@ -162,16 +162,16 @@
   },
   "mapped_farm_count": 31,
   "farms": {
-    "guanyuan": 1.3,
+    "guanyuan": 1.8,
     "taichungport": 0.0,
     "wanggong": 0.1,
     "changgong": 0.0,
     "yunmai": 0.0,
     "sihu": 0.0,
-    "tpc-other-on": 1.7,
+    "tpc-other-on": 1.5,
     "dapeng": 0.0,
     "luwei": 0.0,
-    "guanwei": 1.1,
+    "guanwei": 2.7,
     "zhongwei": 0.0,
     "chuangwei": 0.0,
     "xinyuan": 0.0,
@@ -180,7 +180,7 @@
     "offshore1": 0.0,
     "offshore2": 0.0,
     "formosa1": 0.0,
-    "formosa2": 0.0,
+    "formosa2": 1.0,
     "wo1": 0.0,
     "wo2": 0.0,
     "wo4": 0.0,
@@ -189,7 +189,7 @@
     "fang2": 0.0,
     "yunhu": 0.0,
     "yunxi": 0.0,
-    "zhongneng": 1.4,
+    "zhongneng": 0.0,
     "longA": 0.0,
     "longB": 0.0,
     "longC": 0.0
@@ -199,7 +199,7 @@
       "name": "觀園",
       "raw_name": "觀園",
       "capacity": 30.0,
-      "output": 1.3
+      "output": 1.8
     },
     {
       "name": "台中港",
@@ -235,7 +235,7 @@
       "name": "其它台電自有",
       "raw_name": "其它台電自有",
       "capacity": 84.7,
-      "output": 1.7
+      "output": 1.5
     },
     {
       "name": "苗栗大鵬",
@@ -253,7 +253,7 @@
       "name": "觀威觀音&桃威新屋",
       "raw_name": "觀威觀音&桃威新屋",
       "capacity": 48.3,
-      "output": 1.1
+      "output": 2.7
     },
     {
       "name": "中威大安",
@@ -307,7 +307,7 @@
       "name": "海能風",
       "raw_name": "海能風",
       "capacity": 376.0,
-      "output": 0.0
+      "output": 1.0
     },
     {
       "name": "沃一風",
@@ -361,7 +361,7 @@
       "name": "中能風",
       "raw_name": "中能風",
       "capacity": 294.5,
-      "output": 1.4
+      "output": 0.0
     },
     {
       "name": "龍A風",
