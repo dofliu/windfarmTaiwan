@@ -249,6 +249,8 @@ CLEAN dup ITA Ponte Rotto wind farm 26.0 -> Ordona (Inergia) wind farm
 CLEAN dup ITA Sant Agata wind farm 72.0 -> Sant’Agata Di Puglia (EDF) wind farm
 CLEAN dup ITA Wind Power Sud wind farm 34.0 -> Agrigento wind farm
 CLEAN dup JOR Tafilah wind farm 117.0 -> Tafila
+CLEAN dup JPN Hizen (JWE) wind farm 12.0 -> Hizen (Daigas) wind farm
+CLEAN dup JPN Hizen South (JWE) wind farm 18.0 -> Hizen South (Daigas) wind farm
 CLEAN dup JPN Kyushu floating wind farm 1000.0 -> Kyushu - GIP floating wind farm
 CLEAN dup KEN Kajiado wind farm 100.0 -> Kipeto
 CLEAN dup KEN Lake Turkana 310.0 -> Lake Turkana

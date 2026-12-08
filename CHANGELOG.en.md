@@ -15,6 +15,11 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.30.3 — 2026-12-08
+
+- Farm data: the Hizen (12 MW, 2005) and Hizen South (18 MW, 2008) farms in Karatsu, Saga, Japan were each listed twice by GEM (under Japan Wind Development and under Daigas, with the same capacity and year); NEDO’s installation list for Saga has one entry for each (Hizen Wind Power, eight and twelve 1.5 MW GE units), so one copy of each is removed (30 MW in all). Hizen moves to the former Hizen town given in the same list (Wikidata; still approximate).
+- Upkeep: when the weekly history backfill (`backfill`) fails on Taipower timeouts, it now still fills the daily samples from the git history and commits them (before, the whole job stopped, and three weeks from 24 Nov were missed); the run is still marked as failed.
+
 ## v3.30.2 — 2026-12-07
 
 - Offshore foundations: CTG Yangjiang Qingzhou 5 and 7 (fully connected in December 2026) are now in the table, both on four-pile jackets — built under one EPC contract by CEEC’s Guangdong institute, which finished piling for “all 162 turbine foundations” in March 2026 (GEDI, CEEC, China Power); reports give 163 turbines for the two farms and do not explain the remaining one, which the card says. Qingzhou 7 also gets its water depth of 46–53 m (Sina Finance). The share of operating offshore capacity with a known foundation type is back from 86.9% to 88.9% (`docs/foundations*.md` regenerated).

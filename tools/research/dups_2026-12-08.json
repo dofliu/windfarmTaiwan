@@ -1,0 +1,11 @@
+[
+ {
+  "farm": "JPN Hizen (Daigas) wind farm = Hizen (JWE) wind farm; Hizen South (Daigas) wind farm = Hizen South (JWE) wind farm",
+  "verdict": "same",
+  "keep": "Hizen (Daigas) wind farm; Hizen South (Daigas) wind farm",
+  "sources": [
+   {"url": "https://www.nedo.go.jp/library/fuuryoku/case/pref_41.html", "quote": "2005年3月 肥前風力発電(株) 唐津市(旧肥前町) 1,500 8 12,000 GE Wind Energy 売電事業 2008年3月 肥前風力発電(株)［肥前南風力発電所］ 唐津市 1,500 12 18,000 GE Wind Energy 売電事業"}
+  ],
+  "note": "NEDO's installation list for Saga (as of 31 Mar 2018) has a single 12 MW Hizen farm (8 x 1.5 MW GE, March 2005, former Hizen town, Karatsu) and a single 18 MW Hizen South farm (12 x 1.5 MW GE, March 2008), both by Hizen Wind Power Co. GEM lists each twice, once under Japan Wind Development (JWE) and once under Daigas Gas and Power Solution, with identical capacity and year and the same Karatsu placeholder. The Daigas records (with Japanese names) are kept; the owner is left as GEM gives it (not checked further; gem.wiki blocks scripted reads). Hizen (12 MW) moved to the former Hizen town (Wikidata Q11611540, 33.4416 N, 129.8139 E; approximate); Hizen South stays at Karatsu because NEDO gives only Karatsu."
+ }
+]

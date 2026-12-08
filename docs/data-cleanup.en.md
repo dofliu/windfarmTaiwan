@@ -6,7 +6,7 @@ English (this page) ｜ [中文](data-cleanup.md)
 
 After the sources are merged, the farm list still had duplicates (the same farm taken from two sources, or a curated “whole area” total next to GEM’s farm-by-farm records), projects that were never built but marked as operating, and misplaced points. They are fixed with explicit rules: each rule names exactly one record, and the build fails if a rule no longer matches after an upstream update, so it gets checked again.
 
-- 988 rules: 274 records removed (49,518.1 MW of them operating), 714 records fixed. In addition, 1235 operating farms that sat on province- or country-centre placeholders were moved to the centre of the township or county named on their GEM project page (still approximate); see [data-locations.en.md](data-locations.en.md).
+- 991 rules: 276 records removed (49,548.1 MW of them operating), 715 records fixed. In addition, 1234 operating farms that sat on province- or country-centre placeholders were moved to the centre of the township or county named on their GEM project page (still approximate); see [data-locations.en.md](data-locations.en.md).
 - In addition, names are compared after converting Traditional to Simplified Chinese (the curated list uses Traditional, GEM Simplified), and zone codes (H6, zone K…) and onshore / offshore are compared too, so offshore farms listed twice in Jiangsu, Guangdong, Shandong and elsewhere are merged automatically; `GEM_KEEP` lists the exceptions with similar names that were confirmed to be different farms.
 - Actions: **duplicate** = the same farm as another record, removed and its owner and phases merged into that one; **removed** = never built, not found, or a duplicate aggregate; **fixed** = fields corrected.
 
@@ -34,7 +34,7 @@ After the sources are merged, the farm list still had duplicates (the same farm 
 | Ireland | 0 | 0 | 1 |
 | Israel | 1 | 21 | 1 |
 | Italy | 11 | 398 | 16 |
-| Japan | 2 | 30 | 19 |
+| Japan | 4 | 60 | 20 |
 | Jordan | 1 | 117 | 0 |
 | Kenya | 2 | 410 | 3 |
 | Lithuania | 1 | 50 | 0 |
@@ -823,6 +823,9 @@ After the sources are merged, the farm list still had duplicates (the same farm 
 | Fukushima FORWARD floating demo · 14 MW · 2013 | curated | fixed: phases | Three floating units started in November 2013 (2 MW, semi-submersible), December 2015 (7 MW, V-shaped semi-submersible) and February 2017 (5 MW, spar); the 7 MW unit was stopped in 2018 and removed in 2020, and removal of the other two began in February 2021 | [link](https://www.fukushima-forward.jp/reference/pdf/study086.pdf) |
 | Goto City Offshore floating project · 16.8 MW · 2026 | curated | fixed: Chinese name, status, year | Commercial operation began on 5 January 2026 (eight 2.1 MW units, Goto Offshore Wind Farm); operating from the timeline's "2026 (latest available)" point | [link](https://www.toda.co.jp/news/2026/20260105_006181.html) |
 | Kyushu floating wind farm · 1,000 MW | GEM | duplicate of “Kyushu - GIP floating wind farm” | The same planned project (Skyborn, 1 GW, off the Goto Islands); GEM lists it twice | [link](https://www.gem.wiki/Kyushu_floating_wind_farm) |
+| Hizen (JWE) wind farm · 12 MW · 2005 | GEM | duplicate of “Hizen (Daigas) wind farm” | The same farm: NEDO’s installation list for Saga (end of March 2018) has a single Hizen farm — Hizen Wind Power Co., March 2005, eight 1.5 MW GE units, Karatsu (former Hizen town); GEM lists it twice, under Japan Wind Development and under Daigas, with the same capacity and year | [link](https://www.nedo.go.jp/library/fuuryoku/case/pref_41.html) |
+| Hizen South (JWE) wind farm · 18 MW · 2008 | GEM | duplicate of “Hizen South (Daigas) wind farm” | The same farm: NEDO’s installation list for Saga has a single Hizen South farm — Hizen Wind Power Co., March 2008, twelve 1.5 MW GE units, Karatsu; GEM lists it twice, under Japan Wind Development and under Daigas, with the same capacity and year | [link](https://www.nedo.go.jp/library/fuuryoku/case/pref_41.html) |
+| Hizen (Daigas) wind farm · 12 MW · 2005 | GEM | fixed: location | Point moved to the former Hizen town in Karatsu (Wikidata Q11611540, 33.442 N, 129.814 E; approximate): NEDO’s installation list places this 12 MW farm (eight 1.5 MW units, March 2005) in “Karatsu (former Hizen town)”; the old point was the centre of Karatsu | [link](https://www.nedo.go.jp/library/fuuryoku/case/pref_41.html) |
 | Kamis Offshore wind farm · 30 MW · 2010 | GEM | removed | GEM bundles Kamisu Phase 1 (14 MW, 2010) and Phase 2 (16 MW, 2013) into one record; both phases are listed separately here | [link](https://www.gem.wiki/Kamis_Offshore_wind_farm) |
 | Kamisu Phase 1 (Wind Power Ibaraki) · 14 MW · 2010 | curated | fixed: location | Phase 1 stands off Minamihama (city of Kamisu); the old point was about 1.5–2 km inland, so it is moved to the turbine positions in OpenStreetMap (approximate) | [link](https://www.city.kamisu.ibaraki.jp/shisei/machi/1007515/1002412.html) |
 | Kamisu Phase 2 · 16 MW · 2013 | curated | fixed: location | Phase 2 stands off Kitahama, north of Phase 1 (the old point was inland and south of Phase 1, the wrong way round); it is moved to the turbine positions in OpenStreetMap (approximate) | [link](https://www.city.kamisu.ibaraki.jp/shisei/machi/1007515/1002412.html) |

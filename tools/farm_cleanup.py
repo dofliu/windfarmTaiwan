@@ -43,7 +43,8 @@ WOOLNORTH = 'https://en.wikipedia.org/wiki/Woolnorth_Wind_Farm'
 SNOWTOWN = 'https://en.wikipedia.org/wiki/Snowtown_Wind_Farm'
 STORY = 'https://en.wikipedia.org/wiki/Story_County_Wind_Farm'
 MANJIL = 'https://en.wikipedia.org/wiki/Manjil_and_Rudbar_Wind_Farm'
-CY_TAICHUNG = 'https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/46805'     # 監察院 2010 年台中電廠及台中港區風機採購案調查報告
+NEDO_SAGA = 'https://www.nedo.go.jp/library/fuuryoku/case/pref_41.html'   # NEDO 日本における風力発電設備・導入実績（佐賀県，2018 年 3 月末）
+CY_TAICHUNG ='https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/46805'     # 監察院 2010 年台中電廠及台中港區風機採購案調查報告
 
 
 def R(act, iso, name, src, zh, en, url, keep=None, **fix):
@@ -419,6 +420,19 @@ RULES = [
         'https://www.toda.co.jp/news/2026/20260105_006181.html', zhname='五島洋上風場', st=0, year=2026, note=True),
     dup('JPN', 'Kyushu floating wind farm', G, ('Kyushu - GIP floating wind farm', G), '同一個規劃案（Skyborn，1 GW，五島外海）；GEM 有兩筆',
         'The same planned project (Skyborn, 1 GW, off the Goto Islands); GEM lists it twice', 'https://www.gem.wiki/Kyushu_floating_wind_farm'),
+    dup('JPN', 'Hizen (JWE) wind farm', G, ('Hizen (Daigas) wind farm', G),
+        '同一座風場：NEDO 佐賀縣設置實績表（2018 年 3 月底）只有一座肥前風場——肥前風力發電（株），2005 年 3 月，8 部 1.5 MW（GE），唐津市（舊肥前町）；GEM 以日本風力開發與 Daigas 兩個業主各列一筆，容量與年份相同',
+        'The same farm: NEDO’s installation list for Saga (end of March 2018) has a single Hizen farm — Hizen Wind Power Co., March 2005, eight 1.5 MW GE units, '
+        'Karatsu (former Hizen town); GEM lists it twice, under Japan Wind Development and under Daigas, with the same capacity and year', NEDO_SAGA),
+    dup('JPN', 'Hizen South (JWE) wind farm', G, ('Hizen South (Daigas) wind farm', G),
+        '同一座風場：NEDO 佐賀縣設置實績表只有一座肥前南風力發電所——肥前風力發電（株），2008 年 3 月，12 部 1.5 MW（GE），唐津市；GEM 以日本風力開發與 Daigas 兩個業主各列一筆，容量與年份相同',
+        'The same farm: NEDO’s installation list for Saga has a single Hizen South farm — Hizen Wind Power Co., March 2008, twelve 1.5 MW GE units, Karatsu; '
+        'GEM lists it twice, under Japan Wind Development and under Daigas, with the same capacity and year', NEDO_SAGA),
+    fix('JPN', 'Hizen (Daigas) wind farm', G,
+        '座標改到唐津市舊肥前町（Wikidata Q11611540，北緯 33.442°、東經 129.814°，概略位置）：NEDO 設置實績表寫這座 12 MW（8 部 1.5 MW，2005 年 3 月）在「唐津市（旧肥前町）」，原座標是唐津市中心',
+        'Point moved to the former Hizen town in Karatsu (Wikidata Q11611540, 33.442 N, 129.814 E; approximate): NEDO’s installation list places this 12 MW farm '
+        '(eight 1.5 MW units, March 2005) in “Karatsu (former Hizen town)”; the old point was the centre of Karatsu', NEDO_SAGA,
+        lat=33.4416, lon=129.8139, approx=True),
     drop('KOR', 'Firefly (Bandibuli) floating offshore wind farm', G, 'Equinor 於 2026 年 5 月停止開發', 'Equinor stopped the project in May 2026',
          'https://www.equinor.co.kr/en/news/important-notice-on-bandibuli-project_en'),
     fix('ESP', 'Timanfaya Floating Offshore wind farm', G, '浮動式：開發商 Capital Energy 的專案採浮動式技術（GEM 誤列為固定式）',

@@ -6,7 +6,7 @@ English (this page) ｜ [中文](data-locations.md)
 
 The February 2026 GEM release places many operating farms (mostly in China and India) on province- or country-centre placeholders (dozens of records on one point). The GEM project page’s “Location” still names the township, county or district, city and province, so each farm is moved to the centre of that administrative unit: the coordinate comes from Wikidata (CC0) and the unit was found with OpenStreetMap Nominatim (used only as an index; no OSM data is included). These are still **approximate** positions (the card says so): a township or county centre is not the farm itself, but far closer than a province centre. Farms that could not be located keep the placeholder and are listed under skipped in gem_locations.json.
 
-- 1235 farms: 441 at township level, 763 at county or district level, 31 at city level.
+- 1234 farms: 441 at township level, 762 at county or district level, 31 at city level.
 
 ## China (CHN)
 
@@ -1190,7 +1190,6 @@ The February 2026 GEM release places many operating farms (mostly in China and I
 | [Hizen South (Daigas) wind farm](https://www.gem.wiki/Hizen_South_%28Daigas%29_wind_farm) | 18 | Karatsu City, Saga Prefecture, Japan | [Karatsu](https://www.wikidata.org/wiki/Q738275) | 33.4501, 129.9683 | county or district |
 | [Hizen South (JWE) wind farm](https://www.gem.wiki/Hizen_South_%28JWE%29_wind_farm) | 18 | Karatsu City, Saga Prefecture, Japan | [Karatsu](https://www.wikidata.org/wiki/Q738275) | 33.4501, 129.9683 | county or district |
 | [Hizen (JWE) wind farm](https://www.gem.wiki/Hizen_%28JWE%29_wind_farm) | 12 | Karatsu City, Saga, Japan | [Karatsu](https://www.wikidata.org/wiki/Q738275) | 33.4501, 129.9683 | county or district |
-| [Hizen (Daigas) wind farm](https://www.gem.wiki/Hizen_%28Daigas%29_wind_farm) | 12 | Karatsu City, Saga Prefecture, Japan | [Karatsu](https://www.wikidata.org/wiki/Q738275) | 33.4501, 129.9683 | county or district |
 | [Sandai Myojin wind farm](https://www.gem.wiki/Sandai_Myojin_wind_farm) | 34 | Iwaki, Tonomachi Kaminemoto, Fukushima Prefecture, Japan | [Iwaki](https://www.wikidata.org/wiki/Q274384) | 37.0505, 140.8877 | city |
 | [Tabito wind farm](https://www.gem.wiki/Tabito_wind_farm) | 19 | Iwaki, Kazakoshi, Fukushima Prefecture, Japan | [Iwaki](https://www.wikidata.org/wiki/Q274384) | 37.0505, 140.8877 | city |
 | [Date Kitakogane wind farm](https://www.gem.wiki/Date_Kitakogane_wind_farm) | 13 | Date City, Hokkadio Prefecture, Japan | [Date](https://www.wikidata.org/wiki/Q693178) | 42.4719, 140.8647 | city |
