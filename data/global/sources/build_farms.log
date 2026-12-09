@@ -249,6 +249,8 @@ CLEAN dup ITA Ponte Rotto wind farm 26.0 -> Ordona (Inergia) wind farm
 CLEAN dup ITA Sant Agata wind farm 72.0 -> Sant’Agata Di Puglia (EDF) wind farm
 CLEAN dup ITA Wind Power Sud wind farm 34.0 -> Agrigento wind farm
 CLEAN dup JOR Tafilah wind farm 117.0 -> Tafila
+CLEAN dup JPN Esashi (Eurus) wind farm 20.0 -> Esashi (JWD) wind farm
+CLEAN dup JPN Esashi wind farm 15.0 -> Esashi (J-POWER) wind farm
 CLEAN dup JPN Hizen (JWE) wind farm 12.0 -> Hizen (Daigas) wind farm
 CLEAN dup JPN Hizen South (JWE) wind farm 18.0 -> Hizen South (Daigas) wind farm
 CLEAN dup JPN Kyushu floating wind farm 1000.0 -> Kyushu - GIP floating wind farm
@@ -2028,6 +2030,8 @@ CLEAN fix JPN Abukuma South wind farm 89.6
 CLEAN fix JPN Banya wind farm 18.0
 CLEAN fix JPN Choshi Offshore Demonstration (NEDO/TEPCO) 2.4
 CLEAN fix JPN Date Kitakogane wind farm 13.0
+CLEAN fix JPN Esashi (J-POWER) wind farm 21.0
+CLEAN fix JPN Esashi (JWD) wind farm 20.0
 CLEAN fix JPN Eurus Akita Port semi-offshore 3.0
 CLEAN fix JPN Fukushima FORWARD floating demo 14.0
 CLEAN fix JPN Futsukoshi-Daichi wind farm 20.0
@@ -2812,7 +2816,6 @@ DROP ZAF operating Roggeveld wind farm 147.0 ~ Roggeveld 147.0
 DROP ZAF operating Sere wind farm 100.0 ~ Sere (Eskom) 100.0
 JP-COORD Azumakogen wind farm moved 107 km to Adumakogen Wind Farm
 JP-COORD Chitose wind farm moved 50 km to Riene Rokkasho Chitose Wind Farm
-JP-COORD Esashi (Eurus) wind farm moved 6 km to Esashi Wind Farm (repowered)
 JP-COORD Hirokawa･Hidakagawa wind farm moved 18 km to Hirokawa-Hidakagawa
 JP-COORD Ikata wind farm moved 10 km to Ikata Wind
 JP-COORD Ishikari Hachinosaw wind farm moved 18 km to Ishikari Hachinosawa Wind Farm

@@ -44,6 +44,9 @@ SNOWTOWN = 'https://en.wikipedia.org/wiki/Snowtown_Wind_Farm'
 STORY = 'https://en.wikipedia.org/wiki/Story_County_Wind_Farm'
 MANJIL = 'https://en.wikipedia.org/wiki/Manjil_and_Rudbar_Wind_Farm'
 NEDO_SAGA = 'https://www.nedo.go.jp/library/fuuryoku/case/pref_41.html'   # NEDO 日本における風力発電設備・導入実績（佐賀県，2018 年 3 月末）
+JWD_LIST = 'https://www.jwd.co.jp/?p=6028'                                # 日本風力開發 風場一覽（Esashi Kita Wind Farm）
+ESASHI_JP = 'https://ippjournal.com/update/j-power-starts-commercial-operation-of-esashi-wind-project-in-hokkaido'
+TWP_ESASHI = 'https://www.thewindpower.net/windfarm_en_427_esashi-(hokkaido).php'
 CY_TAICHUNG ='https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/46805'     # 監察院 2010 年台中電廠及台中港區風機採購案調查報告
 
 
@@ -433,6 +436,28 @@ RULES = [
         'Point moved to the former Hizen town in Karatsu (Wikidata Q11611540, 33.442 N, 129.814 E; approximate): NEDO’s installation list places this 12 MW farm '
         '(eight 1.5 MW units, March 2005) in “Karatsu (former Hizen town)”; the old point was the centre of Karatsu', NEDO_SAGA,
         lat=33.4416, lon=129.8139, approx=True),
+    dup('JPN', 'Esashi (Eurus) wind farm', G, ('Esashi (JWD) wind farm', G),
+        '同一座風場：北海道江差町 2011 年只建了一座風場——NEDO 北海道設置實績表（2018 年 3 月底）列「江差風力開発（株）」2011 年 4 月、10 部 1,950 kW（日本製鋼所）、19,500 kW，'
+        '日本風力開發自己的風場一覽也列「Esashi Kita Wind Farm」10 部、19,500 kW、2011/1；GEM 另以 Eurus 為業主再列一筆，容量年份相同',
+        'The same farm: only one farm was built in Esashi, Hokkaido, in 2011 — NEDO’s Hokkaido installation list (end of March 2018) has “Esashi Furyoku Kaihatsu”, April 2011, '
+        'ten 1,950 kW JSW units, 19,500 kW, and Japan Wind Development’s own list has “Esashi Kita Wind Farm”, 10 turbines, 19,500 kW, 2011/1; GEM lists it again under Eurus '
+        'with the same capacity and year', JWD_LIST),
+    fix('JPN', 'Esashi (JWD) wind farm', G,
+        '座標由新潟市（北緯 37.88°）改到北海道江差町北部、兩組 5 部日本製鋼所 J82 風機之間（The Wind Power：北緯 41°56′12.7″、東經 140°9′54.3″ 與 41°57′21.8″、140°10′40.4″）；'
+        '容量依日本風力開發與 NEDO 改為 19.5 MW（10 部 1,950 kW）',
+        'Point moved from Niigata (37.88 N) to northern Esashi, Hokkaido, between the two groups of five JSW J82 turbines (The Wind Power: 41°56′12.7″ N 140°9′54.3″ E and '
+        '41°57′21.8″ N 140°10′40.4″ E); capacity set to 19.5 MW (ten 1,950 kW units) per Japan Wind Development and NEDO', JWD_LIST,
+        lat=41.947, lon=140.171, mw=19.5),
+    dup('JPN', 'Esashi wind farm', G, ('Esashi (J-POWER) wind farm', G),
+        '同一座風場：江差町 2023 年商轉的只有電源開發（J-POWER）子公司參股的江差グリーンエナジー江差風力發電所（21 MW，5 部 GE 4.2 MW，汰換 2001 年的 28 部 750 kW Lagerwey）；'
+        'The Wind Power 列江差町運轉中的機組只有這 5 部 GE 與日本風力開發的 10 部 JSW。GEM 另列一筆沒有名稱後綴的 15 MW、2023 年、同樣 J-POWER 70% 持分的紀錄，找不到對應的另一座風場',
+        'The same farm: the only farm commissioned in Esashi in 2023 is Esashi Green Energy’s Esashi Wind Farm, part-owned by a J-POWER subsidiary (21 MW, five GE 4.2 MW units, '
+        'replacing the 28 Lagerwey 750 kW units of 2001); The Wind Power lists only those five GE units and Japan Wind Development’s ten JSW units as operating in Esashi. '
+        'GEM’s extra 15 MW record (2023, the same 70% J-POWER share) has no other farm to match', ESASHI_JP),
+    fix('JPN', 'Esashi (J-POWER) wind farm', G,
+        '座標改到 5 部 GE 4.2-117 風機的位置（The Wind Power：北緯 41°52′40.9″、東經 140°11′11.1″，即汰換前 28 部 Lagerwey 的同一處）；原座標在南方約 10 km',
+        'Point moved to the five GE 4.2-117 turbines (The Wind Power: 41°52′40.9″ N 140°11′11.1″ E, the same site as the 28 Lagerwey units they replaced); the old point was about 10 km south',
+        TWP_ESASHI, lat=41.878, lon=140.186),
     drop('KOR', 'Firefly (Bandibuli) floating offshore wind farm', G, 'Equinor 於 2026 年 5 月停止開發', 'Equinor stopped the project in May 2026',
          'https://www.equinor.co.kr/en/news/important-notice-on-bandibuli-project_en'),
     fix('ESP', 'Timanfaya Floating Offshore wind farm', G, '浮動式：開發商 Capital Energy 的專案採浮動式技術（GEM 誤列為固定式）',

@@ -15,6 +15,10 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.30.4 — 2026-12-09
+
+- Farm data: GEM had four operating records in Esashi, Hokkaido (76 MW in all), but there are only two farms: Japan Wind Development’s Esashi Kita Wind Farm (2011, ten 1,950 kW JSW units, 19.5 MW; NEDO’s installation list and Japan Wind Development’s own farm list) and the J-POWER group’s Esashi Wind Farm (commercial operation February 2023, five GE 4.2 MW units, 21 MW, replacing the 28 Lagerwey units of 2001). The duplicate 2011 record under Eurus and a 15 MW record with no matching farm are removed; Esashi Kita moves from Niigata to its turbines in northern Esashi with its capacity set to 19.5 MW, and Esashi Wind Farm moves to the GE turbines (turbine coordinates from The Wind Power).
+
 ## v3.30.3 — 2026-12-08
 
 - Farm data: the Hizen (12 MW, 2005) and Hizen South (18 MW, 2008) farms in Karatsu, Saga, Japan were each listed twice by GEM (under Japan Wind Development and under Daigas, with the same capacity and year); NEDO’s installation list for Saga has one entry for each (Hizen Wind Power, eight and twelve 1.5 MW GE units), so one copy of each is removed (30 MW in all). Hizen moves to the former Hizen town given in the same list (Wikidata; still approximate).

@@ -1,0 +1,15 @@
+[
+ {"farm": "Esashi (JWD) / Esashi (Eurus) wind farm", "sources": [
+  {"url": "https://www.nedo.go.jp/library/fuuryoku/case/pref_01.html", "quote": "2001年11月 江差ウィンドパワー（株） 江差町 750 28 21,000 Lagerwey 売電事業 2011年4月 江差風力開発（株） 江差町 1,950 10 19,500 日本製鋼所 売電事業"},
+  {"url": "https://www.jwd.co.jp/?p=6028", "quote": "Esashi Kita Wind Farm Esashi-cho, Hiyama-gun, Hokkaido, Japan 10 19,500 2011/1"},
+  {"url": "https://www.thewindpower.net/windfarm_en_427_esashi-(hokkaido).php", "quote": "Turbines Operational JSW J82 (x 10) Operational GE Vernova 4.2-117 (x 5) Dismantled Lagerwey LW50/750 (x 28)"},
+  {"url": "https://www.thewindpower.net/windfarm_en_427_esashi-(hokkaido).php", "quote": "Part #1 City Esashi Commissioning Turbines 5x JSW J82 (power 2,000 kW, diameter 83.3 m) Hub height Total nominal power 10,000 kW Status Operational Developers / Operator Owner Coordinates Latitude 41° 56' 12.7\" - Longitude 140° 9' 54.3\""},
+  {"url": "https://www.thewindpower.net/windfarm_en_427_esashi-(hokkaido).php", "quote": "Part #3 City Esashi Commissioning Turbines 5x JSW J82 (power 2,000 kW, diameter 83.3 m) Hub height Total nominal power 10,000 kW Status Operational Developers / Operator Owner Coordinates Latitude 41° 57' 21.8\" - Longitude 140° 10' 40.4\""}
+ ]},
+ {"farm": "Esashi (J-POWER) / Esashi wind farm", "sources": [
+  {"url": "https://ippjournal.com/update/j-power-starts-commercial-operation-of-esashi-wind-project-in-hokkaido", "quote": "has started the commercial operation of the 21 MW Esashi wind farm project located in the town of Esashi in Hokkaido, Japan. The facility consists of five 4.2-MW wind turbines"},
+  {"url": "https://www.energetica-india.net/news/esashi-wind-farm-begins-commercial-operation-in-japan", "quote": "The Esashi Wind Farm is the first site in the J-POWER Group with large, 4,000 kW-class wind turbines."},
+  {"url": "https://www.thewindpower.net/windfarm_en_427_esashi-(hokkaido).php", "quote": "Part #2 City Esashi Commissioning Turbines 5x GE Vernova 4.2-117 (power 4,200 kW, diameter 117 m) Total nominal power 21,000 kW Status Operational Developer Owners / Coordinates Latitude 41° 52' 40.9\" - Longitude 140° 11' 11.1\""},
+  {"url": "https://www.thewindpower.net/windfarm_en_427_esashi-(hokkaido).php", "quote": "Turbines 28x Lagerwey LW50/750 (power 750 kW, diameter 50.5 m) Hub height Total nominal power 21,000 kW Status Dismantled (2022)"}
+ ]}
+]
