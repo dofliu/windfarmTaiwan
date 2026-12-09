@@ -937,12 +937,15 @@ function chartHist(wrap){
 let GRIDD=null,GRIDD_STATE="idle",gridRange=90;    // idle→loading→ok/fail；gridRange＝最近幾天（0＝全部）
 const GRID_RANGES=[[30,"30 天","30 days"],[90,"90 天","90 days"],[365,"1 年","1 year"],[0,"全部","All"]];
 const GRID_COL={sup:"#3B8FE0",load:"#B8892F",pct:"#3B8FE0",wind:"var(--live)"};
+// 「風力發電」欄的定義：台電 2025-11-14 在資料集頁面（data.gov.tw/dataset/19995 的「回應」）答覆「各機組發電資訊為該日尖峰時之小時平均出力
+// (例如：該日尖峰發生於13:30，則各機組發電資訊即為13:00-14:00之小時平均出力)」；尖峰負載是系統的瞬時尖峰負載。
+// 備轉容量率的算式見台電資料集 25850 的備註；10% 與 6% 是台電供電燈號「供電充裕」「供電警戒」的分界。
 const GRID_NOTE={
-  zh:"備轉容量率＝（淨尖峰供電能力－尖峰負載）÷尖峰負載，是台電衡量當天供電餘裕的指標；圖上的虛線是 10% 與 6%。"+
-     "「風力發電」是這個資料集的風力發電欄（每天一個數字，與尖峰負載同一天），不是當天的平均或最大出力，也不是本站即時取樣的數字，所以不要拿來和「長期趨勢」或風場卡片的數字相加或相比。"+
+  zh:"備轉容量率＝（淨尖峰供電能力－瞬時尖峰負載）÷瞬時尖峰負載，是台電衡量當天供電餘裕的指標；虛線是台電供電燈號的兩個分界：10% 以上「供電充裕」、6% 以下「供電警戒」。"+
+     "「風力發電」是當天尖峰那一小時的平均出力（台電在資料集頁面的說明：尖峰在 13:30 的話，就是 13:00–14:00 的平均），一天只有這一個數字——不是當天的平均或最大出力，也不是本站即時取樣的數字，所以不要拿來和「長期趨勢」或風場卡片的數字相加或相比。尖峰在傍晚還是中午、那時風大不大，都會影響這個數字。"+
      "資料每天一筆、不是即時；台電的檔案只列上一年度與今年度，本站把每次下載到的併進存檔，較早的日子會留著。",
-  en:"Operating reserve = (net peak supply capacity − peak load) ÷ peak load, Taipower's measure of the day's supply margin; the dashed lines mark 10% and 6%. "+
-     "“Wind” is the dataset's wind column (one figure per day, for the same day as the peak load) — not the day's average or maximum output and not this site's live samples, so do not add it to or compare it with the long-term trend or the farm cards. "+
+  en:"Operating reserve = (net peak supply capacity − instantaneous peak load) ÷ instantaneous peak load, Taipower's measure of the day's supply margin; the dashed lines are two of Taipower's supply-light thresholds: 10% and above is “ample”, 6% and below is “alert”. "+
+     "“Wind” is the average output in the hour of the day's peak (Taipower's explanation on the dataset page: for a peak at 13:30 it is the 13:00–14:00 average), one figure per day — not the day's average or maximum output and not this site's live samples, so do not add it to or compare it with the long-term trend or the farm cards. Whether the peak falls at midday or in the evening, and how windy that hour is, both move it. "+
      "One figure per day, not live; Taipower's file lists only last year and this year, and the site merges every download so earlier days stay."};
 function gridRows(){                                // [{d,sup,load,res,pct,wind}]，依日期排序、只留選定期間
   const days=(GRIDD&&GRIDD.days)||{};
@@ -963,7 +966,7 @@ function gridCards(ds){
   if(wd.length){
     const wtop=wd.reduce((a,b)=>b.wind>a.wind?b:a),share=r=>r.wind/r.load*100;
     const mean=wd.reduce((s,r)=>s+r.wind,0)/wd.length,mshare=wd.reduce((s,r)=>s+share(r),0)/wd.length;
-    windCard=card(EN()?"🌬️ Most wind at the daily peak":"🌬️ 尖峰時風力發電最多的一天",`${md(wtop.d)} · ${mw(wtop.wind)}`,
+    windCard=card(EN()?"🌬️ Most wind in the peak hour":"🌬️ 尖峰那一小時風力發電最多的一天",`${md(wtop.d)} · ${mw(wtop.wind)}`,
       EN()?`${share(wtop).toFixed(1)}% of that day's peak load · period average ${WW.int(mean)} MW (${mshare.toFixed(1)}%)`
         :`占當天尖峰負載 ${share(wtop).toFixed(1)}% · 期間平均 ${WW.int(mean)} MW（${mshare.toFixed(1)}%）`);
   }
@@ -1026,7 +1029,7 @@ function chartGrid(wrap,note){
            rows:rev(both).map(r=>[r.d,WW.int(r.sup),WW.int(r.load),typeof r.res==="number"?WW.int(r.res):"—"])}});
   const wd=ds.filter(r=>typeof r.wind==="number");
   if(wd.length>1)WW.chart.line(document.getElementById("gridwind"),{
-    title:L2("每日尖峰時的風力發電（MW）","Wind generation at the daily peak (MW)"),subtitle:`${wd[0].d} ～ ${wd[wd.length-1].d}`,
+    title:L2("每日尖峰那一小時的風力發電（MW）","Wind output in the hour of the daily peak (MW)"),subtitle:`${wd[0].d} ～ ${wd[wd.length-1].d}`,
     x:wd.map((r,i)=>i),xFmt:i=>lbl(wd[i].d),xEvery:dayEvery(wd.length),
     series:[{name:L2("風力發電","Wind"),color:GRID_COL.wind,values:wd.map(r=>r.wind),area:true}],
     yFmt:v=>WW.int(v),tipFmt:v=>WW.int(v)+" MW",height:260,

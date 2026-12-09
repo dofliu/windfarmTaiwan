@@ -582,6 +582,7 @@ GRID_WIND_KEYS = ("風力發電(萬瓩)", "風力發電(MW)", "風力(萬瓩)")
 
 def grid_daily_rows(rows):
     """19995 的每日列 → {"YYYY-MM-DD": [淨尖峰供電能力, 尖峰負載, 備轉容量, 備轉容量率 %, 風力發電]}（前三項與風力都是 MW）。
+    風力發電欄是當天尖峰那一小時的平均出力（台電 2025-11-14 在資料集頁面的回覆）。
     日期、尖峰負載或備轉容量率讀不出來的列不收；風力欄沒有值時寫 None，不補 0。
     Rows of dataset 19995 → {date: [net peak supply capacity, peak load, operating reserve, reserve %, wind]} (MW except the %).
     Rows without a date, a peak load or a reserve percentage are left out; a missing wind value stays None, never 0."""
@@ -638,7 +639,9 @@ def update_grid_daily(rows, path=None, now=None):
         "license_en": "Open Government Data License, version 1.0 (Taiwan)",
         "fields": ["date", "supply_capacity_mw", "peak_load_mw", "reserve_mw", "reserve_pct", "wind_mw"],
         "method": "One row per day from the dataset's CSV, converted from 萬瓩 (10 MW) to MW: net peak supply capacity, peak load, "
-                  "operating reserve, operating reserve percentage and the dataset's wind column (風力發電). The source lists the previous "
+                  "operating reserve, operating reserve percentage and the dataset's wind column (風力發電): the average output in the hour of the "
+                  "day's peak, per Taipower's reply of 14 Nov 2025 on the dataset page (各機組發電資訊為該日尖峰時之小時平均出力); the peak load is "
+                  "the instantaneous system peak. The source lists the previous "
                   "year and the current year up to its latest day; taipower_wind_scraper.py merges every download, so earlier days stay "
                   "after the source drops them and corrected days follow the source. Daily official figures, not live.",
         "first": keys[0], "last": keys[-1],
