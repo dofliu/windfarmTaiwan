@@ -94,7 +94,7 @@ Four pages in the nav bar (hash routes, so every view can be shared as a link). 
   (click one to fly there on the globe)
 - **Taiwan live** `#/live` — national wind output, availability, grid operating reserve rate and wind's contribution, today's estimated
   generation, sortable and filterable unit gauges (settings saved in the browser and the link); Farm grid `#/live/wall`, Charts `#/live/charts` (ranking / output mix, the long-term
-  trend from official retrospective data), Map `#/live/map` (Leaflet satellite map, or a sketch of Taiwan when offline); a detail panel per farm (live trend, nearby
+  trend from official retrospective data, the daily supply-and-demand trend), Map `#/live/map` (Leaflet satellite map, or a sketch of Taiwan when offline); a detail panel per farm (live trend, nearby
   weather-station wind speed, specs, verified development and operation timeline, `#/live?farm=<id>`, with previous / next); "Share" makes a live card with the data time
 - **Global** `#/global` — a 3D globe (three.js, loaded only when you open this page and paused when you leave it):
   - Year-by-year animation of each country's onshore/offshore **year-end cumulative capacity** (1980–2025, plus a "2026 (latest available)"
@@ -266,6 +266,7 @@ output and sea zones load only when needed.
   totals); if a source fails, the previous values are kept and flagged, and Taiwan's data is unaffected
 - `wind_realtime.json` — live data (auto-updated by Actions)
 - `wind_history.json` — rolling 7-day history (accumulated live by the scraper, for trend lines)
+- `data/archive/grid_daily.json` — the daily supply-and-demand archive: one row per day from dataset 19995 (net peak supply capacity, peak load, operating reserve, reserve percentage and the wind column, in MW), merged by the scraper on every download (the source keeps only last year and this year; earlier days stay in the archive) and written only when something changed; read by "Charts → Supply & demand". To fill it by hand: `python3 taipower_wind_scraper.py --grid-daily`
 - `grid_status.json` — national power supply-demand report (peak load / supply capacity /
   operating reserve rate). **Known limitation**: the primary source returns 403 when fetched from
   GitHub Actions (likely a WAF block on cloud-CI IP ranges), so in practice this mostly falls back

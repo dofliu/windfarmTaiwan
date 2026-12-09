@@ -31,6 +31,7 @@ windfarmTaiwan/
 ├─ wind_history.json                # 風力滾動 7 天歷史
 ├─ wind_archive_daily.json          # 長期存檔的每日摘要（前端長期趨勢圖讀這個）
 ├─ grid_status.json                 # 電力供需即時報表
+├─ data/archive/grid_daily.json     # 電力供需每日存檔（資料集 19995 的每日列；數據分頁「電力供需」讀這個）
 └─ .github/workflows/
    ├─ scrape.yml                    # 約每 30 分鐘執行 taipower_wind_scraper.py 與 intl_wind_scraper.py
    ├─ backfill.yml                  # 每週一執行 backfill_history.py
