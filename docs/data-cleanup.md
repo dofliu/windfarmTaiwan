@@ -6,7 +6,7 @@
 
 合併各來源後，逐場資料仍有重複（同一座風場被兩個來源各收一次、或精選的「整區彙總」與 GEM 的逐場資料並存）、從未建成的案子被標為營運中，以及錯置的座標。這些以明確規則修正：每條規則指定剛好一筆紀錄，上游資料改版後若對不到就讓建置失敗，提醒重新查證。
 
-- 規則 988 條：刪除 274 筆（其中營運中 49,518.1 MW），修正 714 筆。另有 1235 座放在省或國家中心代用點的營運中風場，依 GEM 專案頁的鄉鎮／縣文字改到該行政區的中心（仍為概略位置），清單見 [data-locations.md](data-locations.md)。
+- 規則 995 條：刪除 278 筆（其中營運中 49,583.1 MW），修正 717 筆。另有 1234 座放在省或國家中心代用點的營運中風場，依 GEM 專案頁的鄉鎮／縣文字改到該行政區的中心（仍為概略位置），清單見 [data-locations.md](data-locations.md)。
 - 另外，比對名稱時先把繁體字轉成簡體（精選清單用繁體、GEM 用簡體），並比對分區代號（H6、K 區…）與陸域／離岸，讓江蘇、廣東、山東等地重複收錄的離岸風場能自動併成一筆；`GEM_KEEP` 列出名稱相近但確認是不同風場的例外。
 - 動作：**重複**＝與另一筆是同一座，刪除並把業主、分期併過去；**刪除**＝從未建成、查無此場或是重複的彙總；**修正**＝改正欄位。
 
@@ -37,7 +37,7 @@
 | 挪威 | 7 | 1,939 | 10 |
 | 捷克 | 0 | 0 | 3 |
 | 摩洛哥 | 3 | 642 | 3 |
-| 日本 | 2 | 30 | 19 |
+| 日本 | 6 | 95 | 22 |
 | 智利 | 1 | 105.6 | 0 |
 | 比利時 | 2 | 343 | 0 |
 | 法國 | 51 | 1,200.5 | 107 |
@@ -733,6 +733,13 @@
 | Fukushima FORWARD floating demo · 14 MW · 2013 | 精選 | 修正：分期 | 三部浮動式機組：2013 年 11 月 2 MW（半潛式）、2015 年 12 月 7 MW（V 型半潛式）、2017 年 2 月 5 MW（單柱式）開始運轉；7 MW 於 2018 年決定停機、2020 年撤除，其餘兩部 2021 年 2 月起撤除 | [連結](https://www.fukushima-forward.jp/reference/pdf/study086.pdf) |
 | Goto City Offshore floating project · 16.8 MW · 2026 | 精選 | 修正：中文名、狀態、年份 | 2026 年 1 月 5 日開始商轉（8 部 2.1 MW，五島洋上風場）；時間軸「2026（最新可得）」起列為營運中 | [連結](https://www.toda.co.jp/news/2026/20260105_006181.html) |
 | Kyushu floating wind farm · 1,000 MW | GEM | 重複（併入「Kyushu - GIP floating wind farm」） | 同一個規劃案（Skyborn，1 GW，五島外海）；GEM 有兩筆 | [連結](https://www.gem.wiki/Kyushu_floating_wind_farm) |
+| Hizen (JWE) wind farm · 12 MW · 2005 | GEM | 重複（併入「Hizen (Daigas) wind farm」） | 同一座風場：NEDO 佐賀縣設置實績表（2018 年 3 月底）只有一座肥前風場——肥前風力發電（株），2005 年 3 月，8 部 1.5 MW（GE），唐津市（舊肥前町）；GEM 以日本風力開發與 Daigas 兩個業主各列一筆，容量與年份相同 | [連結](https://www.nedo.go.jp/library/fuuryoku/case/pref_41.html) |
+| Hizen South (JWE) wind farm · 18 MW · 2008 | GEM | 重複（併入「Hizen South (Daigas) wind farm」） | 同一座風場：NEDO 佐賀縣設置實績表只有一座肥前南風力發電所——肥前風力發電（株），2008 年 3 月，12 部 1.5 MW（GE），唐津市；GEM 以日本風力開發與 Daigas 兩個業主各列一筆，容量與年份相同 | [連結](https://www.nedo.go.jp/library/fuuryoku/case/pref_41.html) |
+| Hizen (Daigas) wind farm · 12 MW · 2005 | GEM | 修正：座標 | 座標改到唐津市舊肥前町（Wikidata Q11611540，北緯 33.442°、東經 129.814°，概略位置）：NEDO 設置實績表寫這座 12 MW（8 部 1.5 MW，2005 年 3 月）在「唐津市（旧肥前町）」，原座標是唐津市中心 | [連結](https://www.nedo.go.jp/library/fuuryoku/case/pref_41.html) |
+| Esashi (Eurus) wind farm · 20 MW · 2011 | GEM | 重複（併入「Esashi (JWD) wind farm」） | 同一座風場：北海道江差町 2011 年只建了一座風場——NEDO 北海道設置實績表（2018 年 3 月底）列「江差風力開発（株）」2011 年 4 月、10 部 1,950 kW（日本製鋼所）、19,500 kW，日本風力開發自己的風場一覽也列「Esashi Kita Wind Farm」10 部、19,500 kW、2011/1；GEM 另以 Eurus 為業主再列一筆，容量年份相同 | [連結](https://www.jwd.co.jp/?p=6028) |
+| Esashi (JWD) wind farm · 20 MW · 2011 | GEM | 修正：座標、容量 | 座標由新潟市（北緯 37.88°）改到北海道江差町北部、兩組 5 部日本製鋼所 J82 風機之間（The Wind Power：北緯 41°56′12.7″、東經 140°9′54.3″ 與 41°57′21.8″、140°10′40.4″）；容量依日本風力開發與 NEDO 改為 19.5 MW（10 部 1,950 kW） | [連結](https://www.jwd.co.jp/?p=6028) |
+| Esashi wind farm · 15 MW · 2023 | GEM | 重複（併入「Esashi (J-POWER) wind farm」） | 同一座風場：江差町 2023 年商轉的只有電源開發（J-POWER）子公司參股的江差グリーンエナジー江差風力發電所（21 MW，5 部 GE 4.2 MW，汰換 2001 年的 28 部 750 kW Lagerwey）；The Wind Power 列江差町運轉中的機組只有這 5 部 GE 與日本風力開發的 10 部 JSW。GEM 另列一筆沒有名稱後綴的 15 MW、2023 年、同樣 J-POWER 70% 持分的紀錄，找不到對應的另一座風場 | [連結](https://ippjournal.com/update/j-power-starts-commercial-operation-of-esashi-wind-project-in-hokkaido) |
+| Esashi (J-POWER) wind farm · 21 MW · 2023 | GEM | 修正：座標 | 座標改到 5 部 GE 4.2-117 風機的位置（The Wind Power：北緯 41°52′40.9″、東經 140°11′11.1″，即汰換前 28 部 Lagerwey 的同一處）；原座標在南方約 10 km | [連結](https://www.thewindpower.net/windfarm_en_427_esashi-(hokkaido).php) |
 | Kamis Offshore wind farm · 30 MW · 2010 | GEM | 刪除 | GEM 把神栖一期（2010 年 14 MW）與二期（2013 年 16 MW）合成一筆，本站兩期各有紀錄 | [連結](https://www.gem.wiki/Kamis_Offshore_wind_farm) |
 | Kamisu Phase 1 (Wind Power Ibaraki) · 14 MW · 2010 | 精選 | 修正：座標 | 一期在南濱外海（神栖市資料）；原座標在內陸約 1.5–2 km，改用 OpenStreetMap 的風機位置（概略位置） | [連結](https://www.city.kamisu.ibaraki.jp/shisei/machi/1007515/1002412.html) |
 | Kamisu Phase 2 · 16 MW · 2013 | 精選 | 修正：座標 | 二期在北濱外海、位於一期北邊（原座標在一期南邊的內陸，南北顛倒）；改用 OpenStreetMap 的風機位置（概略位置） | [連結](https://www.city.kamisu.ibaraki.jp/shisei/machi/1007515/1002412.html) |

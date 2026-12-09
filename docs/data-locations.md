@@ -6,7 +6,7 @@
 
 GEM 2026-02 版把許多營運中風場（多在中國、印度）放在省或國家中心的代用座標上（同一點有幾十筆）。GEM 專案頁的「Location」仍寫出鄉鎮、縣（區）、市、省，這裡依那段文字把風場改到該行政區的中心：座標取自 Wikidata（CC0），行政區以 OpenStreetMap Nominatim 查出（只當索引，不含 OSM 資料）。這些仍是**概略位置**（卡片標示「概略位置」）：鄉鎮或縣中心不是風場本身，但比省中心近得多。定位不到的風場維持原代用點，列在 gem_locations.json 的 skipped。
 
-- 共 1235 座：鄉鎮層級 441、縣（區）層級 763、市層級 31。
+- 共 1234 座：鄉鎮層級 441、縣（區）層級 762、市層級 31。
 
 ## 中國大陸 (CHN)
 
@@ -1191,7 +1191,6 @@ GEM 2026-02 版把許多營運中風場（多在中國、印度）放在省或�
 | [Hizen South (Daigas) wind farm](https://www.gem.wiki/Hizen_South_%28Daigas%29_wind_farm) | 18 | Karatsu City, Saga Prefecture, Japan | [唐津市](https://www.wikidata.org/wiki/Q738275) | 33.4501, 129.9683 | 縣（區） |
 | [Hizen South (JWE) wind farm](https://www.gem.wiki/Hizen_South_%28JWE%29_wind_farm) | 18 | Karatsu City, Saga Prefecture, Japan | [唐津市](https://www.wikidata.org/wiki/Q738275) | 33.4501, 129.9683 | 縣（區） |
 | [Hizen (JWE) wind farm](https://www.gem.wiki/Hizen_%28JWE%29_wind_farm) | 12 | Karatsu City, Saga, Japan | [唐津市](https://www.wikidata.org/wiki/Q738275) | 33.4501, 129.9683 | 縣（區） |
-| [Hizen (Daigas) wind farm](https://www.gem.wiki/Hizen_%28Daigas%29_wind_farm) | 12 | Karatsu City, Saga Prefecture, Japan | [唐津市](https://www.wikidata.org/wiki/Q738275) | 33.4501, 129.9683 | 縣（區） |
 | [Sandai Myojin wind farm](https://www.gem.wiki/Sandai_Myojin_wind_farm) | 34 | Iwaki, Tonomachi Kaminemoto, Fukushima Prefecture, Japan | [磐城市](https://www.wikidata.org/wiki/Q274384) | 37.0505, 140.8877 | 市 |
 | [Tabito wind farm](https://www.gem.wiki/Tabito_wind_farm) | 19 | Iwaki, Kazakoshi, Fukushima Prefecture, Japan | [磐城市](https://www.wikidata.org/wiki/Q274384) | 37.0505, 140.8877 | 市 |
 | [Date Kitakogane wind farm](https://www.gem.wiki/Date_Kitakogane_wind_farm) | 13 | Date City, Hokkadio Prefecture, Japan | [伊達市](https://www.wikidata.org/wiki/Q693178) | 42.4719, 140.8647 | 市 |
