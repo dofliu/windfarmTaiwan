@@ -558,12 +558,12 @@ const R = 100, FS = 1.6, KM = 0.015;
 const G_MIN_ALT = 0.12, G_MAX_ALT = 520, CL_ALT = 3.2;
 /* 地球儀配色：深色／淺色（白天）；網址 gt=、「檢視」選單，或跟著頁首 ☀／☾（auto）· globe colour themes: dark / light (daytime) */
 const GTP = {
-  dark: { ocean: '#0a0e14', land: '#1c232e', grid: 'rgba(255,255,255,0.02)', border: 0x7a8696, borderOp: 0.55, hi: 0xffffff, atmo: 0x8090a4, atmoOp: 0.04,
+  dark: { ocean: '#0a0e14', land: '#1c232e', grid: 'rgba(255,255,255,0.02)', border: 0x7a8696, borderOp: 0.55, hi: 0xffffff, atmo: 0x8090a4, atmoOp: 0.3,
     part: [[0, 235, 240, 255, 0.3], [6, 245, 248, 255, 0.6], [12, 255, 255, 255, 0.85], [35, 255, 255, 255, 1]], blend: 'lighter' },
-  light: { ocean: '#bfe3f5', land: '#e2eed2', grid: 'rgba(18,50,74,0.06)', border: 0x557389, borderOp: 0.6, hi: 0xa86d00, atmo: 0x8fd0ff, atmoOp: 0.22,
+  light: { ocean: '#bfe3f5', land: '#e2eed2', grid: 'rgba(18,50,74,0.06)', border: 0x557389, borderOp: 0.6, hi: 0xa86d00, atmo: 0x8fd0ff, atmoOp: 0.55,
     part: [[0, 62, 96, 124, 0.4], [6, 40, 74, 104, 0.65], [12, 18, 50, 74, 0.85], [35, 8, 28, 46, 1]], blend: 'source-over' },   // 淺色底上用深色粒子 · dark particles on a light map
   // 漫畫：照探險版的配色——亮藍海、奶油色陸地、深藍粗國界（畫進底圖）、深藍外框的地球 · comic: the kids edition's bright sea, cream land, bold navy borders drawn into the map
-  comic: { ocean: '#8fd6f2', land: '#fff1c4', grid: 'rgba(18,50,74,0.07)', ink: '#12324A', border: 0x12324A, borderOp: 0.85, hi: 0xe0522c, atmo: 0x12324a, atmoOp: 0.32,
+  comic: { ocean: '#8fd6f2', land: '#fff1c4', grid: 'rgba(18,50,74,0.07)', ink: '#12324A', border: 0x12324A, borderOp: 0.85, hi: 0xe0522c, atmo: 0x12324a, atmoOp: 0.32, atmoInk: 1,
     part: [[0, 40, 74, 104, 0.5], [6, 24, 56, 84, 0.75], [12, 18, 50, 74, 0.9], [35, 8, 28, 46, 1]], blend: 'source-over' }
 };
 /* 資料用色也依主題：深色維持原本（已過色盲檢查的一組）；淺色保留同一組色相、改成在淺色底上看得清楚的深色版，
@@ -602,7 +602,8 @@ function init() {                        // 輕的部分：繪圖器、相機、
   controls.minDistance = 1; controls.maxDistance = 1e5;
   ambL = new THREE.AmbientLight(0xffffff, 0.55); scene.add(ambL);
   const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(200, 250, 300); scene.add(sun);
-  const fillL = new THREE.DirectionalLight(0x88aaff, 0.35); fillL.position.set(-200, -50, -100); scene.add(fillL);
+  // 補光與反光用中性色（v3.32.2 起；原本偏藍，近看時把海面染成亮藍）· neutral fill light and specular (bluish before, which tinted the close-up sea)
+  const fillL = new THREE.DirectionalLight(0xc4cad3, 0.3); fillL.position.set(-200, -50, -100); scene.add(fillL);
   wireUI();
   applyTheme(true);
   applyI18n();
@@ -630,14 +631,22 @@ function buildBase() {
   const small = Math.min(screen.width, screen.height) < 820 || (navigator.deviceMemory && navigator.deviceMemory < 4) || (renderer && renderer.capabilities.maxTextureSize < 4096);
   if (small) { TEXW = 2048; TEXH = 1024; }
   texCanvas = document.createElement('canvas'); texCanvas.width = TEXW; texCanvas.height = TEXH;
-  landTex = new THREE.CanvasTexture(texCanvas); landTex.anisotropy = 4;
+  landTex = new THREE.CanvasTexture(texCanvas); landTex.anisotropy = ANISO();
   RINGS = D.borders; RING_ISO = D.ringIso;
   ringBox = RINGS.map(r => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < r.length; i += 2) { const x = r[i], y = r[i + 1]; if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; } return [a, b, c, d]; });
   isoRings = {}; RING_ISO.forEach((iso, i) => { if (iso) (isoRings[iso] = isoRings[iso] || []).push(i); });
   drawBaseTexture();
-  globe = new THREE.Mesh(new THREE.SphereGeometry(R, 160, 100), new THREE.MeshPhongMaterial({ map: landTex, shininess: 8, specular: 0x223344 })); scene.add(globe);
-  atmo = new THREE.Mesh(new THREE.SphereGeometry(R * 1.03, 64, 48), new THREE.MeshBasicMaterial({ color: GTP[GT].atmo, transparent: true, opacity: GTP[GT].atmoOp, side: THREE.BackSide, depthWrite: false })); scene.add(atmo);
-  plane = new THREE.Mesh(new THREE.PlaneGeometry(360 * FS, 180 * FS), new THREE.MeshPhongMaterial({ map: landTex, shininess: 6, specular: 0x223344 }));
+  globe = new THREE.Mesh(new THREE.SphereGeometry(R, 160, 100), new THREE.MeshPhongMaterial({ map: landTex, shininess: 8, specular: 0x1d2025 })); scene.add(globe);
+  // 大氣：地球邊緣一圈往外淡出的光暈（菲涅耳），不再是整片均勻的薄紗；拉近到國家以下時淡出 · atmosphere: a rim glow fading outward from the limb
+  // (Fresnel) instead of a flat veil; it fades out when zoomed in below the country view
+  atmo = new THREE.Mesh(new THREE.SphereGeometry(R * 1.1, 96, 64), new THREE.ShaderMaterial({
+    uniforms: { c: { value: new THREE.Color(GTP[GT].atmo) }, k: { value: GTP[GT].atmoOp }, f: { value: 1 }, ink: { value: GTP[GT].atmoInk || 0 } },
+    vertexShader: 'varying vec3 vN; varying vec3 vP; void main() { vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vP = mv.xyz; gl_Position = projectionMatrix * mv; }',
+    // 1.1R 的球在地球邊緣處 dot ≈ 0.417，外緣為 0；漫畫（ink）改畫 1.03R 以內的實心描邊（d ≥ 0.842）· at the globe's limb the 1.1R shell has dot ≈ 0.417, 0 at its
+    // outer edge; the comic theme (ink) draws a solid outline within 1.03R instead (d ≥ 0.842)
+    fragmentShader: 'uniform vec3 c; uniform float k; uniform float f; uniform float ink; varying vec3 vN; varying vec3 vP; void main() { float d = clamp(dot(normalize(vN), normalize(vP)) / 0.417, 0.0, 1.0); float a = ink > 0.5 ? step(0.842, d) : pow(d, 2.4); gl_FragColor = vec4(c, a * k * f); }',
+    transparent: true, side: THREE.BackSide, depthWrite: false })); scene.add(atmo);
+  plane = new THREE.Mesh(new THREE.PlaneGeometry(360 * FS, 180 * FS), new THREE.MeshPhongMaterial({ map: landTex, shininess: 6, specular: 0x1d2025 }));
   nightPatch(globe.material, NIGHT_U.geoW); nightPatch(plane.material, NIGHT_U.geoW);
   plane.rotation.x = -Math.PI / 2; plane.visible = false; scene.add(plane);
 }
@@ -665,7 +674,7 @@ function setBase(b, silent) {
   const k = b === 'relief' && GT === 'light' ? 'relief_light' : b;        // 淺色主題用淺色地形底圖 · the light theme uses the light relief
   if (baseTex[k]) { apply(baseTex[k]); return; }
   const img = new Image(); img.decoding = 'async';
-  img.onload = () => { const t = new THREE.Texture(img); t.anisotropy = 4; t.needsUpdate = true; baseTex[k] = t; baseImg[k] = img; if (S.base === b && (b !== 'relief' || (GT === 'light') === (k === 'relief_light'))) apply(t); };
+  img.onload = () => { const t = new THREE.Texture(img); t.anisotropy = ANISO(); t.needsUpdate = true; baseTex[k] = t; baseImg[k] = img; if (S.base === b && (b !== 'relief' || (GT === 'light') === (k === 'relief_light'))) apply(t); };
   img.onerror = () => { if (!silent) notice(L('底圖載入失敗，改用簡潔底圖', 'Basemap failed to load; using plain')); if (S.base === b) apply(landTex); };
   let src = BASE_URL[k] + (TEXW >= 4096 ? '4k' : '2k') + '.jpg';
   if (WW.standalone && !WW.standalone.url(src)) src = BASE_URL[k] + '2k.jpg';   // 單檔版只內嵌 2k 底圖
@@ -746,7 +755,7 @@ function applyTheme(force) {
   drawBaseTexture();
   [bordersG, bordersF].forEach(b => { if (b) { b.material.color.setHex(P.border); b.material.opacity = P.borderOp; } });
   if (hiLines) hiLines.material.color.setHex(P.hi);
-  atmo.material.color.setHex(P.atmo); atmo.material.opacity = P.atmoOp;
+  atmo.material.uniforms.c.value.setHex(P.atmo); atmo.material.uniforms.k.value = P.atmoOp; atmo.material.uniforms.ink.value = P.atmoInk || 0;
   if (FLOW && FLOW.g) FLOW.g.clearRect(0, 0, FLOW.cv.width, FLOW.cv.height);   // 舊軌跡換色 · clear trails drawn in the old colour
   patchInfo = null;                                        // 高解析底圖片重畫 · redraw the close-up patch
   setBase(S.base, true);                                   // 地形底圖換成該主題的版本 · relief basemap for the theme
@@ -807,6 +816,8 @@ function countryAt(lon, lat) {
 
 /* ================= high-resolution detail patch (sharp coasts; Esri tiles when zoomed in) ================= */
 const PW = 2048, PH = 2048;
+// 斜看地球時底圖不糊：用顯示卡支援的最大非等向過濾（最多 8）· sharper basemap at grazing angles: the GPU's max anisotropy, up to 8
+const ANISO = () => Math.min(8, (renderer && renderer.capabilities.getMaxAnisotropy()) || 4);
 let patchCanvas, patchTex, patchMat, patch = null, patchInfo = null, lastPatchT = 0, tileAttrOn = false;
 const tileCache = new Map();          // key -> {img, ok}
 let patchDirty = false;
@@ -855,7 +866,7 @@ function coastMask(g, lon0, lat0, lon1, lat1, P, landLift, seaDeepen) {
   g.save();
   const lt = GT !== 'dark';                     // 淺色：陸地提成淡綠、海面加天空藍，不壓暗 · light: pale green land, sky-blue sea, no darkening
   if (landLift > 0 && landPath(g, lon0, lat0, lon1, lat1, P)) { g.fillStyle = (lt ? 'rgba(226,238,210,' : 'rgba(150,166,188,') + landLift + ')'; g.fill('nonzero'); }
-  g.beginPath(); g.rect(0, 0, PW, PH); landPath2(g); g.fillStyle = (lt ? 'rgba(150,205,236,' : 'rgba(6,18,40,') + seaDeepen + ')'; g.fill('evenodd');
+  g.beginPath(); g.rect(0, 0, PW, PH); landPath2(g); g.fillStyle = (lt ? 'rgba(150,205,236,' : 'rgba(10,14,20,') + seaDeepen + ')'; g.fill('evenodd');
   g.restore();
   function landPath2(gg) {                       // 同一批多邊形接在外框後面，用 evenodd 只填海面 · the same rings after the frame, evenodd fills the sea only
     for (let k = 0; k < RINGS.length; k++) {
@@ -927,8 +938,8 @@ function drawPatch(lon0, lat0, lonSpan, latSpan) {
 function updatePatch(now) {
   if (!patchCanvas) {
     patchCanvas = document.createElement('canvas'); patchCanvas.width = PW; patchCanvas.height = PH;
-    patchTex = new THREE.CanvasTexture(patchCanvas); patchTex.anisotropy = 4;
-    patchMat = new THREE.MeshPhongMaterial({ map: patchTex, shininess: 8, specular: 0x223344 });
+    patchTex = new THREE.CanvasTexture(patchCanvas); patchTex.anisotropy = ANISO();
+    patchMat = new THREE.MeshPhongMaterial({ map: patchTex, shininess: 8, specular: 0x1d2025 });
     nightPatch(patchMat, NIGHT_U.geoP);
   }
   if (patchDirty) { patchTex.needsUpdate = true; patchDirty = false; }
@@ -1023,8 +1034,8 @@ function buildSymbols() {
   clusterRoot = new THREE.Group(); surfaceRoot.add(clusterRoot);
   shipRoot = new THREE.Group(); surfaceRoot.add(shipRoot);
   clusterMats = {
-    on: { disc: new THREE.MeshBasicMaterial({ color: COL.on, transparent: true, opacity: 0.16, depthWrite: false }), ring: new THREE.MeshBasicMaterial({ color: COL.on, transparent: true, opacity: 0.55, depthWrite: false }), tower: new THREE.MeshPhongMaterial({ color: 0xe6ebf2 }), nac: new THREE.MeshPhongMaterial({ color: COL.on }), blade: new THREE.MeshPhongMaterial({ color: 0xffffff, emissive: COL.onB, emissiveIntensity: 0.18 }) },
-    off: { disc: new THREE.MeshBasicMaterial({ color: COL.off, transparent: true, opacity: 0.16, depthWrite: false }), ring: new THREE.MeshBasicMaterial({ color: COL.off, transparent: true, opacity: 0.6, depthWrite: false }), tower: new THREE.MeshPhongMaterial({ color: 0xe6ebf2 }), nac: new THREE.MeshPhongMaterial({ color: COL.off }), blade: new THREE.MeshPhongMaterial({ color: 0xffffff, emissive: COL.offB, emissiveIntensity: 0.18 }) }
+    on: { disc: new THREE.MeshBasicMaterial({ color: COL.on, transparent: true, opacity: 0.08, depthWrite: false }), ring: new THREE.MeshBasicMaterial({ color: COL.on, transparent: true, opacity: 0.55, depthWrite: false }), tower: new THREE.MeshPhongMaterial({ color: 0xe6ebf2 }), nac: new THREE.MeshPhongMaterial({ color: COL.on }), blade: new THREE.MeshPhongMaterial({ color: 0xffffff, emissive: COL.onB, emissiveIntensity: 0.18 }) },
+    off: { disc: new THREE.MeshBasicMaterial({ color: COL.off, transparent: true, opacity: 0.08, depthWrite: false }), ring: new THREE.MeshBasicMaterial({ color: COL.off, transparent: true, opacity: 0.6, depthWrite: false }), tower: new THREE.MeshPhongMaterial({ color: 0xe6ebf2 }), nac: new THREE.MeshPhongMaterial({ color: COL.off }), blade: new THREE.MeshPhongMaterial({ color: 0xffffff, emissive: COL.offB, emissiveIntensity: 0.18 }) }
   };
   // 點選規劃中專案時畫成半透明「預定配置」：風機不轉，外圈為依狀態上色的虛線
   const ghost = () => new THREE.MeshPhongMaterial({ color: DATA_PAL[GT].GHOST, transparent: true, opacity: 0.38, depthWrite: false });
@@ -1407,7 +1418,7 @@ function fdMats(g) {
   const k = 'fd-' + g;
   if (!clusterMats[k]) {
     const c = FD_HEX[g];
-    clusterMats[k] = { disc: new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.16, depthWrite: false }), ring: new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.6, depthWrite: false }),
+    clusterMats[k] = { disc: new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.08, depthWrite: false }), ring: new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.6, depthWrite: false }),
       tower: new THREE.MeshPhongMaterial({ color: 0xe6ebf2 }), nac: new THREE.MeshPhongMaterial({ color: c }), blade: new THREE.MeshPhongMaterial({ color: 0xffffff, emissive: c, emissiveIntensity: 0.18 }) };
   }
   return k;
@@ -1844,6 +1855,7 @@ function frame(now) {
   const deep = alt < CL_ALT;
 
   const sizeK = S.mode === 'globe' ? clamp(alt / 65, 0.02, 1) : clamp(alt / 220, 0.02, 1.4);
+  atmo.material.uniforms.f.value = clamp((alt - 10) / 30, 0, 1);
   const fsOn = farmsReady && fsActive();
   const farmScale = farmK * clamp(Math.pow(alt / Math.max(1, farmRefAlt), 0.75), 0.015, 1.3) * (fsOn && !byIso[S.region] ? clamp(alt / 30, 1, 6) : 1);   // 篩選結果在全球視角也看得到
   updateShips(now, dt, alt, farmScale);
@@ -1888,6 +1900,8 @@ function frame(now) {
   // 風場層（InstancedMesh）＋標籤候選（只取容量最大的一批）
   animateFarmKind(FL.op, dt, farmScale);
   animateFarmKind(FL.pp, dt, farmScale);
+  // 範圍圓面：遠看時襯出風場位置，拉近後只留淡淡一層，不把海面染成一大片藍 · farm discs mark farms from afar and fade when close, so the sea is not tinted blue
+  FL.op.disc.material.opacity = 0.07 + 0.19 * clamp((alt - 2) / 18, 0, 1);
   [FL.op, FL.pp].forEach(L2 => {
     const lim = Math.min(L2.list.length, 120);
     const add = i => {
