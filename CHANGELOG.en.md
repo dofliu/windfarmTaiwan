@@ -15,6 +15,13 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.32.3 — 2026-12-11
+
+- Part 4 of the globe's visual polish (phones):
+  - **Drawer text is no longer all bold**: the phone drawer's state classes shared their names with the site's heading styles, so the card, side panel and timeline text took the heading weight; renamed, the text is back to normal weight.
+  - **Vessel caveat**: on phones it is now a tag that fits its text instead of a full-width bar; the wording is unchanged (illustrative, not live positions, not to scale).
+  - **Port and event dots**: mid-range dots shrink from 9 to 7 pixels on phones (same touch area), so Taiwan's west coast is less crowded; farm labels are slightly smaller too.
+
 ## v3.32.2 — 2026-12-11
 
 - Part 3 of the globe's visual polish (the 3D scene):

@@ -6069,12 +6069,12 @@ let drawerHv = 0;
 function drawerSet(h) {
   const dr = $('g-drawer'); if (!dr) return;
   drawerHv = clamp(h, 0, 2);
-  dr.classList.remove('h0', 'h1', 'h2'); dr.classList.add('h' + drawerHv);
+  dr.classList.remove('dh0', 'dh1', 'dh2'); dr.classList.add('dh' + drawerHv);     // 不用 h0–h2：網站的 .h1／.h2 是標題樣式（粗體大字），會讓抽屜裡的字全變粗 · not h0–h2: the site's .h1/.h2 are heading styles
   dr.querySelector('.gdgrip').setAttribute('aria-expanded', drawerHv ? 'true' : 'false');
   if (drawerHv === 0) menuOpen(null, false);
 }
 function phoneSetup() {
-  const dr = document.createElement('div'); dr.id = 'g-drawer'; dr.className = 'h0';
+  const dr = document.createElement('div'); dr.id = 'g-drawer'; dr.className = 'dh0';
   dr.innerHTML = '<div class="gdh"><button type="button" class="gdgrip" aria-expanded="false" aria-label="' + esc(T('drawer')) + '"><i></i></button><div class="gdrow"></div></div>';
   const hd = dr.querySelector('.gdh'), row = dr.querySelector('.gdrow');
   row.append($('g-play'), $('g-yearNow'), $('g-worldStat'));
