@@ -15,6 +15,16 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.32.0 — 2026-12-10
+
+- The globe's dark theme has a new look (the owner chose "the minimal infographic with an atlas-tinted relief" from three samples; this is the first part of the visual polish — markers and labels, the 3D scene and the phone layout follow separately):
+  - **Panels and buttons**: the navy glass is now neutral ink without borders; the accent changes from gold to white (active buttons, the timeline slider and the "current year" marks on charts follow the accent, and the light and comic themes use their own), with gold kept only for milestone pins and "new / you are here"; the big year and capacity numerals use a light weight.
+  - **Side panel and card**: on desktop they are docked to the map's right edge at full height, and the map buttons and the attribution line move to their left; the country profile's figures are one per row with hairline dividers. The comic theme keeps its floating rounded panels.
+  - **Farm card**: capacity, turbines and owner are one row each instead of a run-on line; source links are small chips rather than a string of underlined text.
+  - **Marks on the map**: port and event markers are flat with a ring in the surface colour (so overlapping ones stay apart); label halos and legend backgrounds follow each theme's surface; farm extent rings are thinner and clearer; a soft scrim behind the readout keeps it legible over bright parts of the map.
+  - **The dark relief basemap** takes an atlas tint: warm grey-brown land and ink-to-indigo sea (the same Natural Earth shaded relief, recoloured by `tools/build_basemaps.py`; the files are 9–12% smaller). The plain basemap and the borders turn neutral too. Data colours (onshore/offshore, foundations, ports, events) are unchanged; on the new plain basemap every mark has at least 3:1 contrast (onshore had 2.9 on the old land colour).
+- The light and comic themes are generated from the same stylesheet and were checked separately: marker rings, label halos and scrims are white there.
+
 ## v3.31.0 — 2026-12-10
 
 - Taiwan live › Charts gains **Supply & demand** (`#/live/charts?mode=grid`, also "Daily trend →" on the dashboard's grid row): the official daily figures of Taipower's "Past power supply and demand information" (open dataset 19995) for the last 30 days, 90 days, year or everything — operating reserve (with Taipower's supply-light thresholds at 10% and 6%), peak load against net peak supply capacity, and the wind output in the hour of each day's peak (Taipower: each unit's figure is the average output in the hour of the day's peak; shown with its share of the day's peak load), plus four cards for the latest day, the tightest day, the highest peak load and the most wind in the peak hour. Every chart switches to a table; the page says these are official figures, one per day, not live, and shows the last day covered.

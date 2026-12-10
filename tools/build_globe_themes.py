@@ -33,7 +33,8 @@ KEEP_VARS = {'--on', '--on-b', '--off', '--off-b', '--fl', '--fl-b', '--port', '
 NAVY = (0x12, 0x32, 0x4A)          # 淺色主題的主要文字色（與探險版相同）· main ink of the light theme (same as the kids edition)
 
 COLOR_PROPS = ('color', 'background', 'border', 'shadow', 'outline', 'fill', 'stroke')
-COLOR = re.compile(r'#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|rgba?\([^)]*\)')
+# rgba(var(--gsurf),a) 不換：--gsurf 是「底色」的 RGB，各主題在 EXTRA 自己給值 · rgba(var(--gsurf),a) is left alone: each theme sets --gsurf (the surface RGB) in EXTRA
+COLOR = re.compile(r'#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|rgba?\((?!var\()[^)]*\)')
 
 
 def parse(c):
@@ -154,7 +155,7 @@ EXTRA = {
     'light': '''
 /* 天空色的背景（取代深色太空）· a sky in place of dark space */
 /* 網站共用的變數改成淺色模式的值（不論頁首 ☀／☾）· the site's shared variables take their light-mode values */
-#globe[data-gt="light"]{color-scheme:light;--ink:#12324A;--ink-2:#3E5A70;--ink-3:#566f84;--acc:#0b7d70;background:#e4f2fb;
+#globe[data-gt="light"]{color-scheme:light;--ink:#12324A;--ink-2:#3E5A70;--ink-3:#566f84;--acc:#0b7d70;--gsurf:255,255,255;background:#e4f2fb;
   --surface-1:#ffffff;--surface-2:#eef3f9;--surface-3:#e1e9f3;--line:rgba(16,32,56,.12);--line-2:rgba(16,32,56,.22);
   --live:#0b7a5d;--live-ink:#ffffff;--onshore-b:#8a6212;--offshore-b:#1f6fbf;--floating-b:#127565;--hist:#9a6b00;--hl:#7a4f00;
   --grid:rgba(16,32,56,.08);--axis:rgba(16,32,56,.22);--glass-rgb:255,255,255;--fg-rgb:16,32,56;--pop:#ffffff;--prose:#1f2f45}
@@ -173,7 +174,9 @@ EXTRA = {
 /* 港口與事件：記號維持原本的亮色填色（深色字），當文字用的地方改深色 · ports and events: markers keep their bright fills, text uses darker shades */
 #globe[data-gt="light"] .fsports .fh,#globe[data-gt="light"] .pres .fh,#globe[data-gt="light"] .msItem.port .y,#globe[data-gt="light"] .gtag.port,#globe[data-gt="light"] .lbl.port.focus b,#globe[data-gt="light"] #g-ports .pmk.dev{color:#b5401e}
 #globe[data-gt="light"] .gtag.port{border-color:#b5401e}
-#globe[data-gt="light"] #g-ports .pmk{border-color:#12324A}
+/* 記號在淺色底上改用深藍細框（深色主題是 2px 的底色環）· markers take a thin navy outline on the light map (the dark theme uses a 2px surface ring) */
+#globe[data-gt="light"] #g-ports .pmk,#globe[data-gt="light"] #g-ports .pmk.far,#globe[data-gt="light"] #g-ports .pmk.mid,#globe[data-gt="light"] #g-events .emk.far,#globe[data-gt="light"] #g-events .emk.mid{box-shadow:0 0 0 1.5px #12324A}
+#globe[data-gt="light"] #g-ports .pmk.sel,#globe[data-gt="light"] #g-events .emk.sel{box-shadow:0 0 0 2px #fff,0 0 0 4px #12324A}
 #globe[data-gt="light"] #g-ports .pmk.dev{background:rgba(255,255,255,.9);border-color:#b5401e}
 #globe[data-gt="light"] .gtag.ev,#globe[data-gt="light"] .lbl.ev{color:#12324A;border-color:#12324A}
 #globe[data-gt="light"] .gtag.ev.inc,#globe[data-gt="light"] .lbl.ev.inc b{color:#b3261e;border-color:#b3261e}
@@ -198,17 +201,24 @@ COMIC = '''
 #globe[data-gt="comic"] .gseg button{border:0;border-radius:0;box-shadow:none}
 #globe[data-gt="comic"] button.active,#globe[data-gt="comic"] .gseg button.active,#globe[data-gt="comic"] #g-msPanel .ph .gseg .gmb.active{background:#FFC845;color:#12324A}
 #globe[data-gt="comic"] #g-msPanel .ph .gseg .gmb.active .gcar::after{color:#12324A}
+#globe[data-gt="comic"] #g-msPanel .gcrumb button{box-shadow:none}
 #globe[data-gt="comic"] .gmc,#globe[data-gt="comic"] .gmp .gmt.active .gtk{background:#FFC845;border-color:#12324A;color:#12324A}
 /* 重點色當文字用時是深琥珀（白底 5.6:1），黃色只用在底色 · the accent as text is dark amber; yellow only as a fill */
 #globe[data-gt="comic"] .ffd .fdnote{opacity:1}
 #globe[data-gt="comic"] #g-top,#globe[data-gt="comic"] #g-bottom{background:#fff;border-color:#12324A;border-width:2px}
 #globe[data-gt="comic"] #g-msPanel,#globe[data-gt="comic"] #g-infoCard,#globe[data-gt="comic"] .gmp,#globe[data-gt="comic"] #g-modal>div,
-#globe[data-gt="comic"] #g-worldStat,#globe[data-gt="comic"] #g-legStack>*,#globe[data-gt="comic"] #g-zoneLegend,#globe[data-gt="comic"] #g-cvgLegend{background:#fff;border:2px solid #12324A;border-radius:16px;box-shadow:4px 4px 0 #12324A;text-shadow:none}
-#globe[data-gt="comic"] #g-yearBig{color:#12324A;text-shadow:3px 3px 0 #FFC845}
+#globe[data-gt="comic"] #g-worldStat,#globe[data-gt="comic"] #g-legStack>*,#globe[data-gt="comic"] #g-zoneLegend,#globe[data-gt="comic"] #g-cvgLegend{background:rgba(255,255,255,.992);border:2px solid #12324A;border-radius:16px;box-shadow:4px 4px 0 #12324A;text-shadow:none}
+#globe[data-gt="comic"] #g-yearBig{color:#12324A;text-shadow:3px 3px 0 #FFC845;font-weight:900;letter-spacing:-2px}
+#globe[data-gt="comic"] .prof .big,#globe[data-gt="comic"] #g-worldStat b,#globe[data-gt="comic"] #g-yearNow{font-weight:800}
 #globe[data-gt="comic"] .lbl{color:#12324A;font-weight:800;text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,1.5px 1.5px 0 #fff,-1.5px -1.5px 0 #fff,1.5px -1.5px 0 #fff,-1.5px 1.5px 0 #fff}
 #globe[data-gt="comic"] .lbl.ctry{background:#fff;border:2px solid #12324A;border-radius:10px;text-shadow:none;box-shadow:2px 2px 0 #12324A}
 #globe[data-gt="comic"] .lbl.ms,#globe[data-gt="comic"] .lbl.focus b,#globe[data-gt="comic"] .lbl.fnew{color:#8a4b00}
 #globe[data-gt="comic"] #g-ports .pmk,#globe[data-gt="comic"] #g-events .emk{border:2px solid #12324A;box-shadow:2px 2px 0 #12324A}
+#globe[data-gt="comic"] #g-ports .pmk.far,#globe[data-gt="comic"] #g-events .emk.far{border-width:1px;box-shadow:none}
+#globe[data-gt="comic"] #g-ports .pmk.mid,#globe[data-gt="comic"] #g-events .emk.mid{border-width:1.5px;box-shadow:none}
+/* 漫畫的側欄與卡片維持浮在地圖上的圓角框（深色與淺色是貼齊右緣的整欄）· comic keeps the floating rounded panel (dark and light dock it to the right edge) */
+@media(min-width:901px){#globe[data-gt="comic"] #g-msPanel:not(.collapsed),#globe[data-gt="comic"] #g-infoCard{right:12px;top:12px;width:340px;height:auto;max-height:calc(100% - 46px);border:2px solid #12324A;border-radius:16px;box-shadow:4px 4px 0 #12324A}
+  #globe[data-gt="comic"] #g-infoCard .gph img{border-radius:14px 14px 0 0}}
 @media(max-width:640px){#globe[data-gt="comic"] #g-top button,#globe[data-gt="comic"] #g-top select{background-color:#fff;border:2px solid #12324A;box-shadow:2px 2px 0 #12324A}
   #globe[data-gt="comic"] #g-drawer{border-top:3px solid #12324A;border-radius:18px 18px 0 0;box-shadow:0 -3px 0 #FFC845}}
 '''
