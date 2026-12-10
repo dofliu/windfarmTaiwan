@@ -558,7 +558,7 @@ const R = 100, FS = 1.6, KM = 0.015;
 const G_MIN_ALT = 0.12, G_MAX_ALT = 520, CL_ALT = 3.2;
 /* 地球儀配色：深色／淺色（白天）；網址 gt=、「檢視」選單，或跟著頁首 ☀／☾（auto）· globe colour themes: dark / light (daytime) */
 const GTP = {
-  dark: { ocean: '#0c1830', land: '#33486a', grid: 'rgba(255,255,255,0.035)', border: 0x9db0cf, borderOp: 0.4, hi: 0xf0c86a, atmo: 0x3b8fe0, atmoOp: 0.08,
+  dark: { ocean: '#0a0e14', land: '#1c232e', grid: 'rgba(255,255,255,0.02)', border: 0x7a8696, borderOp: 0.55, hi: 0xffffff, atmo: 0x8090a4, atmoOp: 0.04,
     part: [[0, 235, 240, 255, 0.3], [6, 245, 248, 255, 0.6], [12, 255, 255, 255, 0.85], [35, 255, 255, 255, 1]], blend: 'lighter' },
   light: { ocean: '#bfe3f5', land: '#e2eed2', grid: 'rgba(18,50,74,0.06)', border: 0x557389, borderOp: 0.6, hi: 0xa86d00, atmo: 0x8fd0ff, atmoOp: 0.22,
     part: [[0, 62, 96, 124, 0.4], [6, 40, 74, 104, 0.65], [12, 18, 50, 74, 0.85], [35, 8, 28, 46, 1]], blend: 'source-over' },   // 淺色底上用深色粒子 · dark particles on a light map
@@ -989,7 +989,7 @@ function buildSymbols() {
   nacGeo = new THREE.BoxGeometry(0.10, 0.09, 0.18); nacGeo.translate(0, 1.0, 0.02);
   hubGeo = new THREE.SphereGeometry(0.045, 10, 8);
   bladeGeo = new THREE.BoxGeometry(0.035, 0.52, 0.012); bladeGeo.translate(0, 0.28, 0);
-  ringGeo = new THREE.RingGeometry(0.75, 1, 48); ringGeo.rotateX(-Math.PI / 2);
+  ringGeo = new THREE.RingGeometry(0.9, 1, 64); ringGeo.rotateX(-Math.PI / 2);
   thinRingGeo = new THREE.RingGeometry(0.982, 1, 96); thinRingGeo.rotateX(-Math.PI / 2);   // 細環：大風場的半徑可達十幾公里，環寬取半徑的 1.8%
   discGeo = new THREE.CircleGeometry(0.75, 48); discGeo.rotateX(-Math.PI / 2);
   rotorGeo = mergeGeos([[hubGeo, new THREE.Matrix4()], ...[0, 1, 2].map(i => [bladeGeo, new THREE.Matrix4().makeRotationZ(i * Math.PI * 2 / 3)])]);
@@ -1045,8 +1045,8 @@ function makeInst(isPipe) {
   const tower = isPipe ? null : mk(towerGeo, new THREE.MeshPhongMaterial({ color: 0xdfe6f0 }));
   const nac = isPipe ? null : mk(nacGeo, new THREE.MeshPhongMaterial({ color: 0xffffff }));
   const rotor = isPipe ? null : mk(rotorGeo, new THREE.MeshPhongMaterial({ color: 0xffffff, emissive: 0x333333, emissiveIntensity: 0.4 }));
-  const ring = mk(isPipe ? dashRingGeo : ringGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: isPipe ? 0.9 : 0.55, depthWrite: false, side: THREE.DoubleSide }));
-  const disc = mk(discGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: isPipe ? 0.06 : 0.16, depthWrite: false }));
+  const ring = mk(isPipe ? dashRingGeo : ringGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: isPipe ? 0.9 : 0.85, depthWrite: false, side: THREE.DoubleSide }));
+  const disc = mk(discGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: isPipe ? 0.06 : 0.26, depthWrite: false }));
   const meshes = [tower, nac, rotor, ring, disc].filter(Boolean);
   // 先建立完整大小的逐實例顏色緩衝：three.js 在第一次繪製時決定著色器是否支援逐實例顏色（之後才加的會被忽略），
   // 而 setColorAt 會依當下的 count（此時為 0）配置緩衝，所以要自己配置 FARM_MAX 筆
@@ -3104,7 +3104,7 @@ function sparkSVG(on, off, yi) {
   const X = i => i / (n - 1) * w, Y = v => h - 2 - v / max * (h - 6);
   const top = on.map((v, i) => `${X(i).toFixed(1)},${Y(v + off[i]).toFixed(1)}`), mid = on.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`);
   const cx = X(yi);
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,${h} ${mid.join(' ')} ${w},${h}" fill="#B8892F" fill-opacity=".35"/><polygon points="${mid.join(' ')} ${top.slice().reverse().join(' ')}" fill="#3B8FE0" fill-opacity=".45"/><polyline points="${top.join(' ')}" fill="none" stroke="#eaf1f8" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="${cx}" x2="${cx}" y1="0" y2="${h}" stroke="#f0c86a" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,${h} ${mid.join(' ')} ${w},${h}" fill="#B8892F" fill-opacity=".35"/><polygon points="${mid.join(' ')} ${top.slice().reverse().join(' ')}" fill="#3B8FE0" fill-opacity=".45"/><polyline points="${top.join(' ')}" fill="none" stroke="#eaf1f8" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="${cx}" x2="${cx}" y1="0" y2="${h}" style="stroke:var(--acc)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
 }
 function renderProfile() {
   if (panelTab !== 'prof' || !D) return;
@@ -3162,7 +3162,7 @@ function renderProfile() {
   const ps1 = box.querySelector('[data-act="pipe"]'); if (ps1) ps1.onclick = e => { e.preventDefault(); setPanelTab('pipe'); };
   wireFdLink(box);
 }
-/* 國家概況：各年新增離岸容量依水下基礎分組的堆疊長條（SVG；每根長條有 <title> 列出該年各組容量；時間軸所在年以金色框標示） */
+/* 國家概況：各年新增離岸容量依水下基礎分組的堆疊長條（SVG；每根長條有 <title> 列出該年各組容量；時間軸所在年以重點色（--acc）外框標示） */
 function fdYearAdds(region, yEnd) {
   const by = new Map();                                           // year -> { group -> MW }
   (farmsReady ? D.farms : []).forEach(f => {
@@ -3190,7 +3190,7 @@ function fdYearChart(region) {
     let acc = 0, rects = '';
     if (o) FD_GROUPS.forEach(g => { if (!o[g]) return; const y1 = Y(acc), y2 = Y(acc + o[g]); acc += o[g]; rects += '<rect x="' + x.toFixed(1) + '" y="' + y2.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(0.6, y1 - y2).toFixed(1) + '" fill="' + col[g] + '"/>'; });
     P.push('<g' + (y === yEnd ? ' class="cur"' : '') + '><title>' + esc(tip) + '</title><rect x="' + x.toFixed(1) + '" y="' + PAD_T + '" width="' + w.toFixed(1) + '" height="' + (H - PAD_T - PAD_B) + '" fill="transparent"/>' + rects +
-      (y === yEnd ? '<rect x="' + (x - 0.75).toFixed(1) + '" y="' + (Y(tot(y)) - 1).toFixed(1) + '" width="' + (w + 1.5).toFixed(1) + '" height="' + (H - PAD_B - Y(tot(y)) + 1).toFixed(1) + '" fill="none" stroke="#f0c86a" stroke-width="1.2"/>' : '') + '</g>');
+      (y === yEnd ? '<rect x="' + (x - 0.75).toFixed(1) + '" y="' + (Y(tot(y)) - 1).toFixed(1) + '" width="' + (w + 1.5).toFixed(1) + '" height="' + (H - PAD_B - Y(tot(y)) + 1).toFixed(1) + '" fill="none" style="stroke:var(--acc)" stroke-width="1.2"/>' : '') + '</g>');
   });
   const step = years.length > 24 ? 10 : years.length > 12 ? 5 : years.length > 6 ? 2 : 1;
   years.forEach((y, i) => { if (y % step === 0 || (i === 0 && (step - y % step) * bw >= 24)) P.push('<text x="' + (i * bw + bw / 2 < 12 ? 1 : i * bw + bw / 2).toFixed(1) + '" y="' + (H - 2) + '" text-anchor="' + (i * bw + bw / 2 < 12 ? 'start' : 'middle') + '" font-size="8.5" fill="currentColor" opacity=".75">' + y + '</text>'); });   // 第一年與下一個整數年太近時省略；貼左緣的靠左對齊
@@ -4021,7 +4021,9 @@ function renderCard(it) {
     needTurbines(f); needGen();
     const sp = turbSpec(f);
     const phases = f.ph && f.ph.length < 2 ? ' · ' + f.ph.map(p => (p[0] || '?') + ': ' + WW.int(p[1])).join(', ') + ' MW' : '';   // 兩期以上另畫分期時間軸
-    spec = T('totalCap') + ' ' + fmtMW(f.mw) + phases + (f.turbine ? ' · ' + esc(f.turbine) : (sp.n > 1 && !f.pseudo && !f.pipe ? ' · ' + (sp.real ? '' : '~') + sp.n + ' ' + T('units') : '')) + (f.owner ? ' · ' + esc(ownerTxt(f)) : '');
+    // 容量、機組、業主排成對齊的三列（原本擠成一句）· capacity, turbines and owner as aligned rows instead of one run-on line
+    const kv = [[T('totalCap'), fmtMW(f.mw) + phases], f.turbine ? [T('tbLabel'), esc(f.turbine)] : (sp.n > 1 && !f.pseudo && !f.pipe ? [T('tbLabel'), (sp.real ? '' : '~') + sp.n + ' ' + T('units')] : null), f.owner ? [T('mkOwner'), esc(ownerTxt(f))] : null].filter(Boolean);
+    spec = '<dl class="fkv">' + kv.map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + v + '</dd>').join('') + '</dl>';
     desc = it.why || '';
   }
   const yrs = it.kind === 'turb' ? (it.year ? T('outConn')(it.year) : '') : it.kind === 'event' ? evDate(it.e) + ' · ' + evL(it.e.area) : it.kind === 'port' ? (it.p.since ? T('portSince')(it.p.since) : '') : f && f.pipe ? (f.year ? T('expected') + ' ' + f.year : '') : (f && f.yu ? T('yearUnknown') : it.year + (it.end ? '–' + it.end + ' (' + T('decom') + ')' : f && f.ph && phEnd(f) > f.year ? '–' + phEnd(f) : ''));   // 分期：首期年–末期年 · phased: first–last phase year
@@ -5564,7 +5566,7 @@ function addsChart(list) {
     const seg = (v, acc, col) => { if (!v) return ''; const y1 = Y(acc), y2 = Y(acc + v); return '<rect x="' + x.toFixed(1) + '" y="' + Math.min(y1, y2).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(0.6, Math.abs(y1 - y2)).toFixed(1) + '" fill="' + col + '"/>'; };
     const tip = y + ' · ' + fmtMW(on + off) + '\n' + T('onshore') + ' ' + fmtMW(on) + '\n' + T('offshore') + ' ' + fmtMW(off);
     P.push('<g><title>' + esc(tip) + '</title><rect x="' + x.toFixed(1) + '" y="' + PT + '" width="' + w.toFixed(1) + '" height="' + (H - PT - PB) + '" fill="transparent"/>' + seg(on, 0, 'var(--on)') + seg(off, on >= 0 ? Math.max(on, 0) : 0, 'var(--off)') +
-      (y === yEnd ? '<rect x="' + (x - 0.75).toFixed(1) + '" y="' + (Math.min(Y(Math.max(on + off, 0)), base) - 1).toFixed(1) + '" width="' + (w + 1.5).toFixed(1) + '" height="' + (Math.abs(base - Y(on + off)) + 2).toFixed(1) + '" fill="none" stroke="#f0c86a" stroke-width="1.2"/>' : '') + '</g>');
+      (y === yEnd ? '<rect x="' + (x - 0.75).toFixed(1) + '" y="' + (Math.min(Y(Math.max(on + off, 0)), base) - 1).toFixed(1) + '" width="' + (w + 1.5).toFixed(1) + '" height="' + (Math.abs(base - Y(on + off)) + 2).toFixed(1) + '" fill="none" style="stroke:var(--acc)" stroke-width="1.2"/>' : '') + '</g>');
   });
   P.push('<line x1="0" x2="' + W + '" y1="' + base.toFixed(1) + '" y2="' + base.toFixed(1) + '" stroke="currentColor" stroke-opacity=".35" stroke-width=".8"/>');
   const step = years.length > 12 ? 5 : 2;
@@ -5604,7 +5606,7 @@ function cmpLine(list, y) {
   const lines = list.map((c, k) => '<polyline points="' + c.on.map((v, i) => X(i).toFixed(1) + ',' + Yv(v + c.off[i]).toFixed(1)).join(' ') + '" fill="none" stroke="' + CMP_COL[k] + '" stroke-width="2" stroke-linejoin="round"/>' +
     '<circle cx="' + X(clamp(y - Y0, 0, n - 1)).toFixed(1) + '" cy="' + Yv(c.on[clamp(y - Y0, 0, n - 1)] + c.off[clamp(y - Y0, 0, n - 1)]).toFixed(1) + '" r="3.5" fill="' + CMP_COL[k] + '" stroke="#101a2d" stroke-width="1.5"/>').join('');
   const yrs = YEARS.filter(v => v % 10 === 0 || v === Y1).map(v => '<text x="' + X(v - Y0).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="9" fill="currentColor" opacity=".75">' + v + '</text>').join('');
-  const cur = '<line x1="' + X(clamp(y - Y0, 0, n - 1)).toFixed(1) + '" x2="' + X(clamp(y - Y0, 0, n - 1)).toFixed(1) + '" y1="' + PT + '" y2="' + (H - PB) + '" stroke="#f0c86a" stroke-width="1" stroke-dasharray="3 3"/>';
+  const cur = '<line x1="' + X(clamp(y - Y0, 0, n - 1)).toFixed(1) + '" x2="' + X(clamp(y - Y0, 0, n - 1)).toFixed(1) + '" y1="' + PT + '" y2="' + (H - PB) + '" style="stroke:var(--acc)" stroke-width="1" stroke-dasharray="3 3"/>';
   return '<svg class="cmpchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T('cmpChart')) + '">' + ticks + cur + lines + yrs + '</svg>';
 }
 function renderCompare() {
