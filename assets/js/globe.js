@@ -1943,9 +1943,16 @@ function frame(now) {
       const p = project(cd.pos); if (cd.dy) p.y -= cd.dy; if (p.z > 1 || p.y < 31 || p.y > H + 10) continue;     // 標籤高 29px，錨點在底部：上緣也要在畫面內
       const w = Math.max(textW(cd.name, 12), textW(cd.val, 10.5)) + (cd.cat === 'c' ? 14 : 6), h = cd.cat === 'c' ? 33 : 29;
       if (p.x - w / 2 < 2 || p.x + w / 2 > W - 2) continue;             // 標籤要完整落在畫面內
-      const r = [p.x - w / 2 - 3, p.y - h - 2, p.x + w / 2 + 3, p.y + 2];
-      if (rects.some(q => !(r[2] < q[0] || r[0] > q[2] || r[3] < q[1] || r[1] > q[3]))) continue;
-      if (mkR.some(q => q[4] !== cd.key && !(r[2] < q[0] || r[0] > q[2] || r[3] < q[1] || r[1] > q[3]))) continue;
+      const hit = (r, L) => L.some(q => q[4] !== cd.key && !(r[2] < q[0] || r[0] > q[2] || r[3] < q[1] || r[1] > q[3]));
+      let r = [p.x - w / 2 - 3, p.y - h - 2, p.x + w / 2 + 3, p.y + 2];
+      if (hit(r, rects)) continue;
+      if (hit(r, mkR)) {
+        // 蓋到記號時先試往上、往右、往左挪一點，都不行才不寫 · over a marker: try a little higher, then right, then left, else skip
+        const alt = [[0, -24], [w / 2 + 14, -8], [-w / 2 - 14, -8]].map(([dx, dy]) => [r[0] + dx, r[1] + dy, r[2] + dx, r[3] + dy])
+          .find(q => q[0] > 2 && q[2] < W - 2 && q[1] > 2 && !hit(q, rects) && !hit(q, mkR));
+        if (!alt) continue;
+        p.x += alt[0] - r[0]; p.y += alt[1] - r[1]; r = alt;
+      }
       rects.push(r); labRects.push(r); used[cd.cat]++;
       const el = getLabel(li++);
       if (el._key !== cd.key) { el._key = cd.key; el.innerHTML = '<b>' + esc(cd.name) + '</b><span class="v">' + esc(cd.val) + '</span>'; el.className = 'lbl ' + cd.cls; el._val = cd.val; }
