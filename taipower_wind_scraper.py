@@ -71,6 +71,9 @@ HISTORY = Path(__file__).with_name("wind_history.json")  # 滾動歷史(供前�
 # 供「發電表現」比較各併網點的平均出力與容量因數。民營風場沒有逐場的官方年發電量，這是唯一的逐場來源；
 # 它是每次抓取(約每 30 分鐘；2026-10-22 以前約每 2 小時)的瞬間值取樣，不是官方發電量統計(前端要標示)。tools/build_farm_daily.py 可從 git 歷史回補。
 FARM_DAILY = Path(__file__).with_name("data") / "archive" / "farm_daily.json"
+# 電力供需每日存檔(19995 的每日列累積；來源只留「上一年度與今年度」，這裡留著較早的日子)
+# Daily supply-and-demand archive: rows of dataset 19995 accumulated (the source keeps only last year and this year)
+GRID_DAILY = Path(__file__).with_name("data") / "archive" / "grid_daily.json"
 HISTORY_DAYS = 7         # 滾動視窗：保留最近 7 天(backfill_history.py 回填後密度為每 10 分一筆)
 MAX_POINTS = 1200        # 安全上限(7 天 × 每 10 分 144 筆 = 1008，留餘裕)，防檔案異常膨脹
 HISTORY_GAP_MIN = 65     # 即時抓取約每 30 分鐘一次，趨勢只需約每小時一筆：新資料與前前一筆相隔不到這麼久時改寫最後一筆，檔案不會跟著變大
@@ -524,9 +527,13 @@ def _pick_latest_daily_row(rows):
     return parse_grid_row(best_row or rows[-1], granularity="daily")
 
 
-def _fetch_grid_fallback():
-    """備援來源：政府開放資料平臺「過去電力供需資訊」(每日一筆，非即時)。
+_GRID_DAILY_ROWS = None    # 這次執行已下載的 19995 全部每日列(給每日存檔用，免得再下載一次)
+
+
+def _fetch_grid_daily_rows():
+    """下載政府開放資料平臺「過去電力供需資訊」(19995，每日一筆)的全部列；回傳 (網址, list[dict]) 或 (None, [])。
     透過 metadata API 動態解析實際資源網址(手法與 backfill_history.py 的 37331 回填相同)。"""
+    global _GRID_DAILY_ROWS
     urls = []
     for api in GRID_FALLBACK_META_APIS:
         try:
@@ -548,17 +555,112 @@ def _fetch_grid_fallback():
             r = requests.get(url, headers=HEADERS, timeout=30)
             r.raise_for_status()
             r.encoding = r.apparent_encoding or "utf-8"
-            rows = _grid_rows_from_text(r.text.lstrip("﻿"))
-            if not rows:
-                continue
-            parsed = _pick_latest_daily_row(rows)
-            if parsed:
-                print(f"[OK] 電力供需(每日備援) {url}：共 {len(rows)} 列，取最新 {parsed}", file=sys.stderr)
-                return parsed
-            print(f"[WARN] 電力供需(備援)欄位無法辨識 {url}（實際欄位：{sorted(rows[-1].keys())}）", file=sys.stderr)
+            rows = _grid_rows_from_text(r.text.lstrip("\ufeff"))
+            if rows:
+                _GRID_DAILY_ROWS = rows
+                return url, rows
         except Exception as e:
             print(f"[WARN] 電力供需(備援)來源不可用 {url}：{e}", file=sys.stderr)
+    return None, []
+
+
+def _fetch_grid_fallback():
+    """備援來源：政府開放資料平臺「過去電力供需資訊」(每日一筆，非即時)，取日期最新的一列。"""
+    url, rows = _fetch_grid_daily_rows()
+    if not rows:
+        return None
+    parsed = _pick_latest_daily_row(rows)
+    if parsed:
+        print(f"[OK] 電力供需(每日備援) {url}：共 {len(rows)} 列，取最新 {parsed}", file=sys.stderr)
+        return parsed
+    print(f"[WARN] 電力供需(備援)欄位無法辨識 {url}（實際欄位：{sorted(rows[-1].keys())}）", file=sys.stderr)
     return None
+
+
+GRID_WIND_KEYS = ("風力發電(萬瓩)", "風力發電(MW)", "風力(萬瓩)")
+
+
+def grid_daily_rows(rows):
+    """19995 的每日列 → {"YYYY-MM-DD": [淨尖峰供電能力, 尖峰負載, 備轉容量, 備轉容量率 %, 風力發電]}（前三項與風力都是 MW）。
+    風力發電欄是當天尖峰那一小時的平均出力（台電 2025-11-14 在資料集頁面的回覆）。
+    日期、尖峰負載或備轉容量率讀不出來的列不收；風力欄沒有值時寫 None，不補 0。
+    Rows of dataset 19995 → {date: [net peak supply capacity, peak load, operating reserve, reserve %, wind]} (MW except the %).
+    Rows without a date, a peak load or a reserve percentage are left out; a missing wind value stays None, never 0."""
+    if not rows:
+        return {}
+    k_time = _grid_find_key(rows[0], GRID_TIME_KEYS)
+    k_load = _grid_find_key(rows[0], GRID_LOAD_KEYS, GRID_LOAD_HINTS)
+    k_sup = _grid_find_key(rows[0], GRID_SUPPLY_KEYS, GRID_SUPPLY_HINTS)
+    k_res = _grid_find_key(rows[0], GRID_RESERVE_KEYS, GRID_RESERVE_HINTS)
+    k_pct = _grid_find_key(rows[0], GRID_PCT_KEYS, GRID_PCT_HINTS)
+    k_wind = _grid_find_key(rows[0], GRID_WIND_KEYS)
+    if not (k_time and k_load and k_pct):
+        return {}
+    out = {}
+    for row in rows:
+        d = _grid_fmt_date(strip_html(str(row.get(k_time, ""))))
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d or ""):
+            continue
+        load, pct = _grid_num_mw(row, k_load), to_float(row.get(k_pct))
+        if load is None or pct is None:
+            continue
+        out[d] = [_grid_num_mw(row, k_sup), load, _grid_num_mw(row, k_res), pct, _grid_num_mw(row, k_wind)]
+    return out
+
+
+def load_grid_daily(path=None):
+    try:
+        return json.loads((path or GRID_DAILY).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"days": {}}
+
+
+def update_grid_daily(rows, path=None, now=None):
+    """把這次下載到的每日列併進存檔：來源有的日子以來源為準(台電會更正)，來源已經拿掉的較早日子留著。
+    內容沒變就不寫檔(排程每半小時跑一次，不能每次都產生 commit)。回傳新增或更動的天數。
+    Merge the downloaded rows into the archive: the source wins for days it still lists, earlier days it has dropped stay.
+    Nothing is written when nothing changed. Returns the number of days added or changed."""
+    path = path or GRID_DAILY
+    fresh = grid_daily_rows(rows)
+    if not fresh:
+        return 0
+    store = load_grid_daily(path)
+    days = store.get("days") or {}
+    changed = sum(1 for d, v in fresh.items() if days.get(d) != v)
+    if not changed:
+        return 0
+    days.update(fresh)
+    keys = sorted(days)
+    meta = {
+        "source": "台灣電力公司「過去電力供需資訊」（政府資料開放平臺資料集 19995）",
+        "source_en": "Taiwan Power Company, “Past power supply and demand information” (data.gov.tw dataset 19995)",
+        "url": "https://data.gov.tw/dataset/19995",
+        "license": "政府資料開放授權條款－第1版",
+        "license_en": "Open Government Data License, version 1.0 (Taiwan)",
+        "fields": ["date", "supply_capacity_mw", "peak_load_mw", "reserve_mw", "reserve_pct", "wind_mw"],
+        "method": "One row per day from the dataset's CSV, converted from 萬瓩 (10 MW) to MW: net peak supply capacity, peak load, "
+                  "operating reserve, operating reserve percentage and the dataset's wind column (風力發電): the average output in the hour of the "
+                  "day's peak, per Taipower's reply of 14 Nov 2025 on the dataset page (各機組發電資訊為該日尖峰時之小時平均出力); the peak load is "
+                  "the instantaneous system peak. The source lists the previous "
+                  "year and the current year up to its latest day; taipower_wind_scraper.py merges every download, so earlier days stay "
+                  "after the source drops them and corrected days follow the source. Daily official figures, not live.",
+        "first": keys[0], "last": keys[-1],
+        "updated": (now or dt.datetime.now(TZ)).isoformat(timespec="seconds"),
+    }
+    lines = ['{"meta":' + json.dumps(meta, ensure_ascii=False) + ',', '"days":{']
+    for i, k in enumerate(keys):
+        row = [int(v) if isinstance(v, float) and v.is_integer() else v for v in days[k]]     # 整數 MW 不寫 .0，檔案小一點
+        lines.append(json.dumps(k) + ':' + json.dumps(row, separators=(",", ":")) + (',' if i < len(keys) - 1 else ''))
+    lines.append('}}')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text('\n'.join(lines) + '\n', encoding="utf-8")
+    return changed
+
+
+def grid_daily_due(now):
+    """即時來源讀得到時(self-hosted runner)，每日存檔另外下載的時段：每 6 小時的前半小時，約一天 4 次。
+    When the live source works (self-hosted runner) the daily file is fetched separately, in the first half hour of every sixth hour."""
+    return now.hour % 6 == 0 and now.minute < 30
 
 
 def fetch_grid_status():
@@ -881,6 +983,15 @@ def main():
                 ensure_ascii=False, indent=2), encoding="utf-8")
     except Exception as e:
         print(f"[WARN] 電力供需處理失敗（不影響風力資料）：{e}", file=sys.stderr)
+    try:                                # 電力供需每日存檔：備援來源這次已下載就直接用，否則每 6 小時另外下載一次
+        rows = _GRID_DAILY_ROWS
+        if rows is None and grid_daily_due(dt.datetime.now(TZ)):
+            rows = _fetch_grid_daily_rows()[1]
+        n_grid = update_grid_daily(rows) if rows else 0
+        if n_grid:
+            print(f"[OK] 電力供需每日存檔：新增或更動 {n_grid} 天 → {GRID_DAILY.name}", file=sys.stderr)
+    except Exception as e:
+        print(f"[WARN] 電力供需每日存檔失敗（不影響風力資料）：{e}", file=sys.stderr)
 
     out = {
         "updated": dt.datetime.now(TZ).isoformat(timespec="seconds"),
@@ -924,12 +1035,45 @@ def _self_check():
     assert plan == [GENARY_URL] * PRIMARY_TRIES + [GENARY_URL_ALT]
     assert headers_for(GENARY_URL_ALT) is BROWSER_HEADERS
     assert headers_for(GENARY_URL) is HEADERS
+    # 電力供需每日存檔：萬瓩換 MW、缺值不補 0、來源更正時跟著改、來源拿掉的舊日子留著、沒變就不寫檔
+    import tempfile
+    head = {"日期": "", "淨尖峰供電能力(萬瓩)": "", "尖峰負載(萬瓩)": "", "備轉容量(萬瓩)": "", "備轉容量率(%)": "", "風力發電(萬瓩)": ""}
+    mk = lambda *v: dict(zip(head, v))
+    r1 = [mk("20250101", "3106.4", "2799.4", "307", "10.97", "136.4"), mk("20250102", "3412.1", "2961.7", "450.4", "15.21", ""),
+          mk("合計", "1", "2", "3", "4", "5"), mk("20250103", "3751.5", "", "786.6", "26.53", "1")]
+    got = grid_daily_rows(r1)
+    assert got == {"2025-01-01": [31064.0, 27994.0, 3070.0, 10.97, 1364.0], "2025-01-02": [34121.0, 29617.0, 4504.0, 15.21, None]}, got
+    with tempfile.TemporaryDirectory() as td:
+        gp = Path(td) / "g.json"
+        assert update_grid_daily(r1, gp) == 2 and update_grid_daily(r1, gp) == 0
+        stamp = gp.read_text(encoding="utf-8")
+        r2 = [mk("20250102", "3412.1", "2961.7", "450.4", "15.3", "285.3"), mk("20260104", "3300", "2800", "500", "17.86", "100")]
+        assert update_grid_daily(r2, gp) == 2
+        g = load_grid_daily(gp)
+        assert list(g["days"]) == ["2025-01-01", "2025-01-02", "2026-01-04"] and g["days"]["2025-01-02"][3:] == [15.3, 2853.0]
+        assert g["meta"]["first"] == "2025-01-01" and g["meta"]["last"] == "2026-01-04" and stamp != gp.read_text(encoding="utf-8")
+        assert update_grid_daily([], gp) == 0 and update_grid_daily([{"x": "1"}], gp) == 0
+    assert grid_daily_due(dt.datetime(2026, 12, 9, 6, 10)) and not grid_daily_due(dt.datetime(2026, 12, 9, 6, 40)) \
+        and not grid_daily_due(dt.datetime(2026, 12, 9, 7, 10))
     print("self-check ok")
+
+
+def grid_daily_main():
+    """只更新電力供需每日存檔(手動補資料或第一次建立時用)。Update only the daily supply-and-demand archive."""
+    url, rows = _fetch_grid_daily_rows()
+    if not rows:
+        print("[ERROR] 19995 的每日資料下載不到", file=sys.stderr)
+        sys.exit(1)
+    n = update_grid_daily(rows)
+    g = load_grid_daily()
+    print(f"[OK] {url}：{len(rows)} 列，新增或更動 {n} 天；存檔 {g['meta']['first']} 至 {g['meta']['last']}，共 {len(g['days'])} 天", file=sys.stderr)
 
 
 if __name__ == "__main__":
     if "--self-check" in sys.argv:
         _self_check()
+    elif "--grid-daily" in sys.argv:
+        grid_daily_main()
     else:
         main()
 

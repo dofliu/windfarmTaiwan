@@ -15,6 +15,12 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.31.0 — 2026-12-10
+
+- Taiwan live › Charts gains **Supply & demand** (`#/live/charts?mode=grid`, also "Daily trend →" on the dashboard's grid row): the official daily figures of Taipower's "Past power supply and demand information" (open dataset 19995) for the last 30 days, 90 days, year or everything — operating reserve (with Taipower's supply-light thresholds at 10% and 6%), peak load against net peak supply capacity, and the wind output in the hour of each day's peak (Taipower: each unit's figure is the average output in the hour of the day's peak; shown with its share of the day's peak load), plus four cards for the latest day, the tightest day, the highest peak load and the most wind in the peak hour. Every chart switches to a table; the page says these are official figures, one per day, not live, and shows the last day covered.
+- A new data file, `data/archive/grid_daily.json`: the scraper used to keep only the latest row of dataset 19995 and now merges the whole daily file into an archive (the source lists only last year and this year, so earlier days stay in the archive; corrected days follow the source; nothing is written when nothing changed). It starts on 1 Jan 2025. The data page offers it as "Taiwan daily supply and demand".
+- Charts: date labels on daily series are spaced by the chart's width, so the dates of the long-term trend no longer overlap on phones.
+
 ## v3.30.4 — 2026-12-09
 
 - Farm data: GEM had four operating records in Esashi, Hokkaido (76 MW in all), but there are only two farms: Japan Wind Development’s Esashi Kita Wind Farm (2011, ten 1,950 kW JSW units, 19.5 MW; NEDO’s installation list and Japan Wind Development’s own farm list) and the J-POWER group’s Esashi Wind Farm (commercial operation February 2023, five GE 4.2 MW units, 21 MW, replacing the 28 Lagerwey units of 2001). The duplicate 2011 record under Eurus and a 15 MW record with no matching farm are removed; Esashi Kita moves from Niigata to its turbines in northern Esashi with its capacity set to 19.5 MW, and Esashi Wind Farm moves to the GE turbines (turbine coordinates from The Wind Power).

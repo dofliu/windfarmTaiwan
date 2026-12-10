@@ -85,6 +85,7 @@ jobs:
           git add wind_realtime.json wind_history.json
           [ -f data/archive/farm_daily.json ] && git add data/archive/farm_daily.json || true
           [ -f grid_status.json ] && git add grid_status.json || true
+          [ -f data/archive/grid_daily.json ] && git add data/archive/grid_daily.json || true
           git diff --staged --quiet || git commit -m "chore: update wind data $(date -u +%FT%TZ)"
           for i in 1 2 3 4; do
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && exit 0

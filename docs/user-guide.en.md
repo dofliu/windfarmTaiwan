@@ -58,13 +58,13 @@ How to use the 風電風情 · Taiwan Wind Watch site (`https://dofliu.github.io
 |---|---|---|
 | **Dashboard** | `#/live` | National figures and an output gauge for every farm |
 | **Farm grid** | `#/live/wall` | The 30 units / farms as tiles sorted by output, coloured by availability |
-| **Charts** | `#/live/charts` | Ranking, output mix and the official long-term trend |
+| **Charts** | `#/live/charts` | Ranking, output mix, the official long-term trend and the daily supply-and-demand trend |
 | **Map** | `#/live/map` | Farms on a satellite map; circle size = installed capacity; offline, a sketch of Taiwan instead |
 
 ### Dashboard
 
 - **Five figures**: Taiwan's live wind output, total installed capacity, overall availability (= output ÷ installed capacity), CO₂ avoided per hour (estimate), and the number of units / farms running.
-- **Grid**: the operating reserve light (ample / tight / alert / curtailment alert). When Taipower's live supply-demand report cannot be fetched from cloud servers, the daily government open-data figure is used and labelled "official daily data (published monthly), not live": it has one row per day but is only updated around the 5th of each month, up to the end of the previous month, so it can lag by up to about five weeks.
+- **Grid**: the operating reserve light (ample / tight / alert / curtailment alert). When Taipower's live supply-demand report cannot be fetched from cloud servers, the daily government open-data figure is used and labelled "official daily data (published monthly), not live": it has one row per day but is only updated around the 5th of each month, up to the end of the previous month, so it can lag by up to about five weeks. "Daily trend →" at the end of the row opens the supply-and-demand charts on the Charts tab.
 - **What this power means**: households supplied right now, wind's share of live national generation, today's generation so far, and today's avoided CO₂ as trees. **Tap the first card to compare with something else** (the dots show which one; the browser remembers it): homes (0.5 kW each on average; Taipower: the average home used 308 kWh a month outside summer and 418 kWh in summer in 2025) → 1-ton air conditioners running at once (~900 W each, Hsinchu County appliance table) → phones fully charged per hour (0.019 kWh each, US EPA) → Gogoro batteries charged per hour (1.74 kWh each, Gogoro) → Taipei Metro systems on average (stations + trains use ~700 GWh a year, Taipei Metro 2025 business plan, 2023 figure). These are conversions, not what the wind power actually supplies.
 - **Sort & filter** (open the toolbar): sort by output, availability, capacity or name; group by type or developer; show only offshore, onshore, operating or in development; filter by developer, turbine maker or size.
   Your changes are remembered in this browser for the next visit and written into the link (e.g. `#/live?sort=cap&type=offshore`, section 7), so copying the link shares the same view; "Reset" goes back to all farms by output. Opening someone else's link does not change what you saved.
@@ -77,6 +77,8 @@ How to use the 風電風情 · Taiwan Wind Watch site (`https://dofliu.github.io
 - **Ranking**: every farm's output right now; click a bar for details. Farms with no output right now fold into one line, "N more with no output right now", which opens the rest.
 - **Output mix**: by developer and by offshore / onshore.
 - **Long-term**: Taipower's official retrospective data (open dataset 37331, Taipower-owned units only, about 4–5 months behind): the strongest and weakest days, generation over the period, a wind calendar heat map and the daily trend; one unit can be shown on its own.
+- **Supply & demand** (`#/live/charts?mode=grid`, also "Daily trend →" on the dashboard's grid row): the official daily figures of Taipower's "Past power supply and demand information" (open dataset 19995) for the last 30 days, 90 days, year or everything. Four cards: the latest day's operating reserve, the tightest day in the period, the day with the highest peak load and the day with the most wind in the peak hour (with its share of that day's peak load); three charts: operating reserve (the dashed lines are Taipower's supply-light thresholds: 10% and above "ample", 6% and below "alert"), peak load against net peak supply capacity, and the wind output in the hour of each day's peak.
+  These are official figures, one per day, not live; the wind column is the average output in the hour of the day's peak (Taipower's explanation on the dataset page: for a peak at 13:30, the 13:00–14:00 average), not the day's average or maximum output and not this site's live samples, so do not compare it with the long-term trend or the farm cards. Taipower's file lists only last year and this year; the site merges every fetch into an archive (`data/archive/grid_daily.json`), so earlier days stay, and the line above the charts shows the last day covered.
 - Every chart switches to a **table**, and the arrow keys step through the values.
 - "📊 Capacity factor rankings (live samples)" opens the globe's Output dialog (4.8) to compare the sampled results of every grid unit, private farms included.
 
@@ -365,6 +367,7 @@ The eight stops, by year:
 |---|---|---|
 | Taiwan daily samples per grid unit | each unit's daily average output, capacity factor and sample count (the site's sampled estimates) | Taipower live data (Open Government Data License) |
 | Taiwan daily total output | each day's average total and highest sample | same |
+| Taiwan daily supply and demand | each day's net peak supply capacity, peak load, operating reserve, reserve percentage and wind in the hour of the peak (MW) | Taipower's "Past power supply and demand information" (dataset 19995, Open Government Data License) |
 | National capacity by year 1980–2025 | year-end cumulative, onshore and offshore | Energy Administration, JWPA, IRENA (via Our World in Data) |
 | Measured yearly farm output | farms with official per-farm figures: generation and capacity factor | EIA-923, Taipower, the Danish Energy Agency, AEMO, Elexon |
 | Operating wind farms | name, position, capacity, start year, type | Global Energy Monitor, USWTDB, MaStR, the site's own records |
@@ -401,7 +404,7 @@ The eight stops, by year:
 
 The link is the view: share it and the other person sees the same thing. The globe keeps its link up to date as you use it.
 
-**Taiwan live**: `#/live?farm=<id>` opens a farm's details (on any tab, e.g. `#/live/wall?farm=wo1`); `#/live/charts?mode=bar|donut|hist` picks the chart (ranking, mix, long-term).
+**Taiwan live**: `#/live?farm=<id>` opens a farm's details (on any tab, e.g. `#/live/wall?farm=wo1`); `#/live/charts?mode=bar|donut|hist|grid` picks the chart (ranking, mix, long-term, supply and demand).
 Dashboard sort and filters (on `#/live` only; defaults are left out): `sort=ratio|cap|name` (availability, capacity, name; output by default), `group=dev` (group by developer), `type=offshore|onshore|commercial|building`, `size=L|M|S` (large >300 MW, medium 100–300 MW, small <100 MW), `dev` and `brand` (developer and maker, using the names in the toolbar menus; picking them there and copying the link is easiest). Example: `#/live?sort=cap&type=offshore`. A link that carries them wins; otherwise the dashboard uses what this browser remembered. These parameters, `farm` and `mode` are written into the link as you go.
 
 **Schedule status**: `#/status` lists the last data time of every source (Taipower live, daily samples, supply and demand, each live source abroad, Wind now, the official retrospective archive), the latest run of every schedule (GitHub Actions) and the upload time of the single-file copies; green = within the expected cadence, amber = late, red = far behind or the last run failed, with a one-line summary at the top; the page reloads every 5 minutes while open. Run results come from GitHub's public API (no login, 60 requests per hour per IP; beyond that only the data times are shown).

@@ -138,13 +138,18 @@ function line(host, o) {
       const svg = svgEl(W, H, o.title);
       let g = '<g class="ax">';
       tk.list.forEach(v => { g += `<line x1="${pl}" x2="${W - pr}" y1="${sy(v)}" y2="${sy(v)}" ${v === 0 ? 'class="base"' : ''}/><text x="${pl - 8}" y="${sy(v) + 4}" text-anchor="end">${WW.esc(yf(v))}</text>`; });
-      const every = o.xEvery || (() => { const span = xmax - xmin, want = Math.max(3, Math.floor(iw / 70)); const c = [1, 2, 5, 10, 20, 25, 50]; return c.find(s => span / s <= want) || 50; })();
+      const every = typeof o.xEvery === 'function' ? o.xEvery(iw) : o.xEvery || (() => { const span = xmax - xmin, want = Math.max(3, Math.floor(iw / 70)); const c = [1, 2, 5, 10, 20, 25, 50]; return c.find(s => span / s <= want) || 50; })();
       X.forEach(x => { if ((x % every === 0) || x === xmax) { if (x !== xmax && xmax - x < every * 0.45) return; g += `<text x="${sx(x)}" y="${H - 8}" text-anchor="middle">${WW.esc(o.xFmt ? o.xFmt(x) : x)}</text>`; } });
       g += '</g>';
       // 註記（垂直細線＋上方文字），不與資料搶視覺
       (o.annotations || []).forEach(a => {
         const xx = sx(a.x);
         g += `<line x1="${xx}" x2="${xx}" y1="${pt - 4}" y2="${pt + ih}" style="stroke:rgba(var(--fg-rgb),.14)"/><text class="dl2" x="${xx}" y="${pt - 9}" text-anchor="${xx > W - 90 ? 'end' : xx < pl + 60 ? 'start' : 'middle'}">${WW.esc(a.label)}</text>`;
+      });
+      // 水平參考線（門檻值）：細虛線＋右端小字，不搶資料 · horizontal reference lines (thresholds)
+      (o.hlines || []).forEach(h => {
+        if (h.y > tk.top) return;
+        g += `<line x1="${pl}" x2="${W - pr}" y1="${sy(h.y)}" y2="${sy(h.y)}" stroke-dasharray="4 4" style="stroke:rgba(var(--fg-rgb),.42)"/><text class="dl2" x="${W - pr - 4}" y="${sy(h.y) - 5}" text-anchor="end">${WW.esc(h.label)}</text>`;
       });
       S.forEach((s, k) => {
         const top = stackTop[k].map((v, i) => `${sx(X[i]).toFixed(1)},${sy(v).toFixed(1)}`);
@@ -179,6 +184,7 @@ function line(host, o) {
         const tf = o.tipFmt || yf;
         const rows = S.map(s => ({ color: s.color, name: s.name, value: tf(s.values[i] || 0) })).reverse();
         if (o.stacked && o.totalLabel) rows.unshift({ name: o.totalLabel, value: tf(stackTop[S.length - 1][i]) });
+        if (o.tipRows) rows.push(...o.tipRows(i));       // tooltip 另外加的列（例：占比）· extra tooltip rows
         const off = offset();
         tip.show(off.x + xx, off.y + sy(stackTop[S.length - 1][i]), o.xFmt ? o.xFmt(X[i]) : String(X[i]), rows);
       }

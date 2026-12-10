@@ -132,6 +132,26 @@ const ROUTES = [
   }],
   ['#/live/wall', 3500],
   ['#/live/charts', 4000],
+  ['#/live/charts?mode=grid', 5000, async () => {
+    // 電力供需每日趨勢：三張圖都畫出來、卡片的數字與資料檔一致、切換期間後列數跟著變 · the supply-and-demand trend: three charts, cards agree with the file, the period chips work
+    const pause = ms => new Promise(r => setTimeout(r, ms));
+    const J = await WW.getLiveJSON('./' + WW.DATA.gridDaily), ks = Object.keys(J.days).sort(), last = ks[ks.length - 1];
+    for (let i = 0; i < 20 && document.querySelectorAll('#chartwrap .fig svg').length < 3; i++) await pause(250);
+    const figs = document.querySelectorAll('#chartwrap .fig svg').length;
+    if (figs !== 3) return 'grid: expected 3 charts, got ' + figs;
+    if (!document.querySelector('#chartmode button[data-c="grid"].is-on')) return 'grid: the mode button is not on';
+    const cards = [...document.querySelectorAll('#chartwrap .histcard')].map(c => c.textContent);
+    if (cards.length !== 4) return 'grid: expected 4 cards, got ' + cards.length;
+    if (!cards[0].includes(J.days[last][3].toFixed(1))) return 'grid: the latest card does not show ' + J.days[last][3] + ': ' + cards[0];
+    const note = document.getElementById('chartnote').textContent;
+    if (!note.includes(J.meta.last) || !note.includes('19995')) return 'grid: the source line lacks the dataset or the last day: ' + note;
+    const rowsOf = () => document.querySelectorAll('#gridpct tbody tr').length;
+    const n90 = rowsOf();
+    document.querySelector('#chartwrap .histchips button[data-n="0"]').click(); await pause(400);
+    if (rowsOf() !== ks.length || n90 >= ks.length || n90 > 90) return 'grid: period chips: 90 days ' + n90 + ', all ' + rowsOf() + ' of ' + ks.length;
+    if (!document.querySelector('#chartwrap .gridnote') || !/最低|Tightest/.test(cards[1])) return 'grid: the reading note or the cards are missing';
+    return '';
+  }],
   ['#/live/map', 4000, () => {
     // 衛星地圖，或地圖元件載不到時的離線簡圖 · Leaflet map, or the offline sketch when it cannot load
     return document.querySelector('#map.leaflet-container') || document.querySelectorAll('#map .fbdot').length ? '' : 'map: neither the map nor the offline sketch';
@@ -337,9 +357,9 @@ const ROUTES = [
   ['#/teach/jh', 4000, () => document.querySelectorAll('#page-teach .ttbl').length >= 3 && document.querySelector('#page-teach .tws') && document.querySelector('#page-teach .tkey') ? '' : 'teach/jh: tables, worksheet or key missing'],
   ['#/teach/sh', 6000, () => document.querySelectorAll('#page-teach .tkey .ttbl tbody tr').length >= 4 ? '' : 'teach/sh: worked examples from generation.json missing'],
   ['#/data', 8000, () => {
-    // 資料下載：七個資料集都算出列數、出處與授權都填上 · the data page: every dataset counted, source and licence filled
+    // 資料下載：八個資料集都算出列數、出處與授權都填上 · the data page: every dataset counted, source and licence filled
     const n = [...document.querySelectorAll('#page-data .dn')].filter(e => /\d/.test(e.textContent)).length, s = [...document.querySelectorAll('#page-data .dsrct')].filter(e => e.textContent.length > 20).length;
-    return n === 7 && s === 7 && document.querySelector('#page-data .dcite') ? '' : `data: ${n}/7 counted, ${s}/7 sourced`;
+    return n === 8 && s === 8 && document.querySelector('#page-data .dcite') ? '' : `data: ${n}/8 counted, ${s}/8 sourced`;
   }],
   ['#/kids', 3000, () => document.querySelector('#page-kids .khome h1') ? '' : 'kids: home page missing'],
   ['#/kids/globe', 6000, () => {

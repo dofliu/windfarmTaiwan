@@ -199,6 +199,10 @@ WW.addI18n({
   cn_bar:{zh:"全部風場依即時出力排名 · 顏色越亮＝可用率越高 · 點一下看詳情",en:"All farms ranked by live output · brighter = higher availability · click for details"},
   cn_donut:{zh:"此刻出力由哪些開發商、哪種類型貢獻",en:"Who is generating right now, by developer and by type"},
   cn_hist:{zh:"官方回溯資料（開放資料集 37331）· 台電自有風力機組小計，不含民營購電 · 季度回溯檔，非即時",en:"Official retrospective data (dataset 37331) · Taipower-owned wind only (excl. IPP) · quarterly archive, not live"},
+  c_grid:{zh:"電力供需",en:"Supply & demand"},
+  grid_trend:{zh:"每日趨勢",en:"Daily trend"},
+  gd_loading:{zh:"電力供需每日資料載入中…",en:"Loading daily supply-and-demand data…"},
+  gd_none:{zh:"還沒有電力供需每日存檔（抓取程式還沒有執行，或下載失敗）",en:"No daily supply-and-demand archive yet (the scraper has not run, or the download failed)"},
   hist_loading:{zh:"長期趨勢資料載入中…",en:"Loading long-term data…"},
   hist_none:{zh:"尚無長期存檔資料（backfill 尚未執行或抓取失敗）",en:"No long-term archive yet (backfill not run or fetch failed)"},
   hist_avg:{zh:"單日平均",en:"Daily average"},hist_max:{zh:"單日最大",en:"Daily max"},
@@ -450,7 +454,7 @@ function paintGrid(){
   const st=GRID.source_time?(isDaily?GRID.source_time.slice(0,10):fmtSrc(GRID.source_time)):"";
   el.innerHTML=`<span class="gi"><span class="gdot" style="background:${tier.c}" aria-hidden="true"></span>${esc(label)}</span><span class="gsep">·</span>
     <span class="gw"><b>${GRID.reserve_pct.toFixed(1)}%</b> ${t("grid_reserve")}</span>${windTxt}
-    <span class="gsrc">${srcLabel}${st?` ${st}`:""}</span>`;
+    <span class="gsrc">${srcLabel}${st?` ${st}`:""}</span><a class="glink" href="#/live/charts?mode=grid">${t("grid_trend")} <span class="arr" aria-hidden="true">→</span></a>`;
 }
 // 今日(台北)累積發電量(MWh)：用真實歷史的 total 對時間梯形積分；不足則回 null
 function todayEnergyMWh(){
@@ -845,10 +849,13 @@ function paintChart(){
   const note=document.getElementById("chartnote");
   document.querySelectorAll("#chartmode button").forEach(x=>{const on=x.dataset.c===chartMode;x.classList.toggle("is-on",on);x.setAttribute("aria-pressed",on?"true":"false");});
   if(chartMode==="hist"){note.textContent=t("cn_hist");chartHist(wrap);return;}
+  if(chartMode==="grid"){chartGrid(wrap,note);return;}
   wrap.textContent="";
   if(chartMode==="bar"){chartBar(wrap);note.textContent=t("cn_bar");}
   else{chartMix(wrap);note.textContent=t("cn_donut");}
 }
+// 每日序列的 X 軸標籤間隔：依繪圖區寬度決定（一個日期標籤約 96px），手機上才不會疊在一起 · label spacing for daily series, from the plot width
+const dayEvery=n=>iw=>Math.max(1,Math.ceil(n/Math.max(2,Math.floor(iw/96))));
 // ===== 長期趨勢：官方回溯每日摘要(wind_archive_daily.json，由 backfill_history.py 產生) =====
 let ARCHD=null,ARCHD_STATE="idle",histUnit=null;   // idle→loading→ok/fail；histUnit=null 為全部
 function histRows(){                                // 目前選擇的 [{d,avg,max}]
@@ -917,11 +924,118 @@ function chartHist(wrap){
   WW.chart.line(document.getElementById("histline"),{
     title:EN()?"📈 Daily trend (MW)":"📈 每日趨勢（MW）",
     subtitle:`${ds[0].d} ～ ${ds[ds.length-1].d}${histUnit?` · ${histUnit}`:""}`,
-    x:ds.map((r,i)=>i),xFmt:i=>lbl(ds[i].d),xEvery:Math.max(7,Math.round(ds.length/6)),
+    x:ds.map((r,i)=>i),xFmt:i=>lbl(ds[i].d),xEvery:dayEvery(ds.length),
     series:[{name:t("hist_max"),color:"#6fb3ff",values:ds.map(r=>r.max)},{name:t("hist_avg"),color:GEN.hi,values:ds.map(r=>r.avg),area:true}],
     yFmt:v=>WW.int(v),height:300,
     table:{head:[EN()?"Date":"日期",t("hist_avg")+" (MW)",t("hist_max")+" (MW)"],rows:ds.map(r=>[r.d,String(r.avg),String(r.max)])},
     source:t("cn_hist")});
+}
+
+// ===== 電力供需每日趨勢：台電「過去電力供需資訊」(19995) 的每日列，由 taipower_wind_scraper.py 累積成 data/archive/grid_daily.json =====
+// 每天一筆的官方數字，不是即時；出處、授權與資料到哪一天都從檔案的 meta 讀。只畫全系統的供需與資料集的風力欄，不畫其他能源別。
+// Daily official figures (not live) accumulated from dataset 19995; source, licence and the last day come from the file's meta. System totals and the wind column only.
+let GRIDD=null,GRIDD_STATE="idle",gridRange=90;    // idle→loading→ok/fail；gridRange＝最近幾天（0＝全部）
+const GRID_RANGES=[[30,"30 天","30 days"],[90,"90 天","90 days"],[365,"1 年","1 year"],[0,"全部","All"]];
+const GRID_COL={sup:"#3B8FE0",load:"#B8892F",pct:"#3B8FE0",wind:"var(--live)"};
+// 「風力發電」欄的定義：台電 2025-11-14 在資料集頁面（data.gov.tw/dataset/19995 的「回應」）答覆「各機組發電資訊為該日尖峰時之小時平均出力
+// (例如：該日尖峰發生於13:30，則各機組發電資訊即為13:00-14:00之小時平均出力)」；尖峰負載是系統的瞬時尖峰負載。
+// 備轉容量率的算式見台電資料集 25850 的備註；10% 與 6% 是台電供電燈號「供電充裕」「供電警戒」的分界。
+const GRID_NOTE={
+  zh:"備轉容量率＝（淨尖峰供電能力－瞬時尖峰負載）÷瞬時尖峰負載，是台電衡量當天供電餘裕的指標；虛線是台電供電燈號的兩個分界：10% 以上「供電充裕」、6% 以下「供電警戒」。"+
+     "「風力發電」是當天尖峰那一小時的平均出力（台電在資料集頁面的說明：尖峰在 13:30 的話，就是 13:00–14:00 的平均），一天只有這一個數字——不是當天的平均或最大出力，也不是本站即時取樣的數字，所以不要拿來和「長期趨勢」或風場卡片的數字相加或相比。尖峰在傍晚還是中午、那時風大不大，都會影響這個數字。"+
+     "資料每天一筆、不是即時；台電的檔案只列上一年度與今年度，本站把每次下載到的併進存檔，較早的日子會留著。",
+  en:"Operating reserve = (net peak supply capacity − instantaneous peak load) ÷ instantaneous peak load, Taipower's measure of the day's supply margin; the dashed lines are two of Taipower's supply-light thresholds: 10% and above is “ample”, 6% and below is “alert”. "+
+     "“Wind” is the average output in the hour of the day's peak (Taipower's explanation on the dataset page: for a peak at 13:30 it is the 13:00–14:00 average), one figure per day — not the day's average or maximum output and not this site's live samples, so do not add it to or compare it with the long-term trend or the farm cards. Whether the peak falls at midday or in the evening, and how windy that hour is, both move it. "+
+     "One figure per day, not live; Taipower's file lists only last year and this year, and the site merges every download so earlier days stay."};
+function gridRows(){                                // [{d,sup,load,res,pct,wind}]，依日期排序、只留選定期間
+  const days=(GRIDD&&GRIDD.days)||{};
+  const all=Object.keys(days).sort().map(d=>{const v=days[d];return{d,sup:v[0],load:v[1],res:v[2],pct:v[3],wind:v[4]};})
+    .filter(r=>typeof r.load==="number"&&typeof r.pct==="number");
+  if(!gridRange||!all.length)return all;
+  const cut=new Date(new Date(all[all.length-1].d+"T00:00:00Z").getTime()-(gridRange-1)*864e5).toISOString().slice(0,10);
+  return all.filter(r=>r.d>=cut);
+}
+function gridCards(ds){
+  const md=d=>{const[y,m,dd]=d.split("-");return EN()?`${MN[+m]} ${+dd}, ${y}`:`${y}/${+m}/${+dd}`;};
+  const last=ds[ds.length-1],low=ds.reduce((a,b)=>b.pct<a.pct?b:a),top=ds.reduce((a,b)=>b.load>a.load?b:a);
+  const tier=reserveTier(last.pct,null);
+  const card=(ti,v,k)=>`<div class="histcard"><div class="ht">${ti}</div><div class="hv">${v}</div><div class="hk">${k}</div></div>`;
+  const mw=v=>`${WW.int(v)}<small>MW</small>`,pc=v=>`${v.toFixed(1)}<small>%</small>`;
+  const wd=ds.filter(r=>typeof r.wind==="number"&&r.load>0);
+  let windCard="";
+  if(wd.length){
+    const wtop=wd.reduce((a,b)=>b.wind>a.wind?b:a),share=r=>r.wind/r.load*100;
+    const mean=wd.reduce((s,r)=>s+r.wind,0)/wd.length,mshare=wd.reduce((s,r)=>s+share(r),0)/wd.length;
+    windCard=card(EN()?"🌬️ Most wind in the peak hour":"🌬️ 尖峰那一小時風力發電最多的一天",`${md(wtop.d)} · ${mw(wtop.wind)}`,
+      EN()?`${share(wtop).toFixed(1)}% of that day's peak load · period average ${WW.int(mean)} MW (${mshare.toFixed(1)}%)`
+        :`占當天尖峰負載 ${share(wtop).toFixed(1)}% · 期間平均 ${WW.int(mean)} MW（${mshare.toFixed(1)}%）`);
+  }
+  return `<div class="histcards">${
+    card(EN()?`Latest day · ${md(last.d)}`:`最新一天 · ${md(last.d)}`,
+      `<span class="gdot" style="background:${tier.c}" aria-hidden="true"></span>${pc(last.pct)}`,
+      EN()?`operating reserve · peak load ${WW.int(last.load)} MW`:`備轉容量率 · 尖峰負載 ${WW.int(last.load)} MW`)}${
+    card(EN()?"Tightest day in the period":"期間備轉容量率最低的一天",`${md(low.d)} · ${pc(low.pct)}`,
+      EN()?`peak load ${WW.int(low.load)} MW${typeof low.res==="number"?` · reserve ${WW.int(low.res)} MW`:""}`
+        :`尖峰負載 ${WW.int(low.load)} MW${typeof low.res==="number"?` · 備轉容量 ${WW.int(low.res)} MW`:""}`)}${
+    card(EN()?"Highest peak load in the period":"期間尖峰負載最高的一天",`${md(top.d)} · ${mw(top.load)}`,
+      EN()?`operating reserve ${top.pct.toFixed(1)}% that day`:`當天備轉容量率 ${top.pct.toFixed(1)}%`)}${windCard}</div>`;
+}
+function gridSource(){                              // 出處列：從 meta 讀，不寫死
+  const m=(GRIDD&&GRIDD.meta)||{};
+  const src=EN()?(m.source_en||m.source||""):(m.source||""),lic=EN()?(m.license_en||m.license||""):(m.license||"");
+  return (EN()?`Data: ${src}${lic?` · ${lic}`:""} · one official figure per day, not live · through ${m.last||""}`
+              :`資料：${src}${lic?`（${lic}）`:""}· 每天一筆的官方數字，不是即時 · 資料到 ${m.last||""}`);
+}
+function chartGrid(wrap,note){
+  if(GRIDD_STATE!=="ok"){
+    if(GRIDD_STATE==="idle"){
+      GRIDD_STATE="loading";
+      WW.getLiveJSON("./"+WW.DATA.gridDaily).then(j=>{GRIDD=j;GRIDD_STATE=j&&j.days&&Object.keys(j.days).length>1?"ok":"fail";}).catch(()=>{GRIDD_STATE="fail";})
+        .finally(()=>{if(chartMode==="grid"&&curView==="charts")paintChart();});
+    }
+    note.textContent="";
+    wrap.innerHTML=`<div class="empty">${t(GRIDD_STATE==="fail"?"gd_none":"gd_loading")}</div>`;return;
+  }
+  const ds=gridRows();
+  note.textContent=gridSource();
+  if(ds.length<2){wrap.innerHTML=`<div class="empty">${t("gd_none")}</div>`;return;}
+  const chips=`<div class="histchips" role="group" aria-label="${EN()?"Period":"期間"}">${GRID_RANGES.map(([n,zh,en])=>
+    `<button type="button" class="chip ${gridRange===n?"is-on":""}" aria-pressed="${gridRange===n}" data-n="${n}">${EN()?en:zh}</button>`).join("")}</div>`;
+  wrap.innerHTML=`<div class="histpanel gridpanel">${chips}${gridCards(ds)}
+    <div id="gridpct"></div><div id="gridload"></div><div id="gridwind"></div>
+    <div class="note gridnote">${EN()
+      ?`<b>How to read this.</b> ${GRID_NOTE.en}`
+      :`<b>怎麼看這幾張圖。</b>${GRID_NOTE.zh}`}</div></div>`;
+  wrap.querySelectorAll(".histchips button").forEach(b=>b.onclick=()=>{gridRange=+b.dataset.n;paintChart();});
+  const lbl=d=>{const[y,m,dd]=d.split("-");return EN()?`${MN[+m]} ${+dd}, ${y}`:`${y}/${+m}/${+dd}`;};
+  const x=ds.map((r,i)=>i),xFmt=i=>lbl(ds[i].d),xEvery=dayEvery(ds.length);
+  const sub=`${ds[0].d} ～ ${ds[ds.length-1].d}`,dh=EN()?"Date":"日期";
+  const L2=(zh,en)=>EN()?en:zh,rev=a=>a.slice().reverse();
+  WW.chart.line(document.getElementById("gridpct"),{
+    title:L2("備轉容量率（%）","Operating reserve (%)"),subtitle:sub,x,xFmt,xEvery,
+    series:[{name:L2("備轉容量率","Operating reserve"),color:GRID_COL.pct,values:ds.map(r=>r.pct)}],
+    hlines:[{y:10,label:L2("10%","10%")},{y:6,label:L2("6%","6%")}],
+    yFmt:v=>v+"%",tipFmt:v=>v.toFixed(2)+"%",height:260,
+    table:{head:[dh,L2("備轉容量率 %","Operating reserve %")],rows:rev(ds).map(r=>[r.d,r.pct.toFixed(2)])}});
+  const both=ds.filter(r=>typeof r.sup==="number");
+  if(both.length>1)WW.chart.line(document.getElementById("gridload"),{
+    title:L2("尖峰負載與淨尖峰供電能力（MW）","Peak load and net peak supply capacity (MW)"),subtitle:`${both[0].d} ～ ${both[both.length-1].d}`,
+    x:both.map((r,i)=>i),xFmt:i=>lbl(both[i].d),xEvery:dayEvery(both.length),
+    series:[{name:L2("淨尖峰供電能力","Net peak supply capacity"),color:GRID_COL.sup,values:both.map(r=>r.sup)},
+            {name:L2("尖峰負載","Peak load"),color:GRID_COL.load,values:both.map(r=>r.load)}],
+    yFmt:v=>WW.int(v),tipFmt:v=>WW.int(v)+" MW",height:280,
+    tipRows:i=>typeof both[i].res==="number"?[{name:L2("備轉容量","Operating reserve"),value:WW.int(both[i].res)+" MW"}]:[],
+    table:{head:[dh,L2("淨尖峰供電能力 MW","Net peak supply capacity MW"),L2("尖峰負載 MW","Peak load MW"),L2("備轉容量 MW","Operating reserve MW")],
+           rows:rev(both).map(r=>[r.d,WW.int(r.sup),WW.int(r.load),typeof r.res==="number"?WW.int(r.res):"—"])}});
+  const wd=ds.filter(r=>typeof r.wind==="number");
+  if(wd.length>1)WW.chart.line(document.getElementById("gridwind"),{
+    title:L2("每日尖峰那一小時的風力發電（MW）","Wind output in the hour of the daily peak (MW)"),subtitle:`${wd[0].d} ～ ${wd[wd.length-1].d}`,
+    x:wd.map((r,i)=>i),xFmt:i=>lbl(wd[i].d),xEvery:dayEvery(wd.length),
+    series:[{name:L2("風力發電","Wind"),color:GRID_COL.wind,values:wd.map(r=>r.wind),area:true}],
+    yFmt:v=>WW.int(v),tipFmt:v=>WW.int(v)+" MW",height:260,
+    tipRows:i=>wd[i].load>0?[{name:L2("占尖峰負載","Share of peak load"),value:(wd[i].wind/wd[i].load*100).toFixed(1)+"%"}]:[],
+    table:{head:[dh,L2("風力發電 MW","Wind MW"),L2("占尖峰負載 %","Share of peak load %")],
+           rows:rev(wd).map(r=>[r.d,WW.int(r.wind),r.load>0?(r.wind/r.load*100).toFixed(1):"—"])}});
 }
 
 /* ---------------- 詳情抽屜 ---------------- */
@@ -1152,7 +1266,7 @@ WW.registerPage("live",{
     const p=r.params;
     if(paintDirty)paint();else if(heroDirty){paintImpact();paintHero();}   // 這一頁沒顯示時累積的更新
     heroDirty=false;if(rankDirty)paintTwRank();
-    if(r.sub==="charts"&&["bar","donut","hist"].includes(p.mode))chartMode=p.mode;
+    if(r.sub==="charts"&&["bar","donut","hist","grid"].includes(p.mode))chartMode=p.mode;
     if(!VIEWS.includes(r.sub)){                     // 儀表：網址有條件用網址的，否則第一次用記住的，之後沿用目前的
       if(Object.keys(VIEW_DEF).some(k=>p[k]!=null))setViewState(p);
       else if(!viewInit)setViewState(savedView());

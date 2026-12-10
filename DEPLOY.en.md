@@ -31,6 +31,7 @@ windfarmTaiwan/
 ├─ wind_history.json                # rolling 7-day wind history
 ├─ wind_archive_daily.json          # daily digest of the archive (read by the long-term trend chart)
 ├─ grid_status.json                 # live power supply/demand report
+├─ data/archive/grid_daily.json     # daily supply-and-demand archive (rows of dataset 19995; read by Charts → Supply & demand)
 └─ .github/workflows/
    ├─ scrape.yml                    # runs taipower_wind_scraper.py and intl_wind_scraper.py about every 30 minutes
    ├─ backfill.yml                  # runs backfill_history.py every Monday
