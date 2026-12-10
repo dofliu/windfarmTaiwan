@@ -15,6 +15,14 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.32.2 — 2026-12-11
+
+- Part 3 of the globe's visual polish (the 3D scene):
+  - **Atmosphere**: instead of a flat veil, a rim glow fades outward from the globe's edge (pale blue-grey in dark, sky blue in light), fading out below the country view. The comic theme keeps its navy outline.
+  - **Lighting**: the fill light and specular are neutral instead of bluish, so the shaded side of turbines and the close-up sea are no longer tinted blue.
+  - **Farm extent discs** fade as you zoom in (unchanged from afar), and the disc of a farm in close-up is half as strong, so the sea is no longer covered in a blue wash.
+  - **Basemap sharpness**: the textures use the GPU's maximum anisotropic filtering (up to 8×, was 4×), so distant coasts and relief blur less at grazing angles.
+
 ## v3.32.1 — 2026-12-10
 
 - Part 2 of the globe's visual polish (markers and labels):
