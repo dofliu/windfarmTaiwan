@@ -15,6 +15,11 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.31.1 — 2026-12-10
+
+- Data correction: India's Devrahiparigi farm (Greenko, 100 MW, 2017) sat on a placeholder near Bengaluru; the CareEdge rating of the owning company, Devarahipparigi Wind Power (100 MW in Bijapur District, Karnataka), moves it to Vijayapura (Bijapur) city, about 480 km away; it is still marked as approximate.
+- Timeline "latest available": Taiwan now uses the October 2026 figures of the Energy Administration's monthly table 4-02 (onshore 961.4 MW, offshore 4,984.9 MW).
+
 ## v3.31.0 — 2026-12-10
 
 - Taiwan live › Charts gains **Supply & demand** (`#/live/charts?mode=grid`, also "Daily trend →" on the dashboard's grid row): the official daily figures of Taipower's "Past power supply and demand information" (open dataset 19995) for the last 30 days, 90 days, year or everything — operating reserve (with Taipower's supply-light thresholds at 10% and 6%), peak load against net peak supply capacity, and the wind output in the hour of each day's peak (Taipower: each unit's figure is the average output in the hour of the day's peak; shown with its share of the day's peak load), plus four cards for the latest day, the tightest day, the highest peak load and the most wind in the peak hour. Every chart switches to a table; the page says these are official figures, one per day, not live, and shows the last day covered.
