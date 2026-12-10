@@ -1936,13 +1936,11 @@ function frame(now) {
   });
 
   if (S.you) cands.push({ cat: 'm', pri: 3e9, pos: posAt(S.you.lon, S.you.lat, 0, new THREE.Vector3()).applyMatrix4(surfaceRoot.matrixWorld), name: T('youHere'), val: '', cls: 'you', key: 'you' });
+  collectUiRects();
   midOcc.clear(); updatePorts(alt, cands); updateEvents(alt, cands); zoneLabels(alt, cands);
   let li = 0;
   if (S.density > 0 || TOUR) {
-    const rects = [];
-    const pr = $('g-mapPane').getBoundingClientRect();
-    // 標籤要避開的區塊；手機另有底部抽屜與浮動工具列 · label keep-out areas (phone: drawer and floating toolbar too)
-    ['g-hud', 'g-legStack', 'g-msPanel', 'g-infoCard', 'g-drawer', 'g-top', 'g-nav'].forEach(id => { const el = $(id); if (!el || el.offsetParent === null) return; const b = el.getBoundingClientRect(); if (b.width) rects.push([b.left - pr.left, b.top - pr.top, b.right - pr.left, b.bottom - pr.top]); });
+    const rects = uiRects.slice();
     // 拉近時可點的港口與事件記號也是禁區：名稱標籤不蓋住記號 · zoomed-in clickable port and event markers are keep-out areas too
     // 自己的名稱標籤（錨點在記號上方）不受影響 · a marker's own name label (anchored above it) is exempt
     const mkR = [], mk = (o, key) => { if (o._vis && !o._far && !o._mid) mkR.push([o._qx - 11, o._qy - 11, o._qx + 11, o._qy + 11, key]); };
@@ -2600,6 +2598,15 @@ function tipPort(p) {
     '<br>' + esc(portRoles(p)) + '<br><span style="color:var(--ink-2)">' + esc(lang === 'zh' ? p.zhNote || p.en : p.en) + '</span><div class="hint2">' + T('clickMore') + '</div>';
 }
 /* 每一格：錨點跟著地球轉；背面或畫面外就藏起來。全球視角縮成小點，拉近或被選取時才有圖示與名稱標籤 */
+/* 畫面上的介面區塊（年份讀數、圖例、側欄、卡片、抽屜、工具列、地圖按鈕）：標籤避開，港口與事件記號在底下時也藏起來 · UI blocks: labels avoid them and port/event markers under them are hidden */
+const uiRects = [];
+function collectUiRects() {
+  uiRects.length = 0;
+  const pr = $('g-mapPane').getBoundingClientRect();
+  // 手機另有底部抽屜與浮動工具列 · phone: drawer and floating toolbar too
+  ['g-hud', 'g-legStack', 'g-msPanel', 'g-infoCard', 'g-drawer', 'g-top', 'g-nav'].forEach(id => { const el = $(id); if (!el || el.offsetParent === null) return; const b = el.getBoundingClientRect(); if (b.width) uiRects.push([b.left - pr.left, b.top - pr.top, b.right - pr.left, b.bottom - pr.top]); });
+}
+const underUi = q => uiRects.some(r => q.x > r[0] - 6 && q.x < r[2] + 6 && q.y > r[1] - 6 && q.y < r[3] + 6);
 let PT_ORDER = null;
 function updatePorts(alt, cands) {
   if (!portsReady) return;
@@ -2614,7 +2621,7 @@ function updatePorts(alt, cands) {
       vis = facing(tmpW);
       if (vis) {
         const q = project(tmpW);
-        vis = q.z <= 1 && q.x > -12 && q.x < W + 12 && q.y > -12 && q.y < H + 12;
+        vis = q.z <= 1 && q.x > -12 && q.x < W + 12 && q.y > -12 && q.y < H + 12 && (p === focusPort || !underUi(q));
         if (vis && occ && p !== focusPort) { const k = ((q.x / cell) | 0) + ',' + ((q.y / cell) | 0); if (occ.has(k)) vis = false; else occ.add(k); }
         if (vis) {
           p._el.style.transform = 'translate(' + (q.x | 0) + 'px,' + (q.y | 0) + 'px) translate(-50%,-50%)'; p._qx = q.x; p._qy = q.y;
@@ -2931,7 +2938,7 @@ function tipEvent(e) {
 let EV_ORDER = null;
 const OCC = 22;                                                     // 全球視角的小點：同一格只留一個 · far dots: one per 22 px cell
 const MID_ALT = 8, MID_OCC = 16, midOcc = new Set();   // 國家視角（鏡頭約 8–60）：港口與事件畫成可點的小點，兩層共用一個 16 px 格子、互不重疊 · country view: clickable dots sharing one grid
-const STK = 26;                                                     // 拉近時兩個記號中心相距不到 26 px 就疊成一個 · closer than 26 px when zoomed in: stack
+const STK = 34;                                                     // 拉近時兩個記號中心相距不到 34 px 就疊成一顆膠囊 · closer than 34 px when zoomed in: one pill
 function updateEvents(alt, cands) {
   if (!eventsReady) return;
   const show = S.events && S.view !== 'bars' && !TOUR, far = alt > 60, mid = !far && alt > MID_ALT;
@@ -2947,11 +2954,16 @@ function updateEvents(alt, cands) {
       vis = facing(tmpW);
       if (vis) {
         const q = project(tmpW);
-        vis = q.z <= 1 && q.x > -12 && q.x < W + 12 && q.y > -12 && q.y < H + 12;
+        vis = q.z <= 1 && q.x > -12 && q.x < W + 12 && q.y > -12 && q.y < H + 12 && (e === focusEvent || !underUi(q));
         if (vis && occ && e !== focusEvent) { const k = ((q.x / cell) | 0) + ',' + ((q.y / cell) | 0); if (occ.has(k)) vis = false; else occ.add(k); }
         if (vis && !occ && e !== focusEvent) {
           const top = shown.find(o => Math.abs(o._qx - q.x) < STK && Math.abs(o._qy - q.y) < STK);
           if (top) { top._stk++; vis = false; }
+        }
+        if (vis && !occ) {
+          // 拉近時蓋在港口記號上就往旁邊挪，兩個都點得到 · zoomed in: step aside from a port marker so both stay clickable
+          const pt = portsReady && PORTS.find(o => o._vis && !o._far && !o._mid && Math.abs(o._qx - q.x) < 20 && Math.abs(o._qy - q.y) < 20);
+          if (pt) q.x = pt._qx + (q.x >= pt._qx ? 22 : -22);
         }
         if (vis) {
           if (e !== focusEvent) shown.push(e);
