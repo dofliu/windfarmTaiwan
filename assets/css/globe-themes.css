@@ -40,6 +40,8 @@
 #globe[data-gt="light"] .lbl.focus{color:#12324a}
 #globe[data-gt="light"] .lbl.focus b{color:var(--acc)}
 #globe[data-gt="light"] .lbl.pipe{color:var(--p2)}
+#globe[data-gt="light"] .lbl.sr::before,#globe[data-gt="light"] .lbl.sl::before{box-shadow:0 0 2px rgba(var(--gsurf),1)}
+#globe[data-gt="light"] .lbl.sb::before{box-shadow:0 0 2px rgba(var(--gsurf),1)}
 #globe[data-gt="light"] #g-mapPane::before{background:radial-gradient(ellipse at 0 0,rgba(var(--gsurf),.82) 0%,rgba(var(--gsurf),.5) 45%,rgba(var(--gsurf),0) 72%)}
 #globe[data-gt="light"] #g-yearBig{color:#12324a;text-shadow:0 1px 10px rgba(var(--gsurf),.75)}
 #globe[data-gt="light"] #g-yearBig small{color:var(--ink-2)}
@@ -472,6 +474,8 @@
 #globe[data-gt="comic"] .lbl.focus{color:#12324a}
 #globe[data-gt="comic"] .lbl.focus b{color:var(--acc)}
 #globe[data-gt="comic"] .lbl.pipe{color:var(--p2)}
+#globe[data-gt="comic"] .lbl.sr::before,#globe[data-gt="comic"] .lbl.sl::before{box-shadow:0 0 2px rgba(var(--gsurf),1)}
+#globe[data-gt="comic"] .lbl.sb::before{box-shadow:0 0 2px rgba(var(--gsurf),1)}
 #globe[data-gt="comic"] #g-mapPane::before{background:radial-gradient(ellipse at 0 0,rgba(var(--gsurf),.82) 0%,rgba(var(--gsurf),.5) 45%,rgba(var(--gsurf),0) 72%)}
 #globe[data-gt="comic"] #g-yearBig{color:#12324a;text-shadow:0 1px 10px rgba(var(--gsurf),.75)}
 #globe[data-gt="comic"] #g-yearBig small{color:var(--ink-2)}

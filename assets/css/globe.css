@@ -82,6 +82,13 @@
 #globe .lbl.focus{color:#fff}
 #globe .lbl.focus b{font-size:13px;color:var(--acc)}
 #globe .lbl.pipe{color:var(--p2)}
+/* 放在自己風機旁邊的風場名稱（globe.js 的 symG）：靠風機那一側對齊，一小段短線指向風機 · a farm name placed beside its turbine: aligned to the turbine side, with a short tick pointing at it */
+#globe .lbl.sr{text-align:left}
+#globe .lbl.sl{text-align:right}
+#globe .lbl.sr::before,#globe .lbl.sl::before{content:'';position:absolute;top:6px;width:5px;height:1px;background:currentColor;opacity:.8;box-shadow:0 0 2px rgba(var(--gsurf),1)}
+#globe .lbl.sr::before{left:-6px}
+#globe .lbl.sl::before{right:-6px}
+#globe .lbl.sb::before{content:'';position:absolute;top:-5px;left:50%;width:1px;height:4px;background:currentColor;opacity:.8;box-shadow:0 0 2px rgba(var(--gsurf),1)}
 /* 讀數列：年份＋範圍統計合成一塊（左上），拖時間軸時只有數字在變 · HUD */
 #g-hud{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;max-width:min(380px,60%);pointer-events:none}
 #g-mapPane::before{content:'';position:absolute;left:0;top:0;width:min(520px,70%);height:min(440px,70%);background:radial-gradient(ellipse at 0 0,rgba(var(--gsurf),.82) 0%,rgba(var(--gsurf),.5) 45%,rgba(var(--gsurf),0) 72%);pointer-events:none;z-index:0}

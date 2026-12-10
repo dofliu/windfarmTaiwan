@@ -1902,7 +1902,7 @@ function frame(now) {
   animateFarmKind(FL.pp, dt, farmScale);
   // 範圍圓面：遠看時襯出風場位置，拉近後只留淡淡一層，不把海面染成一大片藍 · farm discs mark farms from afar and fade when close, so the sea is not tinted blue
   FL.op.disc.material.opacity = 0.07 + 0.19 * clamp((alt - 2) / 18, 0, 1);
-  symR.length = 0;
+  symR.length = 0; symG.clear();
   [FL.op, FL.pp].forEach(L2 => {
     const lim = Math.min(L2.list.length, 120);
     const add = i => {
@@ -1957,24 +1957,41 @@ function frame(now) {
       if (!facing(cd.pos)) continue;
       const p = project(cd.pos); if (cd.dy) p.y -= cd.dy; if (p.z > 1 || p.y < 31 || p.y > H + 10) continue;     // 標籤高 29px，錨點在底部：上緣也要在畫面內
       const w = Math.max(textW(cd.name, 12), textW(cd.val, 10.5)) + (cd.cat === 'c' ? 14 : 6), h = cd.cat === 'c' ? 33 : 29;
-      if (p.x - w / 2 < 2 || p.x + w / 2 > W - 2) continue;             // 標籤要完整落在畫面內
+      const isF = cd.cat === 'f' || cd.cat === 'n', g = isF ? symG.get(cd.key) : null;
+      const offScr = p.x - w / 2 < 2 || p.x + w / 2 > W - 2;             // 標籤要完整落在畫面內
+      if (offScr && !g) continue;
       const hit = (r, L) => L.some(q => q[4] !== cd.key && !(r[2] < q[0] || r[0] > q[2] || r[3] < q[1] || r[1] > q[3]));
-      let r = [p.x - w / 2 - 3, p.y - h - 2, p.x + w / 2 + 3, p.y + 2];
-      if (hit(r, rects)) continue;
+      let r = [p.x - w / 2 - 3, p.y - h - 2, p.x + w / 2 + 3, p.y + 2], side = '', ok = !offScr;
       // 風場名稱不壓在別座風場的風機上；手機畫面小，港口名稱也一樣（放不下就拉近再寫）。選取中的一定寫 · farm names keep off other farms' turbines, and so do port names on phones (they return when zoomed in); the selected name always shows
-      const blocked = q => hit(q, mkR) || ((cd.cat === 'f' || cd.cat === 'n' || (cd.cat === 'p' && W <= 640)) && cd.pri < 1e9 && hit(q, symR));
-      if (blocked(r)) {
-        // 先試往上、往右、往左挪一點，都不行才不寫 · try a little higher, then right, then left, else skip
+      const blocked = q => hit(q, mkR) || ((isF || (cd.cat === 'p' && W <= 640)) && cd.pri < 1e9 && hit(q, symR));
+      if (ok && hit(r, rects)) { if (!g) continue; ok = false; }
+      if (ok && blocked(r)) {
+        // 先試往上、往右、往左挪一點 · try a little higher, then right, then left
         const alt = [[0, -24], [w / 2 + 14, -8], [-w / 2 - 14, -8]].map(([dx, dy]) => [r[0] + dx, r[1] + dy, r[2] + dx, r[3] + dy])
           .find(q => q[0] > 2 && q[2] < W - 2 && q[1] > 2 && !hit(q, rects) && !blocked(q));
-        if (!alt) continue;
-        p.x += alt[0] - r[0]; p.y += alt[1] - r[1]; r = alt;
+        if (alt) { p.x += alt[0] - r[0]; p.y += alt[1] - r[1]; r = alt; } else ok = false;
+      }
+      if (!ok) {
+        // 風機夠大的風場：名稱改放在自己風機旁邊（葉輪右、左，塔底右、左，最後是塔底正下方），一小段短線指向風機；
+        // 旁邊的位置連自己的葉輪也要避開 · farms with a big enough turbine: put the name beside it (right or left of the rotor or of the tower foot, last under the foot) with a short tick; it must also keep off its own rotor
+        if (!g) continue;
+        const top = y => y - 6 - 2;                                     // 名稱那一行的中線對齊目標點 · the name line's middle meets the target
+        const opt = [['r', g.hx + g.rr + 4, g.hy], ['l', g.hx - g.rr - 4, g.hy], ['r', g.bx + 9, g.by], ['l', g.bx - 9, g.by], ['b', g.bx, g.by]]
+          .map(([sd, x, y]) => [sd, sd === 'r' ? [x - 3, top(y), x + w + 3, top(y) + h + 4] : sd === 'l' ? [x - w - 3, top(y), x + 3, top(y) + h + 4]
+            : [x - w / 2 - 3, y + 4, x + w / 2 + 3, y + 8 + h]])
+          .find(([, q]) => q[0] > 2 && q[2] < W - 2 && q[1] > 2 && q[3] < H - 2 && !hit(q, rects) && !hit(q, mkR) && !symR.some(z => !(q[2] < z[0] || q[0] > z[2] || q[3] < z[1] || q[1] > z[3])));
+        if (!opt) continue;
+        side = opt[0]; r = opt[1];
       }
       rects.push(r); labRects.push(r); used[cd.cat]++;
       const el = getLabel(li++);
-      if (el._key !== cd.key) { el._key = cd.key; el.innerHTML = '<b>' + esc(cd.name) + '</b><span class="v">' + esc(cd.val) + '</span>'; el.className = 'lbl ' + cd.cls; el._val = cd.val; }
+      if (el._key !== cd.key) { el._key = cd.key; el.innerHTML = '<b>' + esc(cd.name) + '</b><span class="v">' + esc(cd.val) + '</span>'; el.className = 'lbl ' + cd.cls; el._val = cd.val; el._side = ''; }
       else if (el._val !== cd.val) { el._val = cd.val; el.lastChild.textContent = cd.val; }
-      el.style.display = 'block'; el.style.transform = 'translate(' + (p.x | 0) + 'px,' + (p.y | 0) + 'px) translate(-50%,-100%)';
+      if (el._side !== side) { el._side = side; el.classList.toggle('sr', side === 'r'); el.classList.toggle('sl', side === 'l'); el.classList.toggle('sb', side === 'b'); }
+      el.style.display = 'block';
+      el.style.transform = side === 'r' ? 'translate(' + ((r[0] + 3) | 0) + 'px,' + ((r[1] + 2) | 0) + 'px)' : side === 'l' ? 'translate(' + ((r[2] - 3) | 0) + 'px,' + ((r[1] + 2) | 0) + 'px) translate(-100%,0)'
+        : side === 'b' ? 'translate(' + (((r[0] + r[2]) / 2) | 0) + 'px,' + ((r[1] + 2) | 0) + 'px) translate(-50%,0)'
+        : 'translate(' + (p.x | 0) + 'px,' + (p.y | 0) + 'px) translate(-50%,-100%)';
     }
   }
   for (let i = li; i < labelPool.length; i++) { if (labelPool[i].style.display !== 'none') { labelPool[i].style.display = 'none'; labelPool[i]._key = null; } }
@@ -2604,7 +2621,7 @@ function tipPort(p) {
 }
 /* 每一格：錨點跟著地球轉；背面或畫面外就藏起來。全球視角縮成小點，拉近或被選取時才有圖示與名稱標籤 */
 /* 風場符號（大風機）在畫面上的葉輪與塔身範圍：別的名稱標籤不壓在上面；自己的名稱不受影響 · screen boxes of big farm symbols (rotor and tower): other labels keep off them, the farm's own name is exempt */
-const symR = [], _sb = new THREE.Vector3();
+const symR = [], symG = new Map(), _sb = new THREE.Vector3();          // symG：每座的塔底、輪轂與葉輪半徑，名稱放旁邊時用 · per-farm base, hub and rotor radius for side placement
 function symRect(base, up, hw, key) {
   if (!facing(base)) return;
   const b = project(base); if (b.z > 1) return;
@@ -2613,6 +2630,7 @@ function symRect(base, up, hw, key) {
   const rr = Math.max(6, len * 0.6);
   if (c.x + rr < 0 || c.x - rr > W || Math.min(b.y, c.y) - rr > H || Math.max(b.y, c.y) + rr < 0) return;
   symR.push([c.x - rr, c.y - rr, c.x + rr, c.y + rr, key], [Math.min(b.x, c.x) - 3, Math.min(b.y, c.y), Math.max(b.x, c.x) + 3, Math.max(b.y, c.y), key]);
+  symG.set(key, { bx: b.x, by: b.y, hx: c.x, hy: c.y, rr });
 }
 /* 畫面上的介面區塊（年份讀數、圖例、側欄、卡片、抽屜、工具列、地圖按鈕）：標籤避開，港口與事件記號在底下時也藏起來 · UI blocks: labels avoid them and port/event markers under them are hidden */
 const uiRects = [];
