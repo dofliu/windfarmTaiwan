@@ -15,6 +15,14 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.32.1 — 2026-12-10
+
+- Part 2 of the globe's visual polish (markers and labels):
+  - **Turbines**: a slimmer tower, a smaller nacelle and blades that taper from root to tip, in the world, country and close-up views alike, so they read as turbines rather than a stick with a box.
+  - **Pipeline dashed rings** are finer, with more and fainter dashes, so large planned projects in busy seas such as the North Sea and the Taiwan Strait no longer outweigh the operating farms.
+  - **Name labels** no longer cover the clickable port and event markers when zoomed in (a marker's own name excepted).
+- Fixed: in the light and comic themes the milestone event marker (✦) was white on white and showed no symbol; the symbol is now dark.
+
 ## v3.32.0 — 2026-12-10
 
 - The globe's dark theme has a new look (the owner chose "the minimal infographic with an atlas-tinted relief" from three samples; this is the first part of the visual polish — markers and labels, the 3D scene and the phone layout follow separately):

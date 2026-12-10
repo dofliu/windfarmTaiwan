@@ -985,16 +985,20 @@ function makeTurbine(kind) {
 const heightOf = mw => mw <= 0 ? 0 : Math.max(1.2, 0.16 * Math.pow(mw, 0.40));
 const radiusOf = mw => mw <= 0 ? 0 : Math.max(0.6, 0.02 * Math.sqrt(mw));
 function buildSymbols() {
-  towerGeo = new THREE.CylinderGeometry(0.035, 0.06, 1, 10); towerGeo.translate(0, 0.5, 0);
-  nacGeo = new THREE.BoxGeometry(0.10, 0.09, 0.18); nacGeo.translate(0, 1.0, 0.02);
-  hubGeo = new THREE.SphereGeometry(0.045, 10, 8);
-  bladeGeo = new THREE.BoxGeometry(0.035, 0.52, 0.012); bladeGeo.translate(0, 0.28, 0);
+  // 風機比例（v3.32.1 起）：細塔、小機艙、根部寬葉尖窄的葉片，看起來像風機而不是一根棒子加方塊
+  // turbine proportions (since v3.32.1): a slim tower, a small nacelle and blades that taper from root to tip
+  towerGeo = new THREE.CylinderGeometry(0.022, 0.045, 1, 12); towerGeo.translate(0, 0.5, 0);
+  nacGeo = new THREE.BoxGeometry(0.066, 0.06, 0.15); nacGeo.translate(0, 1.0, 0.02);
+  hubGeo = new THREE.SphereGeometry(0.032, 10, 8);
+  const bs = new THREE.Shape(); bs.moveTo(-0.010, 0.02); bs.lineTo(0.010, 0.02); bs.lineTo(0.026, 0.11); bs.lineTo(0.007, 0.56); bs.lineTo(-0.002, 0.56); bs.lineTo(-0.012, 0.11); bs.closePath();
+  bladeGeo = new THREE.ExtrudeGeometry(bs, { depth: 0.012, bevelEnabled: false }); bladeGeo.translate(0, 0, -0.006);
   ringGeo = new THREE.RingGeometry(0.9, 1, 64); ringGeo.rotateX(-Math.PI / 2);
   thinRingGeo = new THREE.RingGeometry(0.982, 1, 96); thinRingGeo.rotateX(-Math.PI / 2);   // 細環：大風場的半徑可達十幾公里，環寬取半徑的 1.8%
   discGeo = new THREE.CircleGeometry(0.75, 48); discGeo.rotateX(-Math.PI / 2);
   rotorGeo = mergeGeos([[hubGeo, new THREE.Matrix4()], ...[0, 1, 2].map(i => [bladeGeo, new THREE.Matrix4().makeRotationZ(i * Math.PI * 2 / 3)])]);
   // 規劃中專案：虛線環（尚未蓋好，不畫風機）
-  dashRingGeo = mergeGeos([...Array(14)].map((_, i) => [new THREE.RingGeometry(0.8, 1, 5, 1, i * Math.PI / 7, Math.PI / 7 * 0.58), new THREE.Matrix4()])); dashRingGeo.rotateX(-Math.PI / 2);
+  // 細一點、段數多一點的虛線，規劃中的大範圍專案才不會蓋過營運中的風場 · finer, more numerous dashes so large pipeline projects do not outweigh operating farms
+  dashRingGeo = mergeGeos([...Array(24)].map((_, i) => [new THREE.RingGeometry(0.9, 1, 4, 1, i * Math.PI / 12, Math.PI / 12 * 0.5), new THREE.Matrix4()])); dashRingGeo.rotateX(-Math.PI / 2);
   surfaceRoot = new THREE.Group(); scene.add(surfaceRoot);
   countryRoot = new THREE.Group(); surfaceRoot.add(countryRoot);
   C.forEach(c => {
@@ -1045,7 +1049,7 @@ function makeInst(isPipe) {
   const tower = isPipe ? null : mk(towerGeo, new THREE.MeshPhongMaterial({ color: 0xdfe6f0 }));
   const nac = isPipe ? null : mk(nacGeo, new THREE.MeshPhongMaterial({ color: 0xffffff }));
   const rotor = isPipe ? null : mk(rotorGeo, new THREE.MeshPhongMaterial({ color: 0xffffff, emissive: 0x333333, emissiveIntensity: 0.4 }));
-  const ring = mk(isPipe ? dashRingGeo : ringGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: isPipe ? 0.9 : 0.85, depthWrite: false, side: THREE.DoubleSide }));
+  const ring = mk(isPipe ? dashRingGeo : ringGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: isPipe ? 0.6 : 0.85, depthWrite: false, side: THREE.DoubleSide }));
   const disc = mk(discGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: isPipe ? 0.06 : 0.26, depthWrite: false }));
   const meshes = [tower, nac, rotor, ring, disc].filter(Boolean);
   // 先建立完整大小的逐實例顏色緩衝：three.js 在第一次繪製時決定著色器是否支援逐實例顏色（之後才加的會被忽略），
@@ -1925,6 +1929,11 @@ function frame(now) {
     const pr = $('g-mapPane').getBoundingClientRect();
     // 標籤要避開的區塊；手機另有底部抽屜與浮動工具列 · label keep-out areas (phone: drawer and floating toolbar too)
     ['g-hud', 'g-legStack', 'g-msPanel', 'g-infoCard', 'g-drawer', 'g-top', 'g-nav'].forEach(id => { const el = $(id); if (!el || el.offsetParent === null) return; const b = el.getBoundingClientRect(); if (b.width) rects.push([b.left - pr.left, b.top - pr.top, b.right - pr.left, b.bottom - pr.top]); });
+    // 拉近時可點的港口與事件記號也是禁區：名稱標籤不蓋住記號 · zoomed-in clickable port and event markers are keep-out areas too
+    // 自己的名稱標籤（錨點在記號上方）不受影響 · a marker's own name label (anchored above it) is exempt
+    const mkR = [], mk = (o, key) => { if (o._vis && !o._far && !o._mid) mkR.push([o._qx - 11, o._qy - 11, o._qx + 11, o._qy + 11, key]); };
+    if (portsReady) PORTS.forEach(p => mk(p, 'p' + p.id));
+    if (eventsReady) EVENTS.forEach(e => mk(e, 'e' + e.id));
     const used = { c: 0, f: 0, m: 0, n: 0, p: 0, e: 0, z: 0 }; labRects.length = 0;
     const lim = S.density > 0 ? dens : { c: 0, f: 0, m: 1, n: 0, p: 0, e: 0, z: 0 };
     cands.sort((a, b) => b.pri - a.pri);
@@ -1936,6 +1945,7 @@ function frame(now) {
       if (p.x - w / 2 < 2 || p.x + w / 2 > W - 2) continue;             // 標籤要完整落在畫面內
       const r = [p.x - w / 2 - 3, p.y - h - 2, p.x + w / 2 + 3, p.y + 2];
       if (rects.some(q => !(r[2] < q[0] || r[0] > q[2] || r[3] < q[1] || r[1] > q[3]))) continue;
+      if (mkR.some(q => q[4] !== cd.key && !(r[2] < q[0] || r[0] > q[2] || r[3] < q[1] || r[1] > q[3]))) continue;
       rects.push(r); labRects.push(r); used[cd.cat]++;
       const el = getLabel(li++);
       if (el._key !== cd.key) { el._key = cd.key; el.innerHTML = '<b>' + esc(cd.name) + '</b><span class="v">' + esc(cd.val) + '</span>'; el.className = 'lbl ' + cd.cls; el._val = cd.val; }

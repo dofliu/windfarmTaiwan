@@ -425,6 +425,7 @@
 #globe[data-gt="light"] .gtag.ev.pol,#globe[data-gt="light"] .lbl.ev.pol{color:#6b3fb5;border-color:#6b3fb5}
 #globe[data-gt="light"] .msItem.ev{border-left-color:#12324A}
 #globe[data-gt="light"] #g-events .emk{box-shadow:0 0 0 1.5px #12324A}
+#globe[data-gt="light"] #g-events .emk.ms,#globe[data-gt="comic"] #g-events .emk.ms{color:#12324A}
 /* 實景視角：影像出處列加白底（海面是深色的影像）· sea-level view: a white backing for the credit line over the dark imagery */
 #globe[data-gt="light"] #g-scene .scn-cr{background:rgba(255,255,255,.85);color:#12324A;text-shadow:none;padding:1px 6px;border-radius:5px}
 #globe[data-gt="light"] #g-scene .scn-load{background:rgba(255,255,255,.9);color:#12324A}
@@ -856,6 +857,7 @@
 #globe[data-gt="comic"] .gtag.ev.pol,#globe[data-gt="comic"] .lbl.ev.pol{color:#6b3fb5;border-color:#6b3fb5}
 #globe[data-gt="comic"] .msItem.ev{border-left-color:#12324A}
 #globe[data-gt="comic"] #g-events .emk{box-shadow:0 0 0 1.5px #12324A}
+#globe[data-gt="comic"] #g-events .emk.ms,#globe[data-gt="comic"] #g-events .emk.ms{color:#12324A}
 /* 實景視角：影像出處列加白底（海面是深色的影像）· sea-level view: a white backing for the credit line over the dark imagery */
 #globe[data-gt="comic"] #g-scene .scn-cr{background:rgba(255,255,255,.85);color:#12324A;text-shadow:none;padding:1px 6px;border-radius:5px}
 #globe[data-gt="comic"] #g-scene .scn-load{background:rgba(255,255,255,.9);color:#12324A}
