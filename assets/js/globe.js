@@ -1902,14 +1902,17 @@ function frame(now) {
   animateFarmKind(FL.pp, dt, farmScale);
   // 範圍圓面：遠看時襯出風場位置，拉近後只留淡淡一層，不把海面染成一大片藍 · farm discs mark farms from afar and fade when close, so the sea is not tinted blue
   FL.op.disc.material.opacity = 0.07 + 0.19 * clamp((alt - 2) / 18, 0, 1);
+  symR.length = 0;
   [FL.op, FL.pp].forEach(L2 => {
     const lim = Math.min(L2.list.length, 120);
     const add = i => {
       const f = L2.list[i], h = L2.h[i]; if (h < 0.0003) return;
       tmpW.copy(L2.pos[i]).applyMatrix4(surfaceRoot.matrixWorld);
-      const age = fAge(f), isNew = !f.pipe && !f.yu && age >= 0 && age < 1.5;
-      cands.push({ cat: isNew ? 'n' : 'f', pri: f.mw + (f === focusFarm ? 1e9 : 0) - (f.pipe ? 1e5 : 0), pos: tmpW.clone().addScaledVector(upAt(tmpW), h * (L2.isPipe ? 0.25 : 1.2) * surfaceRoot.scale.x + 0.25 * farmScale),
-        name: fname(f), val: f.pipe ? T('st')[f.st] + ' · ' + fmtMW(f.mw) : (f.yu ? '' : f.year + ' · ') + fmtMW(farmMwAt(f, S.year)), cls: f.pipe ? 'pipe' : isNew ? 'fnew' : 'farm', key: 'f' + f.name + f.lat });
+      const age = fAge(f), isNew = !f.pipe && !f.yu && age >= 0 && age < 1.5, key = 'f' + f.name + f.lat, up = upAt(tmpW);
+      if (!L2.isPipe) symRect(tmpW, up, h * surfaceRoot.scale.x, key);
+      // 名稱錨點在葉尖上方（塔高 1、葉片 0.56），不壓在自己的葉輪上 · the name sits above the blade tips (tower 1, blade 0.56), not on its own rotor
+      cands.push({ cat: isNew ? 'n' : 'f', pri: f.mw + (f === focusFarm ? 1e9 : 0) - (f.pipe ? 1e5 : 0), pos: tmpW.clone().addScaledVector(up, h * (L2.isPipe ? 0.25 : 1.55) * surfaceRoot.scale.x + 0.25 * farmScale),
+        name: fname(f), val: f.pipe ? T('st')[f.st] + ' · ' + fmtMW(f.mw) : (f.yu ? '' : f.year + ' · ') + fmtMW(farmMwAt(f, S.year)), cls: f.pipe ? 'pipe' : isNew ? 'fnew' : 'farm', key });
     };
     for (let i = 0; i < lim; i++) add(i);
     if (deep) nearFarms.forEach(f => { const i = L2.idx.get(f); if (i != null && i >= lim) add(i); });     // 拉近時：視野附近的小風場也有名字
@@ -1958,10 +1961,12 @@ function frame(now) {
       const hit = (r, L) => L.some(q => q[4] !== cd.key && !(r[2] < q[0] || r[0] > q[2] || r[3] < q[1] || r[1] > q[3]));
       let r = [p.x - w / 2 - 3, p.y - h - 2, p.x + w / 2 + 3, p.y + 2];
       if (hit(r, rects)) continue;
-      if (hit(r, mkR)) {
-        // 蓋到記號時先試往上、往右、往左挪一點，都不行才不寫 · over a marker: try a little higher, then right, then left, else skip
+      // 風場名稱不壓在別座風場的風機上；手機畫面小，港口名稱也一樣（放不下就拉近再寫）。選取中的一定寫 · farm names keep off other farms' turbines, and so do port names on phones (they return when zoomed in); the selected name always shows
+      const blocked = q => hit(q, mkR) || ((cd.cat === 'f' || cd.cat === 'n' || (cd.cat === 'p' && W <= 640)) && cd.pri < 1e9 && hit(q, symR));
+      if (blocked(r)) {
+        // 先試往上、往右、往左挪一點，都不行才不寫 · try a little higher, then right, then left, else skip
         const alt = [[0, -24], [w / 2 + 14, -8], [-w / 2 - 14, -8]].map(([dx, dy]) => [r[0] + dx, r[1] + dy, r[2] + dx, r[3] + dy])
-          .find(q => q[0] > 2 && q[2] < W - 2 && q[1] > 2 && !hit(q, rects) && !hit(q, mkR));
+          .find(q => q[0] > 2 && q[2] < W - 2 && q[1] > 2 && !hit(q, rects) && !blocked(q));
         if (!alt) continue;
         p.x += alt[0] - r[0]; p.y += alt[1] - r[1]; r = alt;
       }
@@ -2598,6 +2603,17 @@ function tipPort(p) {
     '<br>' + esc(portRoles(p)) + '<br><span style="color:var(--ink-2)">' + esc(lang === 'zh' ? p.zhNote || p.en : p.en) + '</span><div class="hint2">' + T('clickMore') + '</div>';
 }
 /* 每一格：錨點跟著地球轉；背面或畫面外就藏起來。全球視角縮成小點，拉近或被選取時才有圖示與名稱標籤 */
+/* 風場符號（大風機）在畫面上的葉輪與塔身範圍：別的名稱標籤不壓在上面；自己的名稱不受影響 · screen boxes of big farm symbols (rotor and tower): other labels keep off them, the farm's own name is exempt */
+const symR = [], _sb = new THREE.Vector3();
+function symRect(base, up, hw, key) {
+  if (!facing(base)) return;
+  const b = project(base); if (b.z > 1) return;
+  const c = project(_sb.copy(base).addScaledVector(up, hw));                 // 輪轂 · hub
+  const len = Math.hypot(c.x - b.x, c.y - b.y); if (len < 12) return;          // 畫面上太小的不算 · too small to matter
+  const rr = Math.max(6, len * 0.6);
+  if (c.x + rr < 0 || c.x - rr > W || Math.min(b.y, c.y) - rr > H || Math.max(b.y, c.y) + rr < 0) return;
+  symR.push([c.x - rr, c.y - rr, c.x + rr, c.y + rr, key], [Math.min(b.x, c.x) - 3, Math.min(b.y, c.y), Math.max(b.x, c.x) + 3, Math.max(b.y, c.y), key]);
+}
 /* 畫面上的介面區塊（年份讀數、圖例、側欄、卡片、抽屜、工具列、地圖按鈕）：標籤避開，港口與事件記號在底下時也藏起來 · UI blocks: labels avoid them and port/event markers under them are hidden */
 const uiRects = [];
 function collectUiRects() {

@@ -17,11 +17,12 @@ Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge 
 
 ## v3.32.3 — 2026-12-11
 
-- Part 4 of the globe's visual polish (phones and event markers):
+- Part 4 of the globe's visual polish (phones, event markers and farm names):
   - **Drawer text is no longer all bold**: the phone drawer's state classes shared their names with the site's heading styles, so the card, side panel and timeline text took the heading weight; renamed, the text is back to normal weight.
   - **Vessel caveat**: on phones it is now a tag that fits its text instead of a full-width bar; the wording is unchanged (illustrative, not live positions, not to scale).
   - **Port and event dots**: mid-range dots shrink from 9 to 7 pixels on phones (same touch area), so Taiwan's west coast is less crowded; farm labels are slightly smaller too.
   - **Stacked events**: overlapping event markers when zoomed in become one pill (the top event's icon plus "+3") instead of an icon with a dark corner badge, merging within 34 pixels (was 26), so the west coast no longer shows a string of badges. An event marker landing on a port icon steps aside so both stay clickable.
+  - **Farm names stay off turbines**: a farm's name now sits above its own blade tips (it used to sit near the tower top, over the blades), and the rotors and towers of other farms' big turbines (12 pixels tall or more on screen) are keep-out areas: a name moves up, right or left, or waits until you zoom in; on phones port names follow the same rule. The selected farm always shows its name.
   - **Markers stay off the interface**: port and event markers under the year readout, legends, side panel, card or phone drawer are hidden for the moment (labels already avoided them).
 
 ## v3.32.2 — 2026-12-11
