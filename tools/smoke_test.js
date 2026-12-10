@@ -203,7 +203,7 @@ const ROUTES = [
     // 風機有多大：USWTDB 有輪轂高度與葉輪直徑，卡片要有三張比較卡與足球場圖 · the scale panel from USWTDB hub height and rotor
     if (document.getElementById('g-btnNear').hidden) return 'globe: Near me button hidden';
     if (c.querySelectorAll('details.fscale .sctile').length !== 3 || !c.querySelector('details.fscale svg.scfig .scr')) return 'farm card: no turbine scale panel';
-    if (innerWidth <= 640) { const d = document.querySelector('#g-drawer'); if (!d || !d.classList.contains('h1')) return 'phone: the card did not open the drawer half way'; }
+    if (innerWidth <= 640) { const d = document.querySelector('#g-drawer'); if (!d || !d.classList.contains('dh1')) return 'phone: the card did not open the drawer half way'; }
     // 手機工具列一行放得下（範圍、🔍、📍、圖層、⋯）· the phone toolbar fits on one row
     if (innerWidth <= 640 && document.getElementById('g-top').offsetHeight > 50) return 'phone: the globe toolbar wraps to a second row';
     // 近看的風場外圈要平躺在地面上（2026-12 曾因一行程式被併進註解而立起來，畫面多出兩條直線）· the close-up ring must lie flat

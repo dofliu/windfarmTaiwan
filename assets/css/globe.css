@@ -82,6 +82,13 @@
 #globe .lbl.focus{color:#fff}
 #globe .lbl.focus b{font-size:13px;color:var(--acc)}
 #globe .lbl.pipe{color:var(--p2)}
+/* 放在自己風機旁邊的風場名稱（globe.js 的 symG）：靠風機那一側對齊，一小段短線指向風機 · a farm name placed beside its turbine: aligned to the turbine side, with a short tick pointing at it */
+#globe .lbl.sr{text-align:left}
+#globe .lbl.sl{text-align:right}
+#globe .lbl.sr::before,#globe .lbl.sl::before{content:'';position:absolute;top:6px;width:5px;height:1px;background:currentColor;opacity:.8;box-shadow:0 0 2px rgba(var(--gsurf),1)}
+#globe .lbl.sr::before{left:-6px}
+#globe .lbl.sl::before{right:-6px}
+#globe .lbl.sb::before{content:'';position:absolute;top:-5px;left:50%;width:1px;height:4px;background:currentColor;opacity:.8;box-shadow:0 0 2px rgba(var(--gsurf),1)}
 /* 讀數列：年份＋範圍統計合成一塊（左上），拖時間軸時只有數字在變 · HUD */
 #g-hud{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;max-width:min(380px,60%);pointer-events:none}
 #g-mapPane::before{content:'';position:absolute;left:0;top:0;width:min(520px,70%);height:min(440px,70%);background:radial-gradient(ellipse at 0 0,rgba(var(--gsurf),.82) 0%,rgba(var(--gsurf),.5) 45%,rgba(var(--gsurf),0) 72%);pointer-events:none;z-index:0}
@@ -616,7 +623,9 @@
 #g-events .emk.ms{background:var(--ev-ms);color:#14213a}
 #g-events .emk.pol{background:var(--ev-pol);color:#2a1050;border-radius:50% 50% 4px 4px}
 #g-events .emk:hover{filter:brightness(1.12)}
-#g-events .emk.stk::after{content:attr(data-n);position:absolute;top:-8px;right:-11px;min-width:15px;height:14px;padding:0 3px;border-radius:7px;background:#0a0e14;color:#fff;border:0;font-size:9.5px;font-weight:700;line-height:12px;text-align:center;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+/* 疊在一起的事件畫成一顆膠囊：最重要那筆的圖示＋還有幾筆，不再另貼深色角標 · a stack is one pill: the top event's icon plus the count, no separate badge */
+#g-events .emk.stk{width:auto;min-width:18px;padding:0 5px 0 4px;grid-auto-flow:column;gap:2px;border-radius:9px}
+#g-events .emk.stk::after{content:attr(data-n);font-size:9.5px;font-weight:800;line-height:1;letter-spacing:-.2px;pointer-events:none}
 #g-events .emk.far{width:6px;height:6px;font-size:0;border-width:0;box-shadow:0 0 0 1.5px rgba(var(--gsurf),.95)}
 #g-events .emk.mid{width:9px;height:9px;font-size:0;border-width:0}
 #g-events .emk.sel{width:24px;height:24px;font-size:14px;box-shadow:0 0 0 2px rgba(var(--gsurf),.95),0 0 0 4px #fff}
@@ -758,7 +767,7 @@
 #globe #g-anaBody .omk .mkrow{grid-template-columns:minmax(80px,1.2fr) 1fr 64px 44px;gap:5px;font-size:11.5px}
 
 /* 手機底部抽屜（≤640px，globe.js 的 phoneSetup）：地圖全螢幕；工具列浮在上緣只留範圍、搜尋、圖層、⋯；時間軸、讀數、側欄與卡片在抽屜裡，
-   三段高度 h0（把手列）／h1（半開）／h2（全開） · phone bottom drawer */
+   三段高度 dh0（把手列）／dh1（半開）／dh2（全開） · phone bottom drawer */
 @media (max-width:640px){
   #globe{grid-template-rows:1fr}
   #g-top{position:absolute;left:0;right:0;top:0;z-index:8;background:none;border:0;flex-wrap:wrap;overflow:visible;padding:6px;gap:6px;pointer-events:none}
@@ -774,17 +783,26 @@
   #g-hud{display:none}
   #g-notice{top:calc(var(--gtopH,36px) + 8px)}
   #g-legStack{top:calc(var(--gtopH,36px) + 6px);max-height:40%}
+  /* 手機上一行的但書縮成貼合文字的小標籤，不佔滿一整列 · one-line caveats shrink to a tag instead of a full-width bar */
+  #g-legStack>#g-shipLegend,#g-legStack>#g-nightLegend{width:auto;align-self:flex-start;padding:4px 9px;font-size:10.5px}
+  #globe #g-shipLegend .slt{font-size:10.5px}
+  #g-legStack>#g-shipLegend b{font-weight:500}
+  /* 中距離的港口與事件圓點縮小，西岸一帶才不會擠成一串；觸控範圍維持 · smaller mid-range dots, same touch area */
+  #g-ports .pmk.mid,#g-events .emk.mid{width:7px;height:7px;box-shadow:0 0 0 1.5px rgba(var(--gsurf),.95)}
+  #g-ports .pmk.mid::before,#g-events .emk.mid::before{inset:-8px}
+  #globe .lbl.farm b{font-size:10.5px}
+  #globe .lbl .v{font-size:9.5px}
   #g-top .gbl{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   #g-nav,#g-mapPane:has(#g-msPanel:not(.collapsed)) #g-nav,#g-mapPane.carded #g-nav{top:calc(var(--gtopH,36px) + 6px);right:6px;bottom:auto}
   #globe #g-nav button{width:32px;height:32px;font-size:17px}
-  #g-stage:has(#g-drawer.h2) #g-nav{display:none}
+  #g-stage:has(#g-drawer.dh2) #g-nav{display:none}
   #g-kiosk{bottom:auto;top:calc(var(--gtopH,36px) + 52px);max-width:calc(100% - 24px);white-space:normal}
   #g-cap{top:calc(var(--gtopH,36px) + 6px);left:8px;transform:none;max-width:calc(100% - 64px)}
-  #g-stage:has(#g-drawer.h2) #g-legStack{display:none}
+  #g-stage:has(#g-drawer.dh2) #g-legStack{display:none}
   #g-drawer{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;flex-direction:column;box-sizing:border-box;background:rgba(10,14,20,.96);border-top:1px solid rgba(255,255,255,.14);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.45);overflow:hidden;transition:height .25s}
-  #g-drawer.h0{height:auto}
-  #g-drawer.h1{height:52%}
-  #g-drawer.h2{height:calc(100% - 44px)}
+  #g-drawer.dh0{height:auto}
+  #g-drawer.dh1{height:52%}
+  #g-drawer.dh2{height:calc(100% - 44px)}
   #g-drawer .gdh{flex:none;display:flex;flex-direction:column;gap:3px;padding:0 10px 8px}
   #globe #g-drawer .gdgrip{display:block;width:100%;background:none;border:0;border-radius:0;padding:7px 0 5px;cursor:grab;touch-action:none;box-shadow:none}
   #g-drawer .gdgrip i{display:block;width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.38);margin:0 auto}
@@ -799,7 +817,7 @@
   #g-drawer #g-msPanel{padding:6px 10px 10px}
   #g-drawer #g-msPanel .ph{margin:-6px -10px 0;padding:8px 10px 6px;top:-6px;background:rgba(10,14,20,.96);touch-action:none}
   #g-drawer #g-msToggle{display:none}
-  #g-drawer.h0 #g-msPanel,#g-drawer.h0 #g-infoCard{display:none}
+  #g-drawer.dh0 #g-msPanel,#g-drawer.dh0 #g-infoCard{display:none}
   #g-drawer #g-msPanel.collapsed .gpbody{display:block!important}
   #g-drawer:has(#g-infoCard.show) #g-msPanel{display:none}
   #g-drawer #g-infoCard .gx{top:6px;right:8px}
