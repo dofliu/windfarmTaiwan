@@ -17,7 +17,7 @@ import argparse, json, subprocess, sys
 from pathlib import Path
 from urllib.parse import quote
 import capture as C
-from capture import H, F, click, wheel, speed
+from capture import H, F, click, wheel, speed, fly
 from skill_path import intro_video_dir
 
 HERE = Path(__file__).parent
@@ -46,6 +46,16 @@ def msz(t, name):
 
 def tnext():
     return click('#g-tourBar .tnext')
+
+
+def tour(story, skip=0):
+    """開始一條故事導覽，並先跳過前 skip 站（同一格內完成，畫面直接從第 skip+1 站開始）· start a story tour and skip its first stops in the same frame"""
+    return ('js', f"(()=>{{WW.globe.api().tourStart({json.dumps(story)}); for(let i=0;i<{int(skip)};i++) document.querySelector('#g-tourBar .tnext').click();}})()")
+
+
+def nth(sel, n):
+    """點第 n 個符合的元素（從 0 算；例：風場清單的第 3 筆）· click the n-th match (0-based; e.g. the third row of the farm list)"""
+    return ('js', f"(()=>{{const e=document.querySelectorAll({json.dumps(sel)})[{int(n)}]; if(e) e.click();}})()")
 
 
 # 每個主題：開場字卡、實機錄製段落（格式同 capture.SCENES，cap=(kicker, 中文, 英文副標)，en=英文字卡）、結尾字卡
@@ -197,6 +207,62 @@ THEMES = {
   },
   end=('掃描打開網站', '台灣即時、地球儀、港口與事件，都在這個網站', 'Scan to open the site', 'Taiwan live, the globe, ports and events on one site'),
  ),
+ # 地球儀導覽（使用者 2026-12-11 要的 90 秒總覽）：時間軸（鏡頭從美國經歐洲到亞洲，跟著各年代成長最快的地方）→ 一個國家的風場清單與卡片
+ # （上一筆／下一筆）→ 實景視角從港口出海 → 水下基礎與按比例剖面 → 故事導覽 → 港口與弧線 → 指標上色、國家比較與實測發電表現 → 此刻的風。
+ # 八段加總 81.4 秒，加上開場 6 秒、結尾 8 秒、扣掉 9 次 0.6 秒的轉場，剛好 90 秒；改長度時一起算。
+ # 事件與船隻圖層全程關掉（QUIET）：播放時間軸與拉近時才不會出現近三年內的事故標題與示意的船；故事導覽只走歐洲那一條的第 2、3 站（Middelgrunden 2000、Horns Rev 1 2002）：
+ # 第 1 站 Vindeby 的卡片內容短，錄製環境連不上維基百科（常被限流）時，卡片上「目前無法連線維基百科」那一行會整行露出來。
+ # 字卡不寫會過期的數字；世界視角的字卡放左側（pos='l'），不擋地球與播放時上方的里程碑字幕；實景視角選有實際機位、尺寸已查證、
+ # 港口有出處的風場（允能：OpenStreetMap 機位、輪轂與葉輪為查證值、台中港），字卡才能寫「實際機位」。
+ # The globe tour (the 90-second overview the owner asked for on 11 Dec 2026): timeline (the camera moves from the US through Europe to Asia,
+ # following where growth was fastest) → one country's farm list and cards (previous / next) → sea-level view from the port → foundations and
+ # the to-scale profile → a story tour → a port and its arcs → indicator colouring, country comparison and measured output → wind now.
+ # The eight segments add up to 81.4 s; with the 6 s title, the 8 s end card and nine 0.6 s transitions that is 90 s exactly, so recompute
+ # when a length changes. Events and vessels stay off throughout (QUIET), so neither recent incident titles nor the illustrative vessels
+ # appear, and the story tour shows only stops 2 and 3 of the European one (Middelgrunden 2000, Horns Rev 1 2002): the card of stop 1,
+ # Vindeby, is short, so its "cannot reach Wikipedia" line is in view whenever the recording machine is rate-limited. Captions carry no figures that go stale;
+ # in world views they sit on the left (pos='l'), clear of the globe and of the milestone captions the timeline shows at the top; the
+ # sea-level view uses a farm with real positions, checked dimensions and a sourced port (Yunlin: OpenStreetMap positions, checked hub and
+ # rotor, Port of Taichung), so the caption may say "real positions".
+ 'globe': dict(
+  title=('GLOBE TOUR', '全球風電 3D 地球儀', '90 秒導覽：從 1980 年到此刻的風',
+         "The world's wind power on a 3D globe", 'A 90-second tour, from 1980 to the wind right now'),
+  scenes={
+   'g1_time': dict(dur=13.5, start='y=1980', ls=QUIET, setup=[speed(4), fly(-100, 38, None, 0.01)], settle=1.0, pos='l',
+      acts=[(0.4, click('#g-play')), (0.9, fly(8, 46, None, 3.0)), (6.2, fly(100, 30, None, 3.6))],
+      cap=('TIMELINE', '播放時間軸，\n看風電長滿全球', '逐年、逐國，里程碑一一出現'),
+      en=('TIMELINE', 'Watch wind power spread', 'Year by year, country by country, with milestones on the way')),
+   'g2_farms': dict(dur=12, start='r=TWN', ls=QUIET, setup=[], settle=2.0, pad=[290, 365],
+      acts=[(0.5, click('#g-tabFarms')), (3.4, nth('#g-farmList .fres .msItem', 2)), (8.0, click('#g-infoCard .cnn'))],
+      cap=('COUNTRIES & FARMS', '點一個國家，一座座風場看下去', '從清單點開卡片，按 ‹ › 換下一座'),
+      en=('COUNTRIES & FARMS', 'Pick a country, browse its farms', 'Open a card from the list, then step to the next')),
+   'g3_sea': dict(dur=11, start='f=Yunlin&sv=1', ls=QUIET, setup=[], settle=0.5, pos='b', pad=[545, 20],
+      acts=[(0.3, click('#g-scene [data-v="replay"]')), (5.9, click('#g-scene [data-v="sea"]'))],
+      cap=('SEA-LEVEL VIEW', '從港口出海，站到風機旁', '風機畫在實際機位'),
+      en=('SEA-LEVEL VIEW', 'Sail out from the port', 'Turbines stand at their real positions')),
+   'g4_fd': dict(dur=10.5, start='layer=fd&r=C%3AEurope', ls={**QUIET, 'ww_globe_ports': '0'}, setup=[fly(8, 52.5, 22, 0.01)], settle=3.0, pos='b', pad=[352, 420],
+      acts=[(0.2, fly(7, 53.2, 16, 4.0)), (4.4, F('Hywind Scotland', 'layer=fd'))],
+      cap=('UNDER WATER', '離岸風場的水下基礎，逐場查證', '型式上色，水深與風機按比例畫出'),
+      en=('UNDER WATER', 'What holds each turbine up', 'Foundations checked farm by farm, drawn to scale')),
+   'g5_tour': dict(dur=9.4, start='r=C%3AEurope', ls=QUIET, setup=[], settle=2.0, pad=[290, 365],
+      acts=[(0.3, tour('eu', 1)), (5.0, tnext())],
+      cap=('STORY TOURS', '故事導覽：一站一站帶你看', '歐洲離岸風電，從 Vindeby 到 GW 級'),
+      en=('STORY TOURS', 'Story tours, stop by stop', 'Europe offshore: from Vindeby to gigawatts')),
+   'g6_ports': dict(dur=8.5, start='r=C%3AEurope&layer=off&pipe=0', ls=QUIET, setup=[], settle=2.0, pad=[290, 365],
+      acts=[(0.3, H('r=C%3AEurope&layer=off&pipe=0&port=dnk-esbjerg')), (0.8, fly(6.6, 54.9, 4.2, 3.6))],
+      cap=('PORTS', '每一座離岸風場，都從港口出發', '弧線連到有出處佐證的風場'),
+      en=('PORTS', 'Offshore wind starts at the port', 'Arcs link a port only to farms a source ties to it')),
+   'g7_ana': dict(dur=8.5, start='ind=share&cmp=TWN,DNK,DEU', ls=QUIET, setup=[fly(30, 40, None, 0.01)], settle=2.0, pos='l',
+      acts=[(0.2, fly(10, 50, None, 4.0)), (4.4, H('ind=share&out=TWN.cf')), (4.6, fly(116, 24, None, 3.2))],
+      cap=('COMPARE', '比較國家，\n看實測發電表現', '裝置容量、風電占比與逐場發電量'),
+      en=('COMPARE', 'Compare\ncountries', 'Then rank farms by measured output')),
+   'g8_now': dict(dur=8, start='flow=1', ls=QUIET, setup=[click('#g-msToggle'), fly(150, 22, None, 0.01), click('#g-btnRotate')], settle=2.5, pos='l',
+      acts=[],
+      cap=('WIND NOW', '此刻的風，\n吹過每一座風場', 'NOAA GFS，每 6 小時更新'),
+      en=('WIND NOW', "Today's wind, worldwide", 'NOAA GFS, refreshed every 6 hours')),
+  },
+  end=('掃描打開網站', '風場、港口、事件與里程碑，都在這顆地球上', 'Scan to open the site', 'Farms, ports, events and milestones on one globe'),
+ ),
 }
 
 
@@ -293,7 +359,7 @@ def main():
                         '--out', str(out), '--music', 'default'], check=True)
         share = HERE / f'theme_{a.theme}{sfx}_share.mp4'
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(out), '-c:v', 'libx264', '-preset', 'slow', '-crf', '26',
-                        '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', str(share)], check=True)
+                        '-c:a', 'aac', '-b:a', '96k', '-ar', '48000', '-movflags', '+faststart', str(share)], check=True)   # 影片通用的 48 kHz（合成檔的音訊是 96 kHz）· 48 kHz, the usual rate for video (the master's audio is 96 kHz)
         print('done', out, share)
 
 
