@@ -178,11 +178,16 @@ For people and AI agents working in this repo (Claude Code reads this file autom
   Run `python3 tools/build_photos.py` after editing (it checks names, categories and licences and writes `data/global/photos.json`, reading the file pages when the Commons API answers 429); the card
   credits author and licence. Event photos must show the event itself. Photos are not stored in the repo; the page loads Commons thumbnails.
 
+- 卡片的維基百科簡介（`globe.js` 的 `wikiPageOk`、`wikiIsOrg`、`wikiScore`）寧可不放也不放錯：條目的標題或第一句要寫明是風電（只在後面的句子提到的不算）、標題的每個詞都要整個出現在風場或里程碑的名稱裡、編號要一致、陸域與離岸不能相反，事故條目、消歧義頁與公司或製造商的條目不算，幾個條目都通過時取最具體的。改規則時在冒煙測試（`#/global?r=TWN&y=1990` 那一條）加上新的例子，不要為了多配幾筆而放寬。
+  The Wikipedia summary on cards (`wikiPageOk`, `wikiIsOrg`, `wikiScore` in `globe.js`) prefers no article to a wrong one: the article's title or first sentence must say it is about wind power (a later mention does not count), every word of its title must appear as a whole word in the farm's or milestone's name, numbers must agree and onshore and offshore must not be opposite; incident articles, disambiguation pages and articles about a company or manufacturer do not count, and of several passing articles the most specific wins. When changing the rules, add cases to the smoke test (the `#/global?r=TWN&y=1990` route) and never loosen them to match more.
+
 - 港口資料 `data/global/ports.json` 是人工整理、每港附出處：座標標在碼頭或港池（`coordNote` 說明是哪裡），「服務過的風場」只列有出處佐證的，
   名稱要與 `wind_farms.json` 完全一致；角色已結束的港口標 `former`；製造基地依查到的產品寫成 `nacelle`／`blade`／`foundation`／`tower`／`cable`（沒有籠統的「製造」角色）。改完跑 `python3 tools/qa_ports.py`（座標要在國界內或離岸 15 km 內；1:50m 國界畫不出的離島港口列在它的 `FAR_OK`）。查不到的港口不要猜，列在 TODO。
+  地圖上的港口跟著時間軸出現（`globe.js` 的 `portFrom`：`since` 與它服務過的風場最早在地圖上出現的時間，取較早的；開發中與兩者都查不到的只在最新年份）；改規則時港口清單上方的說明（`portNote`）、「資料來源」與使用說明一起改。
   Ports (`data/global/ports.json`) are curated by hand with sources for every port: coordinates mark the quay or harbour basin
   (`coordNote` says which), "farms" lists only farms a source ties to the port, using exact names from `wind_farms.json`, and ports
   whose role has ended are marked `former`; manufacturing sites are coded by product as `nacelle` / `blade` / `foundation` / `tower` / `cable` (there is no generic "manufacturing" role). Run `python3 tools/qa_ports.py` after editing (coordinates must be inside the country or within 15 km of its coast; island ports the 1:50m borders miss go in its `FAR_OK`). Never guess a port — list missing ones in TODO.
+  Ports follow the timeline on the map (`portFrom` in `globe.js`: the earlier of `since` and the first time a farm they served is on the map; ports in development or with neither only at the latest year); update the note above the port list (`portNote`), the sources dialog and the user guide together when the rule changes.
 
 - 離岸風場水下基礎型式：逐場對照表在 `tools/farm_foundations.py`（每列用國別與風場名稱指定一座，名稱與 `wind_farms.json` 完全一致），
   改完跑 `python3 tools/build_foundations.py`，輸出 `data/global/foundations.json` 與 `docs/foundations*.md`。OSPAR 的值不一定是建成的樣子

@@ -191,6 +191,7 @@
   #globe[data-gt="light"] #g-infoCard{border-left:1px solid var(--gline)}
 }
 #globe[data-gt="light"] #g-infoCard .gx{background-color:rgba(251,251,251,.45);background-image:none}
+#globe[data-gt="light"] #g-infoCard .cnav{border-bottom:1px solid var(--gline);background:var(--gpanel);color:var(--ink-2)}
 #globe[data-gt="light"] #g-infoCard .gph .cr{color:#12324a;text-shadow:0 1px 3px #fbfbfb;background:linear-gradient(transparent,rgba(251,251,251,.55))}
 #globe[data-gt="light"] #g-infoCard .gph .cr a{color:#12324a}
 #globe[data-gt="light"] #g-infoCard .kick{color:var(--ink-2)}
@@ -227,6 +228,8 @@
 #globe[data-gt="light"] .fsrow .fsl{color:var(--ink-2)}
 #globe[data-gt="light"] .fsel label{color:var(--ink-2)}
 #globe[data-gt="light"] .fres .fshide{color:var(--acc)}
+#globe[data-gt="light"] .fres .fshead a{color:var(--ink)}
+#globe[data-gt="light"] .fres .fsdiv{border-top:1px solid var(--gline);color:var(--ink-2)}
 #globe[data-gt="light"] .fsports{border-bottom:1px solid var(--gline)}
 #globe[data-gt="light"] .fsports .fh,#globe[data-gt="light"] .pres .fh{color:var(--port)}
 #globe[data-gt="light"] .msItem.port{border-left-color:var(--port)}
@@ -260,7 +263,7 @@
 #globe[data-gt="light"] .brow.sel .nm{color:var(--acc)}
 #globe[data-gt="light"] .brow.carry .bar i{background-image:repeating-linear-gradient(135deg,rgba(248,249,252,.55) 0 3px,transparent 3px 6px)}
 #globe[data-gt="light"] .ltn{color:var(--ginkm)}
-#globe[data-gt="light"] .ltbox{background-color:rgba(18,50,74,.08);background-image:none;border:1px solid rgba(18,50,74,.25);color:var(--ink-2)}
+#globe[data-gt="light"] .ltbox,#globe[data-gt="light"] .yrhint{background-color:rgba(18,50,74,.08);background-image:none;border:1px solid rgba(18,50,74,.25);color:var(--ink-2)}
 #globe[data-gt="light"] .ltbox a{color:var(--ink)}
 #globe[data-gt="light"] .brow.sel .bar i.on{background:var(--on-b)}
 #globe[data-gt="light"] .brow.sel .bar i.off{background:var(--off-b)}
@@ -625,6 +628,7 @@
   #globe[data-gt="comic"] #g-infoCard{border-left:1px solid var(--gline)}
 }
 #globe[data-gt="comic"] #g-infoCard .gx{background-color:rgba(251,251,251,.45);background-image:none}
+#globe[data-gt="comic"] #g-infoCard .cnav{border-bottom:1px solid var(--gline);background:var(--gpanel);color:var(--ink-2)}
 #globe[data-gt="comic"] #g-infoCard .gph .cr{color:#12324a;text-shadow:0 1px 3px #fbfbfb;background:linear-gradient(transparent,rgba(251,251,251,.55))}
 #globe[data-gt="comic"] #g-infoCard .gph .cr a{color:#12324a}
 #globe[data-gt="comic"] #g-infoCard .kick{color:var(--ink-2)}
@@ -661,6 +665,8 @@
 #globe[data-gt="comic"] .fsrow .fsl{color:var(--ink-2)}
 #globe[data-gt="comic"] .fsel label{color:var(--ink-2)}
 #globe[data-gt="comic"] .fres .fshide{color:var(--acc)}
+#globe[data-gt="comic"] .fres .fshead a{color:var(--ink)}
+#globe[data-gt="comic"] .fres .fsdiv{border-top:1px solid var(--gline);color:var(--ink-2)}
 #globe[data-gt="comic"] .fsports{border-bottom:1px solid var(--gline)}
 #globe[data-gt="comic"] .fsports .fh,#globe[data-gt="comic"] .pres .fh{color:var(--port)}
 #globe[data-gt="comic"] .msItem.port{border-left-color:var(--port)}
@@ -694,7 +700,7 @@
 #globe[data-gt="comic"] .brow.sel .nm{color:var(--acc)}
 #globe[data-gt="comic"] .brow.carry .bar i{background-image:repeating-linear-gradient(135deg,rgba(248,249,252,.55) 0 3px,transparent 3px 6px)}
 #globe[data-gt="comic"] .ltn{color:var(--ginkm)}
-#globe[data-gt="comic"] .ltbox{background-color:rgba(18,50,74,.08);background-image:none;border:1px solid rgba(18,50,74,.25);color:var(--ink-2)}
+#globe[data-gt="comic"] .ltbox,#globe[data-gt="comic"] .yrhint{background-color:rgba(18,50,74,.08);background-image:none;border:1px solid rgba(18,50,74,.25);color:var(--ink-2)}
 #globe[data-gt="comic"] .ltbox a{color:var(--ink)}
 #globe[data-gt="comic"] .brow.sel .bar i.on{background:var(--on-b)}
 #globe[data-gt="comic"] .brow.sel .bar i.off{background:var(--off-b)}
