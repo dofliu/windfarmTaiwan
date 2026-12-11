@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T16:30:18+08:00",
+  "updated": "2026-12-11T17:01:29+08:00",
   "interval_min": 15,
   "points": [
     {
@@ -8263,39 +8263,39 @@
       "total": 4538.1
     },
     {
-      "t": "2026-12-11T16:20:00",
+      "t": "2026-12-11T16:50:00",
       "farms": {
-        "guanyuan": 19.4,
-        "taichungport": 12.0,
-        "wanggong": 17.0,
-        "changgong": 42.5,
-        "yunmai": 17.2,
+        "guanyuan": 9.2,
+        "taichungport": 10.2,
+        "wanggong": 13.5,
+        "changgong": 26.3,
+        "yunmai": 13.0,
         "sihu": 10.9,
-        "tpc-other-on": 17.7,
-        "dapeng": 12.8,
-        "luwei": 36.1,
-        "guanwei": 10.6,
-        "zhongwei": 29.2,
-        "chuangwei": 43.5,
-        "xinyuan": 22.1,
+        "tpc-other-on": 13.1,
+        "dapeng": 4.7,
+        "luwei": 19.3,
+        "guanwei": 10.2,
+        "zhongwei": 18.1,
+        "chuangwei": 38.5,
+        "xinyuan": 20.6,
         "changpin": 0.0,
-        "ppa-other-on": 40.0,
-        "offshore1": 98.8,
-        "offshore2": 41.1,
-        "formosa1": 97.2,
-        "formosa2": 291.7,
-        "wo1": 475.2,
-        "wo2": 289.5,
-        "wo4": 401.8,
-        "wonan": 247.0,
-        "fang1": 91.6,
-        "fang2": 393.4,
-        "yunhu": 318.1,
-        "yunxi": 327.3,
-        "zhongneng": 261.2,
-        "longA": 260.2,
-        "longB": 148.8,
-        "longC": 502.7
+        "ppa-other-on": 25.2,
+        "offshore1": 84.6,
+        "offshore2": 40.8,
+        "formosa1": 107.5,
+        "formosa2": 329.9,
+        "wo1": 469.6,
+        "wo2": 272.2,
+        "wo4": 385.9,
+        "wonan": 237.2,
+        "fang1": 89.3,
+        "fang2": 385.8,
+        "yunhu": 318.6,
+        "yunxi": 327.6,
+        "zhongneng": 251.7,
+        "longA": 233.4,
+        "longB": 133.5,
+        "longC": 490.3
       },
       "wind": {
         "guanyuan": 7.4,
@@ -8330,7 +8330,7 @@
         "longB": 9.1,
         "longC": 9.1
       },
-      "total": 4576.6
+      "total": 4390.7
     }
   ]
 }
