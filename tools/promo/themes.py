@@ -226,7 +226,7 @@ THEMES = {
  # rotor, Port of Taichung), so the caption may say "real positions".
  'globe': dict(
   title=('GLOBE TOUR', '全球風電 3D 地球儀', '90 秒導覽：從 1980 年到此刻的風',
-         'The global wind power globe', 'A 90-second tour, from 1980 to the wind right now'),
+         "The world's wind power on a 3D globe", 'A 90-second tour, from 1980 to the wind right now'),
   scenes={
    'g1_time': dict(dur=13.5, start='y=1980', ls=QUIET, setup=[speed(4), fly(-100, 38, None, 0.01)], settle=1.0, pos='l',
       acts=[(0.4, click('#g-play')), (0.9, fly(8, 46, None, 3.0)), (6.2, fly(100, 30, None, 3.6))],
