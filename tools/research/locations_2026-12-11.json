@@ -1,0 +1,20 @@
+[
+ {"farm": "IND Ratedi wind farm",
+  "sources": [
+   {"url": "https://www.thewindpower.net/windfarm_en_20859_ratedi-(madhya-pradesh).php", "quote": "Ratedi (Madhya Pradesh) (India) Operational (24 MW)"},
+   {"url": "https://www.thewindpower.net/windfarm_en_20859_ratedi-(madhya-pradesh).php", "quote": "County/Zone Madhya Pradesh City Dewas"}
+  ],
+  "note": "GEM: ORIX, 24 MW, 2012, on the Madhya Pradesh placeholder at Bhopal (23.281, 77.41). The Wind Power's Ratedi (Madhya Pradesh) is 24 MW (30 Enercon E53/800, developer IL&FS; ORIX took over IL&FS's wind business) with city Dewas and no coordinates -> Dewas city (Wikidata Q1266413, 22.9667, 76.0667), approximate, about 140 km west of the old point."},
+ {"farm": "IND Vaspet (NSL) wind farm",
+  "sources": [
+   {"url": "https://www.tendersinfo.com/procurement_tendernews/3397", "quote": "NSL power is also contriving to install 40MW wind power plant in Vaspet, Sangli District of Maharashtra with an SPV called Jath Wind Energy Private Limited"},
+   {"url": "https://www.thewindpower.net/windfarm_en_27067_vaspet.php", "quote": "Total nominal power 38,000 kW Status Operational Developer Coordinates Latitude 17° 5' 27.6\" - Longitude 75° 20' 26.1\" Precise localization No"}
+  ],
+  "note": "GEM: NSL Power, 38 MW, 2015, on the Pune placeholder (18.635, 73.849). NSL's Vaspet project is in Sangli District (tendersinfo); The Wind Power's Vaspet part #2 is 38 MW at 17°5'27.6\"N 75°20'26.1\"E (not precise), the same point as the site's Vaspet (Renew) -> moved there, approximate, about 280 km south-east."},
+ {"farm": "IND Bramanvel wind farm",
+  "sources": [
+   {"url": "https://www.thewindpower.net/windfarm_en_22960_bramanvel.php", "quote": "Brahmanvel (India) Operational (539,4 MW)"},
+   {"url": "https://www.thewindpower.net/windfarm_en_22960_bramanvel.php", "quote": "Part #10 City #ND Turbine(s) (manufacturer name not available) Total nominal power 11,000 kW Status Operational Developer Operator Owner Coordinates Latitude 21° 9' 34.8\" - Longitude 74° 11' 21.6\""}
+  ],
+  "note": "GEM: Tata Power, 11 MW, no year, on the Pune placeholder (18.635, 73.849). The Wind Power's Brahmanvel cluster (Maharashtra) is mostly at 21°9'34.8\"N 74°11'21.6\"E (not precise) and has an 11 MW part, whose owner is behind the paywall -> moved by name to that point, approximate, about 300 km north-east."}
+]

@@ -16,6 +16,7 @@ v2.6.1 之前的版本號是 2026-09-27 依 GitHub 的合併紀錄補上的。
 
 ## v3.33.1 — 2026-12-11
 
+- 資料更正：印度另三座原本在邦中心代用點的風場改到有出處的概略位置——Ratedi（ORIX，24 MW）從博帕爾移到德瓦斯（Dewas）市（The Wind Power 寫所在城市 Dewas，約 140 公里）；Vaspet (NSL)（38 MW）從浦那移到桑格利縣的 Vaspet（報導寫「Vaspet, Sangli District」，約 230 公里）；Bramanvel（Tata Power，11 MW）從浦那移到杜勒縣的 Brahmanvel 風場群（約 280 公里）。
 - 資料更正：印度 Devrahiparigi 風場（Greenko，100 MW，2017）原本放在班加羅爾附近的代用點，依業主公司 Devarahipparigi Wind Power 的 CareEdge 評等報告（100 MW 風電在卡納塔克邦比賈布爾縣）改到比賈布爾（Vijayapura）市，偏離約 480 公里；仍標示為概略位置。
 - 時間軸「最新可得」：台灣改用能源署月報表 4-02 的 2026 年 10 月數字（陸域 961.4 MW、離岸 4,984.9 MW）。
 

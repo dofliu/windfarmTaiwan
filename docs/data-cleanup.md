@@ -6,7 +6,7 @@
 
 合併各來源後，逐場資料仍有重複（同一座風場被兩個來源各收一次、或精選的「整區彙總」與 GEM 的逐場資料並存）、從未建成的案子被標為營運中，以及錯置的座標。這些以明確規則修正：每條規則指定剛好一筆紀錄，上游資料改版後若對不到就讓建置失敗，提醒重新查證。
 
-- 規則 996 條：刪除 278 筆（其中營運中 49,583.1 MW），修正 718 筆。另有 1234 座放在省或國家中心代用點的營運中風場，依 GEM 專案頁的鄉鎮／縣文字改到該行政區的中心（仍為概略位置），清單見 [data-locations.md](data-locations.md)。
+- 規則 999 條：刪除 278 筆（其中營運中 49,583.1 MW），修正 721 筆。另有 1234 座放在省或國家中心代用點的營運中風場，依 GEM 專案頁的鄉鎮／縣文字改到該行政區的中心（仍為概略位置），清單見 [data-locations.md](data-locations.md)。
 - 另外，比對名稱時先把繁體字轉成簡體（精選清單用繁體、GEM 用簡體），並比對分區代號（H6、K 區…）與陸域／離岸，讓江蘇、廣東、山東等地重複收錄的離岸風場能自動併成一筆；`GEM_KEEP` 列出名稱相近但確認是不同風場的例外。
 - 動作：**重複**＝與另一筆是同一座，刪除並把業主、分期併過去；**刪除**＝從未建成、查無此場或是重複的彙總；**修正**＝改正欄位。
 
@@ -21,7 +21,7 @@
 | 加拿大 | 1 | 353 | 0 |
 | 南非 | 2 | 159 | 2 |
 | 南韓 | 5 | 200.3 | 9 |
-| 印度 | 9 | 557 | 86 |
+| 印度 | 9 | 557 | 89 |
 | 台灣 | 2 | 0 | 26 |
 | 哥倫比亞 | 1 | 8 | 3 |
 | 土耳其 | 9 | 592 | 18 |
@@ -501,6 +501,9 @@
 | Savalsung wind farm · 95 MW · 2015 | GEM | 修正：座標 | 座標改到比賈布爾（Vijayapura）縣 Savalsang 風場的座標（北緯 17°06′、東經 75°44′，概略位置）：GEM 寫「Salasung, Karnataka」，但原座標是班加羅爾附近的代用點，偏離約 470 公里。亞洲開發銀行／IIFCL 2019 年的環境社會盡職調查報告寫 Mytrah 的 Savalsang 風場 95.2 MW（112 部 0.85 MW）分布在比賈布爾縣八個村，並列出這個座標 | [連結](https://www.adb.org/sites/default/files/project-documents/47083/47083-004-sddr-en_125.pdf) |
 | Bhimasamudra wind farm · 50 MW · 2011 | GEM | 修正：座標 | 座標改到契特拉杜爾加（Chitradurga）市（Wikidata Q46415，北緯 14.233°、東經 76.4°，概略位置）：GEM 寫「Bhimasudra, Karnataka」，但原座標是班加羅爾附近的代用點。國際金融公司（IFC）對業主 NSL Power 的揭露文件寫它的 50.4 MW 風電廠在 Bhimasamudra；The Wind Power 把 Bhimasamudra 風場列在契特拉杜爾加。Bheemasamudra 村屬契特拉杜爾加縣，但村子本身沒有 CC0 座標，所以取縣治 | [連結](https://disclosures.ifc.org/project-detail/SPI/29912/nsl-power) |
 | Devrahiparigi wind farm · 100 MW · 2017 | GEM | 修正：座標 | 座標改到比賈布爾（Vijayapura）市（Wikidata Q3636023，北緯 16.824°、東經 75.715°，概略位置）：GEM 寫「Devrahiparigi, Karnataka」，但原座標是班加羅爾附近的代用點，偏離約 480 公里。業主公司 Devarahipparigi Wind Power 的 CareEdge 評等報告（2024 年 12 月）寫它的 100 MW（2×50 MW）風電在卡納塔克邦比賈布爾縣；風場名稱來自同縣的 Devara Hipparagi 鎮，但沒有出處寫明風機就在鎮上，所以取縣治 | [連結](https://www.careratings.com/upload/CompanyFiles/PR/202412141243_Devarahipparigi_Wind_Power_Private_Limited.pdf) |
+| Ratedi wind farm · 24 MW · 2012 | GEM | 修正：座標 | 座標改到德瓦斯（Dewas）市（Wikidata Q1266413，北緯 22.967°、東經 76.067°，概略位置）：GEM 只寫中央邦，原座標是博帕爾的代用點，偏東約 140 公里。The Wind Power 的 Ratedi (Madhya Pradesh) 是 24 MW（30 部 Enercon E53/800，開發商 IL&FS；ORIX 後來接手 IL&FS 的風電），所在城市寫 Dewas、沒有座標，所以取德瓦斯市 | [連結](https://www.thewindpower.net/windfarm_en_20859_ratedi-(madhya-pradesh).php) |
+| Vaspet (NSL) wind farm · 38 MW · 2015 | GEM | 修正：座標 | 座標改到 The Wind Power 的 Vaspet 點（北緯 17°05′27.6″、東經 75°20′26.1″，該站標「不精確」，本站 Vaspet (Renew) 也在這裡，概略位置）：原座標是浦那的代用點，偏西北約 230 公里。報導寫 NSL Power 的 40 MW 風電在桑格利縣（Sangli District）的 Vaspet，專案公司是 Jath Wind Energy；The Wind Power 的 Vaspet 第 2 部分剛好是 38 MW、標在這一點。本站的 38 MW、2015 年沿用 GEM（報導與 GlobalData 寫 40 MW、2014 年 3 月），待查 | [連結](https://www.tendersinfo.com/procurement_tendernews/3397) |
+| Bramanvel wind farm · 11 MW | GEM | 修正：座標 | 座標改到 The Wind Power 的 Brahmanvel 點（北緯 21°09′34.8″、東經 74°11′21.6″，該站標「不精確」，在杜勒（Dhule）縣，概略位置）：原座標是浦那的代用點，偏南約 280 公里。The Wind Power 的 Brahmanvel 風場群（馬哈拉施特拉邦，合計 539.4 MW）大多標在這一點，其中第 10 部分剛好 11 MW，但業主要付費才看得到；這筆是依地名移過去，不是逐段對應 | [連結](https://www.thewindpower.net/windfarm_en_22960_bramanvel.php) |
 
 ## 台灣 (TWN)
 

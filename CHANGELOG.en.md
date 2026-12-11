@@ -17,6 +17,7 @@ Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge 
 
 ## v3.33.1 — 2026-12-11
 
+- Data correction: three more Indian farms move off state placeholders to sourced approximate points — Ratedi (ORIX, 24 MW) from Bhopal to Dewas city (The Wind Power gives Dewas as its city; about 140 km); Vaspet (NSL) (38 MW) from Pune to Vaspet in Sangli district (a report gives “Vaspet, Sangli District”; about 230 km); Bramanvel (Tata Power, 11 MW) from Pune to the Brahmanvel cluster in Dhule district (about 280 km).
 - Data correction: India's Devrahiparigi farm (Greenko, 100 MW, 2017) sat on a placeholder near Bengaluru; the CareEdge rating of the owning company, Devarahipparigi Wind Power (100 MW in Bijapur District, Karnataka), moves it to Vijayapura (Bijapur) city, about 480 km away; it is still marked as approximate.
 - Timeline "latest available": Taiwan now uses the October 2026 figures of the Energy Administration's monthly table 4-02 (onshore 961.4 MW, offshore 4,984.9 MW).
 
