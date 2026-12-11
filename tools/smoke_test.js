@@ -11,6 +11,8 @@
    風電知識的四個「動手試試看」要畫出來、拉滑桿要有反應；教師專區要畫出 9 個 QR code、兩份教案的表格、學習單與教師版，資料下載頁七個資料集都要算出列數與出處；地球儀的實景視角（f=…&sv=1）要有畫面、說明與出處，按「回到地球儀」後卡片要還在；嵌入小卡（#/embed）不能有頁首頁尾；手機的風電知識捲到某章時要有「目前章節」列；探險版要畫出地球與 8 個站點，答錯不蓋章、答對蓋章並出現下一站，護照要記得，
    有「唸給我聽」；全班一起玩要走得完三步（→ 鍵）且不動個人進度；集滿 8 個章要能列印護照、打開寫著名字的完成證書。
    國高中探究版「風電實驗室」（#/lab）要有 8 關卡片；第 1 關答錯不能過關、全部答對才過關並出現解說與下一關；第 6 關（即時資料）要出題；8 關都完成時證書要寫出名字並可列印。
+   地球儀在還沒有風電的年份（#/global?r=TWN&y=1990）：概況要有說明與「看最新年份」、不給排名、港口不出現；沒選任務卡就關掉要跳到最新年份；風場清單已建成的排前面、
+   規劃中接在分隔線後；從清單開的卡片可以用 ‹ › 與 [ ] 換上一筆／下一筆，關卡片或從別處開卡就收起；維基百科條目比對要擋掉同名的別種條目。
 2. --standalone：standalone/ 的兩個單檔版（先跑 tools/build_standalone.py、tools/build_globe_lite.py）以 file:// 開啟，
    連網與離線（擋掉所有 http/https 請求）各一次：不能有頁面錯誤，離線時完整版的即時資料要標示「離線快照」、地圖改畫離線簡圖，完整版的探險版地球要有 8 個站點。
 3. 無障礙：裝了 axe-core（npm install axe-core，或環境變數 AXE_CORE 指到 axe.min.js；沒裝就略過並提示）時，每一頁以 WCAG 2.1 A／AA 與最佳做法規則檢查，
@@ -30,6 +32,9 @@
    all 8 stamps the passport must offer printing and a certificate carrying the name.
    The secondary-school Wind Lab (#/lab) must list 8 level cards; on level 1 a wrong answer must not pass while all right answers pass and show the take-away and the next level;
    level 6 (live data) must build its questions; with all 8 levels done the certificate must carry the name and offer printing.
+   On the globe in a year before the country had wind power (#/global?r=TWN&y=1990) the profile must explain and offer the latest year, give no rank, and show no
+   ports; closing the start cards without a choice must jump to the latest year; the farm list must put built farms first and pipeline projects after a divider; a card
+   opened from the list must step with ‹ › and [ ], and lose the stepper when closed or opened from elsewhere; Wikipedia matching must reject look-alike articles.
 2. --standalone: opens both single-file copies in standalone/ over file:// online and offline (all http/https blocked): no page errors,
    and offline the full copy must label its live data as an offline snapshot and draw the sketch map; the full copy's kids globe must show 8 stops.
 3. Accessibility: with axe-core installed (npm install axe-core, or AXE_CORE pointing at axe.min.js; skipped with a notice otherwise) every page is checked
@@ -197,13 +202,67 @@ const ROUTES = [
     WW.globe.api().drawerSet(0);
     return '';
   }],
+  ['#/global?r=TWN&y=1990', 15000, async () => {
+    // 還沒有風電的年份：概況要說明並給「看最新年份」，排名寫「—」，港口不該出現（港口跟著時間軸）· a year before the country had wind power
+    const A = WW.globe.api(), pause = ms => new Promise(r => setTimeout(r, ms)), card = document.querySelector('#g-infoCard');
+    const Y0 = A.D.years[0], Y1 = A.D.years[A.D.years.length - 1];          // 時間軸的頭尾年份由資料決定 · first and latest year come from the data
+    const ports = () => [...document.querySelectorAll('#g-ports .pmk')].filter(e => e.style.display !== 'none').length;
+    const hint = document.querySelector('#g-profBody .yrhint');
+    if (!hint || !hint.querySelector('button')) return 'profile: no hint for a year before the country had wind power';
+    if (/#\d/.test(document.querySelector('#g-profBody').innerText.split('\n').slice(0, 14).join(' '))) return 'profile: a rank is shown at 0 MW';
+    if (ports()) return 'ports: ' + ports() + ' port markers shown in 1990';
+    hint.querySelector('button').click(); await pause(1500);
+    if (A.S.year < Y1 || document.querySelector('#g-profBody .yrhint')) return 'profile: the hint button did not go to the latest year';
+    if (!ports()) return 'ports: none shown at the latest year';
+    // 沒選任務卡就關掉：1980 年停著時跳到最新年份 · closing the start cards without a choice leaves a paused 1980 for the latest year
+    A.S.year = Y0; A.welcomeShow(); await pause(200);
+    const w = document.querySelector('#g-welcome'); if (!w || w.hidden) return 'welcome: the cards did not reopen';
+    w.querySelector('.wskip').click(); await pause(300);
+    if (!w.hidden || A.S.year < Y1) return 'welcome: skipping the cards left the timeline on ' + A.S.year;
+    // 風場清單：已建成的排前面、規劃中接在分隔線後，標題分開計數 · built farms first, pipeline after a divider, separate counts
+    document.getElementById('g-tabFarms').click(); await pause(900);
+    const rows = [...document.querySelectorAll('#g-farmList .fres .msItem')], div = document.querySelector('#g-farmList .fres .fsdiv');
+    if (rows.length < 10 || rows[0].classList.contains('pipe')) return 'farm list: the first row is a pipeline project';
+    if (!div || !document.querySelector('#g-farmList .fshead .fstopipe')) return 'farm list: no pipeline divider or "pipeline only" link';
+    if (rows.some(r => r.classList.contains('pipe') && (r.compareDocumentPosition(div) & Node.DOCUMENT_POSITION_FOLLOWING))) return 'farm list: a pipeline row sits above the divider';
+    // 從清單開卡：上一筆／下一筆（按鈕與 [ ] 鍵），關卡片後收起 · the list stepper on the card
+    const nav = card.querySelector('.cnav'), pos = () => (nav.hidden ? 'hidden' : (nav.querySelector('.cnl').textContent.match(/(\d+) \/ \d+/) || [])[1]);
+    const key = k => document.body.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
+    rows[1].click(); await pause(500); const p1 = pos();
+    nav.querySelector('.cnn').click(); await pause(500); const p2 = pos();
+    key(']'); await pause(500); const p3 = pos(); key('['); await pause(500); const p4 = pos();
+    if ([p1, p2, p3, p4].join() !== '2,3,4,3') return 'card stepper: positions ' + [p1, p2, p3, p4].join();
+    card.querySelector('.gx').click(); await pause(300);
+    if (!nav.hidden) return 'card stepper: still shown after the card closed';
+    A.selectFarm(A.D.farms.find(f => f.iso === 'TWN' && !f.pipe)); await pause(400);
+    if (!nav.hidden) return 'card stepper: shown for a card that was not opened from a list';
+    card.querySelector('.gx').click();
+    // 維基百科條目比對寧可少配 · conservative Wikipedia matching
+    const W = { extract: 'is an offshore wind farm' }, off = { kind: 'farm', f: { type: 'offshore' } }, on = { kind: 'farm', f: { type: 'onshore' } };
+    const bad = [['福爾摩沙4號', { title: '福爾摩沙高速公路', extract: '' }, off, false], ['海龍離岸風場', { title: '海龍離岸風電二氧化碳外洩事故', extract: '離岸風電' }, off, false],
+      ['Formosa 2', { title: 'Formosa 1 Offshore Wind Farm', ...W }, off, false], ['Formosa 1 Phase 2', { title: 'Formosa 1 Offshore Wind Farm', ...W }, off, true],
+      ['Hornsea 2', { title: 'Hornsea Wind Farm', ...W }, off, true], ["Taichung (Da'an/Dajia)", { title: 'Taichung Power Plant', extract: 'is a coal-fired power plant' }, on, false],
+      ['中能離岸風場', { title: '中能離岸風力發電場', extract: '離岸風力發電' }, off, true], ['Thanet', { title: 'Thanet Offshore Wind Farm', ...W }, on, false],
+      // 字要整個相同（wind 不配 Goldwind）；公司或製造商的條目不算 · whole words only, and no company articles
+      ['Dabancheng wind farm, Xinjiang', { title: 'Goldwind', extract: 'Goldwind wind turbines' }, on, false], ['Horns Rev 1', { title: 'Hornsea Wind Farm', ...W }, off, false],
+      ['Enercon E-126, Emden', { title: 'Enercon', extract: 'Enercon GmbH is a wind turbine manufacturer based in Aurich.' }, on, false],
+      ['Enercon E-126, Emden', { title: 'Enercon E-126', extract: 'The Enercon E-126 is an onshore wind turbine model manufactured by the German company Enercon.' }, on, true],
+      // 風電要寫在標題或第一句：沙洲的條目後面才提到風場，不算 · wind power must be in the title or the first sentence
+      ['Horns Rev 1', { title: 'Horns Rev', extract: 'Horns Rev is a shallow sandy reef in the North Sea. It was marked by a lightship. The Horns Rev Offshore Wind Farm stands on it.' }, off, false],
+      ['Horns Rev 1', { title: 'Horns Rev Offshore Wind Farm', extract: 'Horns Rev is an offshore wind farm in Danish waters.' }, off, true]]
+      .filter(([q, pg, it, want]) => A.wikiPageOk(q, pg, it) !== want).map(c => c[0] + ' → ' + c[1].title);
+    if (bad.length) return 'wikipedia matching: wrong verdict for ' + bad.join(', ');
+    // 幾個條目都通過時取最具體的 · the most specific passing article wins
+    if (!(A.wikiScore('Enercon E-126, Emden', 'Enercon E-126') > A.wikiScore('Enercon E-126, Emden', 'Enercon') && A.wikiScore('Muppandal wind farm', 'Muppandal Wind Farm') > A.wikiScore('Muppandal wind farm', 'Muppandal'))) return 'wikipedia matching: the more specific article does not score higher';
+    return '';
+  }],
   ['#/global?f=Sweetwater', 15000, async () => {
     const c = document.querySelector('#g-infoCard');
     if (!(c && c.classList.contains('show') && c.innerText.trim().length > 50)) return 'farm card did not open';
     // 風機有多大：USWTDB 有輪轂高度與葉輪直徑，卡片要有三張比較卡與足球場圖 · the scale panel from USWTDB hub height and rotor
     if (document.getElementById('g-btnNear').hidden) return 'globe: Near me button hidden';
     if (c.querySelectorAll('details.fscale .sctile').length !== 3 || !c.querySelector('details.fscale svg.scfig .scr')) return 'farm card: no turbine scale panel';
-    if (innerWidth <= 640) { const d = document.querySelector('#g-drawer'); if (!d || !d.classList.contains('h1')) return 'phone: the card did not open the drawer half way'; }
+    if (innerWidth <= 640) { const d = document.querySelector('#g-drawer'); if (!d || !d.classList.contains('dh1')) return 'phone: the card did not open the drawer half way'; }
     // 手機工具列一行放得下（範圍、🔍、📍、圖層、⋯）· the phone toolbar fits on one row
     if (innerWidth <= 640 && document.getElementById('g-top').offsetHeight > 50) return 'phone: the globe toolbar wraps to a second row';
     // 近看的風場外圈要平躺在地面上（2026-12 曾因一行程式被併進註解而立起來，畫面多出兩條直線）· the close-up ring must lie flat

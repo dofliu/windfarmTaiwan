@@ -15,10 +15,58 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
-## v3.31.1 — 2026-12-10
+## v3.33.1 — 2026-12-11
 
 - Data correction: India's Devrahiparigi farm (Greenko, 100 MW, 2017) sat on a placeholder near Bengaluru; the CareEdge rating of the owning company, Devarahipparigi Wind Power (100 MW in Bijapur District, Karnataka), moves it to Vijayapura (Bijapur) city, about 480 km away; it is still marked as approximate.
 - Timeline "latest available": Taiwan now uses the October 2026 figures of the Energy Administration's monthly table 4-02 (onshore 961.4 MW, offshore 4,984.9 MW).
+
+## v3.33.0 — 2026-12-11
+
+- A usability pass over the globe (problems found by actually using it on desktop and phone), plus one new feature:
+  - **Step to the previous / next entry on the card (new)**: a card opened from the Farms, Pipeline, Ports or Events list gets a row such as "‹ Farms list · 3 / 52 ›" at the top; ‹ › (keys `[` `]`) step through the list in the order it had, without closing the card and finding your place again (on desktop the card covers the list). The row stays at the top while the card scrolls. If a link inside the card opens an entry that is on the same list, the position follows; otherwise the row is put away.
+  - **Closing the start cards no longer leaves an empty 1980**: on a first visit, "Just show me today’s map" (was "Just show me the map"), ✕ or Esc now move the timeline to the latest year; it used to stay on 1980, with an empty map and 0 MW for any country picked.
+  - **Years before a country had wind power are explained**: when the timeline is on such a year the country profile says so, names the first year the site has a figure for, and offers a button to the latest year; world rank and share of the world read "—" (a rank used to be given even at 0 MW), in the country comparison too.
+  - **Ports follow the timeline**: ports used to be drawn whatever the year (offshore wind ports in 1980); they now appear from their opening year or from when the first farm they served appears on the map, whichever is earlier; ports in development or with no known year appear at the latest year, and a selected port always shows. The note above the port list, the sources dialog and the user guide say the same.
+  - **The farm list puts built farms first**: with no status chosen, operating and retired farms come first and pipeline projects follow after a divider; everything used to be mixed and sorted by capacity, so the top rows were often large projects not yet built (Taiwan's first row was a 3,900 MW auction round). The heading counts operating, retired and pipeline entries separately with their capacity instead of one mixed total, and "Pipeline only" filters to the pipeline projects in one click.
+  - **The comparison table fits the side panel**: units moved into the row labels and the cells hold numbers only; an indicator's data year is in the label when all countries share it and under each number when they differ; the largest farm's name may wrap.
+  - **No more wrong Wikipedia articles on cards**: an article used to be accepted when half of the name's words appeared in its title (in Chinese, any two adjacent characters), which matched "Formosa 4" to the Formosa Freeway, Hai Long to the article on a CO₂ leak accident, onshore farms to townships or thermal power plants, and the "Formosa 2" milestone to Formosa 1. Now the article's title or first sentence must say it is about wind power (a reef or town article that only mentions the farm later does not count), every word of its title must appear as a whole word in the farm's name (in Chinese the core name, without "offshore", "wind power", "project" and the like), numbers must agree (a phase number is not an ID) and onshore and offshore must not be opposite; incident articles, disambiguation pages, articles whose first sentence defines a company or manufacturer (a name carrying its maker's name finds the Enercon, Vestas or Goldwind company article) and titles marked as a demonstrator when the name is not are excluded; of several passing articles the most specific wins ("Enercon E-126" over the article that covers it). Measured: on the 48 Taiwanese farms with search results the old rule accepted 25 articles, 15 of them wrong, and the new rule accepts 10, all correct, losing none that were right; on the 35 milestones (English names on English Wikipedia) the old rule accepted 22, of which 7 were not the milestone's article (a person, a district, a mountain, "Economy of Tamil Nadu", another farm), and the new rule accepts 23, each the milestone's own article or its parent project's, keeping all 15 that were right. A sample from other countries (the five largest operating farms in each of 12 countries, 60 in all): the old rule accepted 34 articles, 13 of them wrong ("Great Prairie" matched Prairie madness, "Baltic Eagle" the Baltic Sea, "Hollandse Kust Noord" the …West farm, and so on), and the new rule accepts 26, all correct, keeping every one that was right and finding 5 more; plus 72 offline rule cases. There is no full country-by-country measurement.
+  - **Event dates**: lists, search results and map labels show the bare date; the note on month- or year-only dates stays on the card and tooltip, reworded as "(month only)" / "(year only)".
+
+## v3.32.3 — 2026-12-11
+
+- Part 4 of the globe's visual polish (phones, event markers and farm names):
+  - **Drawer text is no longer all bold**: the phone drawer's state classes shared their names with the site's heading styles, so the card, side panel and timeline text took the heading weight; renamed, the text is back to normal weight.
+  - **Vessel caveat**: on phones it is now a tag that fits its text instead of a full-width bar; the wording is unchanged (illustrative, not live positions, not to scale).
+  - **Port and event dots**: mid-range dots shrink from 9 to 7 pixels on phones (same touch area), so Taiwan's west coast is less crowded; farm labels are slightly smaller too.
+  - **Stacked events**: overlapping event markers when zoomed in become one pill (the top event's icon plus "+3") instead of an icon with a dark corner badge, merging within 34 pixels (was 26), so the west coast no longer shows a string of badges. An event marker landing on a port icon steps aside so both stay clickable.
+  - **Farm names stay off turbines**: a farm's name now sits above its own blade tips (it used to sit near the tower top, over the blades), and the rotors and towers of other farms' big turbines (12 pixels tall or more on screen) are keep-out areas: a name moves up, right or left; with no room above, it goes right or left of its own rotor or tower foot, or under the foot, with a short tick pointing at that turbine (Yunneng in the dense Changhua cluster on phones, for example), and only otherwise waits until you zoom in; on phones port names keep off big turbines too. The selected farm always shows its name.
+  - **Markers stay off the interface**: port and event markers under the year readout, legends, side panel, card or phone drawer are hidden for the moment (labels already avoided them).
+
+## v3.32.2 — 2026-12-11
+
+- Part 3 of the globe's visual polish (the 3D scene):
+  - **Atmosphere**: instead of a flat veil, a rim glow fades outward from the globe's edge (pale blue-grey in dark, sky blue in light), fading out below the country view. The comic theme keeps its navy outline.
+  - **Lighting**: the fill light and specular are neutral instead of bluish, so the shaded side of turbines and the close-up sea are no longer tinted blue.
+  - **Farm extent discs** fade as you zoom in (unchanged from afar), and the disc of a farm in close-up is half as strong, so the sea is no longer covered in a blue wash.
+  - **Basemap sharpness**: the textures use the GPU's maximum anisotropic filtering (up to 8×, was 4×), so distant coasts and relief blur less at grazing angles.
+
+## v3.32.1 — 2026-12-10
+
+- Part 2 of the globe's visual polish (markers and labels):
+  - **Turbines**: a slimmer tower, a smaller nacelle and blades that taper from root to tip, in the world, country and close-up views alike, so they read as turbines rather than a stick with a box.
+  - **Pipeline dashed rings** are finer, with more and fainter dashes, so large planned projects in busy seas such as the North Sea and the Taiwan Strait no longer outweigh the operating farms.
+  - **Name labels** no longer cover the clickable port and event markers when zoomed in (a marker's own name excepted): a label over a marker first moves a little up or to the side, and is left out only when nothing fits.
+- Fixed: in the light and comic themes the milestone event marker (✦) was white on white and showed no symbol; the symbol is now dark.
+
+## v3.32.0 — 2026-12-10
+
+- The globe's dark theme has a new look (the owner chose "the minimal infographic with an atlas-tinted relief" from three samples; this is the first part of the visual polish — markers and labels, the 3D scene and the phone layout follow separately):
+  - **Panels and buttons**: the navy glass is now neutral ink without borders; the accent changes from gold to white (active buttons, the timeline slider and the "current year" marks on charts follow the accent, and the light and comic themes use their own), with gold kept only for milestone pins and "new / you are here"; the big year and capacity numerals use a light weight.
+  - **Side panel and card**: on desktop they are docked to the map's right edge at full height, and the map buttons and the attribution line move to their left; the country profile's figures are one per row with hairline dividers. The comic theme keeps its floating rounded panels.
+  - **Farm card**: capacity, turbines and owner are one row each instead of a run-on line; source links are small chips rather than a string of underlined text.
+  - **Marks on the map**: port and event markers are flat with a ring in the surface colour (so overlapping ones stay apart); label halos and legend backgrounds follow each theme's surface; farm extent rings are thinner and clearer; a soft scrim behind the readout keeps it legible over bright parts of the map.
+  - **The dark relief basemap** takes an atlas tint: warm grey-brown land and ink-to-indigo sea (the same Natural Earth shaded relief, recoloured by `tools/build_basemaps.py`; the files are 9–12% smaller). The plain basemap and the borders turn neutral too. Data colours (onshore/offshore, foundations, ports, events) are unchanged; on the new plain basemap every mark has at least 3:1 contrast (onshore had 2.9 on the old land colour).
+- The light and comic themes are generated from the same stylesheet and were checked separately: marker rings, label halos and scrims are white there.
 
 ## v3.31.0 — 2026-12-10
 

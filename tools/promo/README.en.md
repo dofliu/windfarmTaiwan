@@ -8,7 +8,7 @@ The finished files are about 70 MB (about 27 MB for the shareable copies) and ar
 ## Content rules
 
 - For now the video does not say "open source" and shows no URL (the owner's decision in October 2026; this may change later).
-- The themed exhibition videos (offshore wind from seabed to sea surface, ports and supply chain, events and lessons, key farms and milestones, Taiwan; one Chinese and one English edition each) may end with a QR code to the site (approved by the owner on 16 Nov 2026); the events video leaves out events from the three years before production and covers all countries without singling out Taiwan.
+- The themed exhibition videos (offshore wind from seabed to sea surface, ports and supply chain, events and lessons, key farms and milestones, Taiwan, the globe tour; one Chinese and one English edition each) may end with a QR code to the site (approved by the owner on 16 Nov 2026); the events video leaves out events from the three years before production and covers all countries without singling out Taiwan.
 - The figures on the captions (countries, farms, turbines, events, milestones and so on) are from the time of making. Before rebuilding,
   check them against the site and update the captions in `capture.py` (`SCENES` and `CAP_EN`) and the content of `make_scenes.py` and `make_scenes_en.py`.
 - The background music is the intro-video skill's default track and is not in the repo.
@@ -24,7 +24,7 @@ The finished files are about 70 MB (about 27 MB for the shareable copies) and ar
 
 | File | Purpose |
 |---|---|
-| `capture.py` | Records the globe (12 clips): captures the real site frame by frame on a virtual clock and overlays the captions, into `work/` (English: `work_en/`) |
+| `capture.py` | Records the globe (12 clips): captures the real site frame by frame on a virtual clock and overlays the captions, into `work/` (English: `work_en/`); the page's date and time are the real time of the recording, so every "N min ago" on screen is true |
 | `hero.py` | The full-screen hero image for the opening and closing, `assets/hero_globe.png` |
 | `make_scenes.py`, `make_scenes_en.py` | HTML for the 6 designed scenes (opening, why, claim, scale, portable, closing) |
 | `storyboard.json`, `storyboard_en.json` | Order, length and transitions of all 18 scenes |
@@ -64,7 +64,7 @@ Intermediate files (`work*/`, `assets/`, the generated `s*.html`) and the videos
 ## Themed tour videos (for exhibitions)
 
 The owner approved five on 16 Nov 2026, each 60–90 seconds in a Chinese and an English edition: ① offshore wind from seabed to sea surface, ② ports and the supply chain, ③ events and lessons, ④ key farms and milestones, ⑤ Taiwan.
-The weekly schedule makes one at a time, in that order; finished themes live in `THEMES` in `themes.py`.
+The weekly schedule makes one at a time, in that order; finished themes live in `THEMES` in `themes.py`. On 11 Dec 2026 the owner asked for one more, a 90-second "globe tour" (⑥, one pass through the globe's main features).
 
 - No voice-over; captions larger than in the introduction video; the film fades in from and out to the same dark background so it can loop.
 - The end card carries a QR code to the site (an SVG made with the `qrcode` package, no Pillow needed, pointing at `https://dofliu.github.io/windfarmTaiwan/`).
@@ -72,6 +72,9 @@ The weekly schedule makes one at a time, in that order; finished themes live in 
 - The events video leaves out events from the three years before production and covers all countries without singling out Taiwan: `EV_Y` in `themes.py` holds the timeline at an earlier year (events filter by whole year), and the captions say only what the event summaries say.
 - The milestones film uses only milestones from `wind_global.json` (exact names), and its captions give only the years, ratings and rotor sizes their summaries state.
 - A clip may set `ls`: layer toggles written to browser storage before the page opens (e.g. `QUIET` turns events and vessels off in the ports film), for layers the URL parameters do not control.
+- A clip may set `pos` to place the caption: top centre by default, `'bl'` bottom left, `'b'` bottom centre (clear of the credit line at the bottom), `'l'` on the left (break the title into two lines with `\n`; for world views, clear of the globe and of the milestone captions the timeline shows at the top). `pad=[left, right]` gives the bounds the caption is centred in (with `'l'`, `pad[0]` is the maximum width): use it to centre the caption on the map when a card or the side panel is on the right.
+- Move the camera with `fly(longitude, latitude, altitude, seconds)` (the site's own flight, smoother than the wheel; the altitude stays as it is when omitted). A card's Wikipedia summary needs Wikipedia to be reachable: where the recording environment cannot reach it or is rate-limited (HTTP 429), the card shows a "cannot reach Wikipedia" line near its end, and on a short card (milestones, small farms such as Vindeby) that line is in view, so never rest on such a card — use the milestone captions that appear by themselves while the timeline plays, and start a story tour at a stop with a longer card with `tour(name, stops to skip)`.
+- While recording, the page's date and time are real (animation still runs on the virtual clock), so the "N min ago" under "Wind output right now" and the freshness of live data are shown as they are; refresh the live data first when it is old (`git pull`, or fetch it locally as in the next point).
 - A clip may set `route` to record a page other than the globe (e.g. `live/dash` in the Taiwan film). Record live screens only while Taipower's data is fresh; if the `scrape.yml` schedule is stopped, run `python3 taipower_wind_scraper.py` locally first and afterwards restore `wind_realtime.json`, `wind_history.json`, `grid_status.json` and `data/archive/` with `git checkout` — never commit them.
 
 | Theme | `THEMES` key | Clips | Status |
@@ -81,6 +84,7 @@ The weekly schedule makes one at a time, in that order; finished themes live in 
 | ③ Events and lessons | `events` | Title card, the European events list (filtered to "Incident / failure"), typhoons (Miyakojima 2003 → Wakayama 2018), nacelle fires (Ardrossan 2011 → Michigan 2019), foundation failures at sea (Robin Rigg 2010 → Nysted 2022), grid disturbances (South Australia 2016 → Great Britain 2019), QR end card; the timeline is held at 2022 (`EV_Y`) so the map and the list show nothing later | Done 17 Nov 2026 |
 | ④ Key farms and milestones | `milestones` | Title card, the timeline playing so milestones appear (from 1980), pioneers (Brush, Cleveland 1888 → Gedser 1957), wind farms on land (Altamont Pass 1981 → Dabancheng 1997), out to sea (Vindeby 1991 → London Array 2013), giant turbines (Østerild V236 2023 → Mingyang 18–20 MW, Hainan 2024), QR end card; captions say only what the milestone summaries say, and Dongfang 26 MW is left out until its location is checked | Done 18 Nov 2026 |
 | ⑤ Taiwan | `taiwan` | Title card, the "Taiwan's offshore journey" tour (`tour=tw`: Formosa 1 demonstrators 2017 → phase 2 2019), large farms (Greater Changhua 1 & 2a → Yunlin), the Port of Taichung with arcs to the farms it served, sea-level view (Formosa 2, starting from Taichung), Taiwan live (dashboard → farm wall), QR end card; captions carry no figures (the live figures are on screen with their data time) | Done 19 Nov 2026 |
+| ⑥ The globe tour (90 s) | `globe` | Title card, the timeline playing (from 1980, the camera moving from the US through Europe to Asia under the milestone captions), Taiwan's farm list and cards (Greater Changhua 1 & 2a → next, Yunlin), sea-level view sailing out of the Port of Taichung (Yunlin: oblique → sea level), foundation colours (North Sea) and the to-scale profile (Hywind Scotland), a story tour (stops 2 and 3 of `tour=eu`: Middelgrunden 2000 → Horns Rev 1 2002), a port with arcs to the farms it served (Esbjerg, the camera resting over the German Bight), wind-share colouring with the country comparison (Taiwan, Denmark, Germany) → measured output (Taiwan), wind now, QR end card; the eight clips add up to 81.4 s, exactly 90 s with the cards and transitions; captions carry no figures, and the events and vessels layers stay off throughout | Done 11 Dec 2026 |
 
 ```bash
 python3 -m http.server 8765 &                            # repo root

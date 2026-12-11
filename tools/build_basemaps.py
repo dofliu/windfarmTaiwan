@@ -9,7 +9,7 @@
     https://visibleearth.nasa.gov/images/73909 → 衛星地貌底圖 sat_*.jpg
   · Natural Earth「Gray Earth with Shaded Relief, Hypsography and Ocean Bottom」1:50m
     https://www.naturalearthdata.com/downloads/50m-raster-data/50m-gray-earth/ → 深色地形底圖 relief_*.jpg
-    （以 data/global/world_borders.json 的國界多邊形當陸地遮罩，陸地與海洋分別上色，維持網站的深色資料風格）
+    （以 data/global/world_borders.json 的國界多邊形當陸地遮罩，陸地與海洋分別上色：陸地暖灰褐、海洋墨黑到深靛藍，配合地球儀深色主題的中性面板）
     → 淺色地形底圖 relief_light_*.jpg（同一份陰影地形，淡綠陸地、天空藍海洋；地球儀淺色主題用）
 
 輸出 4096×2048（桌機）與 2048×1024（手機／低記憶體）兩種尺寸。
@@ -64,9 +64,10 @@ def hexrgb(s):
 for w, h, tag in SIZES:
     g = np.asarray(gray.resize((w, h), Image.LANCZOS), dtype=np.float32) / 255.0
     mask = np.asarray(land_mask(w, h), dtype=np.float32)[..., None] / 255.0
-    # 陸地：陰影地形灰階（約 120–215）拉伸成暗岩藍 → 亮岩藍；海洋：海底地形（約 80–102，越淺越亮）拉伸成深海軍藍 → 陸棚藍
-    land_lo, land_hi = hexrgb("#16233a"), hexrgb("#6b83a8")
-    sea_lo, sea_hi = hexrgb("#070f20"), hexrgb("#17305a")
+    # 陸地：陰影地形灰階（約 120–215）拉伸成暗石墨 → 暖灰褐（地圖集色調，v3.32 起；之前是岩藍）；海洋：海底地形（約 80–102，越淺越亮）拉伸成墨黑 → 深靛藍
+    # Land: shaded relief stretched from dark graphite to a warm grey-brown (atlas tint since v3.32); sea: bathymetry from ink to deep indigo
+    land_lo, land_hi = hexrgb("#1b2228"), hexrgb("#7b7a6d")
+    sea_lo, sea_hi = hexrgb("#070b12"), hexrgb("#132438")
     s_land = np.clip((g * 255 - 120) / 95, 0, 1) ** 1.3
     s_sea = np.clip((g * 255 - 80) / 22, 0, 1) ** 1.5
     land = land_lo + (land_hi - land_lo) * s_land[..., None]
