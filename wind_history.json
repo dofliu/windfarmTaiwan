@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T17:30:53+08:00",
+  "updated": "2026-12-11T18:00:54+08:00",
   "interval_min": 15,
   "points": [
     {
@@ -8333,39 +8333,39 @@
       "total": 4390.7
     },
     {
-      "t": "2026-12-11T17:20:00",
+      "t": "2026-12-11T17:50:00",
       "farms": {
-        "guanyuan": 6.8,
-        "taichungport": 0.6,
-        "wanggong": 2.8,
-        "changgong": 3.0,
-        "yunmai": 9.7,
-        "sihu": 9.5,
-        "tpc-other-on": 9.9,
-        "dapeng": 10.6,
-        "luwei": 2.5,
-        "guanwei": 11.0,
-        "zhongwei": 7.2,
-        "chuangwei": 23.5,
-        "xinyuan": 13.4,
+        "guanyuan": 11.0,
+        "taichungport": 0.0,
+        "wanggong": 1.8,
+        "changgong": 7.2,
+        "yunmai": 3.4,
+        "sihu": 5.8,
+        "tpc-other-on": 13.1,
+        "dapeng": 1.1,
+        "luwei": 3.1,
+        "guanwei": 13.4,
+        "zhongwei": 0.0,
+        "chuangwei": 8.5,
+        "xinyuan": 10.7,
         "changpin": 0.0,
-        "ppa-other-on": 15.2,
-        "offshore1": 78.1,
-        "offshore2": 38.0,
-        "formosa1": 42.0,
-        "formosa2": 148.7,
-        "wo1": 471.0,
-        "wo2": 269.6,
-        "wo4": 384.2,
-        "wonan": 244.9,
-        "fang1": 85.7,
-        "fang2": 368.8,
-        "yunhu": 313.9,
-        "yunxi": 322.0,
-        "zhongneng": 248.3,
-        "longA": 271.9,
-        "longB": 148.6,
-        "longC": 502.7
+        "ppa-other-on": 5.2,
+        "offshore1": 44.8,
+        "offshore2": 40.4,
+        "formosa1": 13.4,
+        "formosa2": 67.4,
+        "wo1": 470.7,
+        "wo2": 287.0,
+        "wo4": 400.5,
+        "wonan": 241.0,
+        "fang1": 90.2,
+        "fang2": 343.8,
+        "yunhu": 256.2,
+        "yunxi": 247.5,
+        "zhongneng": 196.6,
+        "longA": 242.4,
+        "longB": 143.0,
+        "longC": 478.0
       },
       "wind": {
         "guanyuan": 4.8,
@@ -8400,7 +8400,7 @@
         "longB": 10.9,
         "longC": 10.9
       },
-      "total": 4064.1
+      "total": 3647.2
     }
   ]
 }
