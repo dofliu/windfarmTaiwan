@@ -6,6 +6,9 @@ Records the real site frame by frame on a virtual clock, overlays the captions a
 
 環境變數 · environment: PROMO_BASE（預設 http://localhost:8765/）、CHROMIUM_PATH（不設就用 Playwright 內建的 Chromium）、
 INTRO_VIDEO_DIR（intro-video 技能的位置，見 skill_path.py）。字卡上的數字（風場數、事件數等）是錄製當時的，重錄前先核對網站上的數字。
+動畫用虛擬時鐘逐格推進，但頁面讀到的日期時間（Date）是錄製當下的真實時間，所以畫面上的「N 分鐘前」與資料新舊都是真的；即時資料太舊時先更新再錄。
+Animation runs on the virtual clock, but the page's Date is the real time of the recording, so every "N min ago" and freshness label on
+screen is true; refresh the live data first when it is old.
 """
 import os, sys, time, json, subprocess, tempfile, argparse
 from pathlib import Path
@@ -26,6 +29,9 @@ def F(name, extra=''): return H((extra + '&' if extra else '') + 'f=' + quote(na
 def click(sel): return ('js', f"(()=>{{const e=document.querySelector({json.dumps(sel)}); if(e) e.click();}})()")
 def speed(v): return ('js', f"(()=>{{const s=document.querySelector('#g-speedSel'); s.value='{v}'; s.dispatchEvent(new Event('change',{{bubbles:true}}));}})()")
 def wheel(dy, x=960, y=560): return ('wheel', (x, y, dy))
+def fly(lon, lat, alt=None, dur=None):
+    """鏡頭飛到經緯度（用網站自己的飛行動畫；alt 不給就維持目前高度，dur 秒）· fly the camera with the site's own tween (alt: keep the current height when omitted; dur in seconds)"""
+    return ('js', f"(()=>{{const A=WW.globe.api(); A.flyToLonLat({lon},{lat},{'A.curAlt()' if alt is None else alt}{'' if dur is None else ',' + str(dur)});}})()")
 
 SCENES = {
  's03_timeline': dict(dur=16, start='y=1980', setup=[speed(4), click('#g-btnRotate')], settle=1.0,
@@ -82,6 +88,19 @@ CAP_EN = {
 }
 LANG = 'zh'
 
+# 虛擬時鐘把 Date 也從 1970 年起算，頁面上的「N 分鐘前」會全部變成 0、過期的即時資料也不會被標成過期；這裡把 Date 平移到錄製當下
+# （performance.now、requestAnimationFrame 與計時器仍是虛擬時鐘，動畫照樣逐格推進）。
+# The virtual clock also starts Date in 1970, which turns every "N min ago" into 0 and hides stale live data; this shifts Date to the real
+# recording time (performance.now, requestAnimationFrame and timers stay virtual, so animation still advances frame by frame).
+REAL_DATE_JS = """
+(() => {
+  if (window.__realDate) return; window.__realDate = true;
+  const V = window.Date, base = %d;
+  function D(...a) { return a.length ? new V(...a) : new V(base + V.now()); }
+  D.now = () => base + V.now(); D.parse = V.parse; D.UTC = V.UTC; D.prototype = V.prototype; window.Date = D;
+})();
+"""
+
 OVERLAY_JS = r"""
 ([cap, pad, pos]) => {
   const css = document.createElement('style');
@@ -97,8 +116,14 @@ OVERLAY_JS = r"""
   const w = document.createElement('div'); w.id = 'promo-wrap'; const d = document.createElement('div'); d.id = 'promo-ov'; w.appendChild(d);
   d.innerHTML = '<div class="k"></div><div class="t"></div><div class="e"></div>';
   d.querySelector('.k').textContent = cap[0]; d.querySelector('.t').textContent = cap[1]; d.querySelector('.e').textContent = cap[2];
-  if (pad) { w.style.left = pad[0] + 'px'; w.style.right = pad[1] + 'px'; }
+  if (pad && pos !== 'l') { w.style.left = pad[0] + 'px'; w.style.right = pad[1] + 'px'; }
   if (pos === 'bl') { w.style.top = 'auto'; w.style.bottom = '64px'; w.style.left = '24px'; w.style.right = 'auto'; d.style.textAlign = 'left'; d.style.borderTop = '1.5px solid rgba(150,200,255,.18)'; d.style.borderLeft = '4px solid #2dd4bf'; }
+  const side = () => { d.style.textAlign = 'left'; d.style.borderTop = '1.5px solid rgba(150,200,255,.18)'; d.style.borderLeft = '4px solid #2dd4bf'; };
+  if (pos === 'b') { w.style.top = 'auto'; w.style.bottom = '84px'; }                       // 下方置中（pad 決定左右範圍；留出底部的出處列）· bottom centre, clear of the credit line
+  if (pos === 'l') {                                                                        // 左側直排：標題可用 \n 分行，放在 HUD 與圖例之間 · left block between the HUD and the legends; \n breaks the title
+    w.style.left = '24px'; w.style.right = 'auto'; w.style.top = '386px'; w.style.bottom = '236px'; w.style.alignItems = 'center'; w.style.maxWidth = (pad ? pad[0] : 590) + 'px'; side();
+    d.querySelectorAll('.t,.e').forEach(x => { x.style.whiteSpace = 'pre-line'; });
+  }
   document.body.appendChild(w);
   window.__ov = (t) => { const a = Math.max(0, Math.min(1, (t - 0.35) / 0.8)); const e = 1 - Math.pow(1 - a, 3);
     d.style.opacity = e; d.style.transform = 'translateY(' + ((e - 1) * 30).toFixed(1) + 'px)'; };
@@ -125,7 +150,7 @@ def capture(name, sc, preview=False):
         b = pw.chromium.launch(**({'executable_path': EXE} if EXE else {}), args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--no-sandbox'])
         page = b.new_page(viewport={'width': 1920, 'height': 1080})
         errs = []; page.on('pageerror', lambda e: errs.append(str(e)))
-        page.add_init_script(VIRTUAL_CLOCK_JS)
+        page.add_init_script(VIRTUAL_CLOCK_JS + REAL_DATE_JS % int(time.time() * 1000))
         if LANG == 'en':
             page.add_init_script("try{localStorage.setItem('ww_lang','en')}catch(e){}")
         if sc.get('ls'):                                   # 圖層開關（記在瀏覽器的）· layer toggles kept in localStorage
