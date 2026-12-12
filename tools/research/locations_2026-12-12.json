@@ -1,0 +1,26 @@
+[
+ {"farm": "IND Poolavadi (Tata) wind farm",
+  "sources": [
+   {"url": "https://www.tatapower.com/energy-solutions/wind-energy", "quote": "Poolavadi Wind Farm Location - Tamil Nadu, Plant size - 99 MW"},
+   {"url": "https://www.thewindpower.net/windfarm_en_22963_poolavadi.php", "quote": "Part #3 City Poolavadi Turbine(s) (manufacturer name not available) Total nominal power 100,000 kW Status Operational Operator Owner Coordinates Latitude 10° 44' 30.7\" - Longitude 77° 18' 20.5\" Precise localization No"}
+  ],
+  "note": "GEM: Tata Power, 99 MW, 2012, on the Tamil Nadu placeholder (10.326, 77.985). Tata Power lists Poolavadi Wind Farm, 99 MW, Tamil Nadu; The Wind Power's Poolavadi cluster has a 100 MW part (owner behind the paywall) at 10°44'30.7\"N 77°18'20.5\"E (not precise) -> moved there, approximate, about 87 km west-north-west."},
+ {"farm": "IND Poolavadi (Ramco) wind farm",
+  "sources": [
+   {"url": "https://www.epcworld.in/p/post/ramco-cements-has-the-best-performing-wind-farm", "quote": "Zone II – Tamil Nadu – Veeranam, Poolavadi and Ottamadam"},
+   {"url": "https://www.thewindpower.net/windfarm_en_22963_poolavadi.php", "quote": "Part #2 City Poolavadi Commissioning Turbines 35x (manufacturer name not available) Total nominal power 10,500 kW Status Operational Coordinates Latitude 10° 44' 30.7\" - Longitude 77° 18' 20.5\" Precise localization No"}
+  ],
+  "note": "GEM: Ramco Cements, 20 MW, 1996, on the Tamil Nadu placeholder. Ramco's award-winning farms in IWPA zone II include Poolavadi; The Wind Power puts every part of its Poolavadi cluster at 10°44'30.7\"N 77°18'20.5\"E (not precise); its parts (10, 10.5, 100 and 17 MW) do not show a 20 MW Ramco part, so the move is by place name only, approximate."},
+ {"farm": "IND Gudimangalam wind farm",
+  "sources": [
+   {"url": "https://www.thewindpower.net/windfarm_en_3335_gujdimangalam.php", "quote": "Gujdimangalam (India) Operational (21 MW)"},
+   {"url": "https://www.thewindpower.net/windfarm_en_3335_gujdimangalam.php", "quote": "Coordinates Latitude 10° 41' 23.9\" - Longitude 77° 16' 48\" Precise localization No"}
+  ],
+  "note": "GEM: 21 MW, no year, on the Tamil Nadu placeholder. The Wind Power's 'Gujdimangalam' (a misspelling of Gudimangalam, a block in Tiruppur district, Wikidata Q25553041 without coordinates) is 21 MW of Suzlon turbines at 10°41'23.9\"N 77°16'48\"E (not precise) -> moved there, approximate, about 87 km west-north-west."},
+ {"farm": "IND Muthiyampatti wind farm",
+  "sources": [
+   {"url": "https://www.thewindpower.net/windfarm_en_27031_muthiyampatti.php", "quote": "Muthiyampatti (India) Operational (21 MW)"},
+   {"url": "https://www.thewindpower.net/windfarm_en_27031_muthiyampatti.php", "quote": "Coordinates Latitude 10° 53' 3.6\" - Longitude 77° 25' 0.3\" Precise localization No"}
+  ],
+  "note": "GEM: Hindustan Zinc, 21 MW, no year, on the Tamil Nadu placeholder. The Wind Power's Muthiyampatti is 21 MW (14 Suzlon S82/1500) around Kozhumankuli, Kundadam, Nelali and Suriyanallur at 10°53'3.6\"N 77°25'0.3\"E (not precise); Muthiyampatti is a panchayat in Tiruppur district (Wikidata Q23739659, no coordinates) -> moved there, approximate, about 88 km north-west."}
+]
