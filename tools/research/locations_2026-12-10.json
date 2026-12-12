@@ -1,0 +1,16 @@
+[
+ {
+  "farm": "IND Devrahiparigi wind farm",
+  "sources": [
+   {
+    "url": "https://www.careratings.com/upload/CompanyFiles/PR/202412141243_Devarahipparigi_Wind_Power_Private_Limited.pdf",
+    "quote": "DWPPL was incorporated in October 2014 for setting up a 100 MW (2*50 MW) wind power project in Bijapur District of Karnataka."
+   },
+   {
+    "url": "https://www.power-technology.com/marketdata/power-plant-profile-deverahipparigi-wind-farm-geh-india/",
+    "quote": "Deverahipparigi Wind Farm – GEH is a 100MW onshore wind power project. It is located in Karnataka, India."
+   }
+  ],
+  "note": "GEM: Greenko, 100 MW, 2017, on the placeholder near Bengaluru (12.975, 77.726). CareEdge (Dec 2024) puts Devarahipparigi Wind Power's 100 MW (2 x 50 MW) project in Bijapur District; moved to Vijayapura (Bijapur) city (Wikidata Q3636023, 16.8244, 75.7154), approximate. The farm is named after Devara Hipparagi town (Q5266517, 16.92, 76.23) in the same district, but no source places the turbines there, so the district seat is used."
+ }
+]

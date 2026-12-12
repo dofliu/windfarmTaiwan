@@ -29,6 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.ref_name }}   # 分支最新版（在 scrape-wind 排隊後才開始時，不從舊 commit 起算）
           fetch-depth: 0          # 完整歷史：每日取樣累積要從 git 歷史回補漏記的快照
 
       - uses: actions/setup-python@v6

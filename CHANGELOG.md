@@ -14,6 +14,17 @@
 日期為台灣時間（UTC+8）。排程自動更新的即時資料、機器人自動重建的單檔版都不另外編版號。
 v2.6.1 之前的版本號是 2026-09-27 依 GitHub 的合併紀錄補上的。
 
+## v3.33.2 — 2026-12-12
+
+- 資料更正：印度坦米爾納德邦代用點（北緯 10.33°、東經 77.99°）上的 4 座風場改到有出處的概略位置，都在西邊約 87 公里的蒂魯布爾縣一帶——Poolavadi（Tata Power，99 MW；塔塔電力官網列 Poolavadi Wind Farm）與 Poolavadi（Ramco，20 MW）移到 The Wind Power 的 Poolavadi 點；Gudimangalam（21 MW）與 Muthiyampatti（Hindustan Zinc，21 MW）移到 The Wind Power 同為 21 MW 的同名風場點。仍標示為概略位置。
+- 維運：台電與國外即時抓取、每週回補在 GitHub Actions 排隊後，改從分支最新版開始（原本從觸發時的 commit 開始，排程與外部觸發相隔幾秒時，後一次會拿舊的即時檔重算、推送時衝突而失敗）。
+
+## v3.33.1 — 2026-12-11
+
+- 資料更正：印度另三座原本在邦中心代用點的風場改到有出處的概略位置——Ratedi（ORIX，24 MW）從博帕爾移到德瓦斯（Dewas）市（The Wind Power 寫所在城市 Dewas，約 140 公里）；Vaspet (NSL)（38 MW）從浦那移到桑格利縣的 Vaspet（報導寫「Vaspet, Sangli District」，約 230 公里）；Bramanvel（Tata Power，11 MW）從浦那移到杜勒縣的 Brahmanvel 風場群（約 280 公里）。
+- 資料更正：印度 Devrahiparigi 風場（Greenko，100 MW，2017）原本放在班加羅爾附近的代用點，依業主公司 Devarahipparigi Wind Power 的 CareEdge 評等報告（100 MW 風電在卡納塔克邦比賈布爾縣）改到比賈布爾（Vijayapura）市，偏離約 480 公里；仍標示為概略位置。
+- 時間軸「最新可得」：台灣改用能源署月報表 4-02 的 2026 年 10 月數字（陸域 961.4 MW、離岸 4,984.9 MW）。
+
 ## v3.33.0 — 2026-12-11
 
 - 全球地球儀「更好用」一輪（在桌機與手機上實際操作後找出的問題，加一項新功能）：

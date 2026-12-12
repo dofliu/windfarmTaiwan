@@ -15,6 +15,17 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.33.2 — 2026-12-12
+
+- Data correction: four farms on India's Tamil Nadu placeholder (10.33 N, 77.99 E) move to sourced approximate points, all about 87 km west around Tiruppur district — Poolavadi (Tata Power, 99 MW; Tata Power lists Poolavadi Wind Farm) and Poolavadi (Ramco, 20 MW) to The Wind Power's Poolavadi point; Gudimangalam (21 MW) and Muthiyampatti (Hindustan Zinc, 21 MW) to The Wind Power's points for the same-named 21 MW farms. They are still marked as approximate.
+- Maintenance: the Taipower and international live scrapes and the weekly backfill now start from the branch's latest commit once they leave the GitHub Actions queue (they used to start from the triggering commit, so when a scheduled run and an external trigger came seconds apart the second one recomputed from the old live file and failed with a push conflict).
+
+## v3.33.1 — 2026-12-11
+
+- Data correction: three more Indian farms move off state placeholders to sourced approximate points — Ratedi (ORIX, 24 MW) from Bhopal to Dewas city (The Wind Power gives Dewas as its city; about 140 km); Vaspet (NSL) (38 MW) from Pune to Vaspet in Sangli district (a report gives “Vaspet, Sangli District”; about 230 km); Bramanvel (Tata Power, 11 MW) from Pune to the Brahmanvel cluster in Dhule district (about 280 km).
+- Data correction: India's Devrahiparigi farm (Greenko, 100 MW, 2017) sat on a placeholder near Bengaluru; the CareEdge rating of the owning company, Devarahipparigi Wind Power (100 MW in Bijapur District, Karnataka), moves it to Vijayapura (Bijapur) city, about 480 km away; it is still marked as approximate.
+- Timeline "latest available": Taiwan now uses the October 2026 figures of the Energy Administration's monthly table 4-02 (onshore 961.4 MW, offshore 4,984.9 MW).
+
 ## v3.33.0 — 2026-12-11
 
 - A usability pass over the globe (problems found by actually using it on desktop and phone), plus one new feature:
