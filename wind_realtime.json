@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-13T04:24:42+08:00",
-  "source_time": "2026-12-13T04:10:00",
-  "wind_total_mw": 686.7,
-  "system_total_mw": 23222.4,
+  "updated": "2026-12-13T04:31:03+08:00",
+  "source_time": "2026-12-13T04:20:00",
+  "wind_total_mw": 718.2,
+  "system_total_mw": 23358.3,
   "farm_wind": {
     "guanyuan": {
       "mps": 0.5,
@@ -168,31 +168,31 @@
     "changgong": 0.0,
     "yunmai": 0.0,
     "sihu": 0.0,
-    "tpc-other-on": 2.7,
+    "tpc-other-on": 2.6,
     "dapeng": 0.0,
     "luwei": 0.0,
-    "guanwei": 0.0,
-    "zhongwei": 0.2,
+    "guanwei": 0.3,
+    "zhongwei": 0.4,
     "chuangwei": 0.0,
     "xinyuan": 0.0,
     "changpin": 0.0,
-    "ppa-other-on": 0.8,
-    "offshore1": 0.0,
-    "offshore2": 1.9,
+    "ppa-other-on": 1.1,
+    "offshore1": 0.8,
+    "offshore2": 2.6,
     "formosa1": 0.0,
-    "formosa2": 4.8,
-    "wo1": 96.6,
-    "wo2": 76.2,
-    "wo4": 167.3,
-    "wonan": 68.3,
-    "fang1": 2.2,
-    "fang2": 19.3,
-    "yunhu": 12.6,
-    "yunxi": 18.5,
-    "zhongneng": 18.4,
-    "longA": 35.5,
-    "longB": 24.7,
-    "longC": 136.7
+    "formosa2": 5.5,
+    "wo1": 82.6,
+    "wo2": 70.8,
+    "wo4": 156.2,
+    "wonan": 79.4,
+    "fang1": 3.6,
+    "fang2": 34.7,
+    "yunhu": 13.4,
+    "yunxi": 19.0,
+    "zhongneng": 16.9,
+    "longA": 47.4,
+    "longB": 24.1,
+    "longC": 156.8
   },
   "raw_wind_units": [
     {
@@ -235,7 +235,7 @@
       "name": "其它台電自有",
       "raw_name": "其它台電自有",
       "capacity": 84.7,
-      "output": 2.7
+      "output": 2.6
     },
     {
       "name": "苗栗大鵬",
@@ -253,13 +253,13 @@
       "name": "觀威觀音&桃威新屋",
       "raw_name": "觀威觀音&桃威新屋",
       "capacity": 48.3,
-      "output": 0.0
+      "output": 0.3
     },
     {
       "name": "中威大安",
       "raw_name": "中威大安",
       "capacity": 75.9,
-      "output": 0.2
+      "output": 0.4
     },
     {
       "name": "創維風",
@@ -283,19 +283,19 @@
       "name": "其它購電風力",
       "raw_name": "其它購電風力",
       "capacity": 178.4,
-      "output": 0.8
+      "output": 1.1
     },
     {
       "name": "離岸一期",
       "raw_name": "離岸一期",
       "capacity": 109.2,
-      "output": 0.0
+      "output": 0.8
     },
     {
       "name": "離岸二期",
       "raw_name": "離岸二期(註10)",
       "capacity": null,
-      "output": 1.9
+      "output": 2.6
     },
     {
       "name": "海洋竹南",
@@ -307,79 +307,79 @@
       "name": "海能風",
       "raw_name": "海能風",
       "capacity": 376.0,
-      "output": 4.8
+      "output": 5.5
     },
     {
       "name": "沃一風",
       "raw_name": "沃一風",
       "capacity": 605.2,
-      "output": 96.6
+      "output": 82.6
     },
     {
       "name": "沃二風",
       "raw_name": "沃二風",
       "capacity": 294.8,
-      "output": 76.2
+      "output": 70.8
     },
     {
       "name": "沃四風",
       "raw_name": "沃四風(註10)",
       "capacity": null,
-      "output": 167.3
+      "output": 156.2
     },
     {
       "name": "沃南風",
       "raw_name": "沃南風",
       "capacity": 337.1,
-      "output": 68.3
+      "output": 79.4
     },
     {
       "name": "芳一風",
       "raw_name": "芳一風",
       "capacity": 96.0,
-      "output": 2.2
+      "output": 3.6
     },
     {
       "name": "芳二風",
       "raw_name": "芳二風",
       "capacity": 499.2,
-      "output": 19.3
+      "output": 34.7
     },
     {
       "name": "允湖",
       "raw_name": "允湖",
       "capacity": 320.0,
-      "output": 12.6
+      "output": 13.4
     },
     {
       "name": "允西",
       "raw_name": "允西",
       "capacity": 320.0,
-      "output": 18.5
+      "output": 19.0
     },
     {
       "name": "中能風",
       "raw_name": "中能風",
       "capacity": 294.5,
-      "output": 18.4
+      "output": 16.9
     },
     {
       "name": "龍A風",
       "raw_name": "龍A風(註10)",
       "capacity": null,
-      "output": 35.5
+      "output": 47.4
     },
     {
       "name": "龍B風",
       "raw_name": "龍B風(註10)",
       "capacity": null,
-      "output": 24.7
+      "output": 24.1
     },
     {
       "name": "龍三風",
       "raw_name": "龍三風(註10)",
       "capacity": null,
-      "output": 136.7
+      "output": 156.8
     }
   ]
 }
