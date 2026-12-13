@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T12:28:48+08:00",
+  "updated": "2026-12-13T13:00:55+08:00",
   "interval_min": 15,
   "points": [
     {
@@ -11381,23 +11381,23 @@
       "total": 2.5
     },
     {
-      "t": "2026-12-13T12:20:00",
+      "t": "2026-12-13T12:50:00",
       "farms": {
         "guanyuan": 0.0,
-        "taichungport": 0.0,
-        "wanggong": 0.0,
-        "changgong": 0.0,
+        "taichungport": 1.4,
+        "wanggong": 1.0,
+        "changgong": 2.0,
         "yunmai": 0.0,
         "sihu": 0.0,
-        "tpc-other-on": 2.0,
-        "dapeng": 0.6,
-        "luwei": 0.0,
+        "tpc-other-on": 2.2,
+        "dapeng": 0.0,
+        "luwei": 1.7,
         "guanwei": 0.0,
-        "zhongwei": 0.0,
+        "zhongwei": 5.1,
         "chuangwei": 0.0,
         "xinyuan": 0.0,
         "changpin": 0.0,
-        "ppa-other-on": 0.8,
+        "ppa-other-on": 3.0,
         "offshore1": 0.0,
         "offshore2": 0.0,
         "formosa1": 0.0,
@@ -11448,7 +11448,7 @@
         "longB": 2.0,
         "longC": 2.0
       },
-      "total": 3.4
+      "total": 16.4
     }
   ]
 }
