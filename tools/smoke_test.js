@@ -418,7 +418,8 @@ const ROUTES = [
     // 同一個分頁走完所有路由，網址沒寫的選項會沿用前一條的：前面的 layer=fd 把「顯示」留在水下基礎（長條只算離岸、左上角不寫「當年新增」），先用選單換回「陸域＋離岸」
     // every route runs in the same tab and options a URL leaves out carry over: the earlier layer=fd route leaves "Show" on foundations (bars count offshore only and the
     // corner drops "Added this year"), so switch back to onshore + offshore through the menu first
-    const ls = document.getElementById('g-layerSel'); if (ls.value !== 'both') { ls.value = 'both'; ls.dispatchEvent(new Event('change')); await pause(500); }
+    const frames = async n => { const f0 = A.cam().frames; for (let t = 0; t < 60 && A.cam().frames < f0 + n; t++) await pause(50); };      // 等地球儀畫過 n 格（左上角每一格更新；最多等 3 秒）· wait for n rendered frames (the corner updates every frame; 3 s at most)
+    const ls = document.getElementById('g-layerSel'); if (ls.value !== 'both') { ls.value = 'both'; ls.dispatchEvent(new Event('change')); await frames(2); }
     const tp = document.getElementById('g-tabProf'); if (!tp.classList.contains('active')) { tp.click(); await pause(400); }      // 前面的路由可能停在「清單」分頁 · an earlier route may have left the list tab open
     const hud = num(document.querySelector('#g-worldStat b').textContent), big = document.querySelector('#g-profBody:not([hidden]) .big'), bar = document.querySelector('#g-bars .brow.sel .val');
     if (!(Math.abs(hud - want) <= 0.5)) return 'year-end figures: the corner shows ' + hud + ' MW in mid-2010; the 2010 year-end in the data is ' + want;
@@ -439,6 +440,7 @@ const ROUTES = [
     // 「當年新增」跟著播放速度：每秒 4 年（一年只有 0.25 秒）不數，直接寫出完整數字——以前固定數 0.7 秒，還沒數完就換年
     // "Added this year" follows the speed: at 4 years a second it shows the full figure at once (it used to count for a fixed 0.7 s and never got there)
     A.setRegion('WORLD'); A.S.speed = 4; A.S.year = 1995; if (!A.S.playing) document.getElementById('g-play').click();
+    await frames(2);                                  // 左上角先換成全世界、播放中的數字再取樣（慢的機器 170 ms 內不一定畫得到一格）· let the corner switch to the world while playing before sampling (a slow machine may not draw a frame in 170 ms)
     let bad = '', seen = 0;
     for (let i = 0; i < 6 && !bad; i++) {
       await pause(170);
