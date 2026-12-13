@@ -140,7 +140,7 @@
 #globe .gchips button{padding:2px 8px;font-size:11px;border-radius:99px}
 #globe .gmore{width:100%;margin-top:4px}
 /* country profile */
-#globe .prof h4{font-size:13px;margin:0 0 2px;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
+#globe .prof h3{font-size:13px;margin:0 0 2px;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
 #globe .prof .sub{font-size:11.5px;color:var(--ginkm)}
 #globe .prof .big{font-size:46px;font-weight:200;line-height:1.05;margin-top:10px;font-family:var(--gnum);letter-spacing:-1.8px}
 #globe .prof .big small{font-size:13px;color:var(--ink-2);font-weight:400;margin-left:4px;letter-spacing:0}
@@ -157,7 +157,7 @@
 #globe .prof .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 #globe .prof .acts a,#globe .prof .acts button{font-size:11.5px;padding:4px 9px;border-radius:8px;text-decoration:none;color:var(--ink);border:1px solid var(--gline);background:rgba(255,255,255,.06)}
 /* pipeline tab, coverage, audit */
-#globe .phead h4{font-size:13px;margin:0 0 2px;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
+#globe .phead h3{font-size:13px;margin:0 0 2px;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
 #globe .pbar{display:flex;gap:2px;height:10px;margin-top:6px}
 #globe .pbar i{display:block;min-width:3px;border-radius:3px}
 #globe .pbar i.p1{background:var(--p1)}
@@ -256,7 +256,13 @@
 @media (min-width:901px){
   #g-msPanel:not(.collapsed){right:0;top:0;width:356px;height:100%;max-height:none;box-sizing:border-box;border:0;border-left:1px solid var(--gline);border-radius:0;box-shadow:none}
   #g-mapPane:has(#g-msPanel:not(.collapsed)) #g-nav,#g-mapPane.carded #g-nav{right:368px}
-  #g-mapPane:has(#g-msPanel:not(.collapsed)) #g-attr,#g-mapPane.carded #g-attr{right:366px;max-width:calc(100% - 880px)}
+  /* 出處列從操作提示的右邊（--gattl，globe.js 的 layAttr 量出來）排到面板左緣，最多兩行；放不下時（.gtight）提示收起來、整行讓給出處列，整行還要兩行時（.gattr2）圖例往上讓一行
+     the attribution runs from the end of the hint (--gattl, measured by layAttr in globe.js) to the panel, two lines at most; when it does not fit (.gtight) the hint gives way,
+     and when the whole line still takes two (.gattr2) the legends move up one line */
+  #g-mapPane:has(#g-msPanel:not(.collapsed)) #g-attr,#g-mapPane.carded #g-attr{right:366px;left:var(--gattl,514px);max-width:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #g-mapPane.gtight:has(#g-msPanel:not(.collapsed)) #g-attr,#g-mapPane.gtight.carded #g-attr{left:16px}
+  #g-mapPane.gtight:has(#g-msPanel:not(.collapsed)) #g-hint,#g-mapPane.gtight.carded #g-hint{visibility:hidden}
+  #g-mapPane.gattr2:has(#g-msPanel:not(.collapsed)) #g-legStack,#g-mapPane.gattr2.carded #g-legStack{bottom:46px}
 }
 #globe.touring #g-nav{right:368px}
 /* 播放時的里程碑字幕與年份亮光 · milestone captions and the year flash while playing */
@@ -507,7 +513,7 @@
 #globe .brow .nm{font-size:12px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #globe .brow .nm small{color:var(--ginkm);font-size:10px;margin-right:4px}
 #globe .brow .bar{position:relative;height:16px;display:flex;gap:2px}
-#globe .brow .bar i{display:block;height:100%;border-radius:0 4px 4px 0;transition:width .15s linear}
+#globe .brow .bar i{display:block;height:100%;border-radius:0 4px 4px 0;transition:width var(--bw,.15s) linear}
 #globe .brow .bar i.on{background:var(--on)}
 #globe .brow .bar i.off{background:var(--off)}
 #globe .brow .bar i.on:not(:last-child){border-radius:0}
