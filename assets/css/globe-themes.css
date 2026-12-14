@@ -70,7 +70,7 @@
 #globe[data-gt="light"] .gtag.p2{color:var(--p2);border-color:var(--p2)}
 #globe[data-gt="light"] .gtag.p3{color:var(--p3);border-color:var(--p3)}
 #globe[data-gt="light"] .gtag.ret{color:var(--ginkm);border-color:var(--ginkm)}
-#globe[data-gt="light"] .prof h4{color:var(--ink-2)}
+#globe[data-gt="light"] .prof h3{color:var(--ink-2)}
 #globe[data-gt="light"] .prof .sub{color:var(--ginkm)}
 #globe[data-gt="light"] .prof .big small{color:var(--ink-2)}
 #globe[data-gt="light"] .prof .pipeh{color:var(--ink-2)}
@@ -81,7 +81,7 @@
 #globe[data-gt="light"] .prof .livebox{border:1px solid rgba(25,158,121,.35);background-color:rgba(25,158,121,.07);background-image:none}
 #globe[data-gt="light"] .prof .livebox b{color:var(--live)}
 #globe[data-gt="light"] .prof .acts a,#globe[data-gt="light"] .prof .acts button{color:var(--ink);border:1px solid var(--gline);background-color:rgba(18,50,74,.06);background-image:none}
-#globe[data-gt="light"] .phead h4{color:var(--ink-2)}
+#globe[data-gt="light"] .phead h3{color:var(--ink-2)}
 #globe[data-gt="light"] .pbar i.p1{background:var(--p1)}
 #globe[data-gt="light"] .pbar i.p2{background:var(--p2)}
 #globe[data-gt="light"] .pbar i.p3{background:var(--p3)}
@@ -436,6 +436,9 @@
 #globe[data-gt="light"] #g-scene .scn-load{background:rgba(255,255,255,.9);color:#12324A}
 /* 水下基礎剖面圖維持深色水體（圖裡的塔架是白色）· the foundation cross-sections keep a dark water panel (their towers are white) */
 #globe[data-gt="light"] .ffd .fdsvg{background:#1d3348;color:#e3eaf5}
+/* 手機把手列裡的出處列：淺色底上不再疊 .8 的透明度（字色本身已是 70% 的深藍，再疊一層對比只剩 3.4:1；不疊是 5.1:1）·
+   the attribution line in the phone drawer: no extra .8 opacity on the light panel (its ink is already 70% navy; with the opacity only 3.4:1 was left, 5.1:1 without) */
+#globe[data-gt="light"] #g-drawer #g-attr{opacity:1}
 
 /* ---------- 漫畫 · comic ---------- */
 #globe[data-gt="comic"]{--gpanel:rgba(248,249,252,.97);--gline:rgba(18,50,74,.09);--ginkm:#66717f;--acc:#12324a;--p1:#12324a;--p2:#3e5970;--p3:#687a95;color:var(--ink);background-color:#f8f9fc;background-image:none}
@@ -507,7 +510,7 @@
 #globe[data-gt="comic"] .gtag.p2{color:var(--p2);border-color:var(--p2)}
 #globe[data-gt="comic"] .gtag.p3{color:var(--p3);border-color:var(--p3)}
 #globe[data-gt="comic"] .gtag.ret{color:var(--ginkm);border-color:var(--ginkm)}
-#globe[data-gt="comic"] .prof h4{color:var(--ink-2)}
+#globe[data-gt="comic"] .prof h3{color:var(--ink-2)}
 #globe[data-gt="comic"] .prof .sub{color:var(--ginkm)}
 #globe[data-gt="comic"] .prof .big small{color:var(--ink-2)}
 #globe[data-gt="comic"] .prof .pipeh{color:var(--ink-2)}
@@ -518,7 +521,7 @@
 #globe[data-gt="comic"] .prof .livebox{border:1px solid rgba(25,158,121,.35);background-color:rgba(25,158,121,.07);background-image:none}
 #globe[data-gt="comic"] .prof .livebox b{color:var(--live)}
 #globe[data-gt="comic"] .prof .acts a,#globe[data-gt="comic"] .prof .acts button{color:var(--ink);border:1px solid var(--gline);background-color:rgba(18,50,74,.06);background-image:none}
-#globe[data-gt="comic"] .phead h4{color:var(--ink-2)}
+#globe[data-gt="comic"] .phead h3{color:var(--ink-2)}
 #globe[data-gt="comic"] .pbar i.p1{background:var(--p1)}
 #globe[data-gt="comic"] .pbar i.p2{background:var(--p2)}
 #globe[data-gt="comic"] .pbar i.p3{background:var(--p3)}
@@ -873,6 +876,9 @@
 #globe[data-gt="comic"] #g-scene .scn-load{background:rgba(255,255,255,.9);color:#12324A}
 /* 水下基礎剖面圖維持深色水體（圖裡的塔架是白色）· the foundation cross-sections keep a dark water panel (their towers are white) */
 #globe[data-gt="comic"] .ffd .fdsvg{background:#1d3348;color:#e3eaf5}
+/* 手機把手列裡的出處列：淺色底上不再疊 .8 的透明度（字色本身已是 70% 的深藍，再疊一層對比只剩 3.4:1；不疊是 5.1:1）·
+   the attribution line in the phone drawer: no extra .8 opacity on the light panel (its ink is already 70% navy; with the opacity only 3.4:1 was left, 5.1:1 without) */
+#globe[data-gt="comic"] #g-drawer #g-attr{opacity:1}
 /* 漫畫：探險版的天空底、深藍粗框、圓角與錯位陰影、黃色重點色（深藍字）· comic: the kids edition's sky, bold navy outlines, rounded corners, offset shadows, yellow accent */
 #globe[data-gt="comic"]{--acc:#8a5a00;--ink:#12324A;--ink-2:#2f4a5f;--gline:#12324A;background:#EEF7FC;font-weight:600}
 #globe[data-gt="comic"] #g-mapPane{background:radial-gradient(ellipse at 50% 30%,#ffffff 0%,#eef7fc 50%,#cfe9f7 100%)}

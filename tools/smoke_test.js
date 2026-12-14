@@ -13,6 +13,8 @@
    國高中探究版「風電實驗室」（#/lab）要有 8 關卡片；第 1 關答錯不能過關、全部答對才過關並出現解說與下一關；第 6 關（即時資料）要出題；8 關都完成時證書要寫出名字並可列印。
    地球儀在還沒有風電的年份（#/global?r=TWN&y=1990）：概況要有說明與「看最新年份」、不給排名、港口不出現；沒選任務卡就關掉要跳到最新年份；風場清單已建成的排前面、
    規劃中接在分隔線後；從清單開的卡片可以用 ‹ › 與 [ ] 換上一筆／下一筆，關卡片或從別處開卡就收起；維基百科條目比對要擋掉同名的別種條目。
+   時間軸停在年中（#/global?r=DNK&y=2010.5&v=split）時左上角、概況與長條都要是資料檔的年底值；每秒 4 年播放時「當年新增」要直接寫出完整數字；
+   分割檢視裡地圖底下的出處列要是橫排、不壓到操作提示；畫成風機群的風場只寫一次名稱（#/global?f=Sweetwater）；實景視角對只查到葉輪直徑的風場要照用查證值、只把輪轂高度標示為估計。
 2. --standalone：standalone/ 的兩個單檔版（先跑 tools/build_standalone.py、tools/build_globe_lite.py）以 file:// 開啟，
    連網與離線（擋掉所有 http/https 請求）各一次：不能有頁面錯誤，離線時完整版的即時資料要標示「離線快照」、地圖改畫離線簡圖，完整版的探險版地球要有 8 個站點。
 3. 無障礙：裝了 axe-core（npm install axe-core，或環境變數 AXE_CORE 指到 axe.min.js；沒裝就略過並提示）時，每一頁以 WCAG 2.1 A／AA 與最佳做法規則檢查，
@@ -35,6 +37,10 @@
    On the globe in a year before the country had wind power (#/global?r=TWN&y=1990) the profile must explain and offer the latest year, give no rank, and show no
    ports; closing the start cards without a choice must jump to the latest year; the farm list must put built farms first and pipeline projects after a divider; a card
    opened from the list must step with ‹ › and [ ], and lose the stepper when closed or opened from elsewhere; Wikipedia matching must reject look-alike articles.
+   With the timeline paused mid-year (#/global?r=DNK&y=2010.5&v=split) the corner, the profile and the bars must show the data's year-end values; playing at 4 years a
+   second, "Added this year" must show the full figure at once, and in the split view the attribution under the map must run horizontally, clear of the hint; a farm drawn
+   as a turbine cluster must be named once (#/global?f=Sweetwater); for a farm with only a rotor diameter on file the sea-level view must keep the checked rotor and label
+   only the hub height as an estimate.
 2. --standalone: opens both single-file copies in standalone/ over file:// online and offline (all http/https blocked): no page errors,
    and offline the full copy must label its live data as an offline snapshot and draw the sketch map; the full copy's kids globe must show 8 stops.
 3. Accessibility: with axe-core installed (npm install axe-core, or AXE_CORE pointing at axe.min.js; skipped with a notice otherwise) every page is checked
@@ -277,6 +283,17 @@ const ROUTES = [
     // 暫停時地球上只畫形狀：事件標題與里程碑名不出現 · shapes only while paused
     const shown = [...document.querySelectorAll('#g-labels .lbl.ev, #g-labels .lbl.ms')].filter(l => l.style.display !== 'none');
     if (shown.length) return 'labels: ' + shown.length + ' event/milestone labels shown while paused';
+    // 一座風場只寫一次名稱：畫成風機群之後，風場層那支代表風機（還在縮小的時候）不能再寫一次——飛進風場時曾有約 1 秒同時出現兩個。
+    // 把代表風機撐住幾格重現縮小中的狀態；標籤的 _key 是「f／k＋名稱＋緯度」，去掉第一個字就是同一座風場
+    // one name per farm: once a farm is drawn as a turbine cluster, its shrinking farm-layer symbol must not name it again (the name used to show twice for about
+    // a second during the fly-in). The symbol is held up for a few frames to recreate that state; label keys are f/k + name + latitude
+    const G = WW.globe.api(), ff = [...G.clusters.keys()].find(x => x.name === 'Sweetwater'), gi = ff ? G.FL.op.idx.get(ff) : null;
+    if (ff && gi != null && G.clusters.get(ff).userData.count > 0) {
+      const twice = () => { const seen = new Set(); for (const l of document.querySelectorAll('#g-labels .lbl')) { if (l.style.display === 'none' || !/^[fk]/.test(l._key || '')) continue; const id = l._key.slice(1); if (seen.has(id)) return id; seen.add(id); } return ''; };
+      const f0 = G.cam().frames; let dup = '', n = 0;
+      await new Promise(res => { const tick = () => { dup = dup || twice(); G.FL.op.h[gi] = 0.02; if (G.cam().frames - f0 < 6 && ++n < 240) requestAnimationFrame(tick); else res(); }; G.FL.op.h[gi] = 0.02; requestAnimationFrame(tick); });
+      if (dup) return 'labels: a farm drawn as a turbine cluster is named twice (' + dup + ')';
+    }
     return '';
   }],
   ['#/global?f=Sweetwater&sv=1', 20000, () => {
@@ -290,12 +307,25 @@ const ROUTES = [
     if (!document.querySelector('#g-infoCard').classList.contains('show')) return 'scene: the farm card was lost on Back';
     return '';
   }],
-  ['#/global?f=Formosa%201%20Phase%202&sv=1', 20000, () => {
+  ['#/global?f=Formosa%201%20Phase%202&sv=1', 20000, async () => {
     // 相鄰風場一起畫：海洋二期 10 km 內有海能與竹南，淡色風機與說明都要有 · neighbours within 10 km drawn in a paler colour and named in the notes
     const st = WW.scene && WW.scene.stats(); if (!st) return 'scene: not open';
     if (st.neighbours < 1 || st.neighbourTurbines < 1) return 'scene: no neighbouring farms drawn (' + JSON.stringify(st) + ')';
     if (![...document.querySelectorAll('#g-scene .scn-hud li')].some(l => /淡色|Pale/.test(l.textContent))) return 'scene: neighbour note missing';
-    document.querySelector('#g-scene .scn-back').click(); return document.getElementById('g-scene') ? 'scene: still open after Back' : '';
+    document.querySelector('#g-scene .scn-back').click(); if (document.getElementById('g-scene')) return 'scene: still open after Back';
+    // 只查到葉輪直徑的風場：查證過的葉輪直徑照用，只有輪轂高度是估計，說明各自標示（以前缺一項就兩項都換成估計）。風場從資料挑，沒有這種風場就略過
+    // a farm with only a rotor diameter on file keeps the checked rotor; only the hub is an estimate and the note says so for each (a missing value used to turn
+    // both into estimates). The farm is picked from the data; skipped when no such farm is left
+    const A = WW.globe.api(), pause = ms => new Promise(r => setTimeout(r, ms));
+    const part = A.D.farms.find(f => f.iso === 'TWN' && !f.pipe && !f.end && f.fd && f.fd.r && (f.fd.h == null || f.fd.hk === 'tower') && (d => d.estHub && !d.estRotor)(A.sceneDims(f)));
+    if (!part) return '';
+    const dm = A.sceneDims(part);
+    if (dm.est || dm.rotor !== part.fd.r || !dm.srcRotor) return 'scene dims: ' + part.name + ' has rotor ' + part.fd.r + ' m on file but the scene uses ' + JSON.stringify(dm);
+    location.hash = '#/global?f=' + encodeURIComponent(part.name) + '&sv=1';
+    for (let i = 0; i < 80 && !document.querySelector('#g-scene .scn-hud li'); i++) await pause(250);
+    const li = [...document.querySelectorAll('#g-scene .scn-hud li')].map(l => l.textContent).find(t => t.includes(Math.round(dm.rotor) + ' m')) || '';
+    const bk = document.querySelector('#g-scene .scn-back'); if (bk) bk.click();
+    return /估計|estimate/.test(li) && li.includes(Math.round(dm.hub) + ' m') && li.includes(dm.srcRotor) && !/尺寸為估計|Dimensions estimated/.test(li) ? '' : 'scene dims: the note for ' + part.name + ' (rotor on file, no hub) reads "' + li + '"';
   }],
   ['#/global?out=USA.cf', 15000, () => {
     const n = document.querySelectorAll('.gana .oout .orow').length;
@@ -375,6 +405,54 @@ const ROUTES = [
     const g = A.grow(); if (A.S.playing) document.getElementById('g-play').click();
     if (!/Vindeby/.test(g.cap) || (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(g.ripples > 0))) return 'growth: ' + JSON.stringify(g);
     return '';
+  }],
+  ['#/global?r=DNK&y=2010.5&v=split', 12000, async () => {
+    // 畫面上的數字一律是所示年份的年底值：時間軸停在年中（2010.5）時，左上角、概況與長條上丹麥的數字都要等於資料檔的 2010 年底累計，
+    // 不是 2010 與 2011 之間的內插值（以前左上角與長條是內插值、概況是年底值，同一個年份寫出兩個數字）
+    // every figure on screen is the year-end value of the year shown: with the timeline paused in mid-2010 the corner, the profile and Denmark's bar must all
+    // equal the data's 2010 year-end total, not a value interpolated towards 2011 (the corner and the bars used to interpolate while the profile did not)
+    const A = WW.globe.api(), D = A.D, pause = ms => new Promise(r => setTimeout(r, ms)), num = s => { const m = String(s || '').replace(/,/g, '').match(/\d+(\.\d+)?/); return m ? +m[0] : NaN; };
+    const c = D.countries.find(x => x.iso === 'DNK'), yi = 2010 - D.years[0], want = c.on[yi] + c.off[yi];
+    if (Math.abs(c.on[yi + 1] + c.off[yi + 1] - want) < 2) return 'year-end figures: Denmark no longer changes between 2010 and 2011 in the data, so this check proves nothing — pick another year';
+    if (A.S.year !== 2010.5) return 'year-end figures: the timeline is at ' + A.S.year + ', not 2010.5';
+    // 同一個分頁走完所有路由，網址沒寫的選項會沿用前一條的：前面的 layer=fd 把「顯示」留在水下基礎（長條只算離岸、左上角不寫「當年新增」），先用選單換回「陸域＋離岸」
+    // every route runs in the same tab and options a URL leaves out carry over: the earlier layer=fd route leaves "Show" on foundations (bars count offshore only and the
+    // corner drops "Added this year"), so switch back to onshore + offshore through the menu first
+    const frames = async n => { const f0 = A.cam().frames; for (let t = 0; t < 60 && A.cam().frames < f0 + n; t++) await pause(50); };      // 等地球儀畫過 n 格（左上角每一格更新；最多等 3 秒）· wait for n rendered frames (the corner updates every frame; 3 s at most)
+    const ls = document.getElementById('g-layerSel'); if (ls.value !== 'both') { ls.value = 'both'; ls.dispatchEvent(new Event('change')); await frames(2); }
+    const tp = document.getElementById('g-tabProf'); if (!tp.classList.contains('active')) { tp.click(); await pause(400); }      // 前面的路由可能停在「清單」分頁 · an earlier route may have left the list tab open
+    const hud = num(document.querySelector('#g-worldStat b').textContent), big = document.querySelector('#g-profBody:not([hidden]) .big'), bar = document.querySelector('#g-bars .brow.sel .val');
+    if (!(Math.abs(hud - want) <= 0.5)) return 'year-end figures: the corner shows ' + hud + ' MW in mid-2010; the 2010 year-end in the data is ' + want;
+    if (!big || !(Math.abs(num(big.childNodes[0].nodeValue) - want) <= 0.5)) return 'year-end figures: the profile shows ' + (big && big.textContent) + ', the data ' + want;
+    if (!bar || !(Math.abs(num(bar.textContent) - want) <= 0.5)) return 'year-end figures: Denmark\'s bar shows ' + (bar && bar.textContent) + ', the data ' + want;
+    // 風場層那一行與概況的「營運中風場」是同一個口徑（2010 年底前已商轉、還沒除役）· the farm-layer line and the profile row share one basis
+    const op = D.farms.filter(f => f.iso === 'DNK' && !f.pipe && f.year <= 2010 && !(f.end && f.end <= 2010)).length, line = [...document.querySelectorAll('#g-worldStat > div')].map(d => d.textContent).find(t => /\d+ \/ \d+|\d+ of \d+/.test(t)) || '';
+    if (num(line.replace(/^[^\d]*/, '')) !== op) return 'year-end figures: the farm-layer line says "' + line + '"; ' + op + ' Danish farms were operating at the end of 2010';
+    // 分割檢視、面板貼齊右緣時，地圖底下的出處列要是橫排（最多兩行）、不壓到操作提示——3.32.0 把寬度寫死成「地圖寬 − 880 px」，分割檢視裡變成一個字寬的直排
+    // in the split view with the panel docked, the attribution under the map must run horizontally (two lines at most) and clear of the hint; 3.32.0 hard-coded its
+    // width as "map width − 880 px", which made it a one-character-wide column there
+    const at = document.getElementById('g-attr'), hint = document.getElementById('g-hint');
+    if (innerWidth > 900 && at.parentNode.id === 'g-mapPane') {
+      const ab = at.getBoundingClientRect(), hb = hint.getBoundingClientRect(), hv = getComputedStyle(hint).visibility !== 'hidden' && hb.width > 0;
+      if (ab.width < 200 || ab.height > 40) return 'attribution: squeezed into ' + Math.round(ab.width) + '×' + Math.round(ab.height) + ' px in the split view';
+      if (hv && ab.left < hb.right - 1 && hb.left < ab.right - 1 && ab.top < hb.bottom - 1 && hb.top < ab.bottom - 1) return 'attribution: overlaps the hint line';
+    }
+    // 「當年新增」跟著播放速度：每秒 4 年（一年只有 0.25 秒）不數，直接寫出完整數字——以前固定數 0.7 秒，還沒數完就換年
+    // "Added this year" follows the speed: at 4 years a second it shows the full figure at once (it used to count for a fixed 0.7 s and never got there)
+    A.setRegion('WORLD'); A.S.speed = 4; A.S.year = 1995; if (!A.S.playing) document.getElementById('g-play').click();
+    await frames(2);                                  // 左上角先換成全世界、播放中的數字再取樣（慢的機器 170 ms 內不一定畫得到一格）· let the corner switch to the world while playing before sampling (a slow machine may not draw a frame in 170 ms)
+    let bad = '', seen = 0;
+    for (let i = 0; i < 6 && !bad; i++) {
+      await pause(170);
+      const yr = +document.getElementById('g-yearBig').childNodes[0].nodeValue, hadd = document.querySelector('#g-worldStat .hadd'), k = yr - D.years[0];
+      if (!A.S.playing || !hadd || k < 1 || k >= D.years.length) continue;
+      const add = D.countries.reduce((t, x) => t + x.on[k] + x.off[k] - x.on[k - 1] - x.off[k - 1], 0); seen++;
+      if (!(Math.abs(num(hadd.textContent) - Math.abs(add)) <= 0.5)) bad = 'added this year at 4 yr/s: ' + yr + ' shows ' + hadd.textContent + ', the data ' + Math.round(add) + ' MW';
+    }
+    if (A.S.playing) document.getElementById('g-play').click();
+    A.S.speed = 1;
+    await pause(900);                                 // 讓剛掉出排行的長條淡出完，再交給 axe（淡到一半會被算成對比不足）· let rows that left the ranking finish fading before axe looks
+    return bad || (seen ? '' : 'added this year: no sample taken while playing');
   }],
   ['#/global?mode=flat', 8000, async () => {
     // 2.5D 平面拉近再切回 3D：高解析圖磚的抬高要歸零（2026-12 曾因沒歸零，圖磚蓋住風機下半截與國界）· back from 2.5D the close-up patch must not keep its lift
