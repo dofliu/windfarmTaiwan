@@ -6,7 +6,7 @@ English (this page) ｜ [中文](data-cleanup.md)
 
 After the sources are merged, the farm list still had duplicates (the same farm taken from two sources, or a curated “whole area” total next to GEM’s farm-by-farm records), projects that were never built but marked as operating, and misplaced points. They are fixed with explicit rules: each rule names exactly one record, and the build fails if a rule no longer matches after an upstream update, so it gets checked again.
 
-- 1003 rules: 278 records removed (49,583.1 MW of them operating), 725 records fixed. In addition, 1234 operating farms that sat on province- or country-centre placeholders were moved to the centre of the township or county named on their GEM project page (still approximate); see [data-locations.en.md](data-locations.en.md).
+- 1004 rules: 278 records removed (49,583.1 MW of them operating), 726 records fixed. In addition, 1234 operating farms that sat on province- or country-centre placeholders were moved to the centre of the township or county named on their GEM project page (still approximate); see [data-locations.en.md](data-locations.en.md).
 - In addition, names are compared after converting Traditional to Simplified Chinese (the curated list uses Traditional, GEM Simplified), and zone codes (H6, zone K…) and onshore / offshore are compared too, so offshore farms listed twice in Jiangsu, Guangdong, Shandong and elsewhere are merged automatically; `GEM_KEEP` lists the exceptions with similar names that were confirmed to be different farms.
 - Actions: **duplicate** = the same farm as another record, removed and its owner and phases merged into that one; **removed** = never built, not found, or a duplicate aggregate; **fixed** = fields corrected.
 
@@ -29,7 +29,7 @@ After the sources are merged, the farm list still had duplicates (the same farm 
 | Finland | 1 | 30 | 2 |
 | France | 51 | 1,200.5 | 107 |
 | Germany | 11 | 265 | 29 |
-| India | 9 | 557 | 93 |
+| India | 9 | 557 | 94 |
 | Iran | 2 | 62 | 3 |
 | Ireland | 0 | 0 | 1 |
 | Israel | 1 | 21 | 1 |
@@ -768,6 +768,7 @@ After the sources are merged, the farm list still had duplicates (the same farm 
 | Poolavadi (Ramco) wind farm · 20 MW · 1996 | GEM | fixed: location | Point moved to The Wind Power's Poolavadi point (10°44′30.7″N 77°18′20.5″E, marked not precise; approximate): the old point was the Tamil Nadu placeholder, about 87 km east-south-east. Ramco Cements' award-winning farms in the association's zone II are “Veeranam, Poolavadi and Ottamadam”; none of The Wind Power's Poolavadi parts (10, 10.5, 100 and 17 MW) is 20 MW, so the record is moved by its place name only, not matched part by part | [link](https://www.epcworld.in/p/post/ramco-cements-has-the-best-performing-wind-farm) |
 | Gudimangalam wind farm · 21 MW | GEM | fixed: location | Point moved to The Wind Power's “Gujdimangalam” point (10°41′23.9″N 77°16′48″E, marked not precise; approximate): the old point was the Tamil Nadu placeholder, about 87 km east-south-east. That entry is a misspelling of Gudimangalam (a block of Tiruppur district, Wikidata Q25553041, no coordinates) and has the same 21 MW (Suzlon) | [link](https://www.thewindpower.net/windfarm_en_3335_gujdimangalam.php) |
 | Muthiyampatti wind farm · 21 MW | GEM | fixed: location | Point moved to The Wind Power's Muthiyampatti point (10°53′03.6″N 77°25′00.3″E, marked not precise; approximate): the old point was the Tamil Nadu placeholder, about 88 km south-east. The Wind Power's Muthiyampatti is likewise 21 MW (14 Suzlon S82/1500), around Kozhumankuli, Kundadam, Nelali and Suriyanallur; Muthiyampatti is a panchayat in Tiruppur district (Wikidata Q23739659, no coordinates) | [link](https://www.thewindpower.net/windfarm_en_27031_muthiyampatti.php) |
+| Veernam wind farm · 16 MW · 2009 | GEM | fixed: location | Point moved to The Wind Power's Veeranam point (8°56′09.5″N 77°29′38.2″E, marked not precise, in the Tirunelveli/Tenkasi wind belt; approximate): the old point was the Tamil Nadu placeholder, about 164 km north-north-east. GEM lists Powerica's Veernam, 16 MW (2009); The Wind Power's Veeranam has two parts of 16.5 MW (10 Vestas V82/1650 each, owners not shown), and which one is Powerica's cannot be told, so the record is moved by its place name and size | [link](https://www.thewindpower.net/windfarm_en_30307_veeranam.php) |
 
 ## Iran (IRN)
 

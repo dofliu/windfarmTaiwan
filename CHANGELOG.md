@@ -14,6 +14,10 @@
 日期為台灣時間（UTC+8）。排程自動更新的即時資料、機器人自動重建的單檔版都不另外編版號。
 v2.6.1 之前的版本號是 2026-09-27 依 GitHub 的合併紀錄補上的。
 
+## v3.33.3 — 2026-12-14
+
+- 資料更正：印度坦米爾納德邦代用點（北緯 10.33°、東經 77.99°）上的 Veernam（Powerica，16 MW，2009 年）改到 The Wind Power 的 Veeranam 點（蒂魯內爾維利／丹卡西一帶的風場帶，偏南約 164 公里；該站的 Veeranam 有兩段各 16.5 MW、各 10 部 Vestas V82，看不出哪一段是 Powerica 的，依地名與規模移過去）。仍標示為概略位置。同一代用點上另外 15 座仍查不到可用的位置（理由見 `tools/research/locations_2026-12-14.json`）。
+
 ## v3.33.2 — 2026-12-14
 
 - 資料更正：印度坦米爾納德邦代用點（北緯 10.33°、東經 77.99°）上的 4 座風場改到有出處的概略位置，都在西邊約 87 公里的蒂魯布爾縣一帶——Poolavadi（Tata Power，99 MW；塔塔電力官網列 Poolavadi Wind Farm）與 Poolavadi（Ramco，20 MW）移到 The Wind Power 的 Poolavadi 點；Gudimangalam（21 MW）與 Muthiyampatti（Hindustan Zinc，21 MW）移到 The Wind Power 同為 21 MW 的同名風場點。仍標示為概略位置。
