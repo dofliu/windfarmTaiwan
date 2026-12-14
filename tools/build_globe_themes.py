@@ -189,6 +189,9 @@ EXTRA = {
 #globe[data-gt="light"] #g-scene .scn-load{background:rgba(255,255,255,.9);color:#12324A}
 /* 水下基礎剖面圖維持深色水體（圖裡的塔架是白色）· the foundation cross-sections keep a dark water panel (their towers are white) */
 #globe[data-gt="light"] .ffd .fdsvg{background:#1d3348;color:#e3eaf5}
+/* 手機把手列裡的出處列：淺色底上不再疊 .8 的透明度（字色本身已是 70% 的深藍，再疊一層對比只剩 3.4:1；不疊是 5.1:1）·
+   the attribution line in the phone drawer: no extra .8 opacity on the light panel (its ink is already 70% navy; with the opacity only 3.4:1 was left, 5.1:1 without) */
+#globe[data-gt="light"] #g-drawer #g-attr{opacity:1}
 ''',
 }
 
