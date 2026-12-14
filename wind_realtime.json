@@ -1,26 +1,26 @@
 {
-  "updated": "2026-12-14T22:00:51+08:00",
-  "source_time": "2026-12-14T21:50:00",
-  "wind_total_mw": 4760.2,
-  "system_total_mw": 28370.8,
+  "updated": "2026-12-14T22:28:37+08:00",
+  "source_time": "2026-12-14T22:20:00",
+  "wind_total_mw": 4779.7,
+  "system_total_mw": 27918.9,
   "farm_wind": {
     "guanyuan": {
-      "mps": 7.7,
+      "mps": 8.3,
       "station": "新屋",
       "km": 3.4
     },
     "taichungport": {
-      "mps": 5.0,
+      "mps": 4.5,
       "station": "西濱N145K",
       "km": 2.4
     },
     "wanggong": {
-      "mps": 10.4,
+      "mps": 9.8,
       "station": "王功漁港",
       "km": 2.9
     },
     "changgong": {
-      "mps": 7.6,
+      "mps": 7.7,
       "station": "線西",
       "km": 1.6
     },
@@ -30,32 +30,32 @@
       "km": 2.5
     },
     "sihu": {
-      "mps": 4.4,
+      "mps": 5.1,
       "station": "四湖",
       "km": 1.3
     },
     "tpc-other-on": {
-      "mps": 6.0,
+      "mps": 6.3,
       "station": "香山濕地",
       "km": 2.4
     },
     "dapeng": {
-      "mps": 6.4,
+      "mps": 7.3,
       "station": "國三S140K",
       "km": 0.6
     },
     "luwei": {
-      "mps": 3.4,
+      "mps": 3.3,
       "station": "福興",
       "km": 1.2
     },
     "guanwei": {
-      "mps": 7.7,
+      "mps": 8.3,
       "station": "新屋",
       "km": 1.1
     },
     "zhongwei": {
-      "mps": 5.6,
+      "mps": 5.8,
       "station": "大安",
       "km": 1.9
     },
@@ -65,47 +65,47 @@
       "km": 1.9
     },
     "xinyuan": {
-      "mps": 4.7,
+      "mps": 4.3,
       "station": "崙背",
       "km": 3.2
     },
     "changpin": {
-      "mps": 4.6,
+      "mps": 5.1,
       "station": "移民庄",
       "km": 2.4
     },
     "ppa-other-on": {
-      "mps": 9.4,
+      "mps": 9.3,
       "station": "溫寮",
       "km": 3.5
     },
     "offshore1": {
-      "mps": 10.2,
+      "mps": 8.9,
       "station": "福寶",
       "km": 10.3
     },
     "offshore2": {
-      "mps": 10.2,
+      "mps": 8.9,
       "station": "福寶",
       "km": 22.7
     },
     "formosa1": {
-      "mps": 4.5,
+      "mps": 4.3,
       "station": "龍鳳",
       "km": 1.4
     },
     "formosa2": {
-      "mps": 7.9,
+      "mps": 8.9,
       "station": "海埔",
       "km": 15.2
     },
     "wo1": {
-      "mps": 9.1,
+      "mps": 8.0,
       "station": "三豐",
       "km": 28.2
     },
     "wo2": {
-      "mps": 9.1,
+      "mps": 8.0,
       "station": "三豐",
       "km": 33.7
     },
@@ -120,12 +120,12 @@
       "km": 29.1
     },
     "fang1": {
-      "mps": 10.4,
+      "mps": 9.8,
       "station": "王功漁港",
       "km": 21.6
     },
     "fang2": {
-      "mps": 10.4,
+      "mps": 9.8,
       "station": "王功漁港",
       "km": 23.3
     },
@@ -140,7 +140,7 @@
       "km": 15.2
     },
     "zhongneng": {
-      "mps": 10.2,
+      "mps": 8.9,
       "station": "福寶",
       "km": 19.3
     },
@@ -150,116 +150,116 @@
       "km": 34.2
     },
     "longB": {
-      "mps": 13.1,
+      "mps": 13.5,
       "station": "吉貝",
       "km": 30.6
     },
     "longC": {
-      "mps": 13.1,
+      "mps": 13.5,
       "station": "吉貝",
       "km": 26.8
     }
   },
   "mapped_farm_count": 31,
   "farms": {
-    "guanyuan": 24.1,
-    "taichungport": 22.8,
-    "wanggong": 22.0,
-    "changgong": 41.0,
-    "yunmai": 13.0,
-    "sihu": 14.0,
-    "tpc-other-on": 28.7,
-    "dapeng": 30.1,
-    "luwei": 44.5,
-    "guanwei": 34.8,
-    "zhongwei": 65.5,
+    "guanyuan": 23.5,
+    "taichungport": 23.7,
+    "wanggong": 22.5,
+    "changgong": 44.1,
+    "yunmai": 14.0,
+    "sihu": 12.9,
+    "tpc-other-on": 28.3,
+    "dapeng": 29.1,
+    "luwei": 43.1,
+    "guanwei": 38.2,
+    "zhongwei": 76.6,
     "chuangwei": 47.4,
-    "xinyuan": 23.6,
+    "xinyuan": 23.7,
     "changpin": 0.0,
-    "ppa-other-on": 77.8,
-    "offshore1": 99.1,
-    "offshore2": 40.8,
-    "formosa1": 121.4,
-    "formosa2": 351.5,
-    "wo1": 520.8,
-    "wo2": 271.6,
-    "wo4": 361.5,
-    "wonan": 219.8,
+    "ppa-other-on": 76.9,
+    "offshore1": 99.4,
+    "offshore2": 41.1,
+    "formosa1": 121.0,
+    "formosa2": 351.1,
+    "wo1": 521.9,
+    "wo2": 272.2,
+    "wo4": 361.9,
+    "wonan": 217.9,
     "fang1": 91.8,
-    "fang2": 390.3,
-    "yunhu": 318.9,
+    "fang2": 391.7,
+    "yunhu": 319.2,
     "yunxi": 327.6,
     "zhongneng": 262.9,
     "longA": 276.1,
-    "longB": 135.3,
-    "longC": 481.5
+    "longB": 135.6,
+    "longC": 484.3
   },
   "raw_wind_units": [
     {
       "name": "觀園",
       "raw_name": "觀園",
       "capacity": 30.0,
-      "output": 24.1
+      "output": 23.5
     },
     {
       "name": "台中港",
       "raw_name": "台中港",
       "capacity": 35.0,
-      "output": 22.8
+      "output": 23.7
     },
     {
       "name": "王功",
       "raw_name": "王功",
       "capacity": 23.0,
-      "output": 22.0
+      "output": 22.5
     },
     {
       "name": "彰工",
       "raw_name": "彰工",
       "capacity": 86.2,
-      "output": 41.0
+      "output": 44.1
     },
     {
       "name": "雲麥",
       "raw_name": "雲麥",
       "capacity": 46.0,
-      "output": 13.0
+      "output": 14.0
     },
     {
       "name": "四湖",
       "raw_name": "四湖",
       "capacity": 28.0,
-      "output": 14.0
+      "output": 12.9
     },
     {
       "name": "其它台電自有",
       "raw_name": "其它台電自有",
       "capacity": 84.7,
-      "output": 28.7
+      "output": 28.3
     },
     {
       "name": "苗栗大鵬",
       "raw_name": "苗栗大鵬",
       "capacity": 42.0,
-      "output": 30.1
+      "output": 29.1
     },
     {
       "name": "鹿威彰濱",
       "raw_name": "鹿威彰濱",
       "capacity": 55.2,
-      "output": 44.5
+      "output": 43.1
     },
     {
       "name": "觀威觀音&桃威新屋",
       "raw_name": "觀威觀音&桃威新屋",
       "capacity": 48.3,
-      "output": 34.8
+      "output": 38.2
     },
     {
       "name": "中威大安",
       "raw_name": "中威大安",
       "capacity": 75.9,
-      "output": 65.5
+      "output": 76.6
     },
     {
       "name": "創維風",
@@ -271,7 +271,7 @@
       "name": "新源崙背",
       "raw_name": "新源崙背",
       "capacity": 25.2,
-      "output": 23.6
+      "output": 23.7
     },
     {
       "name": "彰品風",
@@ -283,55 +283,55 @@
       "name": "其它購電風力",
       "raw_name": "其它購電風力",
       "capacity": 178.4,
-      "output": 77.8
+      "output": 76.9
     },
     {
       "name": "離岸一期",
       "raw_name": "離岸一期",
       "capacity": 109.2,
-      "output": 99.1
+      "output": 99.4
     },
     {
       "name": "離岸二期",
       "raw_name": "離岸二期(註10)",
       "capacity": null,
-      "output": 40.8
+      "output": 41.1
     },
     {
       "name": "海洋竹南",
       "raw_name": "海洋竹南",
       "capacity": 128.0,
-      "output": 121.4
+      "output": 121.0
     },
     {
       "name": "海能風",
       "raw_name": "海能風",
       "capacity": 376.0,
-      "output": 351.5
+      "output": 351.1
     },
     {
       "name": "沃一風",
       "raw_name": "沃一風",
       "capacity": 605.2,
-      "output": 520.8
+      "output": 521.9
     },
     {
       "name": "沃二風",
       "raw_name": "沃二風",
       "capacity": 294.8,
-      "output": 271.6
+      "output": 272.2
     },
     {
       "name": "沃四風",
       "raw_name": "沃四風(註10)",
       "capacity": null,
-      "output": 361.5
+      "output": 361.9
     },
     {
       "name": "沃南風",
       "raw_name": "沃南風",
       "capacity": 337.1,
-      "output": 219.8
+      "output": 217.9
     },
     {
       "name": "芳一風",
@@ -343,13 +343,13 @@
       "name": "芳二風",
       "raw_name": "芳二風",
       "capacity": 499.2,
-      "output": 390.3
+      "output": 391.7
     },
     {
       "name": "允湖",
       "raw_name": "允湖",
       "capacity": 320.0,
-      "output": 318.9
+      "output": 319.2
     },
     {
       "name": "允西",
@@ -373,13 +373,13 @@
       "name": "龍B風",
       "raw_name": "龍B風(註10)",
       "capacity": null,
-      "output": 135.3
+      "output": 135.6
     },
     {
       "name": "龍三風",
       "raw_name": "龍三風(註10)",
       "capacity": null,
-      "output": 481.5
+      "output": 484.3
     }
   ]
 }
