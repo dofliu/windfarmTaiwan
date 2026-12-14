@@ -707,7 +707,30 @@ function updateAttr() {
   if (NIGHT.on) parts.push(T('attrNight'));
   if (S.zones) parts.push(L('海域：Marine Regions（CC BY 4.0）、能源署與各國規劃單位（見「資料來源」）', 'Sea zones: Marine Regions (CC BY 4.0), Energy Administration and national planning bodies (see Sources)'));
   if (tiles) parts.push(S.base === 'sat' ? T('attrTileSat') : T('attrTileRelief'));
-  $('g-attr').textContent = parts.join(' · ');
+  const el = $('g-attr'), t = parts.join(' · ');
+  if (el.textContent !== t) { el.textContent = t; layAttr(); }
+}
+/* 桌機上概況面板或風場卡片貼齊右緣時，地圖最下面那一行左邊是操作提示、右邊是出處列。出處列從提示的右邊排到面板的左緣、最多兩行（CSS 的 --gattl 與行數上限）；
+   提示的寬度隨語言與是否觸控而不同，所以在這裡量。兩行放不下時（分割檢視、視窗較窄、開了要多標出處的圖層）加上 .gtight：提示收起來，整行讓給出處列；
+   整行還是要兩行時再加 .gattr2，左下角的圖例往上讓一行。
+   以前出處列的寬度寫死成「地圖寬 − 880 px」，只適合中文提示與 1440 px 以上的整頁地圖：地圖一窄就變成負值，出處擠成一個字寬的直排（3.32.0 起的分割檢視）。
+   On desktop, with the profile panel or a farm card docked to the right edge, the bottom line of the map holds the hint on the left and the attribution on the right.
+   The attribution runs from the end of the hint to the panel, two lines at most (--gattl and the line clamp in the CSS); the hint's width depends on the language and on
+   touch, so it is measured here. When two lines do not fit (split view, a narrower window, layers that add credits) .gtight hides the hint and gives the attribution the
+   whole line, and .gattr2 moves the legends in the bottom-left corner up one line when it still needs two. The width used to be hard-coded as "map width − 880 px",
+   right only for the Chinese hint on a full-width map of 1440 px or more: on a narrower map it went negative and the attribution became a one-character-wide column
+   (the split view since 3.32.0). */
+const DOCK_W = 366;                                       // 貼齊右緣的面板 356 px＋間距 · the docked panel (356 px) plus the gap
+function layAttr() {
+  const pane = $('g-mapPane'), hint = $('g-hint'), at = $('g-attr'); if (!pane || !hint || !at || at.parentNode !== pane) return;   // 手機的出處列在把手列裡 · on phones it lives in the drawer
+  const nat = (el, css) => { const keep = el.style.cssText; el.style.cssText = keep + ';' + css; const w = el.offsetWidth; el.style.cssText = keep; return w; };   // 不換行時的寬度 · width on one line
+  // 出處列的左緣：提示的右邊，而且不壓到左下角的圖例（寬 330 px）· its left edge: past the hint and clear of the legends in the bottom-left corner (330 px wide)
+  const from = Math.max(16 + nat(hint, 'white-space:nowrap') + 19, 354), tw = nat(at, 'left:auto;max-width:none;display:block;white-space:nowrap');
+  const room = pane.clientWidth - DOCK_W - from, full = pane.clientWidth - DOCK_W - 16;      // 提示右邊剩下的寬度、整行的寬度 · the room past the hint, and the whole line
+  const tight = room < tw / 2 + 36;                         // 兩行各約一半，另留一個詞的餘裕 · half the text per line plus room for one word
+  pane.style.setProperty('--gattl', from + 'px');
+  pane.classList.toggle('gtight', tight);
+  pane.classList.toggle('gattr2', tight && tw > full - 1);      // 整行還是要兩行：左下角的圖例往上讓一行 · two lines even on the whole line: the legends move up one line
 }
 
 /* ---------------- coordinates ---------------- */
@@ -1786,6 +1809,7 @@ function resize() {
   const pane = $('g-mapPane'); W = pane.clientWidth || 1; H = pane.clientHeight || 1;
   if (renderer) renderer.setSize(W, H, false);
   camera.aspect = vcam.aspect = W / H; camera.updateProjectionMatrix(); vcam.updateProjectionMatrix();
+  layAttr();
 }
 const tmpV = new THREE.Vector3(), tmpW = new THREE.Vector3();
 function start() { if (running) return; running = true; S.lastT = performance.now(); requestAnimationFrame(frame); }
@@ -1793,6 +1817,9 @@ function stop() { running = false; }
 // 閒置時（4 秒沒有操作，也沒有播放、導覽、飛行、切換或自動旋轉）每秒最多畫約 30 格：旋翼照樣轉，手機省電、少發熱
 // When idle (no input for 4 s and nothing playing, touring, flying, switching or auto-rotating) draw at most ~30 frames a second
 const IDLE_MS = 4000, IDLE_FRAME = 31;
+/* 長條圖每 90 ms 重畫一次；時間軸換到新的一年那一格立刻重畫，長條的數字才會與左上角、概況在同一格換成新的年底值
+   the bars redraw every 90 ms, and at once on the frame the timeline reaches a new year, so their figures switch to the new year-end values together with the corner and the profile */
+function barsTick(now) { const y = Math.floor(S.year); if (now - (S.lastBar || 0) > 90 || y !== S.barYear) { S.lastBar = now; S.barYear = y; updateBars(false); } }
 function isIdle(now) { return now - (S.lastInput || 0) > IDLE_MS && !S.playing && !TOUR && !camTween && !modeAnim && !S.rotate && !S.dragging; }
 function frame(now) {
   if (!running) return;
@@ -1805,7 +1832,7 @@ function frame(now) {
   if (S.flow && (S.frames & 1)) {             // 隔一格更新一次：畫布貼圖每次都要整張上傳到顯示卡，減半負擔
     try { flowTick(dt * 2, now); } catch (e) { console.error(e); toggleFlow(false); }   // 出錯就關掉，不拖累風場層的繪製
   }
-  if (!renderer) { updateHUD(); if (now - (S.lastBar || 0) > 90) { S.lastBar = now; updateBars(false); } return; }
+  if (!renderer) { updateHUD(); barsTick(now); return; }
 
   if (modeAnim) { modeAnim.t += dt; const k = Math.min(1, modeAnim.t / modeAnim.dur); const e = k < 0.5 ? 2 * k * k : -1 + (4 - 2 * k) * k;
     S.modeT = modeAnim.from + (modeAnim.to - modeAnim.from) * e; applyModeT(); if (k >= 1) { modeAnim = null; S.modeT = S.mode === 'flat' ? 1 : 0; applyModeT(); } }
@@ -1872,13 +1899,16 @@ function frame(now) {
   const cands = [];
   let worldOn = 0, worldOff = 0, nWith = 0;
   const zoomFarms = FL.op.list.length > 0 && alt < (S.mode === 'globe' ? 45 : 70);
+  // 畫面上的數字一律是「所示年份的年底值」（yEnd，與概況、長條圖、提示框相同）；風機的高度照年內內插值長大，那是動畫
+  // every figure on screen is the year-end value of the year shown (yEnd, as in the profile, the bars and the tooltips); turbine heights follow the in-year interpolation, which is animation
+  const yEnd = Math.floor(S.year);
   cGroups.forEach(a => {
-    const c = a.userData.c, cap = capOf(c, S.year), inR = inRegion(c);
+    const c = a.userData.c, cap = capOf(c, S.year), capE = capOf(c, yEnd), inR = inRegion(c);
     const hasFarms = selHasFarms && S.region === c.iso;
     const dimT = (hasFarms || (selHasFarms && !inR) || deep || zoomFarms || fsOn) ? 0 : (inR ? 1 : 0.18);
     a.userData.dim += (dimT - a.userData.dim) * Math.min(1, dt * 6);
     a.visible = a.userData.dim > 0.02;
-    worldOn += valAt(c.on, S.year); worldOff += valAt(c.off, S.year); if (cap.tot > 0.5) nWith++;
+    worldOn += valAt(c.on, yEnd); worldOff += valAt(c.off, yEnd); if (capE.tot > 0.5) nWith++;
     if (!a.visible) return;
     // 地球視角：靠近地球邊緣的國家風機淡出（越靠邊越斜，高的會橫著伸到太空裡）· globe view: fade turbines near the limb
     if (S.modeT < 0.5) { a.getWorldPosition(tmpV); _n.copy(tmpV).normalize(); const fc = tmpW.copy(camera.position).sub(tmpV).normalize().dot(_n); a.userData.limb = clamp((fc - 0.22) / 0.33, 0, 1); }
@@ -1898,7 +1928,8 @@ function frame(now) {
     a.userData.tOn.position.set(cap.off > 0.5 ? -sep * 0.5 : 0, 0, 0); a.userData.tOff.position.set(sep * 0.5, 0, 0);
     if (inR && cap.tot > 0.5 && !hasFarms && a.userData.dim > 0.5 && a.userData.limb > 0.5) {
       a.getWorldPosition(tmpV); const h = Math.max(a.userData.tOn.userData.h, a.userData.tOff.userData.h) * surfaceRoot.scale.x;
-      cands.push({ cat: 'c', pri: cap.tot, pos: tmpV.clone().addScaledVector(upAt(tmpV), h * 1.15 + 1.2 * sizeK), name: cname(c), val: fmtMW(cap.tot), cls: 'ctry', key: 'c' + c.iso });
+      // 風機開始長出來就寫國名；數字是年底值，第一個有容量的年底還沒到時先不寫 · the name shows once the turbine starts rising; the figure is the year-end value and stays empty until the first year-end with capacity
+      cands.push({ cat: 'c', pri: cap.tot, pos: tmpV.clone().addScaledVector(upAt(tmpV), h * 1.15 + 1.2 * sizeK), name: cname(c), val: capE.tot > 0.5 ? fmtMW(capE.tot) : '', cls: 'ctry', key: 'c' + c.iso });
     }
   });
   S.worldOn = worldOn; S.worldOff = worldOff; S.nWith = nWith;
@@ -1916,6 +1947,9 @@ function frame(now) {
       tmpW.copy(L2.pos[i]).applyMatrix4(surfaceRoot.matrixWorld);
       const age = fAge(f), isNew = !f.pipe && !f.yu && age >= 0 && age < 1.5, key = 'f' + f.name + f.lat, up = upAt(tmpW);
       if (!L2.isPipe) symRect(tmpW, up, h * surfaceRoot.scale.x, key);
+      // 已畫成風機群的風場：名稱由風機群的標籤寫（見下面的 clusters），這支還在縮小的代表風機不再寫一次，免得飛進風場時同一個名稱出現兩次
+      // a farm already drawn as a turbine cluster is named by the cluster's label below; its shrinking symbol does not name it again, so the name is not shown twice during the fly-in
+      const cg = clusters.get(f); if (cg && cg.userData.count > 0 && !f.pseudo) return;
       // 名稱錨點在葉尖上方（塔高 1、葉片 0.56），不壓在自己的葉輪上 · the name sits above the blade tips (tower 1, blade 0.56), not on its own rotor
       cands.push({ cat: isNew ? 'n' : 'f', pri: f.mw + (f === focusFarm ? 1e9 : 0) - (f.pipe ? 1e5 : 0), pos: tmpW.clone().addScaledVector(up, h * (L2.isPipe ? 0.25 : 1.55) * surfaceRoot.scale.x + 0.25 * farmScale),
         name: fname(f), val: f.pipe ? T('st')[f.st] + ' · ' + fmtMW(f.mw) : (f.yu ? '' : f.year + ' · ') + fmtMW(farmMwAt(f, S.year)), cls: f.pipe ? 'pipe' : isNew ? 'fnew' : 'farm', key });
@@ -2006,25 +2040,30 @@ function frame(now) {
 
   if (S.view !== 'bars') { renderer.render(scene, camera); if (shotWant) shotTake(); }
   updateHUD();
-  if (now - (S.lastBar || 0) > 90) { S.lastBar = now; updateBars(false); }
+  barsTick(now);
 }
 
 /* ================= HUD ================= */
 let hudCache = '';
-function farmStats() {
+/* 左上角的統計一律是「所示年份的年底值」：國家統計取那一年的年底累計，風場層取那一年年底前已商轉（且還沒除役）的風場——
+   與右側概況、長條圖、提示框同一個口徑。時間軸停在年中或播放中時，地圖上的風機照樣逐步長高（動畫），數字不跟著內插，
+   不然同一個年份會寫出兩個不同的數字。Every statistic in the corner is the year-end value of the year shown: national series at that
+   year-end, the farm layer as the farms commissioned (and not retired) by then — the same basis as the profile, the bars and the tooltips.
+   Mid-year or while playing, the turbines on the map keep rising (animation) but the figures are not interpolated, or one year would show two different numbers. */
+function farmStats(y) {
   const iso = byIso[S.region] ? S.region : null;
   const list = (iso && farmsByIso[iso]) || []; let n = 0, mw = 0, pn = 0, pmw = 0;
-  list.forEach(f => { if (f.pipe) { pn++; pmw += f.mw; } else if (farmActive(f, S.year)) { n++; mw += farmMwAt(f, S.year); } });
+  list.forEach(f => { if (f.pipe) { pn++; pmw += f.mw; } else if (farmActive(f, y)) { n++; mw += farmMwAt(f, y); } });
   return { n, mw, total: list.filter(f => !f.pipe).length, pn, pmw };
 }
 function updateHUD() {
   const yr = Math.floor(S.year);
   let sOn = S.worldOn || 0, sOff = S.worldOff || 0;
-  if (S.region !== 'WORLD' || !renderer) { sOn = 0; sOff = 0; C.filter(inRegion).forEach(c => { sOn += valAt(c.on, S.year); sOff += valAt(c.off, S.year); }); }
+  if (S.region !== 'WORLD' || !renderer) { sOn = 0; sOff = 0; C.filter(inRegion).forEach(c => { sOn += valAt(c.on, yr); sOff += valAt(c.off, yr); }); }
   const nm = S.region === 'WORLD' ? T('worldTotal') : scopeName();
   let html = '<div>' + esc(nm) + ' <b>' + fmtMW(sOn + sOff) + '</b></div>' +
     '<div><i class="gsw" style="background:var(--on)"></i>' + T('onshore') + ' ' + fmtMW(sOn) + ' &nbsp; <i class="gsw" style="background:var(--off)"></i>' + T('offshore') + ' ' + fmtMW(sOff) + '</div>' +
-    (S.region === 'WORLD' ? '<div>' + (S.nWith || C.filter(c => capOf(c, S.year).tot > 0.5).length) + ' ' + T('countriesWith') + '</div>' : '');
+    (S.region === 'WORLD' ? '<div>' + (S.nWith || C.filter(c => capOf(c, yr).tot > 0.5).length) + ' ' + T('countriesWith') + '</div>' : '');
   if (yr > Y0 && S.layer !== 'fd') {                                 // 當年新增（範圍內各國年底累計的逐年差；除役多於新建的年份為負）
     const add = C.filter(inRegion).reduce((t, c) => { const d = addOf(c, yr); return d ? t + (S.layer === 'on' ? d.on : S.layer === 'off' ? d.off : d.tot) : t; }, 0);
     html += '<div>' + T('profAdd') + ' <b class="hadd">' + (add < 0 ? '−' : '+') + fmtMW(Math.abs(add) * growAddK()) + '</b></div>';     // 播放到新的一年時從 0 數上來 · counts up at each new year while playing
@@ -2032,7 +2071,7 @@ function updateHUD() {
   if (byIso[S.region]) {
     if (!farmsReady) html += '<div style="margin-top:4px;color:var(--ginkm)">' + T('farmsLoading') + '</div>';
     else {
-      const st = farmStats();
+      const st = farmStats(yr);
       if (st.total || st.pn) {
         html += '<div style="margin-top:4px;color:var(--acc)">' + T('farmLayer') + L('：', ': ') + L(`已出現 ${st.n} / ${st.total} 座 · ${fmtMW(st.mw)}`, `${st.n} of ${st.total} shown · ${fmtMW(st.mw)}`) + '</div>';
         if (S.pipe && st.pn) html += '<div class="pl">' + (S.year >= Y1 - 0.02 ? L(`規劃中 ${st.pn} 案 · ${fmtMW(st.pmw)}（虛線環）`, `Pipeline: ${st.pn} projects · ${fmtMW(st.pmw)} (dashed rings)`) : T('pipeNote')) + '</div>';
@@ -2080,7 +2119,7 @@ function renderFdLegend() {
   const yr = Math.floor(S.year), key = [lang, yr, S.region, S.fdOnly || '', !!FD, S.pipe && S.year >= Y1 - 0.02].join('|');
   if (key === fdLegendKey && !el.hidden) return;
   fdLegendKey = key; el.hidden = false;
-  const st = fdStats(S.region, S.year);
+  const st = fdStats(S.region, yr);                                  // 年底值（與左上角、概況同一口徑）· year-end basis, as in the corner and the profile
   el.innerHTML = '<div class="fdh"><b>' + esc(T('fdTitle')) + '</b> · ' + esc(st.tot ? T('fdCov')(WW.int(st.known), WW.int(st.tot), fdPct(st.knownMw, st.totMw)) : T('fdNoFarm')) + '</div>' +
     '<div class="fdrow" role="group" aria-label="' + esc(T('fdTitle')) + '">' + FD_GROUPS.map(g => '<button type="button" class="fdchip' + (S.fdOnly === g ? ' on' : '') + (S.fdOnly && S.fdOnly !== g ? ' off' : '') +
       '" data-g="' + g + '" aria-pressed="' + (S.fdOnly === g) + '" title="' + esc(T('fdGroupTip')[g]) + '"><i class="fdsw fd-' + g + '"></i>' + esc(T('fdGroup')[g]) + ' <b>' + WW.int(st.n[g]) + '</b></button>').join('') + '</div>' +
@@ -2280,11 +2319,11 @@ function navNeedle() {
   if (Math.abs(deg - (needleEl._deg || 0)) > 0.5) { needleEl._deg = deg; needleEl.style.transform = 'rotate(' + deg.toFixed(1) + 'deg)'; }
 }
 /* ================= 播放時的成長效果 =================
-   播放時每到新的一年：當年加入的風場（目前範圍內、依容量取前 18 座）在地面泛起一圈亮光、「當年新增」從 0 數到當年的數字、
-   年份亮一下，當年的里程碑在畫面上方出現字幕（4.5 秒）。「減少動態效果」時只留字幕，不播亮光、數字與年份的動畫。
+   播放時每到新的一年：當年加入的風場（目前範圍內、依容量取前 18 座）在地面泛起一圈亮光、「當年新增」從 0 數到當年的數字
+   （時間跟著播放速度，見 growAddMs）、年份亮一下，當年的里程碑在畫面上方出現字幕（4.5 秒）。「減少動態效果」時只留字幕，不播亮光、數字與年份的動畫。
    Growth effects while playing: at each new year the farms added that year (within the focus, the 18 largest) send out a ring of
-   light, "Added this year" counts up from zero, the year flashes, and the year's milestones appear as captions at the top for 4.5 s.
-   Under "reduce motion" only the captions remain. */
+   light, "Added this year" counts up from zero (for a time that follows the playback speed, see growAddMs), the year flashes, and the
+   year's milestones appear as captions at the top for 4.5 s. Under "reduce motion" only the captions remain. */
 const GROW = { live: [], pool: [], addT: 0, capT: 0 };
 let rippleGeo = null;
 function growYear(y) {
@@ -2330,9 +2369,14 @@ function growStep(now) {
   }
   if (GROW.capT && now - GROW.capT > 4500) { GROW.capT = 0; $('g-cap').classList.remove('show'); }
 }
+/* 「當年新增」從 0 數上來要多久：最多 0.7 秒，播放時不超過一年停留時間的 55%（每秒 1 年＝0.55 秒、每秒 2 年＝0.28 秒），數完還看得到數字；
+   不到 0.2 秒（每秒 4 年，一年只有 0.25 秒）就不數、直接寫出數字，不然還沒數完就換下一年。
+   How long "Added this year" counts up: 0.7 s at most and, while playing, no more than 55% of the time a year stays on screen, so the figure is
+   still readable once it lands; under 0.2 s (4 years a second, 0.25 s a year) it does not count and shows the figure at once. */
+function growAddMs() { return S.playing ? Math.min(700, 550 / Math.max(S.speed, 0.05)) : 700; }
 function growAddK() {
   if (!GROW.addT) return 1;
-  const k = (performance.now() - GROW.addT) / 700;
+  const ms = growAddMs(), k = ms < 200 ? 1 : (performance.now() - GROW.addT) / ms;
   if (k >= 1) { GROW.addT = 0; return 1; }
   return 1 - Math.pow(1 - k, 3);
 }
@@ -3167,7 +3211,7 @@ function renderPipeList(force) {
   const g = gemTotalsFor(S.region);
   box.innerHTML = '';
   const head = document.createElement('div'); head.className = 'phead';
-  head.innerHTML = '<h4>' + esc(scopeName()) + '</h4><div class="gnote">' + T('pipeHead') + ' · ' + T('pipeInData')(cnt[1] + cnt[2] + cnt[3], fmtMW(mw[1] + mw[2] + mw[3])) + '</div>' +
+  head.innerHTML = '<h3>' + esc(scopeName()) + '</h3><div class="gnote">' + T('pipeHead') + ' · ' + T('pipeInData')(cnt[1] + cnt[2] + cnt[3], fmtMW(mw[1] + mw[2] + mw[3])) + '</div>' +
     pipeBar({ construction: mw[1], preconstruction: mw[2], announced: mw[3] }) +
     (g ? '<div class="pipeh">' + T('gemTotals') + '</div><div class="gnote">' + L('營運中', 'Operating') + ' ' + fmtMW(g.operating) + '</div>' + pipeBar(g) : '') +
     '<div class="gnote" style="margin-top:6px">' + T('pipeCaveat') + '</div>';
@@ -3231,7 +3275,7 @@ function renderProfile() {
     const list = C.filter(inRegion);
     const on = YEARS.map((_, k) => list.reduce((s, c) => s + c.on[k], 0)), off = YEARS.map((_, k) => list.reduce((s, c) => s + c.off[k], 0));
     const top = list.slice().sort((a, b) => (b.on[yi] + b.off[yi]) - (a.on[yi] + a.off[yi])).slice(0, 5);
-    box.innerHTML = `<h4>${esc(scopeName())}</h4><div class="sub">${y === (LT && LT.year) ? esc(T('ltYear')(y)) + ' · ' + esc(T('ltCap')) : y + ' · ' + T('worldCap')}</div>${y === (LT && LT.year) ? '<div class="ltbox">' + esc(ltLine(null)) + L('：', ': ') + C.filter(x => x.lt && inRegion(x)).map(x => esc(cname(x)) + ' ' + esc(x.lt.asof)).join(L('、', ', ')) + '</div>' : ''}
+    box.innerHTML = `<h3>${esc(scopeName())}</h3><div class="sub">${y === (LT && LT.year) ? esc(T('ltYear')(y)) + ' · ' + esc(T('ltCap')) : y + ' · ' + T('worldCap')}</div>${y === (LT && LT.year) ? '<div class="ltbox">' + esc(ltLine(null)) + L('：', ': ') + C.filter(x => x.lt && inRegion(x)).map(x => esc(cname(x)) + ' ' + esc(x.lt.asof)).join(L('、', ', ')) + '</div>' : ''}
       <div class="big">${WW.int(on[yi] + off[yi])}<small>MW</small></div>${sparkSVG(on, off, yi)}
       ${rowsHTML([[T('profOnOff'), `${WW.int(on[yi])} / ${WW.int(off[yi])}`], ...top.map((c, k) => [`#${k + 1} ${esc(cname(c))}`, WW.int(c.on[yi] + c.off[yi])])])}${addsChart(list)}
       ${LITE ? '' : liveWorldBox()}${fdBox(S.region)}${pipeBlock(S.region)}
@@ -3251,13 +3295,15 @@ function renderProfile() {
   rows.push(...indProfileRows(c, y));
   let farmsHTML = '';
   if (farmsReady && farmsByIso[c.iso]) {
-    const fl = farmsByIso[c.iso], op = fl.filter(f => !f.pipe && farmActive(f, S.year));
+    // 年底值：這一年年底前已商轉的風場（不看概況是在年中的哪一刻重畫的；與左上角、逐場覆蓋率的分母同一口徑）
+    // year-end basis: farms commissioned by the end of the year shown, whenever the panel happens to be rendered (same basis as the corner and the coverage denominator)
+    const fl = farmsByIso[c.iso], op = fl.filter(f => !f.pipe && farmActive(f, y)), opMw = op.reduce((s, f) => s + farmMwAt(f, y), 0);
     // 「最大風場」不取整區彙總列（例：新疆哈密風電基地），那不是單一座風場
     const big = op.filter(f => !AGG_RE.test(f.name)).sort((a, b) => b.mw - a.mw)[0], early = fl.filter(f => !f.pipe && !f.yu).sort((a, b) => a.year - b.year)[0];
-    const fr = [[T('profFarms'), L(`${op.length} 座 · ${fmtMW(op.reduce((s, f) => s + farmMwAt(f, S.year), 0))}`, `${op.length} · ${fmtMW(op.reduce((s, f) => s + farmMwAt(f, S.year), 0))}`)]];
+    const fr = [[T('profFarms'), L(`${op.length} 座 · ${fmtMW(opMw)}`, `${op.length} · ${fmtMW(opMw)}`)]];
     if (big) fr.push([T('profLargest'), `<a href="#" data-farm="${esc(big.name)}">${esc(fname(big))}</a> · ${fmtMW(big.mw)}`]);
     if (early) fr.push([T('profEarliest'), `<a href="#" data-farm="${esc(early.name)}">${esc(fname(early))}</a> · ${early.year}`]);
-    farmsHTML = rowsHTML(fr) + coverageBox(op.reduce((a, f) => a + farmMwAt(f, S.year), 0), tot) + fdBox(c.iso);
+    farmsHTML = rowsHTML(fr) + coverageBox(opMw, tot) + fdBox(c.iso);
   } else if (!farmsReady) farmsHTML = '<div class="gnote" style="margin-top:8px">' + T('farmsLoading') + '</div>';
   const note = NOTE[c.iso] ? `<div class="blurb">${esc(NOTE[c.iso][lang === 'en' ? 1 : 0])}</div>` : '';
   let live = intlProfileBox(c.iso);
@@ -3269,7 +3315,7 @@ function renderProfile() {
   const firstYi = YEARS.findIndex((_, k) => c.on[k] + c.off[k] > 0);
   const yrHint = tot <= 0 && firstYi > yi ? `<div class="yrhint">${esc(T('profNone')(cname(c), y, YEARS[firstYi]))} <button type="button" data-act="latest">${esc(T('profToLatest')(Y1))}</button></div>` : '';
   const ltBox = y === (LT && LT.year) ? `<div class="ltbox">${c.lt ? `${esc(T('ltOk')(c.lt.asof, ''))}<a href="${esc(c.lt.url)}" target="_blank" rel="noopener">${esc(c.lt.src[lang === 'zh' ? 0 : 1])}</a>${c.lt.est ? esc(T('ltEst')) : ''}<div class="gnote">${esc(c.lt.note[lang === 'zh' ? 0 : 1])}</div>` : esc(T('ltCarry')(DATA_Y))}</div>` : '';
-  box.innerHTML = `<h4>${esc(cname(c))}</h4><div class="sub">${esc(T('cont')[c.cont] || c.cont)} · ${y === (LT && LT.year) ? esc(T('ltYear')(y)) : y}</div>
+  box.innerHTML = `<h3>${esc(cname(c))}</h3><div class="sub">${esc(T('cont')[c.cont] || c.cont)} · ${y === (LT && LT.year) ? esc(T('ltYear')(y)) : y}</div>
     <div class="big">${WW.int(tot)}<small>MW</small></div>${sparkSVG(c.on, c.off, yi)}${yrHint}${ltBox}${rowsHTML(rows)}${addsChart([c])}${auditBox(c.iso)}${live}${note}${farmsHTML}${pipeBlock(c.iso)}
     <div class="acts"><button type="button" data-act="tour">${T('tourCountry')}</button><button type="button" data-act="farms">${T('seeFarms')}</button><button type="button" data-act="cmp">${T('btnCmp')}</button><button type="button" data-act="mk">${T('btnMk')}</button>${OUT_ISO.includes(c.iso) ? `<button type="button" data-act="out">${T('outCountry')}</button>` : ''}${c.iso === 'TWN' ? `<a href="#/live">${T('seeLive')}</a>` : ''}</div>`;
   box.querySelectorAll('[data-farm]').forEach(a => a.onclick = e => { e.preventDefault(); const f = D.farms.find(x => x.name === a.dataset.farm && x.iso === c.iso); if (f) selectFarm(f); });
@@ -3321,7 +3367,7 @@ function fdYearChart(region) {
 /* 國家概況：營運中離岸風場依水下基礎分組的容量長條（相鄰色塊之間留 2px 間隙；確切數字在圖例） */
 function fdBox(region) {
   if (!farmsReady || !FD) return '';
-  const st = fdStats(region, S.year);
+  const st = fdStats(region, Math.floor(S.year));                    // 年底值 · year-end basis
   if (!st.tot) return '';
   const gs = FD_GROUPS.filter(g => st.n[g]);
   return '<div class="pipeh">' + esc(T('fdProf')) + '</div><div class="pbar fdbar" role="img" aria-label="' + esc(gs.map(g => T('fdGroup')[g] + ' ' + fmtMW(st.mw[g])).join(', ')) + '">' +
@@ -3372,8 +3418,13 @@ function updateBars(force) {
   const barsEl = $('g-bars'), axisEl = $('g-axis');
   const scoped = S.region === 'WORLD' || !S.region.startsWith('C:') ? C : C.filter(inRegion);
   const ik = S.ind && S.ind !== 'cap' ? S.ind : '';                 // 依指標排名（人均、占比、容量因數、當年新增）：單一長條
+  // 長條的數字、長度與名次都是所示年份的年底值（與左上角、概況相同；指標本來就是）；播放時每到新的一年長條滑到新的長度，
+  // 滑動時間跟著播放速度（--bw：每秒 1 年＝0.6 秒，每秒 4 年＝0.15 秒），不是每一格內插 · numbers, lengths and ranks are the year-end values of the year shown
+  // (as in the corner and the profile; indicators always were); while playing, bars glide to each new year's length for a time that follows the speed (--bw), not by per-frame interpolation
+  const yEnd = Math.floor(S.year);
+  barsEl.style.setProperty('--bw', (S.playing && !reduced() ? clamp(0.6 / S.speed, 0.15, 0.6) : 0.15) + 's');
   const all = (ik ? scoped.map(c => { const r = indVal(ik, c, S.year); return r && r.v > 0 ? { c, cap: { on: r.v, off: 0, tot: r.v }, iv: r } : null; }).filter(Boolean)
-    : scoped.map(c => ({ c, cap: capOf(c, S.year) })).filter(r => r.cap.tot > 0.5)).sort((a, b) => b.cap.tot - a.cap.tot);
+    : scoped.map(c => ({ c, cap: capOf(c, yEnd) })).filter(r => r.cap.tot > 0.5)).sort((a, b) => b.cap.tot - a.cap.tot);
   all.forEach((r, i) => r.rank = i + 1);
   barsEl.classList.toggle('ind', !!ik);
   $('g-barHead').querySelector('h2').textContent = ik ? T('indBars')(indName(ik)) + ' (' + T('indUnit')[ik] + ')' : T('barTitle');
@@ -4150,11 +4201,24 @@ function sceneHooks() {
       pts.sort((a, b) => a[2] - b[2]);
       return { P: pts.slice(0, sp.n).map(p => [(p[0] + (rnd() - 0.5) * 0.25) * sp.spacing * 1000, -(p[1] + (rnd() - 0.5) * 0.25) * sp.spacing * 1000]), real: false, src: null, n: sp.n };
     },
-    dims(f) {                                                       // 輪轂高度、葉輪直徑（公尺）與出處；沒有就依機組容量估計
-      const sc = scaleOf(f), dm = fdDims(f), tb = tbOf(f);
-      if (sc) return { hub: sc.hub, rotor: sc.rotor, est: false, src: dm && dm.hub != null && dm.rotor && !dm.tower ? L('本站逐場查證', 'checked by this site') : tb && tb.src === 'us' ? 'USWTDB' : tb && tb.src === 'dk' ? 'Energistyrelsen' : 'MaStR' };
-      const sp = turbSpec(f), unit = sp.unit || defaultUnit(f.type, f.year), rotor = clamp(Math.sqrt(unit) * 48 + 16, 30, 260), hub = clamp(rotor * 0.62 + 8, 30, 170);
-      return { hub, rotor, est: true, src: '' };
+    /* 輪轂高度、葉輪直徑（公尺）與各自的出處。兩項都有（本站逐場查證的一組，或登記檔的一組）就照用；只有一項時，查到的那一項照用、
+       另一項才估計並各自標示（estHub／estRotor）——不因為缺一項就把查證過的那一項也換成估計。兩項都沒有才全部估計（est）。
+       估計：葉輪直徑依單機容量（沒有就依型式與年份的常見容量）；輪轂高度依葉輪直徑；已知輪轂高度時，估計的葉輪直徑不讓葉尖低於離地（海）面 10 m。
+       Hub height and rotor diameter (m) with a source each. A complete pair (the site's checked values, or a register's) is used as is; when only one
+       is known it is kept and only the other is estimated, each labelled (estHub / estRotor) — a missing value never turns a checked one into an estimate.
+       est means both are estimates. Estimates: rotor from unit size (or the usual size for the type and year), hub from the rotor; with a known hub the
+       estimated rotor keeps the blade tip at least 10 m above the ground or sea. */
+    dims(f) {
+      const sc = scaleOf(f), dm = fdDims(f), tb = tbOf(f), mx = v => Array.isArray(v) ? v[1] : v;
+      const site = L('本站逐場查證', 'checked by this site'), reg = tb ? ({ us: 'USWTDB', dk: 'Energistyrelsen', de: 'MaStR', osm: 'OpenStreetMap' })[tb.src] || '' : '';
+      if (sc) { const src = dm && dm.hub != null && dm.rotor && !dm.tower ? site : reg; return { hub: sc.hub, rotor: sc.rotor, est: false, estHub: false, estRotor: false, src, srcHub: src, srcRotor: src }; }
+      let hub = null, rotor = null, srcHub = '', srcRotor = '';
+      if (dm && dm.hub != null && !dm.tower) { hub = mx(dm.hubRange); srcHub = site; } else if (tb && tb.hh) { hub = tb.hh[1]; srcHub = reg; }
+      if (dm && dm.rotor) { rotor = dm.rotor; srcRotor = site; } else if (tb && tb.rd) { rotor = tb.rd[1]; srcRotor = reg; }
+      const estHub = hub == null, estRotor = rotor == null;
+      if (estRotor) { const sp = turbSpec(f), unit = sp.unit || defaultUnit(f.type, f.year); rotor = clamp(Math.sqrt(unit) * 48 + 16, 30, 260); if (!estHub) rotor = Math.max(10, Math.min(rotor, 2 * (hub - 10))); }
+      if (estHub) hub = clamp(rotor * 0.62 + 8, 30, 170);
+      return { hub, rotor, est: estHub && estRotor, estHub, estRotor, src: estHub ? srcRotor : srcHub, srcHub, srcRotor };
     },
     baseKeys: (f, n) => baseKeys(f, n), baseParts: k => baseParts(k),
     fdName: f => f.fd ? fdText(f) : '',
@@ -4637,8 +4701,8 @@ function tourEnd(finished) {
 let tipPane = null, hoverKey = null, hoverTimer = null;
 let hoverMs = null, hoverEvent = null;            // 滑過的里程碑／事件：地球上只畫形狀，名稱滑過、選到或播放到那一年才顯示 · hovered milestone / event
 function tipCountry(c) {
-  const on = valAt(c.on, S.year), off = valAt(c.off, S.year);
-  return '<b>' + esc(cname(c)) + '</b> · ' + Math.floor(S.year) + '<br><i class="gsw" style="background:var(--on)"></i>' + T('onshore') + ' ' + fmtMW(on) + '<br><i class="gsw" style="background:var(--off)"></i>' + T('offshore') + ' ' + fmtMW(off) + '<br>' + T('total') + ' <b>' + fmtMW(on + off) + '</b>' +
+  const yr = Math.floor(S.year), on = valAt(c.on, yr), off = valAt(c.off, yr);     // 所示年份的年底值 · year-end values of the year shown
+  return '<b>' + esc(cname(c)) + '</b> · ' + yr + '<br><i class="gsw" style="background:var(--on)"></i>' + T('onshore') + ' ' + fmtMW(on) + '<br><i class="gsw" style="background:var(--off)"></i>' + T('offshore') + ' ' + fmtMW(off) + '<br>' + T('total') + ' <b>' + fmtMW(on + off) + '</b>' +
     (atLT() ? '<br><span style="color:var(--ginkm)">' + esc(ltLine(c)) + '</span>' : '') + indTip(c) + cvgTip(c.iso);
 }
 function liveTip(f) {
@@ -5537,8 +5601,10 @@ function renderOutput() {
   const q = el.querySelector('.oq'); if (q) q.oninput = () => { OUT.q = q.value.slice(0, 60); fillOutList(el, rows, med); };
 }
 function outCoverage(iso, y, rows) {
-  const op = (farmsByIso[iso] || []).filter(f => !f.pipe && !AGG_RE.test(f.name) && farmActive(f, y + 0.99));
-  const opMw = op.reduce((s, f) => s + farmMwAt(f, y + 0.99), 0), haveMw = rows.reduce((s, r) => s + r.v.mw, 0);
+  // 那一年年底前已商轉的風場：時間軸的 Y.0 就是 Y 年底，直接用 y（寫成 y + 0.99 的話，加上建造期 BUILD 會把隔年商轉的也算進來）
+  // farms commissioned by the end of that year: Y.0 on the timeline is the end of year Y, so y itself (y + 0.99 plus the build period BUILD would also count the next year's farms)
+  const op = (farmsByIso[iso] || []).filter(f => !f.pipe && !AGG_RE.test(f.name) && farmActive(f, y));
+  const opMw = op.reduce((s, f) => s + farmMwAt(f, y), 0), haveMw = rows.reduce((s, r) => s + r.v.mw, 0);
   return T('outCov')(iso, y, WW.int(op.length), fmtMW(opMw), WW.int(rows.length), fmtMW(haveMw), opMw ? Math.round(haveMw / opMw * 100) : 0);
 }
 function outSub(r) {
@@ -5857,7 +5923,7 @@ function renderCompare() {
     return '<tr><th scope="row">' + esc(lab) + (same && ys[0] !== y ? ' <small>' + esc(T('indDataYear')(ys[0])) + '</small>' : '') + '</th>' +
       rs.map(r => '<td>' + (r ? fmt(r.v) + (!same && r.y !== y ? '<small class="dy">' + r.y + '</small>' : '') : '—') + '</td>').join('') + '</tr>';
   };
-  const opOf = c => farmsReady && farmsByIso[c.iso] ? farmsByIso[c.iso].filter(x => !x.pipe && farmActive(x, y + 0.99)) : null;
+  const opOf = c => farmsReady && farmsByIso[c.iso] ? farmsByIso[c.iso].filter(x => !x.pipe && farmActive(x, y)) : null;     // 那一年年底前已商轉 · commissioned by that year-end
   const bigOf = c => { const op = opOf(c); if (!op) return '—'; const f = op.filter(x => !AGG_RE.test(x.name)).sort((a, b) => b.mw - a.mw)[0]; return f ? esc(fname(f)) + '<small class="dy">' + fmtMW(f.mw) + '</small>' : '—'; };
   const i10 = Math.max(0, yi - 10);
   const table = list.length ? '<table class="cmptab"><thead><tr><th><span class="sr-only">' + esc(T('cmpTitle')) + '</span></th>' + list.map((c, k) => '<th scope="col"><i class="gsw" style="background:' + CMP_COL[k] + '"></i> ' + esc(cname(c)) + (c.lt && y === LT.year ? ' <small>' + esc(c.lt.asof) + '</small>' : '') + '</th>').join('') + '</tr></thead><tbody>' +
@@ -5867,7 +5933,7 @@ function renderCompare() {
     row(R.add5, c => { const i5 = Math.max(0, yi - 5); return '+' + mwN(Math.max(0, c.on[yi] + c.off[yi] - c.on[i5] - c.off[i5])); }) +
     row(R.x10(YEARS[i10]), c => { const t0 = c.on[i10] + c.off[i10]; return t0 > 0 ? '×' + ((c.on[yi] + c.off[yi]) / t0).toFixed(1) : '—'; }) +
     indRow(R.pc, 'pc', v => WW.int(v)) + indRow(R.wshare, 'share', v => indFmt('share', v)) + indRow(R.cf, 'cf', v => indFmt('cf', v)) +
-    row(R.farms, c => { const op = opOf(c); return op ? WW.int(op.length) : '—'; }) + row(R.farmsMw, c => { const op = opOf(c); return op ? mwN(op.reduce((s, f) => s + farmMwAt(f, y + 0.99), 0)) : '—'; }) +
+    row(R.farms, c => { const op = opOf(c); return op ? WW.int(op.length) : '—'; }) + row(R.farmsMw, c => { const op = opOf(c); return op ? mwN(op.reduce((s, f) => s + farmMwAt(f, y), 0)) : '—'; }) +
     row(R.big, bigOf, 'wr') + '</tbody></table>' : '';
   el.innerHTML = '<h2>' + esc(T('cmpTitle')) + '</h2><div class="otop"><span class="oyl">' + esc(T('cmpPick')) + '</span>' + picks + yrSel +
     (!CMP.isos.includes('TWN') && CMP.isos.length < 4 ? '<button type="button" class="cmptw">' + esc(T('cmpAddTw')) + '</button>' : '') +
@@ -6342,7 +6408,7 @@ WW.globe = {
   leave() { if (WW.scene && WW.scene.isOpen()) WW.scene.close(); active = false; clearTimeout(urlT); clearInterval(intlTimer); intlTimer = null; stop(); setPlaying(false); if (TOUR) tourPause(true); hideTip(); },
   api: () => ({ S, D, setRegion, selectFarm, tourStart, setMode, setBase, drawerSet, welcomeShow, flyToLonLat, curAlt, FL, clusters, wikiPageOk, wikiScore, get portArcs() { return portArcs; }, get TOUR() { return TOUR; },
     cam: () => { const f = focusLonLat(); return { lon: +f.lon.toFixed(3), lat: +f.lat.toFixed(3), alt: +curAlt().toFixed(1), frames: S.frames || 0, rotate: S.rotate }; },
-    night: () => ({ on: NIGHT.on, k: NIGHT_U.uNight.value, sun: NIGHT.sun, lights: !!NIGHT.tex }), setNight, growYear, grow: () => ({ ripples: GROW.live.length, cap: $('g-cap').classList.contains('show') ? $('g-cap').textContent : '' }),
+    night: () => ({ on: NIGHT.on, k: NIGHT_U.uNight.value, sun: NIGHT.sun, lights: !!NIGHT.tex }), setNight, growYear, sceneDims: f => sceneHooks().dims(f), grow: () => ({ ripples: GROW.live.length, cap: $('g-cap').classList.contains('show') ? $('g-cap').textContent : '' }),
     shot: () => new Promise(res => { if (!shotStart(res)) res(null); }), shotCredits, kiosk: () => ({ on: KIOSK.on, sec: KIOSK.sec, attract: KIOSK.attract, step: KIOSK.step }), kioskBegin, kioskSet,
     patchState: () => ({ info: patchInfo, tiles: tileAttrOn, visible: !!(patch && patch.visible), shift: patch ? patch.position.length() : 0, cache: tileCache.size, ok: [...tileCache.values()].filter(t => t.ok).length }) })
 };

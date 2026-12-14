@@ -1,12 +1,14 @@
 /* 風電風情 · scene.js — 地球儀的「實景視角」：站在海面（或地面）看一座真實排列的風場
    從風場卡片按「從港口出海看風場」進入：鏡頭從該風場的組裝／運維港口（data/global/ports.json 的「服務過的風場」）出發，3–4 秒飛到風場外緣，
    以約 30° 的俯瞰角停下，之後可用滑鼠／觸控轉動、縮放、平移；「海面視角」把鏡頭放到約 16 m 高（船橋高度）；「回到地球儀」只是關掉這一層，地球儀的狀態原封不動。
-   風機位置只用本站已有的實際機位（USWTDB、MaStR、OpenStreetMap），沒有的風場用與近看相同的示意排列並寫明；輪轂高度與葉輪直徑用本站查證或登記檔的值，沒有的標示為估計；
+   風機位置只用本站已有的實際機位（USWTDB、MaStR、丹麥能源署登記檔、OpenStreetMap），沒有的風場用與近看相同的示意排列並寫明；輪轂高度與葉輪直徑用本站查證或登記檔的值，
+   只查到一項時查到的照用、另一項才估計並各自標示，兩項都沒有的標示為估計；
    水下基礎段沿用地球儀近看的型式外觀。地面與海面貼 Esri 衛星影像（拍攝日期常早於風場完工，所以影像裡看不到風機；港區只有影像，不畫建物）。
    台灣、澳洲、加拿大有即時資料的風場，葉片依此刻出力轉動。three.js 已由地球儀載入；本檔只在第一次按下按鈕時載入。
    The globe's "sea-level view": a first-person look at a farm's real layout. The camera starts at the farm's port (from ports.json), flies to the farm edge in a few seconds and settles
    at a ~30° oblique view; orbit/zoom/pan follow. Turbine positions are the site's real ones where available (otherwise the close-up's schematic layout, labelled), dimensions from the
-   site's checked values or the registers (otherwise labelled estimates), foundation bases as in the close-up. Ground/sea carry Esri imagery (often older than the farm; no buildings are
+   site's checked values or the registers (when only one of hub height and rotor diameter is known it is kept and only the other is estimated, each labelled; estimates for both
+   only when neither is known), foundation bases as in the close-up. Ground/sea carry Esri imagery (often older than the farm; no buildings are
    invented). "Back to the globe" simply removes the overlay, leaving the globe state untouched. */
 (function () {
 'use strict';
@@ -227,9 +229,17 @@ function open(f, H, fromBtn) {
   // 說明與出處 · notes and credits
   const srcName = { us: L('USWTDB（美國風機資料庫，公有領域）', 'USWTDB (U.S. Wind Turbine Database, public domain)'), de: L('MaStR（© Bundesnetzagentur | Marktstammdatenregister）', 'MaStR (© Bundesnetzagentur | Marktstammdatenregister)'), dk: L('丹麥能源署風機登記檔（Energistyrelsen，Stamdataregister for vindkraftanlæg）', 'the Danish Energy Agency\'s turbine register (Energistyrelsen, Stamdataregister for vindkraftanlæg)'), osm: L('OpenStreetMap 志工標的位置（© OpenStreetMap 貢獻者，ODbL）', 'positions mapped by OpenStreetMap volunteers (© OpenStreetMap contributors, ODbL)') }[tb.src];
   const live = H.live(f);
+  // 尺寸的說明：兩項同一出處寫在一起；只查到一項時，查到的照寫出處，另一項寫明是估計、依什麼推算；兩項都沒有才整句寫估計
+  // the dimension note: one source for both; when only one is known it keeps its source and the other is labelled an estimate with its basis; "estimated" for both only when neither is known
+  const hm = Math.round(hub), rm = Math.round(rotor);
+  const dimNote = dm.est ? L(`尺寸為估計（輪轂約 ${hm} m、葉輪約 ${rm} m，依機組容量與年份推算）`, `Dimensions estimated (hub about ${hm} m, rotor about ${rm} m, from unit size and year)`)
+    : dm.estHub ? L(`葉輪 ${rm} m（${dm.srcRotor}）；本站沒有這座風場的輪轂高度，約 ${hm} m 為估計（依葉輪直徑推算）`, `Rotor ${rm} m (${dm.srcRotor}); no hub height on file for this farm, so about ${hm} m is an estimate from the rotor diameter`)
+    : dm.estRotor ? L(`輪轂 ${hm} m（${dm.srcHub}）；本站沒有這座風場的葉輪直徑，約 ${rm} m 為估計（依機組容量與年份推算）`, `Hub ${hm} m (${dm.srcHub}); no rotor diameter on file for this farm, so about ${rm} m is an estimate from unit size and year`)
+    : dm.srcHub === dm.srcRotor ? L(`輪轂 ${hm} m、葉輪 ${rm} m（${dm.srcHub}）`, `Hub ${hm} m, rotor ${rm} m (${dm.srcHub})`)
+    : L(`輪轂 ${hm} m（${dm.srcHub}）、葉輪 ${rm} m（${dm.srcRotor}）`, `Hub ${hm} m (${dm.srcHub}), rotor ${rm} m (${dm.srcRotor})`);
   const lines = [
     tb.real ? L(`${n} 部風機在實際位置：`, `${n} turbines at their real positions: `) + srcName : L(`${n} 部風機為示意排列（依機組數推算，本站沒有這座風場的實際機位）`, `${n} turbines in a schematic layout (estimated from the unit count; no real positions on file)`),
-    dm.est ? L(`尺寸為估計（輪轂約 ${Math.round(hub)} m、葉輪約 ${Math.round(rotor)} m，依機組容量與年份推算）`, `Dimensions estimated (hub about ${Math.round(hub)} m, rotor about ${Math.round(rotor)} m, from unit size and year)`) : L(`輪轂 ${Math.round(hub)} m、葉輪 ${Math.round(rotor)} m（${dm.src}）`, `Hub ${Math.round(hub)} m, rotor ${Math.round(rotor)} m (${dm.src})`),
+    dimNote,
     sea ? (H.fdName(f) ? L('水下基礎：', 'Foundation: ') + H.fdName(f) + L('（水面以上的基座段為示意）', ' (the part above water is schematic)') : L('水下基礎型式不詳，基座未畫', 'Foundation type unknown; no base drawn')) : null,
     port ? L('從', 'Starting from ') + (WW.lang === 'en' ? port.name : (port.zh || port.name)) + L('出發（港區只有衛星影像，不畫建物）', ' (the port area is imagery only; no buildings are drawn)') : (sea ? L('本站沒有這座風場對應的港口，從外海進場', 'No port on file for this farm; approaching from open water') : null),
     live ? L(`此刻出力 ${WW.int(live.mw)} MW，葉片依出力轉動`, `Output now ${WW.int(live.mw)} MW; the blades turn with it`) : L('葉片轉速為示意', 'Blade speed is illustrative'),
