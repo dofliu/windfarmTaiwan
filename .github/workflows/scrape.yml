@@ -25,6 +25,10 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
+        with:
+          # 取分支當下的最新版，不取觸發時的 commit：排程與外部觸發相隔幾秒時，後一次在 concurrency 排隊，
+          # 若仍從觸發時的 commit 開始，會拿舊的 json 重算，推送時與前一次的 commit 衝突（2026-12-12 實例）。
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v6
         with:
@@ -64,6 +68,10 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
+        with:
+          # 取分支當下的最新版，不取觸發時的 commit：排程與外部觸發相隔幾秒時，後一次在 concurrency 排隊，
+          # 若仍從觸發時的 commit 開始，會拿舊的 json 重算，推送時與前一次的 commit 衝突（2026-12-12 實例）。
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v6
         with:
