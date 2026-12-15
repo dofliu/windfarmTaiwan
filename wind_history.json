@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T14:39:38+08:00",
+  "updated": "2026-12-15T15:00:46+08:00",
   "interval_min": 15,
   "points": [
     {
@@ -12189,39 +12189,39 @@
       "total": 4668.9
     },
     {
-      "t": "2026-12-15T14:30:00",
+      "t": "2026-12-15T14:50:00",
       "farms": {
-        "guanyuan": 23.0,
-        "taichungport": 22.3,
-        "wanggong": 21.5,
-        "changgong": 38.3,
-        "yunmai": 14.6,
-        "sihu": 8.9,
-        "tpc-other-on": 27.3,
-        "dapeng": 20.2,
-        "luwei": 32.5,
-        "guanwei": 27.2,
-        "zhongwei": 45.2,
-        "chuangwei": 44.7,
-        "xinyuan": 15.9,
+        "guanyuan": 23.8,
+        "taichungport": 20.3,
+        "wanggong": 20.6,
+        "changgong": 37.9,
+        "yunmai": 13.2,
+        "sihu": 7.7,
+        "tpc-other-on": 26.4,
+        "dapeng": 20.8,
+        "luwei": 30.8,
+        "guanwei": 26.7,
+        "zhongwei": 45.7,
+        "chuangwei": 40.0,
+        "xinyuan": 13.0,
         "changpin": 0.0,
-        "ppa-other-on": 43.4,
-        "offshore1": 96.0,
-        "offshore2": 41.1,
-        "formosa1": 119.1,
-        "formosa2": 333.3,
+        "ppa-other-on": 45.0,
+        "offshore1": 96.9,
+        "offshore2": 40.6,
+        "formosa1": 117.8,
+        "formosa2": 334.1,
         "wo1": 521.1,
         "wo2": 280.8,
-        "wo4": 379.2,
-        "wonan": 218.1,
+        "wo4": 377.0,
+        "wonan": 220.0,
         "fang1": 91.8,
         "fang2": 389.5,
-        "yunhu": 317.5,
-        "yunxi": 327.0,
+        "yunhu": 316.1,
+        "yunxi": 327.3,
         "zhongneng": 261.5,
-        "longA": 274.4,
-        "longB": 136.3,
-        "longC": 480.4
+        "longA": 275.3,
+        "longB": 135.4,
+        "longC": 483.2
       },
       "wind": {
         "guanyuan": 9.0,
@@ -12229,7 +12229,7 @@
         "wanggong": 8.3,
         "changgong": 5.5,
         "yunmai": 8.9,
-        "sihu": 8.4,
+        "sihu": 4.2,
         "tpc-other-on": 7.2,
         "dapeng": 5.4,
         "luwei": 2.6,
@@ -12256,7 +12256,7 @@
         "longB": 12.1,
         "longC": 12.1
       },
-      "total": 4652.1
+      "total": 4640.3
     }
   ]
 }
