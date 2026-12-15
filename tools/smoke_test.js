@@ -14,7 +14,8 @@
    地球儀在還沒有風電的年份（#/global?r=TWN&y=1990）：概況要有說明與「看最新年份」、不給排名、港口不出現；沒選任務卡就關掉要跳到最新年份；風場清單已建成的排前面、
    規劃中接在分隔線後；從清單開的卡片可以用 ‹ › 與 [ ] 換上一筆／下一筆，關卡片或從別處開卡就收起；維基百科條目比對要擋掉同名的別種條目。
    時間軸停在年中（#/global?r=DNK&y=2010.5&v=split）時左上角、概況與長條都要是資料檔的年底值；每秒 4 年播放時「當年新增」要直接寫出完整數字；
-   分割檢視裡地圖底下的出處列要是橫排、不壓到操作提示；畫成風機群的風場只寫一次名稱（#/global?f=Sweetwater）；實景視角對只查到葉輪直徑的風場要照用查證值、只把輪轂高度標示為估計。
+   分割檢視裡地圖底下的出處列要是橫排、不壓到操作提示；畫成風機群的風場只寫一次名稱（#/global?f=Sweetwater）；實景視角對只查到葉輪直徑的風場要照用查證值、只把輪轂高度標示為估計；
+   實景視角的街景式操作：連結帶著站點、視角與視線（svp=），每一站都走得到，導航盤的箭頭、視角切換、羅盤與「Google 街景」連結都要能用（#/global?f=Wanggong&sv=1&svp=…、#/global?f=Sweetwater&sv=1）。
 2. --standalone：standalone/ 的兩個單檔版（先跑 tools/build_standalone.py、tools/build_globe_lite.py）以 file:// 開啟，
    連網與離線（擋掉所有 http/https 請求）各一次：不能有頁面錯誤，離線時完整版的即時資料要標示「離線快照」、地圖改畫離線簡圖，完整版的探險版地球要有 8 個站點。
 3. 無障礙：裝了 axe-core（npm install axe-core，或環境變數 AXE_CORE 指到 axe.min.js；沒裝就略過並提示）時，每一頁以 WCAG 2.1 A／AA 與最佳做法規則檢查，
@@ -40,7 +41,8 @@
    With the timeline paused mid-year (#/global?r=DNK&y=2010.5&v=split) the corner, the profile and the bars must show the data's year-end values; playing at 4 years a
    second, "Added this year" must show the full figure at once, and in the split view the attribution under the map must run horizontally, clear of the hint; a farm drawn
    as a turbine cluster must be named once (#/global?f=Sweetwater); for a farm with only a rotor diameter on file the sea-level view must keep the checked rotor and label
-   only the hub height as an estimate.
+   only the hub height as an estimate; its street-level controls must work: the link carries stop, viewpoint and heading (svp=), every stop is reachable, and the arrows on
+   the pad, the viewpoint switch, the compass and the Google Street View link respond (#/global?f=Wanggong&sv=1&svp=…, #/global?f=Sweetwater&sv=1).
 2. --standalone: opens both single-file copies in standalone/ over file:// online and offline (all http/https blocked): no page errors,
    and offline the full copy must label its live data as an offline snapshot and draw the sketch map; the full copy's kids globe must show 8 stops.
 3. Accessibility: with axe-core installed (npm install axe-core, or AXE_CORE pointing at axe.min.js; skipped with a notice otherwise) every page is checked
@@ -296,13 +298,49 @@ const ROUTES = [
     }
     return '';
   }],
-  ['#/global?f=Sweetwater&sv=1', 20000, () => {
-    // 實景視角：深連結直接打開，畫面、說明與出處都在；按「回到地球儀」後覆蓋層消失、卡片還在、地球儀繼續畫 · the sea-level view opens from the link; Back removes it and keeps the card
-    const sc = document.getElementById('g-scene');
+  ['#/global?f=Wanggong&sv=1&svp=2,base,200,40', 20000, async () => {
+    // 實景視角的連結帶著站點、視角與視線：打開就在第 2 站的塔底、朝向 200°、仰角 40°；塔底沒有導航盤；陸域風場有「Google 街景」連結（帶位置與朝向）；
+    // PageDown 走到下一站（視角不變），「複製連結」用的 svp 跟著變。場景留著不關，讓接下來的 axe 檢查看得到這一層
+    // the link carries stop, viewpoint and heading: it opens at the base of stop 2 facing 200° and 40° up; no pad at a tower base; onshore farms get the Google Street View
+    // link (position and heading); PageDown walks to the next stop with the same viewpoint and the svp of "Copy link" follows. The scene stays open for the axe pass that follows
+    const pause = ms => new Promise(r => setTimeout(r, ms)), sc = document.getElementById('g-scene'), S = WW.scene;
+    if (!sc || !S || !S.isOpen()) return 'scene link: not open';
+    const v = S.view(); if (v.stop !== 2 || v.mode !== 'base' || v.heading !== 200 || v.pitch !== 40) return 'scene link: opened at ' + JSON.stringify(v);
+    if (sc.querySelector('[data-v="base"]').getAttribute('aria-pressed') !== 'true' || !sc.querySelector('.sv-nav').hidden) return 'scene link: the viewpoint switch or the pad does not match the tower-base view';
+    const g = sc.querySelector('.sv-gsv'); if (!g) return 'scene: no Google Street View link on an onshore farm';
+    g.dispatchEvent(new Event('focus')); if (!/map_action=pano&viewpoint=-?[\d.]+,-?[\d.]+&heading=200$/.test(g.href)) return 'scene: Google Street View link is ' + g.href;
+    // 焦點不在任何控制項上時按 ← 與 +：場景轉頭、拉近，後面看不到的地球儀不能跟著換年份（它自己的快捷鍵是 ← → 換年份、+ − 縮放）
+    // ← and + with no control focused turn and zoom the scene; the hidden globe behind must not step its year (its own shortcuts are ← → for the year and + − to zoom)
+    const G = WW.globe.api(), y0 = G.S.year; if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    ['ArrowLeft', '+'].forEach(k => document.body.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })));
+    await pause(200); const u = S.view();
+    if (u.heading !== 188 || u.fov >= v.fov) return 'scene keys: ← and + should turn 12° and zoom in, got ' + JSON.stringify(u);
+    if (G.S.year !== y0) return 'scene keys: ← reached the globe behind the scene (year ' + y0 + ' → ' + G.S.year + ')';
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageDown', bubbles: true, cancelable: true }));
+    for (let i = 0; i < 40 && (S.view().moving || S.view().stop !== 3); i++) await pause(150);
+    const w = S.view(); if (w.stop !== 3 || w.mode !== 'base' || !/^3,base,\d+,-?\d+$/.test(w.svp)) return 'scene: PageDown should walk to stop 3 at the tower base, got ' + JSON.stringify(w);
+    if (!/3／|3 of/.test(sc.querySelector('.sv-chip').textContent)) return 'scene: the position chip reads "' + sc.querySelector('.sv-chip').textContent + '"';
+    return '';
+  }],
+  ['#/global?f=Sweetwater&sv=1', 20000, async () => {
+    // 實景視角：深連結直接打開，畫面、說明、出處與街景式的操作（視角切換、小地圖、羅盤、導航盤的箭頭）都在；按箭頭走到相連的站點、切到機艙頂、按羅盤轉向正北；
+    // 按「回到地球儀」後覆蓋層消失、卡片還在 · the sea-level view opens from the link with its notes, credit and street-level controls (viewpoint switch, mini-map, compass,
+    // arrows on the pad); an arrow walks to a linked stop, the switch goes to the nacelle top and the compass faces north; Back removes the overlay and keeps the card
+    const pause = ms => new Promise(r => setTimeout(r, ms)), sc = document.getElementById('g-scene'), S = WW.scene;
     if (!sc || !sc.querySelector('canvas')) return 'scene: overlay or canvas missing';
     if (sc.querySelectorAll('.scn-hud li').length < 3 || !/Esri/.test(sc.querySelector('.scn-cr').textContent)) return 'scene: notes or imagery credit missing';
-    if (!sc.querySelector('.scn-back') || !sc.querySelector('[data-v="sea"]') || !sc.querySelector('[data-v="obl"]')) return 'scene: buttons missing';
-    const f0 = WW.globe.api().cam().frames; sc.querySelector('.scn-back').click();
+    if (!sc.querySelector('.scn-back') || ['eye', 'base', 'nac', 'obl', 'link'].some(k => !sc.querySelector('[data-v="' + k + '"]'))) return 'scene: buttons missing';
+    if (!sc.querySelector('.sv-map canvas') || !sc.querySelector('.sv-compass') || !sc.querySelector('.sv-chip').textContent) return 'scene: mini-map, compass or position chip missing';
+    const st = S.stats(), v0 = S.view(); if (st.stops !== st.turbines || st.links < st.stops - 1) return 'scene: ' + st.stops + ' stops and ' + st.links + ' links for ' + st.turbines + ' turbines (every stop must be reachable)';
+    const go = [...sc.querySelectorAll('.sv-nav .sv-go')]; if (!go.length || sc.querySelector('.sv-nav').hidden || go.some(b => !b.getAttribute('aria-label'))) return 'scene: no arrows on the pad at the first stop, or an arrow without a name';
+    if (v0.mode !== 'eye' || !v0.links.length) return 'scene: first view is ' + JSON.stringify(v0);
+    go[0].click(); for (let i = 0; i < 40 && (S.view().moving || S.view().stop === v0.stop); i++) await pause(150);
+    const v1 = S.view(); if (v1.stop === v0.stop || !v0.links.includes(v1.stop) || v1.heading !== v0.heading) return 'scene: an arrow should walk to a linked stop and keep the heading: ' + JSON.stringify(v0) + ' → ' + JSON.stringify(v1);
+    sc.querySelector('[data-v="nac"]').click(); for (let i = 0; i < 40 && (S.view().moving || S.view().mode !== 'nac'); i++) await pause(150);
+    if (S.view().mode !== 'nac' || !/機艙頂|nacelle/i.test(sc.querySelector('.sv-chip').textContent) || !sc.querySelector('.sv-nav').hidden) return 'scene: nacelle-top view not reached (' + JSON.stringify(S.view()) + ')';
+    sc.querySelector('.sv-compass').click(); for (let i = 0; i < 20 && (S.view().moving || S.view().heading !== 0); i++) await pause(100);
+    if (S.view().heading !== 0) return 'scene: the compass should face north, heading is ' + S.view().heading;
+    sc.querySelector('.scn-back').click();
     if (document.getElementById('g-scene')) return 'scene: overlay still present after Back';
     if (!document.querySelector('#g-infoCard').classList.contains('show')) return 'scene: the farm card was lost on Back';
     return '';

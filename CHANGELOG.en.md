@@ -15,6 +15,19 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.34.0 — 2026-12-16
+
+- New: the globe's sea-level view now works like a street view. Stand inside the farm, drag to look around and scroll or pinch to zoom; every turbine has a stop beside it, and you move from stop to stop with the arrows on the pad at the bottom, by clicking a distant turbine, or with the keyboard (← → turn, ↑ go to the next stop in the direction you face, PageDown / PageUp next / previous stop, + − zoom). The stops are viewing positions set by this site from the turbine positions, not real roads or shipping routes.
+- Four viewpoints: on deck (ground on onshore farms; eye height about 5 m / 1.7 m), tower base, nacelle top and overview; plus a mini-map with your position and heading, a compass that turns you north when pressed, and a position label with the stop number and the distance to the turbine.
+- Links: "🔗 Copy link" now keeps the stop, the viewpoint and the direction you face (new URL parameter `svp=stop,view,heading,pitch`).
+- Onshore farms get a "Google Street View ↗" link that opens the current position and heading in a new tab through Google Maps' public URL. It is Google's own service and imagery and shows something only where Google has photos nearby; this site neither fetches nor embeds that imagery.
+- On onshore farms, sharper satellite imagery is loaded around each stop when you arrive (Esri, up to zoom 19, stepping down to coarser levels where there is none).
+- Removed: the flight from the port and "Sail again". The card button for offshore farms now reads "🚢 Go out into the farm" (onshore farms keep "🧭 Walk into the farm").
+- The notes start folded into one line on phones and computers alike; two new notes say that the stops are viewing positions set by the site and that the turbines' heading (all facing west), the sky and the light are illustrative, with no trees or buildings drawn. The ground is still flat imagery (no terrain relief).
+- With the system setting "reduce motion", walking and turning are not animated; the view changes at once.
+- While the sea-level view is open, the globe's own single-key shortcuts (← → for the year, + − to zoom, Space to play and so on) no longer act on the hidden globe behind it; the imagery credit line gets a dark backing (it was hard to read over bright ground on onshore farms).
+- The Wind Lab level 4 link to the sea-level view of Horns Rev 1 now opens in the overview (where the layout can be seen).
+
 ## v3.33.2 — 2026-12-14
 
 - Data correction: four farms on India's Tamil Nadu placeholder (10.33 N, 77.99 E) move to sourced approximate points, all about 87 km west around Tiruppur district — Poolavadi (Tata Power, 99 MW; Tata Power lists Poolavadi Wind Farm) and Poolavadi (Ramco, 20 MW) to The Wind Power's Poolavadi point; Gudimangalam (21 MW) and Muthiyampatti (Hindustan Zinc, 21 MW) to The Wind Power's points for the same-named 21 MW farms. They are still marked as approximate.
