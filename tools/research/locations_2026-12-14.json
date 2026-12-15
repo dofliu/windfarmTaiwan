@@ -1,0 +1,16 @@
+[
+ {"farm": "IND Veernam wind farm",
+  "sources": [
+   {"url": "https://www.thewindpower.net/windfarm_en_30307_veeranam.php", "quote": "Veeranam (India) Operational (33 MW) General data Maps Suggest an update Localisation Country India County/Zone Tamil Nadu City Veeranam Wind farm type Onshore wind farm Key dates 16.5 MW commissioned 16.5 MW commissioned"},
+   {"url": "https://www.thewindpower.net/windfarm_en_30307_veeranam.php", "quote": "Turbines 10x Vestas V82/1650 (power 1,650 kW, diameter 82 m) Total nominal power 16,500 kW Status Operational Developer Coordinates Latitude 8° 56' 9.5\" - Longitude 77° 29' 38.2\" Precise localization No"}
+  ],
+  "note": "GEM: Powerica Ltd, 16 MW, 2009, 'Veernam, Tamil Nadu' on the Tamil Nadu placeholder (10.326, 77.985). The Wind Power's Veeranam has two 16.5 MW parts (10 Vestas V82/1650 each; owners not shown) at 8°56'09.5\"N 77°29'38.2\"E (not precise, Tirunelveli/Tenkasi wind belt) -> moved there by place name and unit size, approximate, about 155 km south-south-west. Which part is Powerica's cannot be told."},
+ {"farm": "IND Amuthapuram (Techno Electric) wind farm — NOT moved",
+  "sources": [
+   {"url": "https://evwind.aeeolica.org/?p=13635", "quote": "The wind turbines project is fully operational in the state of Tamil Nadu in Amuthapuram, Rasta and Muthiampatti belt."}
+  ],
+  "note": "Muthiampatti is in Dharapuram taluk, Tiruppur district, but no source places Amuthapuram or Rasta, and The Wind Power's 'Tamil Nadu' entry for it is another placeholder (10°40'47.9\"N 78°24'7.2\"E). Left on the placeholder."},
+ {"farm": "Not moved (no usable point)",
+  "sources": [],
+  "note": "Elavanthi (BLP 34 MW), Vaingakullam (Greenko 24 MW), Thandayarkulam (Ramco 13 MW): The Wind Power puts them on the same placeholder 10°19'33.6\"N 77°59'5.9\"E. Perugundi Newam (12 MW): The Wind Power geocodes it to Perungudi in Chennai (12°58'12\"N 80°14'23.9\"E), an urban IT corridor — not credible; TNPL has a different Perungudi farm at Muppandal (Kanyakumari). Eppodhumvendran (Orient Green / Beta Wind Farm, 17 x V100 = 30.6 MW): Eppodumvendran is in Thoothukudi district (its post office on Wikidata, no coordinate), no source gives a point. Leap Green's Clover, Maple, Tulip, Olive, Lotus, Iris, Citron I/II: The Wind Power and GEM both on the placeholder; CRISIL rationales (e.g. Tulip 55.5 MW) only say 'Tamil Nadu'. Wikidata has no village items with coordinates for Elavanthi, Vaingakulam, Thandayarkulam, Eppodumvendran, Amuthapuram, Panapatti (only panchayat/post-office items). CDM registry pages (Powerica, SWPPL) return empty pages to this machine."}
+]
