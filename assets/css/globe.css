@@ -867,16 +867,19 @@
 #globe .lbl.you b{color:#ffd98a;font-size:12px;font-weight:800}
 #globe .lbl.you::after{content:'';display:block;width:10px;height:10px;margin:2px auto 0;border-radius:50%;background:#ffd98a;border:2px solid #0a0e14;box-sizing:content-box}
 
-/* 實景視角（assets/js/scene.js）：蓋在地圖上的一層 · the sea-level view overlay */
+/* 實景視角（assets/js/scene.js）：蓋在地圖上的一層，像街景那樣站在風場裡環顧 · the sea-level view overlay: looking around from inside the farm */
 #g-scene{position:absolute;inset:0;z-index:40;background:#10151d}
 #g-scene canvas{display:block;width:100%;height:100%}
+#g-scene>canvas{cursor:grab;touch-action:none}
+#g-scene>canvas:active{cursor:grabbing}
 #g-scene .scn-bar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:linear-gradient(rgba(10,14,20,.75),rgba(10,14,20,0))}
 #g-scene .scn-title{font-weight:800;font-size:14px;color:#fff;text-shadow:0 1px 3px #000;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #g-scene .scn-sp{flex:1}
 #globe #g-scene button{background:rgba(10,14,20,.72);color:#fff;border-color:rgba(255,255,255,.3)}
 #globe #g-scene button:hover{background:rgba(34,41,52,.85)}
 #globe #g-scene button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#g-scene .scn-hud{position:absolute;left:10px;bottom:28px;max-width:min(520px,70%);background:rgba(10,14,20,.62);color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;line-height:1.5}
+#g-scene .scn-hud{position:absolute;left:12px;bottom:14px;max-width:min(520px,calc(100% - 100px));max-height:calc(100% - 120px);overflow:auto;background:rgba(10,14,20,.72);color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;line-height:1.5}
+#g-scene .scn-hud.open{border-radius:10px;padding:8px 12px;background:rgba(10,14,20,.9)}
 #g-scene .scn-hud ul{margin:4px 0 0;padding-left:16px}
 #g-scene .scn-hud summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:6px}
 #g-scene .scn-hud summary::-webkit-details-marker{display:none}
@@ -884,7 +887,43 @@
 #g-scene .scn-hud details[open] summary::before{transform:rotate(90deg)}
 #g-scene .scn-hud summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
 #g-scene .scn-warn{margin-top:4px;color:#ffd36b}
-#g-scene .scn-cr{position:absolute;right:8px;bottom:6px;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;color:#fff;opacity:.8;text-shadow:0 0 3px #000}
+#g-scene .scn-cr{position:absolute;right:8px;bottom:6px;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;color:#fff;background:rgba(10,14,20,.62);padding:1px 6px;border-radius:5px}
 #g-scene .scn-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:13px;background:rgba(10,14,20,.6);padding:6px 12px;border-radius:8px}
 #g-scene .scn-load[hidden]{display:none}
-@media(max-width:640px){#g-scene .scn-bar{padding:6px}#g-scene .scn-title{display:none}#g-scene .scn-hud{max-width:calc(100% - 20px);max-height:40%;overflow:auto;font-size:11px;bottom:26px}}
+/* 街景式操作：視角切換、位置說明、小地圖、羅盤、導航盤（箭頭是 HTML 按鈕，跟著視線轉）、操作提示
+   street-level controls: viewpoint switch, position chip, mini-map, compass, the pad (its arrows are HTML buttons that turn with the heading), the hint */
+#g-scene .sv-seg{display:flex;border-radius:9px;overflow:hidden;background:rgba(10,14,20,.72);border:1px solid rgba(255,255,255,.3)}
+#globe #g-scene .sv-seg button{border:0;border-radius:0;background:transparent;box-shadow:none;padding:6px 11px}
+#globe #g-scene .sv-seg button+button{border-left:1px solid rgba(255,255,255,.18)}
+#globe #g-scene .sv-seg button:hover{background:rgba(255,255,255,.16)}
+#globe #g-scene .sv-seg button[aria-pressed="true"]{background:#fff;color:#10151d;font-weight:700}
+#globe #g-scene .sv-seg button:focus-visible{outline-offset:-3px}
+#globe #g-scene .sv-seg button[aria-pressed="true"]:focus-visible{outline-color:#10151d}
+#globe #g-scene .sv-gsv{display:inline-block;font-size:12.5px;line-height:1.2;color:#fff;text-decoration:none;white-space:nowrap;background:rgba(10,14,20,.72);border:1px solid rgba(255,255,255,.3);border-radius:7px;padding:6px 10px}
+#globe #g-scene .sv-gsv:hover{background:rgba(34,41,52,.85)}
+#globe #g-scene .sv-gsv:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#g-scene .sv-chip{position:absolute;left:12px;top:52px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;max-width:min(560px,calc(100% - 24px));background:rgba(10,14,20,.72);color:#fff;border-radius:10px;padding:7px 12px;font-size:12.5px;line-height:1.4;pointer-events:none}
+#g-scene .sv-chip b{font-size:13.5px}
+#g-scene .sv-chip .sv-sch{color:#ffd36b}
+#g-scene .sv-map{position:absolute;left:12px;bottom:56px;width:168px;height:168px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 16px rgba(0,0,0,.45);overflow:hidden;background:#10151d;pointer-events:none}
+#globe #g-scene .sv-compass{position:absolute;right:14px;bottom:34px;width:54px;height:54px;border-radius:50%;padding:0;border:0;background:rgba(10,14,20,.72);box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
+#g-scene .sv-rose{position:absolute;inset:0;display:block}
+#g-scene .sv-rose i{position:absolute;left:50%;top:7px;margin-left:-5px;border:5px solid transparent;border-bottom:13px solid #ff5a4d;border-top:0}
+#g-scene .sv-rose b{position:absolute;left:0;right:0;top:22px;text-align:center;color:#fff;font-size:13px;font-weight:800}
+#g-scene .sv-nav{--svr:80px;position:absolute;left:50%;bottom:4px;width:232px;height:232px;margin-left:-116px;perspective:560px;pointer-events:none}
+#g-scene .sv-nav[hidden]{display:none}
+#g-scene .sv-pad{position:absolute;inset:0;transform:rotateX(57deg);transform-style:preserve-3d}
+#g-scene .sv-ring{position:absolute;inset:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,14,20,0) 30%,rgba(10,14,20,.36) 33%,rgba(10,14,20,.36) 97%,rgba(10,14,20,0) 100%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.5)}
+#globe #g-scene .sv-go{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border:0;border-radius:50%;background:transparent;box-shadow:none;padding:0;pointer-events:auto}
+#globe #g-scene .sv-go:hover{background:transparent}
+#g-scene .sv-go svg{display:block;width:100%;height:100%;fill:#fff;filter:drop-shadow(0 3px 4px rgba(0,0,0,.65))}
+#globe #g-scene .sv-go:hover svg{fill:#ffe9a8}
+#globe #g-scene .sv-go:focus-visible{outline:4px solid #fff;outline-offset:2px}
+#g-scene .sv-hint{position:absolute;left:50%;top:96px;transform:translateX(-50%);background:rgba(10,14,20,.72);color:#fff;border-radius:999px;padding:6px 14px;font-size:12.5px;white-space:nowrap;transition:opacity .4s;pointer-events:none}
+#g-scene .sv-hint.off{opacity:0}
+@media(max-width:900px){#globe #g-scene [data-v="link"] span{display:none}}
+@media(max-width:640px){#g-scene .scn-bar{padding:6px}#g-scene .scn-title{display:none}#g-scene .scn-hud{max-width:calc(100% - 16px);left:8px;font-size:11px;bottom:26px}
+  #g-scene .sv-seg{order:9;flex:1 0 100%}#globe #g-scene .sv-seg button{flex:1;padding:7px 4px}
+  #g-scene .sv-chip{left:8px;top:88px;font-size:11.5px;max-width:calc(100% - 16px)}#g-scene .sv-hint{display:none}
+  #g-scene .sv-map{left:8px;bottom:62px;width:88px;height:88px}#globe #g-scene .sv-compass{right:8px;bottom:62px;width:46px;height:46px}#g-scene .sv-rose i{top:5px}#g-scene .sv-rose b{top:18px;font-size:12px}
+  #g-scene .sv-nav{--svr:60px;bottom:40px;width:176px;height:176px;margin-left:-88px}#globe #g-scene .sv-go{width:50px;height:50px;margin:-25px 0 0 -25px}}

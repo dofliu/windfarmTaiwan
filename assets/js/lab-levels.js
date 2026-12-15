@@ -562,7 +562,7 @@ WW.lab.add({
         'Turbines "compete" for the wind: the ones upstream take energy out of it and the ones behind get slower air, and since power goes with the cube of the speed, a little less wind costs a lot of power. So designing a farm is not about squeezing in as many turbines as possible but about weighing the capacity that fits in an area against the energy wakes take away, and laying the rows out for the local wind directions. The Jensen model here is very simplified (one wake, a fixed wind direction, assumed Ct and k); real designs use years of wind data and fuller wake models.') + '</p>',
       verify: [
         { href: '#/learn/offshore', label: ['風電知識第 6 章「走向大海：離岸風電」的尾流效應教具：同一個模型，一排 5 部風機', 'The wake panel in Learn, chapter 6 “Going offshore”: the same model, a row of five turbines'] },
-        { href: '#/global?f=' + encodeURIComponent('Horns Rev 1') + '&sv=1', label: ['地球儀實景視角：丹麥 Horns Rev 1 離岸風場的風機怎麼排列', 'Globe sea-level view: how the turbines of Denmark\'s Horns Rev 1 offshore farm are laid out'] }
+        { href: '#/global?f=' + encodeURIComponent('Horns Rev 1') + '&sv=1&svp=0,obl', label: ['地球儀實景視角：丹麥 Horns Rev 1 離岸風場的風機怎麼排列', 'Globe sea-level view: how the turbines of Denmark\'s Horns Rev 1 offshore farm are laid out'] }
       ],
       sources: SRC
     };

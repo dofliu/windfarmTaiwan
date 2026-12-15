@@ -74,7 +74,7 @@ const I18N = {
     near: '附近風場（30 km 內）', nearNone: '30 km 內沒有其他收錄的風場。',
     sameOwner: '同開發商', ownNote: '依業主名稱比對；各來源寫法不一，可能有遺漏。本國優先，依容量排序。',
     relMore: n => `顯示全部 ${n} 座`, relMoreT: n => `顯示全部 ${n} 部`, relCap: n => `另有 ${n} 座未列出`,
-    sceneOff: '🚢 從港口出海看風場', sceneOn: '🧭 走進風場看看', sceneT: '實景視角：幾秒內從港口（或外海）飛到風場，站在海面或空中看真實排列的風機；「回到地球儀」會回到現在的畫面',
+    sceneOff: '🚢 到風場裡看看', sceneOn: '🧭 走進風場看看', sceneT: '實景視角：站在風場裡像街景那樣環顧，一站一站走到每部風機旁，也可以從塔底、機艙頂或空中看；「回到地球儀」會回到現在的畫面',
     copyLink: '複製此風場連結', copyLinkMs: '複製此里程碑連結', copied: '已複製連結 ✓', copyFail: '無法自動複製，請手動複製下方連結',
     report: '回報資料錯誤', reportT: '在 GitHub 開一則 issue（需登入），已預填名稱、座標與連結',
     btnSearchL: '搜尋', night: '晨昏線與夜間燈光（現在時間）', nightLeg: t => '🌙 日夜依現在時間（' + t + '）· 城市燈光：NASA Black Marble 2016 · 只是背景，不是風電資料', attrNight: '夜間燈光：NASA Earth Observatory（Black Marble 2016）', shot: '存成圖片（PNG）', shotBars: '長條圖檢視沒有地圖；請先在「檢視」切回地圖或地圖＋長條。', shotDone: n => '已存成 ' + n, shotFail: '這個瀏覽器無法存成圖片。', shotOsm: '風機位置 © OpenStreetMap 貢獻者（ODbL）', shotUs: '風機位置：USWTDB（美國地質調查所等，公有領域）', kioskT: '觸碰螢幕，自己探索', zIn: '拉近', zOut: '拉遠', zHome: '回正：重新對準目前的範圍或打開的風場，朝北', zWorld: '回到全世界', navG: '地圖操作', qsPh: '找國家、風場、港口、事件…', qsLabel: '搜尋國家、風場、港口、事件、里程碑與導覽', qsList: '搜尋結果', qsGroups: { ctry: '國家與洲', farm: '風場', port: '港口', ev: '事件', ms: '里程碑', tour: '導覽' }, qsNone: '找不到符合的項目。', qsAll: q => `在「風場」清單搜尋「${q}」，再依狀態、類型、容量或年份篩選…`, qsAdv: '在「風場」清單依狀態、類型、容量或年份篩選…', qsHint: '中英文名稱都可以；↑↓ 選擇、Enter 打開、Esc 關閉', qsLoading: '風場資料載入中，先列出國家、港口與事件…', keysT: '鍵盤快捷鍵', navOf: (t, i, n) => t + '清單 ' + i + ' / ' + n, navPrev: '上一筆（按 [）', navNext: '下一筆（按 ]）', navT: '在清單裡前後移動',
@@ -214,7 +214,7 @@ const I18N = {
     near: 'Nearby farms (within 30 km)', nearNone: 'No other listed farm within 30 km.',
     sameOwner: 'Same developer', ownNote: 'Matched by owner name; sources spell names differently, so some may be missing. Same country first, then by capacity.',
     relMore: n => `Show all ${n}`, relMoreT: n => `Show all ${n}`, relCap: n => `${n} more not listed`,
-    sceneOff: '🚢 Sail out to the farm', sceneOn: '🧭 Walk into the farm', sceneT: 'Sea-level view: fly from the port (or open water) to the farm in a few seconds and look at the real layout from the sea or the air; "Back to the globe" returns to this view',
+    sceneOff: '🚢 Go out into the farm', sceneOn: '🧭 Walk into the farm', sceneT: 'Sea-level view: stand inside the farm and look around as in a street view, move from stop to stop beside each turbine, or look from a tower base, a nacelle top or the air; "Back to the globe" returns to this view',
     copyLink: 'Copy link to this farm', copyLinkMs: 'Copy link to this milestone', copied: 'Link copied ✓', copyFail: 'Could not copy automatically — copy the link below',
     report: 'Report a data error', reportT: 'Opens a GitHub issue (sign-in needed) pre-filled with the name, coordinates and link',
     btnSearchL: 'Search', night: 'Day/night and city lights (now)', nightLeg: t => '🌙 Day and night for the current time (' + t + ') · City lights: NASA Black Marble 2016 · background only, not wind data', attrNight: 'City lights: NASA Earth Observatory (Black Marble 2016)', shot: 'Save as image (PNG)', shotBars: 'The bar view has no map; switch View back to Map or Map + bars first.', shotDone: n => 'Saved ' + n, shotFail: 'This browser could not save the image.', shotOsm: 'Turbine positions © OpenStreetMap contributors (ODbL)', shotUs: 'Turbine positions: USWTDB (USGS et al., public domain)', kioskT: 'Touch the screen to explore', zIn: 'Zoom in', zOut: 'Zoom out', zHome: 'Re-centre on the current focus or the open farm, north up', zWorld: 'Back to the whole world', navG: 'Map controls', qsPh: 'Find a country, farm, port, event…', qsLabel: 'Search countries, farms, ports, events, milestones and tours', qsList: 'Search results', qsGroups: { ctry: 'Countries & continents', farm: 'Wind farms', port: 'Ports', ev: 'Events', ms: 'Milestones', tour: 'Tours' }, qsNone: 'Nothing matches.', qsAll: q => `Search the Wind farms list for “${q}” and filter by status, type, capacity or year…`, qsAdv: 'Filter the Wind farms list by status, type, capacity or year…', qsHint: 'Chinese or English names; ↑↓ to choose, Enter to open, Esc to close', qsLoading: 'Farm data still loading; countries, ports and events first…', keysT: 'Keyboard shortcuts', navOf: (t, i, n) => t + ' list · ' + i + ' / ' + n, navPrev: 'Previous (press [)', navNext: 'Next (press ])', navT: 'Step through the list',
@@ -4185,7 +4185,7 @@ function refreshLiveBox() {                  // 即時資料更新：只換卡�
   const slot = cardItem && $('g-infoCard').querySelector('.lvslot'); if (!slot) return;
   const f = cardItem.f || cardItem.farm; slot.innerHTML = f ? liveBoxFor(f) : '';
 }
-/* ================= 實景視角（assets/js/scene.js，第一次按才載入）：地球儀提供機位、尺寸、基座、港口與即時出力，畫面暫停到按「回到地球儀」 ================= */
+/* ================= 實景視角（assets/js/scene.js，第一次按才載入）：地球儀提供機位、尺寸、基座與即時出力，畫面暫停到按「回到地球儀」 ================= */
 const LITE_NO_SCENE = false;                                       // 公開版也有（機位與尺寸都在檔裡；衛星影像要連網）
 function sceneHooks() {
   return {
@@ -4222,11 +4222,6 @@ function sceneHooks() {
     },
     baseKeys: (f, n) => baseKeys(f, n), baseParts: k => baseParts(k),
     fdName: f => f.fd ? fdText(f) : '',
-    port(f) {                                                       // 「服務過的風場」列到這座風場、最近的港口；只用正在運作的港口
-      let best = null, bd = Infinity;
-      PORTS.forEach(p => { if (p.status === 'former' || !(p.farms || []).includes(f.name)) return; const d = Math.hypot((p.lon - f.lon) * Math.cos(f.lat * D2R), p.lat - f.lat); if (d < bd) { bd = d; best = p; } });
-      return best ? { name: best.name, zh: best.zh, lat: best.lat, lon: best.lon } : null;
-    },
     live: f => liveOn() ? liveFor(f) : null, spin: lv => spinOf(lv), posNote: f => posNote(f),
     pause: () => stop(), resume: () => { if (active) start(); },
     neighbours(f, km) {                                             // 10 km 內其他營運中的風場（最近的 12 座）：各自的機位、尺寸與中心 · nearby operating farms with their own positions and sizes
@@ -4240,10 +4235,10 @@ function sceneHooks() {
     }
   };
 }
-function openScene(f, btn) {
+function openScene(f, btn, at) {                                    // at：連結帶來的站點、視角與視線（svp=站點,視角,朝向,仰角）· the stop, viewpoint and heading from a link
   needTurbines(f);
-  const waits = [fdP, portsP].concat(Object.values(tbLoad)).filter(Boolean);
-  Promise.all([WW.loadScript('assets/js/scene.js')].concat(waits.map(w => w.catch(() => null)))).then(() => { if (active && WW.scene) WW.scene.open(f, sceneHooks(), btn); })
+  const waits = [fdP].concat(Object.values(tbLoad)).filter(Boolean);
+  Promise.all([WW.loadScript('assets/js/scene.js')].concat(waits.map(w => w.catch(() => null)))).then(() => { if (active && WW.scene) WW.scene.open(f, sceneHooks(), btn, at); })
     .catch(e => { console.error(e); WW.toast(L('實景視角載入失敗', 'The sea-level view failed to load')); });
 }
 /* 卡片上的查證與計算說明（水下基礎與尺寸的查證、機位與離岸距離的算法）預設收起，按鈕展開；實測、取樣與估計的但書不收。
@@ -6121,8 +6116,8 @@ function applyParams(p, fromFarms) {
     if (m) { if (!farmsReady) { pendingParams = { ms: p.ms }; } openStop(msStop(m)); }
   }
   if (p.f) {
-    if (!farmsReady) { pendingParams = Object.assign(pendingParams || {}, { f: p.f, sv: p.sv }); }
-    else { const f = D.farms.find(x => x.name === p.f && x.src === 0) || D.farms.find(x => x.name === p.f) || D.farms.find(x => x.name.toLowerCase().startsWith(String(p.f).toLowerCase())); if (f) { selectFarm(f); if (p.sv === '1' && !f.pseudo && !f.pipe) openScene(f); } }
+    if (!farmsReady) { pendingParams = Object.assign(pendingParams || {}, { f: p.f, sv: p.sv, svp: p.svp }); }
+    else { const f = D.farms.find(x => x.name === p.f && x.src === 0) || D.farms.find(x => x.name === p.f) || D.farms.find(x => x.name.toLowerCase().startsWith(String(p.f).toLowerCase())); if (f) { selectFarm(f); if (p.sv === '1' && !f.pseudo && !f.pipe) openScene(f, null, p.svp); } }
   }
   if (!fromFarms) {                          // 網址即狀態：套用連結裡的搜尋條件，連結沒有就清空
     const had = fsActive();
