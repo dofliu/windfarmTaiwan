@@ -28,6 +28,10 @@ Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge 
 - While the sea-level view is open, the globe's own single-key shortcuts (← → for the year, + − to zoom, Space to play and so on) no longer act on the hidden globe behind it; the imagery credit line gets a dark backing (it was hard to read over bright ground on onshore farms).
 - The Wind Lab level 4 link to the sea-level view of Horns Rev 1 now opens in the overview (where the layout can be seen).
 
+## v3.33.3 — 2026-12-14
+
+- Data correction: Veernam (Powerica, 16 MW, 2009) moves off India's Tamil Nadu placeholder (10.33 N, 77.99 E) to The Wind Power's Veeranam point in the Tirunelveli/Tenkasi wind belt, about 164 km south (that entry has two 16.5 MW parts of 10 Vestas V82 each and does not say which is Powerica's, so the record is moved by place name and size). It is still marked as approximate. No usable point was found for the other 15 farms on that placeholder (reasons in `tools/research/locations_2026-12-14.json`).
+
 ## v3.33.2 — 2026-12-14
 
 - Data correction: four farms on India's Tamil Nadu placeholder (10.33 N, 77.99 E) move to sourced approximate points, all about 87 km west around Tiruppur district — Poolavadi (Tata Power, 99 MW; Tata Power lists Poolavadi Wind Farm) and Poolavadi (Ramco, 20 MW) to The Wind Power's Poolavadi point; Gudimangalam (21 MW) and Muthiyampatti (Hindustan Zinc, 21 MW) to The Wind Power's points for the same-named 21 MW farms. They are still marked as approximate.

@@ -6,7 +6,7 @@
 
 合併各來源後，逐場資料仍有重複（同一座風場被兩個來源各收一次、或精選的「整區彙總」與 GEM 的逐場資料並存）、從未建成的案子被標為營運中，以及錯置的座標。這些以明確規則修正：每條規則指定剛好一筆紀錄，上游資料改版後若對不到就讓建置失敗，提醒重新查證。
 
-- 規則 1003 條：刪除 278 筆（其中營運中 49,583.1 MW），修正 725 筆。另有 1234 座放在省或國家中心代用點的營運中風場，依 GEM 專案頁的鄉鎮／縣文字改到該行政區的中心（仍為概略位置），清單見 [data-locations.md](data-locations.md)。
+- 規則 1004 條：刪除 278 筆（其中營運中 49,583.1 MW），修正 726 筆。另有 1234 座放在省或國家中心代用點的營運中風場，依 GEM 專案頁的鄉鎮／縣文字改到該行政區的中心（仍為概略位置），清單見 [data-locations.md](data-locations.md)。
 - 另外，比對名稱時先把繁體字轉成簡體（精選清單用繁體、GEM 用簡體），並比對分區代號（H6、K 區…）與陸域／離岸，讓江蘇、廣東、山東等地重複收錄的離岸風場能自動併成一筆；`GEM_KEEP` 列出名稱相近但確認是不同風場的例外。
 - 動作：**重複**＝與另一筆是同一座，刪除並把業主、分期併過去；**刪除**＝從未建成、查無此場或是重複的彙總；**修正**＝改正欄位。
 
@@ -21,7 +21,7 @@
 | 加拿大 | 1 | 353 | 0 |
 | 南非 | 2 | 159 | 2 |
 | 南韓 | 5 | 200.3 | 9 |
-| 印度 | 9 | 557 | 93 |
+| 印度 | 9 | 557 | 94 |
 | 台灣 | 2 | 0 | 26 |
 | 哥倫比亞 | 1 | 8 | 3 |
 | 土耳其 | 9 | 592 | 18 |
@@ -508,6 +508,7 @@
 | Poolavadi (Ramco) wind farm · 20 MW · 1996 | GEM | 修正：座標 | 座標改到 The Wind Power 的 Poolavadi 點（北緯 10°44′30.7″、東經 77°18′20.5″，該站標「不精確」，概略位置）：原座標是坦米爾納德邦的代用點，偏東南約 87 公里。Ramco Cements 獲獎的風場在風電協會第 II 區寫「Veeranam、Poolavadi 與 Ottamadam」；The Wind Power 的 Poolavadi 各段（10、10.5、100、17 MW）沒有 20 MW 的一段，這筆只依地名移過去，不是逐段對應 | [連結](https://www.epcworld.in/p/post/ramco-cements-has-the-best-performing-wind-farm) |
 | Gudimangalam wind farm · 21 MW | GEM | 修正：座標 | 座標改到 The Wind Power 的「Gujdimangalam」點（北緯 10°41′23.9″、東經 77°16′48″，該站標「不精確」，概略位置）：原座標是坦米爾納德邦的代用點，偏東南約 87 公里。該站的 Gujdimangalam 是 Gudimangalam（蒂魯布爾縣的區，Wikidata Q25553041，沒有座標）的誤拼，同樣是 21 MW（Suzlon） | [連結](https://www.thewindpower.net/windfarm_en_3335_gujdimangalam.php) |
 | Muthiyampatti wind farm · 21 MW | GEM | 修正：座標 | 座標改到 The Wind Power 的 Muthiyampatti 點（北緯 10°53′03.6″、東經 77°25′00.3″，該站標「不精確」，概略位置）：原座標是坦米爾納德邦的代用點，偏東南約 88 公里。該站的 Muthiyampatti 同樣是 21 MW（14 部 Suzlon S82/1500），位置寫 Kozhumankuli、Kundadam、Nelali、Suriyanallur 一帶；Muthiyampatti 是蒂魯布爾縣的村（Wikidata Q23739659，沒有座標） | [連結](https://www.thewindpower.net/windfarm_en_27031_muthiyampatti.php) |
+| Veernam wind farm · 16 MW · 2009 | GEM | 修正：座標 | 座標改到 The Wind Power 的 Veeranam 點（北緯 8°56′09.5″、東經 77°29′38.2″，該站標「不精確」，在蒂魯內爾維利／丹卡西一帶的風場帶，概略位置）：原座標是坦米爾納德邦的代用點，偏北北東約 164 公里。GEM 寫 Powerica 的 Veernam 16 MW（2009 年）；The Wind Power 的 Veeranam 有兩段各 16.5 MW（各 10 部 Vestas V82/1650，業主沒有寫出），看不出哪一段是 Powerica 的，這筆依地名與規模移過去 | [連結](https://www.thewindpower.net/windfarm_en_30307_veeranam.php) |
 
 ## 台灣 (TWN)
 
