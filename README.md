@@ -90,7 +90,7 @@
   - **搜尋與篩選**（🔍 或按 /）：依名稱、中文名、開發商、機型、國名搜尋全部風場，依狀態、類型、容量、年份篩選，條件寫進網址可分享
   - **國家概況**：歷年曲線、排名、10 年成長、最大與最早的風場、逐場資料覆蓋率、規劃中與水下基礎統計（台灣、日本附官方統計稽核標記）
   - **風場卡片**：人工核對的照片、維基百科簡介、水下基礎與按比例的剖面示意、離岸距離、實際或估計年發電量、國內排名、分期、附近與同開發商的風場、相關事件、即時出力、
-    外部連結、「複製此風場連結」與「回報資料錯誤」；**實景視角**（`assets/js/scene.js`）：像街景那樣站在風場裡環顧，一站一站走到每部風機旁，也能從塔底、機艙頂或空中看真實機位與尺寸的風機（網址 `f=名稱&sv=1`），「回到地球儀」回到原本的畫面
+    外部連結、「複製此風場連結」與「回報資料錯誤」；**實景視角**（`assets/js/scene.js`）：像街景那樣站在風場裡環顧，一站一站走到每部風機旁，也能從塔底、機艙頂或空中看真實機位與尺寸的風機，地面依地形高程起伏、遠方看得到山，有雲、陽光與影子（示意）（網址 `f=名稱&sv=1`），「回到地球儀」回到原本的畫面
   - **📊 發電表現**：台灣（台電自有 19 座）、美國（EIA-923，834 座）、澳洲（AEMO，64 座）、英國（Elexon，99 座）與丹麥（54 座風場、約 1,800 部單獨計量的風機）逐場實測年發電量的排名與同機型比較；
     另有含民營風場的「台灣・即時取樣」（取樣估計，不與官方數字混排）
   - **圖層**：港口（23 國 142 個，⚓）、重大事件與事故（199 筆，⚑，[docs/events.md](./docs/events.md)）、離岸水下基礎（營運中離岸風場 342 座中 299 座已知型式、占容量 88.2%，
@@ -450,6 +450,9 @@ python tools/build_generation.py uswtdb_V9_1_20260928.csv f923_2023.zip f923_202
   蘇格蘭 [Contains public sector information licensed under the Open Government Licence v3.0, from Crown Estate Scotland](https://www.arcgis.com/home/item.html?id=b9c7d514362f40ceb3fe299b47aeb8b3)、
   挪威 [Contains data under the Norwegian licence for Open Government data (NLOD) distributed by NVE](https://kart.nve.no/enterprise/rest/services/Mapservices/HavvindOnline/MapServer)
 - 放大後的圖磚：Esri World Imagery（Esri, Vantor, Earthstar Geographics）、Esri World Hillshade（Esri, USGS, NASA 等），依 Esri 使用條款顯示出處
+- 實景視角的地形高程：[Terrain Tiles](https://registry.opendata.aws/terrain-tiles)（Mapzen 整理，AWS 開放資料，不需帳號；打開實景視角時由瀏覽器即時取用，不存進 repo）。
+  畫面右下角標出該幅實際用到的來源，完整標示（依 Terrain Tiles 的標示要求，原文）：
+  ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736; Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017; Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich; Canada terrain data contains information licensed under the Open Government Licence – Canada; Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration; Mexico terrain data source: INEGI, Continental relief, 2016; New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved); Norway terrain data © Kartverket; United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved; United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
 - 此刻的風：NOAA／NCEP 全球預報系統 GFS 離地 10 m 風場（公有領域），每 6 小時由排程更新
 - 風場實測年發電量（「發電表現」與風場卡片）：美國能源資訊署 EIA-923、EIA-860M（公有領域）；台灣電力公司「自建之各類再生能源發電量」與「風力發電站資料」
   （政府資料開放平臺 17140、17141，政府資料開放授權條款）；丹麥能源署 [Energistyrelsen, Stamdataregister for vindkraftanlæg](https://ens.dk/analyser-og-statistik/data-oversigt-over-energisektoren)

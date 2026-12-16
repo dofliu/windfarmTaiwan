@@ -15,7 +15,10 @@
    規劃中接在分隔線後；從清單開的卡片可以用 ‹ › 與 [ ] 換上一筆／下一筆，關卡片或從別處開卡就收起；維基百科條目比對要擋掉同名的別種條目。
    時間軸停在年中（#/global?r=DNK&y=2010.5&v=split）時左上角、概況與長條都要是資料檔的年底值；每秒 4 年播放時「當年新增」要直接寫出完整數字；
    分割檢視裡地圖底下的出處列要是橫排、不壓到操作提示；畫成風機群的風場只寫一次名稱（#/global?f=Sweetwater）；實景視角對只查到葉輪直徑的風場要照用查證值、只把輪轂高度標示為估計；
-   實景視角的街景式操作：連結帶著站點、視角與視線（svp=），每一站都走得到，導航盤的箭頭、視角切換、羅盤與「Google 街景」連結都要能用（#/global?f=Wanggong&sv=1&svp=…、#/global?f=Sweetwater&sv=1）。
+   實景視角的街景式操作：連結帶著站點、視角與視線（svp=），每一站都走得到，導航盤的箭頭、視角切換與羅盤都要能用（#/global?f=Wanggong&sv=1&svp=…、#/global?f=Sweetwater&sv=1）；
+   幾百部風機要用實例化畫出（一格的繪製呼叫在 24 次以內）、遠處用簡化幾何、影子貼圖有開，說明要寫出風機外形、太陽與影子是示意（#/global?f=Sweetwater&sv=1）；
+   地形高程載得到時（載不到就只檢查退回平地的說明）：Sweetwater 的風場中心海拔要在 300 m 以上、眼睛離地約 1.7 m、走到下一站也一樣，出處列要有 Terrain Tiles；
+   海洋風電二期要畫出海面、風機都在海面上；王功（陸域、海邊）不能有風機落在海面裡。
 2. --standalone：standalone/ 的兩個單檔版（先跑 tools/build_standalone.py、tools/build_globe_lite.py）以 file:// 開啟，
    連網與離線（擋掉所有 http/https 請求）各一次：不能有頁面錯誤，離線時完整版的即時資料要標示「離線快照」、地圖改畫離線簡圖，完整版的探險版地球要有 8 個站點。
 3. 無障礙：裝了 axe-core（npm install axe-core，或環境變數 AXE_CORE 指到 axe.min.js；沒裝就略過並提示）時，每一頁以 WCAG 2.1 A／AA 與最佳做法規則檢查，
@@ -42,7 +45,11 @@
    second, "Added this year" must show the full figure at once, and in the split view the attribution under the map must run horizontally, clear of the hint; a farm drawn
    as a turbine cluster must be named once (#/global?f=Sweetwater); for a farm with only a rotor diameter on file the sea-level view must keep the checked rotor and label
    only the hub height as an estimate; its street-level controls must work: the link carries stop, viewpoint and heading (svp=), every stop is reachable, and the arrows on
-   the pad, the viewpoint switch, the compass and the Google Street View link respond (#/global?f=Wanggong&sv=1&svp=…, #/global?f=Sweetwater&sv=1).
+   the pad, the viewpoint switch and the compass respond (#/global?f=Wanggong&sv=1&svp=…, #/global?f=Sweetwater&sv=1); hundreds of turbines must be instanced (at most
+   24 draw calls a frame) with simplified geometry far away and the shadow map on, and the notes must say the turbine shape, the sun and the shadows are illustrative;
+   when the terrain elevation loads (otherwise only the
+   flat-ground notice is checked) Sweetwater's centre must be above 300 m with the eye about 1.7 m above the ground, also after walking to the next stop, and the credit must
+   name Terrain Tiles; Formosa 1 Phase 2 must draw water with its turbines in it; Wanggong (onshore, by the sea) must have no turbine in the water.
 2. --standalone: opens both single-file copies in standalone/ over file:// online and offline (all http/https blocked): no page errors,
    and offline the full copy must label its live data as an offline snapshot and draw the sketch map; the full copy's kids globe must show 8 stops.
 3. Accessibility: with axe-core installed (npm install axe-core, or AXE_CORE pointing at axe.min.js; skipped with a notice otherwise) every page is checked
@@ -271,6 +278,10 @@ const ROUTES = [
     if (document.getElementById('g-btnNear').hidden) return 'globe: Near me button hidden';
     if (c.querySelectorAll('details.fscale .sctile').length !== 3 || !c.querySelector('details.fscale svg.scfig .scr')) return 'farm card: no turbine scale panel';
     if (innerWidth <= 640) { const d = document.querySelector('#g-drawer'); if (!d || !d.classList.contains('dh1')) return 'phone: the card did not open the drawer half way'; }
+    // 實景視角的入口在名稱正下方：卡片不必捲動就看得到（原本在最底下的動作列）· the way into the sea-level view sits right under the name, visible without scrolling the card
+    { const b = c.querySelector('.fscene'), h = c.querySelector('h3'); if (!b || !h) return 'farm card: no sea-level view button';
+      const r = b.getBoundingClientRect(), cr = c.getBoundingClientRect();
+      if (c.scrollTop !== 0 || r.top < h.getBoundingClientRect().bottom - 1 || r.bottom > Math.min(cr.bottom, innerHeight) || r.width < 80 || c.querySelector('.factions .fscene')) return 'farm card: the sea-level view button is not under the name (' + Math.round(r.top) + '–' + Math.round(r.bottom) + ' in a card ending at ' + Math.round(cr.bottom) + ')'; }
     // 手機工具列一行放得下（範圍、🔍、📍、圖層、⋯）· the phone toolbar fits on one row
     if (innerWidth <= 640 && document.getElementById('g-top').offsetHeight > 50) return 'phone: the globe toolbar wraps to a second row';
     // 近看的風場外圈要平躺在地面上（2026-12 曾因一行程式被併進註解而立起來，畫面多出兩條直線）· the close-up ring must lie flat
@@ -299,16 +310,24 @@ const ROUTES = [
     return '';
   }],
   ['#/global?f=Wanggong&sv=1&svp=2,base,200,40', 20000, async () => {
-    // 實景視角的連結帶著站點、視角與視線：打開就在第 2 站的塔底、朝向 200°、仰角 40°；塔底沒有導航盤；陸域風場有「Google 街景」連結（帶位置與朝向）；
+    // 實景視角的連結帶著站點、視角與視線：打開就在第 2 站的塔底、朝向 200°、仰角 40°；塔底沒有導航盤；
     // PageDown 走到下一站（視角不變），「複製連結」用的 svp 跟著變。場景留著不關，讓接下來的 axe 檢查看得到這一層
-    // the link carries stop, viewpoint and heading: it opens at the base of stop 2 facing 200° and 40° up; no pad at a tower base; onshore farms get the Google Street View
-    // link (position and heading); PageDown walks to the next stop with the same viewpoint and the svp of "Copy link" follows. The scene stays open for the axe pass that follows
+    // the link carries stop, viewpoint and heading: it opens at the base of stop 2 facing 200° and 40° up; no pad at a tower base;
+    // PageDown walks to the next stop with the same viewpoint and the svp of "Copy link" follows. The scene stays open for the axe pass that follows
     const pause = ms => new Promise(r => setTimeout(r, ms)), sc = document.getElementById('g-scene'), S = WW.scene;
     if (!sc || !S || !S.isOpen()) return 'scene link: not open';
     const v = S.view(); if (v.stop !== 2 || v.mode !== 'base' || v.heading !== 200 || v.pitch !== 40) return 'scene link: opened at ' + JSON.stringify(v);
+    // 等高程載完（ok）或確定載不到（flat）；載不到時說明要寫出來 · wait until the elevation is in (ok) or known to be missing (flat), which the notes must then say
+    const ground = async () => { for (let i = 0; i < 160 && S.view().ground.state === 'loading'; i++) await pause(250); const g = S.view().ground;
+      if (g.state === 'loading') return 'scene terrain: still loading after 40 s';
+      if (g.state === 'flat' && ![...sc.querySelectorAll('.scn-hud li')].some(l => /地形高程載不到|No terrain elevation/.test(l.textContent))) return 'scene terrain: flat ground without the notice';
+      return g; };
+    // 王功在海邊：高程到了要畫出海面，但陸域風機不能落在海面裡；連結指定的視線不能被地形重新對準改掉
+    // Wanggong is on the coast: with elevation there is water, but no onshore turbine may stand in it; and re-aiming for the terrain must not override the heading the link set
+    const g = await ground(); if (typeof g === 'string') return g;
+    if (g.state === 'ok' && (!g.water || g.wetUnits !== 0 || Math.abs(g.above - 1.7) > .3)) return 'scene terrain: Wanggong should have water, no turbine in it and the eye 1.7 m up: ' + JSON.stringify(g);
+    if (S.view().heading !== 200 || S.view().pitch !== 40) return 'scene terrain: the elevation changed the heading set by the link: ' + JSON.stringify(S.view());
     if (sc.querySelector('[data-v="base"]').getAttribute('aria-pressed') !== 'true' || !sc.querySelector('.sv-nav').hidden) return 'scene link: the viewpoint switch or the pad does not match the tower-base view';
-    const g = sc.querySelector('.sv-gsv'); if (!g) return 'scene: no Google Street View link on an onshore farm';
-    g.dispatchEvent(new Event('focus')); if (!/map_action=pano&viewpoint=-?[\d.]+,-?[\d.]+&heading=200$/.test(g.href)) return 'scene: Google Street View link is ' + g.href;
     // 焦點不在任何控制項上時按 ← 與 +：場景轉頭、拉近，後面看不到的地球儀不能跟著換年份（它自己的快捷鍵是 ← → 換年份、+ − 縮放）
     // ← and + with no control focused turn and zoom the scene; the hidden globe behind must not step its year (its own shortcuts are ← → for the year and + − to zoom)
     const G = WW.globe.api(), y0 = G.S.year; if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -334,10 +353,36 @@ const ROUTES = [
     const st = S.stats(), v0 = S.view(); if (st.stops !== st.turbines || st.links < st.stops - 1) return 'scene: ' + st.stops + ' stops and ' + st.links + ' links for ' + st.turbines + ' turbines (every stop must be reachable)';
     const go = [...sc.querySelectorAll('.sv-nav .sv-go')]; if (!go.length || sc.querySelector('.sv-nav').hidden || go.some(b => !b.getAttribute('aria-label'))) return 'scene: no arrows on the pad at the first stop, or an arrow without a name';
     if (v0.mode !== 'eye' || !v0.links.length) return 'scene: first view is ' + JSON.stringify(v0);
+    // 等高程載完（ok）或確定載不到（flat）；載不到時說明要寫出來 · wait until the elevation is in (ok) or known to be missing (flat), which the notes must then say
+    const ground = async () => { for (let i = 0; i < 160 && S.view().ground.state === 'loading'; i++) await pause(250); const g = S.view().ground;
+      if (g.state === 'loading') return 'scene terrain: still loading after 40 s';
+      if (g.state === 'flat' && ![...sc.querySelectorAll('.scn-hud li')].some(l => /地形高程載不到|No terrain elevation/.test(l.textContent))) return 'scene terrain: flat ground without the notice';
+      return g; };
+    // 地形：Sweetwater 在德州高地（約 700 m），沒有海；眼睛離地 1.7 m，出處列與位置標籤都要寫出高程
+    // terrain: Sweetwater sits on the Texas uplands (about 700 m) with no sea; the eye is 1.7 m above the ground, and the credit and the position chip carry the elevation
+    const g0 = await ground(); if (typeof g0 === 'string') return g0;
+    if (g0.state === 'ok') {
+      if (g0.h0 < 300 || g0.water || Math.abs(g0.above - 1.7) > .3) return 'scene terrain: Sweetwater reads ' + JSON.stringify(g0);
+      if (!/Terrain Tiles/.test(sc.querySelector('.scn-cr').textContent) || !/USGS/.test(sc.querySelector('.scn-cr').textContent)) return 'scene terrain: elevation credit missing: ' + sc.querySelector('.scn-cr').textContent;
+      if (!/海拔|above sea level/.test(sc.querySelector('.sv-chip').textContent)) return 'scene terrain: the chip has no ground elevation: ' + sc.querySelector('.sv-chip').textContent;
+      if (![...sc.querySelectorAll('.scn-hud li')].some(l => /U\.S\. Geological Survey/.test(l.textContent))) return 'scene terrain: the full elevation credit is not in the notes';
+    }
+    const cr = sc.querySelector('.scn-cr').getBoundingClientRect(), hd = sc.querySelector('.scn-hud').getBoundingClientRect();
+    if (cr.width < 1 || hd.bottom > cr.top + 1 || sc.querySelector('.scn-cr').scrollWidth > sc.querySelector('.scn-cr').clientWidth + 1) return 'scene: the credit line is cut off or under the notes (credit top ' + Math.round(cr.top) + ', notes bottom ' + Math.round(hd.bottom) + ')';
     go[0].click(); for (let i = 0; i < 40 && (S.view().moving || S.view().stop === v0.stop); i++) await pause(150);
     const v1 = S.view(); if (v1.stop === v0.stop || !v0.links.includes(v1.stop) || v1.heading !== v0.heading) return 'scene: an arrow should walk to a linked stop and keep the heading: ' + JSON.stringify(v0) + ' → ' + JSON.stringify(v1);
+    if (Math.abs(v1.ground.above - 1.7) > .3) return 'scene terrain: after walking the eye is ' + v1.ground.above + ' m above the ground';
     sc.querySelector('[data-v="nac"]').click(); for (let i = 0; i < 40 && (S.view().moving || S.view().mode !== 'nac'); i++) await pause(150);
     if (S.view().mode !== 'nac' || !/機艙頂|nacelle/i.test(sc.querySelector('.sv-chip').textContent) || !sc.querySelector('.sv-nav').hidden) return 'scene: nacelle-top view not reached (' + JSON.stringify(S.view()) + ')';
+    // 風機與天空：幾百部風機用實例化畫出（一格只有十來次繪製呼叫），離鏡頭遠的用簡化幾何、近的用細緻幾何；影子貼圖有開；
+    // 機艙頂的眼睛在輪轂高上方幾公尺（跟著機艙的大小）；說明要寫出外形、影子與太陽的位置是示意
+    // turbines and sky: hundreds of turbines are instanced (a dozen draw calls a frame), simplified far from the camera and detailed near it; the shadow map is on;
+    // the eye on the nacelle is a few metres above hub height (it follows the nacelle's size); the notes say the shape, the shadows and the sun's position are illustrative
+    { for (let i = 0; i < 40 && !(S.view().draw.calls > 0 && S.view().draw.near > 0); i++) await pause(150);
+      const d = S.view().draw, hub = WW.globe.api().sceneDims(S.farm()).hub, up = S.view().ground.above;
+      if (d.units !== st.turbines + st.neighbourTurbines || d.calls > 24 || d.near < 1 || d.near >= d.units || !(d.shadow >= 1024)) return 'scene turbines: instancing, level of detail or shadows are off: ' + JSON.stringify(d) + ' for ' + st.turbines + ' turbines';
+      if (g0.state === 'ok' && !(up > hub + 1.5 && up < hub + 8)) return 'scene turbines: the eye on the nacelle is ' + up + ' m above the ground for a hub height of ' + hub + ' m';
+      if (![...sc.querySelectorAll('.scn-hud li')].some(l => /影子.*示意|shadows are illustrative/.test(l.textContent))) return 'scene: the notes do not say that the shape, the sun and the shadows are illustrative'; }
     sc.querySelector('.sv-compass').click(); for (let i = 0; i < 20 && (S.view().moving || S.view().heading !== 0); i++) await pause(100);
     if (S.view().heading !== 0) return 'scene: the compass should face north, heading is ' + S.view().heading;
     sc.querySelector('.scn-back').click();
@@ -350,6 +395,16 @@ const ROUTES = [
     const st = WW.scene && WW.scene.stats(); if (!st) return 'scene: not open';
     if (st.neighbours < 1 || st.neighbourTurbines < 1) return 'scene: no neighbouring farms drawn (' + JSON.stringify(st) + ')';
     if (![...document.querySelectorAll('#g-scene .scn-hud li')].some(l => /淡色|Pale/.test(l.textContent))) return 'scene: neighbour note missing';
+    // 海面：高程到了，離岸風機都要在畫出的海面上、甲板離水面 5 m；載不到時退回 Natural Earth 海岸線，海面還是要有
+    // water: with elevation every offshore turbine stands in drawn water and the deck is 5 m up; without it the Natural Earth fallback must still show water
+    { const S = WW.scene, sc = document.getElementById('g-scene'), pause = ms => new Promise(r => setTimeout(r, ms));
+    // 等高程載完（ok）或確定載不到（flat）；載不到時說明要寫出來 · wait until the elevation is in (ok) or known to be missing (flat), which the notes must then say
+      const ground = async () => { for (let i = 0; i < 160 && S.view().ground.state === 'loading'; i++) await pause(250); const g = S.view().ground;
+        if (g.state === 'loading') return 'scene terrain: still loading after 40 s';
+        if (g.state === 'flat' && ![...sc.querySelectorAll('.scn-hud li')].some(l => /地形高程載不到|No terrain elevation/.test(l.textContent))) return 'scene terrain: flat ground without the notice';
+        return g; };
+      const g = await ground(); if (typeof g === 'string') return g;
+      if (!g.water || Math.abs(g.above - 5) > .3 || (g.state === 'ok' && (g.h0 !== 0 || g.wetUnits < st.turbines))) return 'scene water: Formosa 1 Phase 2 reads ' + JSON.stringify(g) + ' for ' + st.turbines + ' turbines'; }
     document.querySelector('#g-scene .scn-back').click(); if (document.getElementById('g-scene')) return 'scene: still open after Back';
     // 只查到葉輪直徑的風場：查證過的葉輪直徑照用，只有輪轂高度是估計，說明各自標示（以前缺一項就兩項都換成估計）。風場從資料挑，沒有這種風場就略過
     // a farm with only a rotor diameter on file keeps the checked rotor; only the hub is an estimate and the note says so for each (a missing value used to turn
