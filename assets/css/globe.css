@@ -884,7 +884,8 @@
 #globe #g-scene button{background:rgba(10,14,20,.72);color:#fff;border-color:rgba(255,255,255,.3)}
 #globe #g-scene button:hover{background:rgba(34,41,52,.85)}
 #globe #g-scene button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#g-scene .scn-hud{position:absolute;left:12px;bottom:14px;max-width:min(520px,calc(100% - 100px));max-height:calc(100% - 120px);overflow:auto;background:rgba(10,14,20,.72);color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;line-height:1.5}
+/* --crh：出處列的高度（scene.js 的 fitCredit 量出來）；出處列可以折行，上面的說明、小地圖、羅盤與導航盤跟著往上讓 · --crh is the credit line's height (measured by fitCredit in scene.js): the line may wrap and the notes, mini-map, compass and pad above it move up */
+#g-scene .scn-hud{position:absolute;left:12px;bottom:calc(var(--crh,16px) + 12px);max-width:min(520px,calc(100% - 100px));max-height:calc(100% - 134px - var(--crh,16px));overflow:auto;background:rgba(10,14,20,.72);color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;line-height:1.5}
 #g-scene .scn-hud.open{border-radius:10px;padding:8px 12px;background:rgba(10,14,20,.9)}
 #g-scene .scn-hud ul{margin:4px 0 0;padding-left:16px}
 #g-scene .scn-hud summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:6px}
@@ -893,7 +894,7 @@
 #g-scene .scn-hud details[open] summary::before{transform:rotate(90deg)}
 #g-scene .scn-hud summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
 #g-scene .scn-warn{margin-top:4px;color:#ffd36b}
-#g-scene .scn-cr{position:absolute;right:8px;bottom:6px;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;color:#fff;background:rgba(10,14,20,.62);padding:1px 6px;border-radius:5px}
+#g-scene .scn-cr{position:absolute;right:8px;bottom:6px;max-width:calc(100% - 16px);text-align:right;line-height:1.35;font-size:10.5px;color:#fff;background:rgba(10,14,20,.62);padding:1px 6px;border-radius:5px}
 #g-scene .scn-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:13px;background:rgba(10,14,20,.6);padding:6px 12px;border-radius:8px}
 #g-scene .scn-load[hidden]{display:none}
 /* 街景式操作：視角切換、位置說明、小地圖、羅盤、導航盤（箭頭是 HTML 按鈕，跟著視線轉）、操作提示
@@ -908,8 +909,9 @@
 #g-scene .sv-chip{position:absolute;left:12px;top:52px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;max-width:min(560px,calc(100% - 24px));background:rgba(10,14,20,.72);color:#fff;border-radius:10px;padding:7px 12px;font-size:12.5px;line-height:1.4;pointer-events:none}
 #g-scene .sv-chip b{font-size:13.5px}
 #g-scene .sv-chip .sv-sch{color:#ffd36b}
-#g-scene .sv-map{position:absolute;left:12px;bottom:56px;width:168px;height:168px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 16px rgba(0,0,0,.45);overflow:hidden;background:#10151d;pointer-events:none}
-#globe #g-scene .sv-compass{position:absolute;right:14px;bottom:34px;width:54px;height:54px;border-radius:50%;padding:0;border:0;background:rgba(10,14,20,.72);box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
+#g-scene .sv-map{position:absolute;left:12px;bottom:calc(var(--crh,16px) + 54px);width:168px;height:168px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 16px rgba(0,0,0,.45);overflow:hidden;background:#10151d;pointer-events:none}
+#g-scene.warn .sv-map{bottom:calc(var(--crh,16px) + var(--wh,64px) + 18px)}
+#globe #g-scene .sv-compass{position:absolute;right:14px;bottom:calc(var(--crh,16px) + 18px);width:54px;height:54px;border-radius:50%;padding:0;border:0;background:rgba(10,14,20,.72);box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
 #g-scene .sv-rose{position:absolute;inset:0;display:block}
 #g-scene .sv-rose i{position:absolute;left:50%;top:7px;margin-left:-5px;border:5px solid transparent;border-bottom:13px solid #ff5a4d;border-top:0}
 #g-scene .sv-rose b{position:absolute;left:0;right:0;top:22px;text-align:center;color:#fff;font-size:13px;font-weight:800}
@@ -925,8 +927,10 @@
 #g-scene .sv-hint{position:absolute;left:50%;top:96px;transform:translateX(-50%);background:rgba(10,14,20,.72);color:#fff;border-radius:999px;padding:6px 14px;font-size:12.5px;white-space:nowrap;transition:opacity .4s;pointer-events:none}
 #g-scene .sv-hint.off{opacity:0}
 @media(max-width:900px){#globe #g-scene [data-v="link"] span{display:none}}
-@media(max-width:640px){#g-scene .scn-bar{padding:6px}#g-scene .scn-title{display:none}#g-scene .scn-hud{max-width:calc(100% - 16px);left:8px;font-size:11px;bottom:26px}
+@media(max-width:640px){#g-scene .scn-bar{padding:6px}#g-scene .scn-title{display:none}#g-scene .scn-hud{max-width:calc(100% - 16px);left:8px;font-size:11px;bottom:calc(var(--crh,16px) + 10px)}
   #g-scene .sv-seg{order:9;flex:1 0 100%}#globe #g-scene .sv-seg button{flex:1;padding:7px 4px}
   #g-scene .sv-chip{left:8px;top:88px;font-size:11.5px;max-width:calc(100% - 16px)}#g-scene .sv-hint{display:none}
-  #g-scene .sv-map{left:8px;bottom:62px;width:88px;height:88px}#globe #g-scene .sv-compass{right:8px;bottom:62px;width:46px;height:46px}#g-scene .sv-rose i{top:5px}#g-scene .sv-rose b{top:18px;font-size:12px}
-  #g-scene .sv-nav{--svr:60px;bottom:40px;width:176px;height:176px;margin-left:-88px}#globe #g-scene .sv-go{width:50px;height:50px;margin:-25px 0 0 -25px}}
+  #g-scene .sv-map{left:8px;bottom:calc(var(--crh,16px) + 46px);width:88px;height:88px}#globe #g-scene .sv-compass{right:8px;bottom:calc(var(--crh,16px) + 46px);width:46px;height:46px}#g-scene .sv-rose i{top:5px}#g-scene .sv-rose b{top:18px;font-size:12px}
+  #g-scene .sv-nav{--svr:60px;bottom:calc(var(--crh,16px) + 24px);width:176px;height:176px;margin-left:-88px}#globe #g-scene .sv-go{width:50px;height:50px;margin:-25px 0 0 -25px}
+  /* 說明帶著提示（--wh：收合時的高度）時，羅盤與導航盤也讓到它上方 · with a notice in the notes (--wh, their folded height) the compass and the pad clear them too */
+  #globe #g-scene.warn .sv-compass{bottom:calc(var(--crh,16px) + var(--wh,64px) + 16px)}#g-scene.warn .sv-nav{bottom:max(calc(var(--crh,16px) + 24px),calc(var(--crh,16px) + var(--wh,64px) - 30px))}}
