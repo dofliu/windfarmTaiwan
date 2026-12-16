@@ -17,7 +17,7 @@ import argparse, json, subprocess, sys
 from pathlib import Path
 from urllib.parse import quote
 import capture as C
-from capture import H, F, click, wheel, speed, fly
+from capture import H, F, click, wheel, speed, fly, look
 from skill_path import intro_video_dir
 
 HERE = Path(__file__).parent
@@ -37,6 +37,21 @@ QUIET = {'ww_globe_events': '0', 'ww_globe_ships': '0'}
 # events film: events on, vessels off; timeline held at 2022 (older than three years before Nov 2026; events filter by whole year)
 EVQ = {'ww_globe_events': '1', 'ww_globe_ships': '0'}
 EV_Y = 2022
+
+
+# 實景視角：等影像與地形載完才開始錄（ready），錄完印出地面狀態（info：高程 ok／flat、風機數、是否實際機位），flat 表示高程沒載到、要重錄
+# Sea-level view: recording starts once imagery and terrain have loaded (ready), and the ground state is printed afterwards (info: elevation ok / flat,
+# turbines, real positions or not); "flat" means the elevation did not load and the take must be redone
+def sv(t_eye, t_look, d_look, deg, t_nac):
+    """實景段落的動作：俯瞰開場 → t_eye 秒按「船上」→ t_look 起花 d_look 秒拖曳環顧 deg 度（正＝往右）→ t_nac 秒按「機艙頂」
+    Acts of a sea-level segment: open on the overview → "On deck" at t_eye → drag to look round by deg degrees for d_look s from t_look (positive = right) → "Nacelle top" at t_nac.
+    轉的方向與角度是逐場看過的（往風場裡面轉，那部風機還留在畫面裡）；換風場或進場站變了要重看。
+    Direction and angle were chosen farm by farm (towards the inside of the farm, the turbine staying in frame); look again when the farm or its entry stop changes."""
+    return [(t_eye, click('#g-scene [data-v="eye"]')), *look(t_look, d_look, deg), (t_nac, click('#g-scene [data-v="nac"]'))]
+
+
+SV = dict(ready="(()=>{const l=document.querySelector('#g-scene .scn-load');return !!l&&l.hidden&&!WW.scene.view().moving;})()",
+          info="(()=>{const v=WW.scene.view(),s=WW.scene.stats();return v?JSON.stringify({ground:v.ground.state,src:v.ground.src,turbines:s.turbines,real:s.real,draw:v.draw}):'scene not open';})()")
 
 
 def msz(t, name):
@@ -76,9 +91,10 @@ THEMES = {
       acts=[(0.3, H('tour=fl')), (5.0, tnext()), (9.5, tnext())],
       cap=('FLOATING', '浮動式：把風機帶到深海', 'From one demonstrator to floating farms'),
       en=('FLOATING WIND', 'Taking turbines into deep water', 'From one demonstrator to floating farms')),
-   'o4_sea': dict(dur=12, start='f=' + quote('Hornsea Two') + '&sv=1&svp=0,obl', setup=[], settle=0.5, acts=[(4.2, click('#g-scene [data-v="eye"]')), (8.2, click('#g-scene [data-v="nac"]'))],
+   'o4_sea': dict(**SV, dur=14, start='f=' + quote('Hornsea Two') + '&sv=1&svp=0,obl', setup=[], settle=0.5, pos='b', pad=[1090, 90], zoom=.85, pv=[2.0, 6.0, 7.8, 9.6, 13.0],
+      acts=sv(3.4, 6.2, 3.2, -40, 10.0),
       cap=('SEA LEVEL', '實景視角：站在風機旁', '從空中、甲板到機艙頂，風機在實際機位'),
-      en=('SEA-LEVEL VIEW', 'Stand among the turbines', 'From the air, the deck and a nacelle top, turbines at their real positions')),
+      en=('SEA-LEVEL VIEW', 'Stand among\nthe turbines', 'Turbines at real positions, from air to nacelle top')),
    'o5_ships': dict(dur=11, start='ships=1&f=' + quote('Hornsea Two'), setup=[], settle=2.0,
       acts=[(0.4 + k * 0.5, wheel(-120, 760, 640)) for k in range(5)] + [(3.0, wheel(0, 4, 1076))],
       cap=('VESSELS · ILLUSTRATIVE', '運維船與施工船（示意）', '不是即時船位，大小不是實際比例'),
@@ -106,9 +122,10 @@ THEMES = {
       acts=[(0.3, H('port=chn-fuqing-jiangyin')), (6.3, H('port=twn-taichung'))],
       cap=('ASIA', '亞洲：產業園與港口一起長大', '從福建到台中'),
       en=('ASIA', 'Asia: industrial parks on the quay', 'From Fujian to Taichung')),
-   'p5_sail': dict(dur=12, start='f=' + quote('Horns Rev 3') + '&sv=1&svp=0,obl', setup=[], settle=0.5, acts=[(4.2, click('#g-scene [data-v="eye"]')), (8.2, click('#g-scene [data-v="nac"]'))],
+   'p5_sail': dict(**SV, dur=12, start='f=' + quote('Horns Rev 3') + '&sv=1&svp=0,obl', setup=[], settle=0.5, pos='b', pad=[1090, 90], zoom=.85, pv=[2.0, 5.6, 7.0, 8.4, 11.4],
+      acts=sv(3.2, 5.8, 2.4, 32, 8.6),
       cap=('AT THE FARM', '到港口服務的風場裡看看', '實景視角：風機在實際機位'),
-      en=('AT THE FARM', 'Out at a farm the port served', 'Sea-level view, turbines at their real positions')),
+      en=('AT THE FARM', 'Out at a farm\nthe port served', 'Sea-level view, turbines at their real positions')),
   },
   end=('掃描打開網站', '港口、風場、事件與里程碑，都在這顆地球上', 'Scan to open the site', 'Ports, farms, events and milestones on one globe'),
  ),
@@ -176,9 +193,9 @@ THEMES = {
   },
   end=('掃描打開網站', '里程碑、風場、港口與事件，都在這顆地球上', 'Scan to open the site', 'Milestones, farms, ports and events on one globe'),
  ),
- # 台灣片：地球儀「台灣離岸之路」導覽（tour=tw）＋台中港＋海面視角＋台灣即時（儀表、風場牆）。字卡不寫數字（即時數字在畫面上，附資料時間）；
+ # 台灣片：地球儀「台灣離岸之路」導覽（tour=tw）＋台中港＋實景視角（海能風電：俯瞰→船上環顧→機艙頂）＋台灣即時（儀表、風場牆）。字卡不寫數字（即時數字在畫面上，附資料時間）；
  # 即時兩段要在台電資料是新的時候錄（scrape.yml 停著時先在本機跑一次 taipower_wind_scraper.py，錄完把資料檔還原、不要提交）。
- # Taiwan film: the "Taiwan's offshore journey" tour (tour=tw), the Port of Taichung, the sea-level view and Taiwan live (dashboard, farm wall).
+ # Taiwan film: the "Taiwan's offshore journey" tour (tour=tw), the Port of Taichung, the sea-level view (Formosa 2: overview → look around on deck → nacelle top) and Taiwan live (dashboard, farm wall).
  # Captions carry no figures (the live figures are on screen with their data time); record the live segments only while Taipower's data is fresh
  # (if scrape.yml is stopped, run taipower_wind_scraper.py locally first, then restore the data files afterwards — never commit them).
  'taiwan': dict(
@@ -197,8 +214,9 @@ THEMES = {
       acts=[(0.3, H('r=TWN&layer=off&pipe=0&port=twn-taichung'))],
       cap=('PORT OF TAICHUNG', '台中港：台灣離岸風電的組裝港', '弧線連到有出處佐證的風場'),
       en=('PORT OF TAICHUNG', "Taiwan's offshore wind hub", 'Arcs link only to farms a source ties to it')),
-   't4_sea': dict(dur=12, start='f=' + quote('Formosa 2') + '&sv=1&svp=0,obl', setup=[], settle=0.5, acts=[(4.2, click('#g-scene [data-v="eye"]')), (8.2, click('#g-scene [data-v="nac"]'))],
-      cap=('SEA LEVEL', '實景視角：苗栗外海的風場', '從空中、甲板到機艙頂'),
+   't4_sea': dict(**SV, dur=14, start='f=' + quote('Formosa 2') + '&sv=1&svp=0,obl', setup=[], settle=0.5, pos='b', pad=[1090, 90], zoom=.85, pv=[2.0, 6.0, 7.8, 9.6, 13.0],
+      acts=sv(3.4, 6.2, 3.2, 32, 10.0),
+      cap=('SEA LEVEL', '苗栗外海的風場', '實景視角：從空中、甲板到機艙頂'),
       en=('SEA-LEVEL VIEW', 'Out at sea off Miaoli', 'From the air, the deck and a nacelle top')),
    't5_live': dict(dur=13, route='live/dash', start='', setup=[], settle=2.0,
       acts=[(6.5, ('hash', '#/live/wall'))], pos='bl',
@@ -236,10 +254,10 @@ THEMES = {
       acts=[(0.5, click('#g-tabFarms')), (3.4, nth('#g-farmList .fres .msItem', 2)), (8.0, click('#g-infoCard .cnn'))],
       cap=('COUNTRIES & FARMS', '點一個國家，一座座風場看下去', '從清單點開卡片，按 ‹ › 換下一座'),
       en=('COUNTRIES & FARMS', 'Pick a country, browse its farms', 'Open a card from the list, then step to the next')),
-   'g3_sea': dict(dur=11, start='f=Yunlin&sv=1&svp=0,obl', ls=QUIET, setup=[], settle=0.5, pos='b', pad=[545, 20],
-      acts=[(3.8, click('#g-scene [data-v="eye"]')), (7.4, click('#g-scene [data-v="nac"]'))],
+   'g3_sea': dict(**SV, dur=11, start='f=Yunlin&sv=1&svp=0,obl', ls=QUIET, setup=[], settle=0.5, pos='b', pad=[1090, 90], zoom=.85, pv=[2.0, 5.4, 6.6, 7.8, 10.5],
+      acts=sv(3.0, 5.5, 2.2, 36, 8.0),
       cap=('SEA-LEVEL VIEW', '走進風場，站到風機旁', '風機畫在實際機位'),
-      en=('SEA-LEVEL VIEW', 'Stand beside the turbines', 'Turbines stand at their real positions')),
+      en=('SEA-LEVEL VIEW', 'Stand beside\nthe turbines', 'Turbines stand at their real positions')),
    'g4_fd': dict(dur=10.5, start='layer=fd&r=C%3AEurope', ls={**QUIET, 'ww_globe_ports': '0'}, setup=[fly(8, 52.5, 22, 0.01)], settle=3.0, pos='b', pad=[352, 420],
       acts=[(0.2, fly(7, 53.2, 16, 4.0)), (4.4, F('Hywind Scotland', 'layer=fd'))],
       cap=('UNDER WATER', '離岸風場的水下基礎，逐場查證', '型式上色，水深與風機按比例畫出'),
