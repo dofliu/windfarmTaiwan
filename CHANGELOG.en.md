@@ -15,6 +15,14 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.36.0 — 2026-12-16
+
+- New: turbines, sky and shadows in the sea-level view (the third step of the street-view-like redesign). The turbines get a detailed shape: a tapered tower (with flange seams and a door), a rounded nacelle, twisted and pre-bent blades and a spinner, the rotor shaft tilted up 5°, and a base ring under onshore towers; sizes still follow each farm's hub height and rotor diameter. The shape is a generic three-blade turbine, not any maker's model.
+- The sky has clouds and a sun, and turbines and bases cast shadows on the ground, the water and each other; the same sky is the ambient light and the reflection on the water. The sun is fixed in the south-west (north-west for farms in the southern hemisphere) at 36°, not where the sun is now, and the clouds are not today's weather; the terrain itself casts no shadow. All of this is illustrative, as the scene's notes and user-guide 4.6a say.
+- Performance: the turbines of the farm and its neighbours are now instanced, with a simplified shape (same proportions) far from the camera. Sweetwater, with 392 turbines, now takes 10 draw calls a frame (each turbine used to be six separate meshes). The shadow map is 4096 on desktop and 2048 on touch devices and weaker GPUs, and covers the camera's surroundings only (about 1–3 km).
+- The eye on the nacelle follows the nacelle's size (about 3–7 m above hub height); with the system's "reduce motion" setting the clouds and the ripples on the water stay still.
+- Known limits: devices without hardware acceleration (software rendering) are slower than before; in the overview every turbine uses the simplified shape; all turbines still face west.
+
 ## v3.35.0 — 2026-12-16
 
 - New: the ground in the sea-level view has terrain. The ground is satellite imagery draped on terrain elevation ([Terrain Tiles](https://registry.opendata.aws/terrain-tiles), AWS Open Data, no account or key, fetched by the browser when the view opens): the turbines, the stops and your eyes are at the real ground height, hills and mountains show in the distance, and on onshore farms the position label adds "Ground about N m above sea level".

@@ -16,6 +16,7 @@
    時間軸停在年中（#/global?r=DNK&y=2010.5&v=split）時左上角、概況與長條都要是資料檔的年底值；每秒 4 年播放時「當年新增」要直接寫出完整數字；
    分割檢視裡地圖底下的出處列要是橫排、不壓到操作提示；畫成風機群的風場只寫一次名稱（#/global?f=Sweetwater）；實景視角對只查到葉輪直徑的風場要照用查證值、只把輪轂高度標示為估計；
    實景視角的街景式操作：連結帶著站點、視角與視線（svp=），每一站都走得到，導航盤的箭頭、視角切換與羅盤都要能用（#/global?f=Wanggong&sv=1&svp=…、#/global?f=Sweetwater&sv=1）；
+   幾百部風機要用實例化畫出（一格的繪製呼叫在 24 次以內）、遠處用簡化幾何、影子貼圖有開，說明要寫出風機外形、太陽與影子是示意（#/global?f=Sweetwater&sv=1）；
    地形高程載得到時（載不到就只檢查退回平地的說明）：Sweetwater 的風場中心海拔要在 300 m 以上、眼睛離地約 1.7 m、走到下一站也一樣，出處列要有 Terrain Tiles；
    海洋風電二期要畫出海面、風機都在海面上；王功（陸域、海邊）不能有風機落在海面裡。
 2. --standalone：standalone/ 的兩個單檔版（先跑 tools/build_standalone.py、tools/build_globe_lite.py）以 file:// 開啟，
@@ -44,7 +45,9 @@
    second, "Added this year" must show the full figure at once, and in the split view the attribution under the map must run horizontally, clear of the hint; a farm drawn
    as a turbine cluster must be named once (#/global?f=Sweetwater); for a farm with only a rotor diameter on file the sea-level view must keep the checked rotor and label
    only the hub height as an estimate; its street-level controls must work: the link carries stop, viewpoint and heading (svp=), every stop is reachable, and the arrows on
-   the pad, the viewpoint switch and the compass respond (#/global?f=Wanggong&sv=1&svp=…, #/global?f=Sweetwater&sv=1); when the terrain elevation loads (otherwise only the
+   the pad, the viewpoint switch and the compass respond (#/global?f=Wanggong&sv=1&svp=…, #/global?f=Sweetwater&sv=1); hundreds of turbines must be instanced (at most
+   24 draw calls a frame) with simplified geometry far away and the shadow map on, and the notes must say the turbine shape, the sun and the shadows are illustrative;
+   when the terrain elevation loads (otherwise only the
    flat-ground notice is checked) Sweetwater's centre must be above 300 m with the eye about 1.7 m above the ground, also after walking to the next stop, and the credit must
    name Terrain Tiles; Formosa 1 Phase 2 must draw water with its turbines in it; Wanggong (onshore, by the sea) must have no turbine in the water.
 2. --standalone: opens both single-file copies in standalone/ over file:// online and offline (all http/https blocked): no page errors,
@@ -371,6 +374,15 @@ const ROUTES = [
     if (Math.abs(v1.ground.above - 1.7) > .3) return 'scene terrain: after walking the eye is ' + v1.ground.above + ' m above the ground';
     sc.querySelector('[data-v="nac"]').click(); for (let i = 0; i < 40 && (S.view().moving || S.view().mode !== 'nac'); i++) await pause(150);
     if (S.view().mode !== 'nac' || !/機艙頂|nacelle/i.test(sc.querySelector('.sv-chip').textContent) || !sc.querySelector('.sv-nav').hidden) return 'scene: nacelle-top view not reached (' + JSON.stringify(S.view()) + ')';
+    // 風機與天空：幾百部風機用實例化畫出（一格只有十來次繪製呼叫），離鏡頭遠的用簡化幾何、近的用細緻幾何；影子貼圖有開；
+    // 機艙頂的眼睛在輪轂高上方幾公尺（跟著機艙的大小）；說明要寫出外形、影子與太陽的位置是示意
+    // turbines and sky: hundreds of turbines are instanced (a dozen draw calls a frame), simplified far from the camera and detailed near it; the shadow map is on;
+    // the eye on the nacelle is a few metres above hub height (it follows the nacelle's size); the notes say the shape, the shadows and the sun's position are illustrative
+    { for (let i = 0; i < 40 && !(S.view().draw.calls > 0 && S.view().draw.near > 0); i++) await pause(150);
+      const d = S.view().draw, hub = WW.globe.api().sceneDims(S.farm()).hub, up = S.view().ground.above;
+      if (d.units !== st.turbines + st.neighbourTurbines || d.calls > 24 || d.near < 1 || d.near >= d.units || !(d.shadow >= 1024)) return 'scene turbines: instancing, level of detail or shadows are off: ' + JSON.stringify(d) + ' for ' + st.turbines + ' turbines';
+      if (g0.state === 'ok' && !(up > hub + 1.5 && up < hub + 8)) return 'scene turbines: the eye on the nacelle is ' + up + ' m above the ground for a hub height of ' + hub + ' m';
+      if (![...sc.querySelectorAll('.scn-hud li')].some(l => /影子.*示意|shadows are illustrative/.test(l.textContent))) return 'scene: the notes do not say that the shape, the sun and the shadows are illustrative'; }
     sc.querySelector('.sv-compass').click(); for (let i = 0; i < 20 && (S.view().moving || S.view().heading !== 0); i++) await pause(100);
     if (S.view().heading !== 0) return 'scene: the compass should face north, heading is ' + S.view().heading;
     sc.querySelector('.scn-back').click();

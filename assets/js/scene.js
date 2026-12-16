@@ -256,22 +256,60 @@ function demCredit(srcs) {
     'Terrain Tiles (Mapzen)' + (full.length ? ': ' + full.join('; ') : '') + (rest ? L('；完整來源清單見地球儀「資料來源」', '; full source list in the globe\'s Sources dialog') : '')];
 }
 
-/* ---------- 一部風機（公尺）：塔架、機艙、三片葉片；葉片外形為簡化的翼形 ---------- */
-let bladeGeoCache = {};
-function bladeGeo(R) {
-  const k = Math.round(R); if (bladeGeoCache[k]) return bladeGeoCache[k];
-  const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(R * .055, 0); s.lineTo(R * .05, R * .3); s.lineTo(R * .022, R); s.lineTo(-R * .012, R); s.lineTo(-R * .03, R * .3); s.lineTo(-R * .03, 0); s.closePath();
-  return (bladeGeoCache[k] = new THREE.ExtrudeGeometry(s, { depth: R * .025, bevelEnabled: false }));
+/* ---------- 風機的外形（示意）：塔架、機艙、葉輪各一份正規化的幾何，每部風機用實例矩陣縮放成自己的尺寸 ----------
+   塔架高 1、底徑 1、頂徑 0.6，有兩道法蘭接縫、一扇門與門前的平台；機艙長 1（沿 x）、寬 0.41、高 0.43 的圓角箱形；葉輪半徑 1、轉軸沿 x、迎風面朝 −x，
+   三片有扭轉與預彎的葉片加輪轂罩。外形是通用的三葉片風機，不是各廠牌的實際機型。lo＝遠處用的簡化版（比例相同，每部約 150 個三角形，細緻版約 2,400 個）。
+   Turbine shapes (illustrative): one normalised geometry each for tower, nacelle and rotor, scaled per turbine through instance matrices. The tower is 1 high, 1 wide
+   at the base and 0.6 at the top, with two flange seams, a door and its platform; the nacelle is a rounded box 1 long (along x), 0.41 wide and 0.43 high; the rotor
+   has radius 1, its axis along x with the upwind side towards −x, three twisted, pre-bent blades and a spinner. A generic three-blade turbine, not any maker's model. lo = the simplified copy for distant turbines (same proportions,
+   about 150 triangles each against about 2,400). */
+const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+const linRGB = (r, g, b) => new THREE.Vector3(lin(r), lin(g), lin(b));
+function merge(parts) {                               // [{geo, color: [r, g, b]}] → 一個不帶索引、含頂點色的幾何 · one non-indexed geometry with vertex colours
+  let nv = 0; const gs = parts.map(p => { const g = p.geo.index ? p.geo.toNonIndexed() : p.geo; if (g !== p.geo) p.geo.dispose(); nv += g.attributes.position.count; return g; });
+  const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), col = new Float32Array(nv * 3); let o = 0;
+  gs.forEach((g, k) => { if (!g.attributes.normal) g.computeVertexNormals(); pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3);
+    const c = parts[k].color || [1, 1, 1], m = g.attributes.position.count; for (let i = 0; i < m; i++) { col[(o + i) * 3] = c[0]; col[(o + i) * 3 + 1] = c[1]; col[(o + i) * 3 + 2] = c[2]; } o += m; g.dispose(); });
+  const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.BufferAttribute(col, 3)); return out;
 }
-function makeTurbine(mats, hub, rotor, sea) {
-  const g = new THREE.Group();
-  const tower = new THREE.Mesh(new THREE.CylinderGeometry(hub * .022, hub * .038, hub, 14), mats.white); tower.position.y = hub / 2; g.add(tower);
-  const nac = new THREE.Mesh(new THREE.BoxGeometry(hub * .11, hub * .045, hub * .045), mats.white); nac.position.set(0, hub, 0); g.add(nac);
-  const rot = new THREE.Group(); rot.position.set(-hub * .065, hub, 0); g.add(rot);
-  const bg = bladeGeo(rotor / 2);
-  for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(bg, mats.white); b.rotation.y = Math.PI / 2; b.rotation.x = i * Math.PI * 2 / 3; rot.add(b); }
-  const cone = new THREE.Mesh(new THREE.ConeGeometry(hub * .026, hub * .05, 12), mats.white); cone.rotation.z = Math.PI / 2; cone.position.x = -hub * .028; rot.add(cone);
-  g.userData.rot = rot; return g;
+function smooth(g) {                                  // 同一位置的頂點共用面積加權的平均法線（擠出的幾何原本是一面一個法線）· vertices at one position share an area-weighted normal (extruded geometry comes flat-shaded)
+  const p = g.attributes.position.array, nv = p.length / 3, acc = new Map(), keys = new Array(nv), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  for (let i = 0; i < nv; i += 3) {
+    a.fromArray(p, i * 3); b.fromArray(p, i * 3 + 3); c.fromArray(p, i * 3 + 6); b.sub(a); c.sub(a); b.cross(c);
+    for (let k = 0; k < 3; k++) { const j = (i + k) * 3, key = keys[i + k] = Math.round(p[j] * 2e3) + ',' + Math.round(p[j + 1] * 2e3) + ',' + Math.round(p[j + 2] * 2e3), v = acc.get(key); if (v) v.add(b); else acc.set(key, b.clone()); }
+  }
+  acc.forEach(v => v.normalize()); const n = new Float32Array(nv * 3); keys.forEach((key, i) => acc.get(key).toArray(n, i * 3)); g.setAttribute('normal', new THREE.BufferAttribute(n, 3)); return g;
+}
+function towerGeo(lo) {
+  if (lo) return merge([{ geo: new THREE.LatheGeometry([new THREE.Vector2(.5, 0), new THREE.Vector2(.3, 1)], 8) }]);
+  const pts = []; [0, .33, .66, 1].forEach((y, k) => { pts.push(new THREE.Vector2(.5 - .2 * y, y)); if (k && k < 3) { pts.push(new THREE.Vector2(.5 - .2 * y + .012, y + .0015)); pts.push(new THREE.Vector2(.5 - .2 * y, y + .003)); } });
+  const door = new THREE.BoxGeometry(.05, .03, .24); door.translate(.495, .024, 0);
+  const step = new THREE.BoxGeometry(.2, .006, .34); step.translate(.58, .006, 0);
+  return merge([{ geo: new THREE.LatheGeometry(pts, 28) }, { geo: door, color: [.25, .27, .3] }, { geo: step, color: [.55, .56, .57] }]);
+}
+function nacelleGeo(lo) {
+  if (lo) return merge([{ geo: new THREE.BoxGeometry(.97, .42, .4) }]);
+  const w = .34, h = .36, r = .08, s = new THREE.Shape();
+  s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
+  s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+  const g = new THREE.ExtrudeGeometry(s, { depth: .88, bevelEnabled: true, bevelThickness: .06, bevelSize: .035, bevelSegments: 3, curveSegments: 6 });
+  g.translate(0, 0, -.44); g.rotateY(Math.PI / 2); return smooth(merge([{ geo: g }]));
+}
+function rotorGeo(lo) {
+  // 葉片的剖面：[半徑, 弦長, 厚度, 扭轉角（度）, 圓度（1＝葉根的圓筒，0＝翼形）] · blade stations: [radius, chord, thickness, twist (deg), roundness (1 = the root cylinder, 0 = aerofoil)]
+  const ALL = [[.03, .046, .046, 12, 1], [.07, .048, .046, 12, 1], [.12, .062, .041, 11, .5], [.19, .08, .033, 9, .1], [.26, .085, .026, 7, 0], [.38, .072, .019, 4.8, 0], [.52, .058, .013, 2.8, 0], [.66, .046, .009, 1.5, 0], [.8, .036, .0065, .6, 0], [.91, .028, .005, .1, 0], [.97, .019, .0035, 0, 0], [.995, .009, .002, 0, 0], [1, .002, .001, 0, 0]];
+  const S = lo ? [0, 3, 5, 8, 12].map(i => ALL[i]) : ALL, K = lo ? 4 : 14, pos = [], idx = [];
+  S.forEach(([r, c, t, tw, rho]) => {
+    const b = tw * D2R, pre = -.035 * r * r;                                                    // 預彎：葉尖往迎風面彎 · pre-bend: the tip curves upwind
+    for (let k = 0; k < K; k++) { const ph = 2 * Math.PI * k / K, cz = c * (.5 * Math.cos(ph) - .2 * (1 - rho)), tx = .5 * t * Math.sin(ph) * (1 - (1 - rho) * .38 * (1 - Math.cos(ph)));
+      pos.push(tx * Math.cos(b) - cz * Math.sin(b) + pre, r, tx * Math.sin(b) + cz * Math.cos(b)); }
+  });
+  for (let q = 0; q < S.length - 1; q++) for (let k = 0; k < K; k++) { const a = q * K + k, b = q * K + (k + 1) % K, c = a + K, d = b + K; idx.push(a, b, c, b, d, c); }
+  const blade = new THREE.BufferGeometry(); blade.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); blade.setIndex(idx); blade.computeVertexNormals();
+  const parts = [0, 1, 2].map(i => { const g = blade.clone(); g.rotateX(i * 2 * Math.PI / 3); return { geo: g }; }); blade.dispose();
+  const hn = lo ? 2 : 10, hp = [new THREE.Vector2(.05, -.05)]; for (let i = 0; i <= hn; i++) { const a = i / hn * Math.PI / 2; hp.push(new THREE.Vector2(Math.max(.0005, .05 * Math.cos(a)), .012 + .085 * Math.sin(a))); }
+  const hubG = new THREE.LatheGeometry(hp, lo ? 6 : 20); hubG.rotateZ(Math.PI / 2); parts.push({ geo: hubG });
+  return merge(parts);
 }
 
 /* ---------- 開啟 ---------- */
@@ -306,18 +344,49 @@ function open(f, H, fromBtn, at) {
   pane.appendChild(el);
   const canvas = el.querySelector('canvas');
   let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true }); } catch (e) { el.remove(); WW.toast(L('這個瀏覽器無法顯示 3D 畫面', 'This browser cannot show the 3D view')); return; }
-  renderer.outputEncoding = THREE.sRGBEncoding; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setClearColor(0xdfe9f2);
+  renderer.outputEncoding = THREE.sRGBEncoding; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setClearColor(0xcedeea);
   const scene = new THREE.Scene();
   let alive = true;
   const camera = new THREE.PerspectiveCamera(60, 1, 0.4, 400000);
-  // 天空、光（示意）· sky and light (illustrative)
-  const sc = document.createElement('canvas'); sc.width = 2; sc.height = 256; const sg = sc.getContext('2d'); const gr = sg.createLinearGradient(0, 0, 0, 256);
-  gr.addColorStop(0, '#5b9be6'); gr.addColorStop(.55, '#a8cef2'); gr.addColorStop(.8, '#dbe9f5'); gr.addColorStop(1, '#eef3f6'); sg.fillStyle = gr; sg.fillRect(0, 0, 2, 256);
-  const skyTex = new THREE.CanvasTexture(sc); skyTex.encoding = THREE.sRGBEncoding;
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(180000, 24, 12), new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })); scene.add(sky);
-  const SUN = [-3000, 6000, 2500], sunL = Math.hypot(SUN[0], SUN[2]), sunH = [SUN[0] / sunL, -SUN[2] / sunL];   // 太陽在西南方；sunH＝水平方向（東、北）· sun in the south-west; sunH is its horizontal direction (east, north)
-  const sun = new THREE.DirectionalLight(0xfff3dd, 1.15); sun.position.set(SUN[0], SUN[1], SUN[2]); scene.add(sun);
-  scene.add(new THREE.HemisphereLight(0xd6e6ff, sea ? 0x1d3a52 : 0x4a5a35, 0.85));
+  /* ---------- 天空、雲、陽光與影子（都是示意）----------
+     太陽固定在北半球的西南方、南半球的西北方，仰角 36°，不是此刻太陽的位置；雲是固定的雜訊，緩緩飄動，不是當天的天氣；天空同時當成環境光與海面的倒影。
+     影子只算鏡頭附近（地面與塔底 ±1 km、機艙頂 ±1.8 km、俯瞰 ±3 km），由風機與基座投到地面、海面與風機上；地形本身不投影。
+     Sky, clouds, sunlight and shadows (all illustrative): the sun is fixed in the south-west (north-west in the southern hemisphere) at 36°, not where it is now; the
+     clouds are fixed noise drifting slowly, not today's weather; the sky is also the ambient light and the reflection on the water. Shadows are computed near the camera
+     only (±1 km on the ground and at the tower base, ±1.8 km on the nacelle, ±3 km in the overview), cast by turbines and bases on ground, water and turbines; the
+     terrain itself casts none. */
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const sunAz = (c0.lat < 0 ? 315 : 225) * D2R, sunEl = 36 * D2R, sunH = [Math.sin(sunAz), Math.cos(sunAz)];      // sunH＝太陽的水平方向（東、北）· the sun's horizontal direction (east, north)
+  const sunDir = new THREE.Vector3(sunH[0] * Math.cos(sunEl), Math.sin(sunEl), -sunH[1] * Math.cos(sunEl));
+  const noise = noiseTex(256), HOR = linRGB(206, 222, 234), ZEN = linRGB(52, 112, 196);
+  const skyU = { uSun: { value: sunDir }, tN: { value: noise }, uT: { value: 0 }, uHor: { value: HOR }, uZen: { value: ZEN } };
+  const skyMat = () => new THREE.ShaderMaterial({ uniforms: skyU, side: THREE.BackSide, depthTest: false, depthWrite: false, fog: false,
+    vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `varying vec3 vDir; uniform vec3 uSun, uHor, uZen; uniform sampler2D tN; uniform float uT;
+      float n(vec2 p){ return texture2D(tN, p).b; }
+      float fbm(vec2 p){ return n(p)*.46 + n(p*2.03+.31)*.25 + n(p*4.01+.17)*.15 + n(p*8.07+.53)*.09 + n(p*16.1+.7)*.05; }
+      void main(){
+        vec3 d = normalize(vDir); float h = max(d.y, 0.0);
+        vec3 col = mix(uHor, uZen, pow(h, 0.42));
+        float sd = max(dot(d, uSun), 0.0);
+        col += vec3(1.0, .93, .78) * (pow(sd, 5000.0) * 5.0 + pow(sd, 90.0) * .25 + pow(sd, 7.0) * .09);
+        if (d.y > 0.004) {
+          vec2 p = d.xz / (d.y + 0.16) * 0.085 + vec2(uT, uT * .6);
+          float c = fbm(p), c2 = fbm(p + uSun.xz * 0.02);
+          float cov = smoothstep(0.515, 0.60, c) * smoothstep(0.01, 0.14, d.y);
+          vec3 cc = mix(vec3(1.0), vec3(.60, .64, .71), clamp((c2 - c) * 7.0 + smoothstep(.58, .78, c) * .6, 0.0, 1.0));
+          col = mix(col, mix(uHor, cc, smoothstep(0.0, 0.25, d.y) * .8 + .2), cov * .95);
+        }
+        gl_FragColor = vec4(col, 1.0);
+        #include <encodings_fragment>
+      }` });
+  const skyGeo = new THREE.SphereGeometry(1000, 32, 16), skyM = skyMat(), sky = new THREE.Mesh(skyGeo, skyM); sky.renderOrder = -100; sky.frustumCulled = false; scene.add(sky);
+  const pm = new THREE.PMREMGenerator(renderer), skyScene = new THREE.Scene(), skyEnvM = skyMat(); skyScene.add(new THREE.Mesh(skyGeo, skyEnvM));
+  const envRT = pm.fromScene(skyScene, 0, 1, 5000), env = envRT.texture; pm.dispose(); skyEnvM.dispose(); scene.environment = env;
+  const SHM = coarsePtr || renderer.capabilities.maxTextureSize < 8192 ? 2048 : 4096;        // 影子貼圖：手機與較弱的顯示卡用 2048 · shadow map: 2048 on phones and weaker GPUs
+  const sun = new THREE.DirectionalLight(0xfff1dc, 1.25); sun.castShadow = true; sun.shadow.mapSize.set(SHM, SHM); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6;
+  scene.add(sun); scene.add(sun.target);
+  scene.add(new THREE.HemisphereLight(0xcfe0ff, sea ? 0x1d3a52 : 0x5a5a40, 0.22));
   /* ---------- 地面：一張以站點為中心、中間密外圍疏的地形格網；衛星影像由著色器依世界座標取樣，高程到了才立起來 ----------
      影像四層：遠（±28 km 以上）、風場範圍、站點周圍 ±2.6 km、站點周圍 ±330 m（後兩層只有陸域風場，到站後載入）；外緣各自淡出，看不出接縫。
      近處另疊一層示意的細紋與起伏（固定的雜訊，不是實際地物），否則放大的衛星影像貼近看是一片模糊。高程載不到時格網是平的（海上場景沉在水面下 6 m）。
@@ -336,7 +405,7 @@ function open(f, H, fromBtn, at) {
   const settle = () => { if (!imgLeft && demState !== 'loading') el.querySelector('.scn-load').hidden = true; };
   const imgDone = fail => { if (!alive) return; if (fail) noteFail('img'); if (!--imgLeft) { farReady = true; tintWater(); settle(); } };
   const far = patch(0, 0, FAR, 100, 2048, 14, imgDone), mid = patch(0, 0, span, 144, coarsePtr ? 2048 : 3072, 17, imgDone);
-  const noise = noiseTex(256), bump = bumpNormals(256);
+  const bump = bumpNormals(256);
   const gU = { tFar: { value: far.tex }, tMid: { value: mid.tex }, tLoc: { value: mid.tex }, tNear: { value: mid.tex }, tDet: { value: noise }, tBump: { value: bump },
     bFar: { value: far.box }, bMid: { value: mid.box }, bLoc: { value: mid.box }, bNear: { value: mid.box }, uNearOn: { value: 0 }, uLocOn: { value: 0 }, uFill: { value: new THREE.Color(FILL).convertSRGBToLinear() } };
   const gMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 });
@@ -366,7 +435,7 @@ function open(f, H, fromBtn, at) {
   const GN = 300, GB = 5.8, gPos = new Float32Array((GN + 1) * (GN + 1) * 3), gIdx = new Uint32Array(GN * GN * 6);
   { let o = 0; for (let j = 0; j < GN; j++) for (let i = 0; i < GN; i++) { const a = j * (GN + 1) + i, b = a + 1, c = a + GN + 1, d = c + 1; gIdx[o++] = a; gIdx[o++] = b; gIdx[o++] = c; gIdx[o++] = b; gIdx[o++] = d; gIdx[o++] = c; } }
   const gGeo = new THREE.BufferGeometry(); gGeo.setAttribute('position', new THREE.BufferAttribute(gPos, 3)); gGeo.setIndex(new THREE.BufferAttribute(gIdx, 1));
-  const ground = new THREE.Mesh(gGeo, gMat); ground.frustumCulled = false; scene.add(ground);
+  const ground = new THREE.Mesh(gGeo, gMat); ground.frustumCulled = false; ground.receiveShadow = true; scene.add(ground);
   const warp = t => RNG * Math.sinh(GB * t) / Math.sinh(GB);
   /* 高程：gC（遠，約 70–150 m 一格）與 gF（風場範圍，較細），在細格網的外緣 400 m 內漸漸換成粗的。場景的 y＝海拔 − h0（陸域風場 h0 是風場中心的海拔，海上是 0）；
      海底一律當成海平面。 elevation: gC (far, about 70–150 m cells) and gF (the farm, finer), blended over the outer 400 m of the fine grid. Scene y = elevation − h0
@@ -414,7 +483,6 @@ function open(f, H, fromBtn, at) {
   /* ---------- 海面（示意的波紋與天空倒影）：海平面一整片，由遮罩決定哪裡看得到（見 waterMask；高程還沒到或載不到時，海上場景先用 Natural Earth 海岸線）----------
      the water (illustrative ripples and sky reflection): one sheet at sea level, shown where the mask says (see waterMask; until the elevation arrives, or without it,
      sea scenes use the Natural Earth coastline) */
-  const pm = new THREE.PMREMGenerator(renderer), env = pm.fromEquirectangular(skyTex).texture; pm.dispose();
   const nrm = waveNormals(256), WCOL = 0x06202f;
   const wU = { tWave: { value: nrm }, uOff: { value: new THREE.Vector2() }, uMaskC: { value: 0 }, uMaskF: { value: 0 }, tSeaC: { value: null }, tSeaF: { value: null }, bSeaC: { value: new THREE.Vector4() }, bSeaF: { value: new THREE.Vector4() }, uSea: { value: sea ? 1 : 0 } };
   const wm = new THREE.MeshStandardMaterial({ color: WCOL, roughness: .3, metalness: 0, envMap: env, envMapIntensity: .7, transparent: true, depthWrite: false });
@@ -434,7 +502,7 @@ function open(f, H, fromBtn, at) {
       normal = normalize((viewMatrix * vec4(normalize(vec3(wn.x, 1.0, wn.y)), 0.0)).xyz);`);
   };
   // 水面切成 128×128 格：整片海只有兩個超大三角形時深度精度不夠 · the sheet is finely divided: two giant triangles would not have the depth precision
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(RNG * 2.4, RNG * 2.4, 128, 128), wm); water.rotation.x = -Math.PI / 2; water.position.y = .15; water.renderOrder = 5; water.visible = sea; scene.add(water);
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(RNG * 2.4, RNG * 2.4, 128, 128), wm); water.rotation.x = -Math.PI / 2; water.position.y = .15; water.renderOrder = 5; water.visible = sea; water.receiveShadow = true; scene.add(water);
   const farSea = new THREE.Mesh(new THREE.CircleGeometry(90000, 48), new THREE.MeshStandardMaterial(sea ? { color: WCOL, roughness: .3, envMap: env, envMapIntensity: .7 } : { color: 0x55653f, roughness: 1 }));
   farSea.rotation.x = -Math.PI / 2; farSea.position.y = sea ? -12 : -4; scene.add(farSea);
   const landRings = () => { const [l0, b0] = loc.ll(-FAR, -FAR), [l1, b1] = loc.ll(FAR, FAR); return H.land ? H.land(l0, b0, l1, b1) : []; };
@@ -461,27 +529,61 @@ function open(f, H, fromBtn, at) {
       : L('部分衛星影像載不到（離線或網路受限），地面以單色代替。', 'Some imagery could not be loaded (offline or restricted network); plain colours are used instead.')) + '</div>');
     fitCredit();
   }
-  // 風機與基座：units 記下每一部的位置、是否離岸、模型與基座零件，高程到了再放到地面的高度
-  // turbines and bases: units keeps every turbine's position, whether it is offshore, its model and base parts, so they can be set on the ground once the elevation is in
-  const mats = { white: new THREE.MeshStandardMaterial({ color: 0xf2f4f6, roughness: .55 }) };
-  const rotors = [], units = [], bases = H.baseKeys(f, n);
-  const addUnit = (x, nn, off, mm, hh, rr, keys, i, real) => {              // real：實際機位（不是示意排列）· a real position, not the schematic layout
-    const t = makeTurbine(mm, hh, rr, off); t.position.set(x, 0, -nn); t.userData.phase = Math.random() * 6.28; scene.add(t); rotors.push(t.userData.rot);
-    const parts = []; if (keys) H.baseParts(keys[i]).forEach(part => { const m = new THREE.Mesh(part.geo, part.mat); m.scale.set(hh, hh, hh); m.position.set(x, 0, -nn); scene.add(m); parts.push(m); });
-    units.push({ x, n: nn, off, real, g: t, parts, gy: 0 });
+  /* ---------- 風機與基座 ----------
+     塔架、機艙、葉輪各用 InstancedMesh 畫出本場與相鄰風場的全部風機（幾百部也只有幾次繪製呼叫），分細緻（HI）與簡化（LO）兩組：離鏡頭超過
+     「葉片長 × 30 ×（60° ÷ 視角）」的風機用簡化版（那時葉輪的直徑不到畫面高度的 6.4%，1080 像素高的畫面上約 70 像素，看不出差別），大風場才不會每格畫幾百萬個三角形。units 記下每一部的位置、
+     是否離岸、尺寸與基座零件，高程到了再放到地面的高度（placeTurbines）。尺寸依各風場的輪轂高度與葉輪直徑：塔底直徑 D＝輪轂高的 5%（至少 2.6 m）、機艙長 nl＝葉片長的 23%（至少 5 m）；
+     葉輪一律朝西、轉軸上仰 5°（示意）。陸域風機的塔底另畫一圈混凝土基座（示意），往下埋 1.6 m，坡地上才不會露出縫。
+     Turbines and bases: InstancedMeshes for towers, nacelles and rotors draw every turbine of this farm and its neighbours (a few draw calls even for hundreds), in a
+     detailed set (HI) and a simplified one (LO): turbines farther from the camera than blade length × 30 × (60° ÷ field of view) use the simplified copy (their rotor is
+     then under 6.4% of the screen height, about 70 pixels on a 1080-pixel screen, with no visible difference), so that a large farm does not draw millions of triangles every frame. units keeps each turbine's position, whether it is offshore, its dimensions and base parts, and placeTurbines sets them on the ground once the elevation is in.
+     Sizes follow each farm's hub height and rotor diameter: tower base diameter D = 5% of the hub height (2.6 m at least), nacelle length nl = 23% of the blade length
+     (5 m at least); every rotor faces west with its shaft tilted up 5° (illustrative). Onshore, a concrete base ring (illustrative) reaches 1.6 m into the ground so
+     that no gap shows on a slope. */
+  const FACE = 270 * D2R;
+  const units = [], bases = H.baseKeys(f, n);
+  const addUnit = (x, nn, off, hh, rr, keys, i, real, main) => {            // real：實際機位（不是示意排列）；main：本場 · real: a real position, not the schematic layout; main: this farm
+    const R = rr / 2, nl = Math.max(5, R * .23), u = { x, n: nn, off, real, main, hub: hh, R, D: Math.max(2.6, hh * .05), nl, nh: nl * .36, gy: 0, parts: [], rc: new THREE.Vector3(), phase: (units.length * 2.399963) % 6.283, w: 0 };
+    if (keys) H.baseParts(keys[i]).forEach(part => { const m = new THREE.Mesh(part.geo, part.mat); m.scale.set(hh, hh, hh); m.position.set(x, 0, -nn); m.castShadow = m.receiveShadow = true; scene.add(m); u.parts.push(m); });
+    units.push(u);
   };
-  P.forEach((p, i) => addUnit(p[0], p[1], sea, mats, hub, rotor, bases, i, !!tb.real));
-  // 相鄰風場：淡色、各自的機位與尺寸，最多 600 部 · neighbours: dimmer material, their own positions and sizes, at most 600 turbines
-  const dimMats = { white: new THREE.MeshStandardMaterial({ color: 0xcfd5db, roughness: .7 }) };
+  P.forEach((p, i) => addUnit(p[0], p[1], sea, hub, rotor, bases, i, !!tb.real, true));
+  // 相鄰風場：淡色、各自的機位與尺寸，最多 600 部 · neighbours: paler, with their own positions and sizes, at most 600 turbines
   let nbCount = 0; const nbDrawn = [], nbPts = [];
   NB.forEach(nb => {
     if (nbCount >= 600) return; const [ox, oy] = nb.off, nbBases = H.baseKeys(nb.f, nb.t.P.length);
-    nb.t.P.forEach((p, i) => { if (nbCount >= 600) return; nbCount++; nbPts.push([ox + p[0], oy + p[1]]); addUnit(ox + p[0], oy + p[1], nb.f.type !== 'onshore', dimMats, nb.dims.hub, nb.dims.rotor, nbBases, i, !!nb.t.real); });
+    nb.t.P.forEach((p, i) => { if (nbCount >= 600) return; nbCount++; nbPts.push([ox + p[0], oy + p[1]]); addUnit(ox + p[0], oy + p[1], nb.f.type !== 'onshore', nb.dims.hub, nb.dims.rotor, nbBases, i, !!nb.t.real, false); });
     nbDrawn.push(nb);
   });
-  /* 外形尺寸（與 makeTurbine 一致）：塔底半徑、機艙長與寬高；葉輪一律朝西（示意）
-     turbine proportions (as in makeTurbine): tower base radius, nacelle length and width/height; every rotor faces west (illustrative) */
-  const TR = hub * .038, NL = hub * .11, NW = hub * .045, FACE = 270 * D2R;
+  const M = units.length, white = new THREE.MeshStandardMaterial({ color: 0xf3f4f5, roughness: .46, metalness: 0, vertexColors: true, envMapIntensity: .9 }), pedMat = new THREE.MeshStandardMaterial({ color: 0xa9a79f, roughness: .95 });
+  const cMain = new THREE.Color(1, 1, 1), cNb = new THREE.Color(.84, .86, .88);                   // 相鄰風場淡一點 · neighbours a little paler
+  // setColorAt 第一次呼叫時依當時的 count 配置顏色陣列，所以先配置好再把 count 設成 0 · setColorAt sizes the colour array from the count at its first call, so allocate before zeroing the count
+  const mkSet = lo => { const S = [towerGeo(lo), nacelleGeo(lo), rotorGeo(lo)].map(g => { const m = new THREE.InstancedMesh(g, white, M); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.setColorAt(0, cMain); m.count = 0; scene.add(m); return m; }); return { tower: S[0], nac: S[1], rot: S[2], all: S }; };
+  const HI = mkSet(false), LO = mkSet(true), iPed = new THREE.InstancedMesh(new THREE.CylinderGeometry(.66, .7, 1, 16), pedMat, M); iPed.receiveShadow = true; iPed.frustumCulled = false; scene.add(iPed);
+  const qYaw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(-Math.cos(FACE), -Math.sin(FACE))), qBase = qYaw.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -5 * D2R));
+  const m4 = new THREE.Matrix4(), o3 = new THREE.Vector3(), v3 = new THREE.Vector3(), s3 = new THREE.Vector3(), q4 = new THREE.Quaternion(), xAxis = new THREE.Vector3(1, 0, 0);
+  let lodDirty = true, nHi = 0;
+  // 依鏡頭的位置與視角分成細緻與簡化兩組，有風機換組或位置變了（force）才重寫實例矩陣 · split by camera position and field of view; matrices are rewritten only when a turbine changes set or has moved (force)
+  function placeTurbines(force) {
+    const k = 30 * 60 / camera.fov, c = camera.position; let ch = force;
+    for (let i = 0; i < M; i++) { const u = units[i], hi = Math.hypot(u.x - c.x, u.gy + u.hub - c.y, -u.n - c.z) < u.R * k * (u.hi ? 1.15 : 1); if (hi !== u.hi) { u.hi = hi; ch = true; } }
+    if (!ch) return;
+    let a = 0, b = 0;
+    units.forEach((u, i) => {
+      const S = u.hi ? HI : LO, j = u.slot = u.hi ? a++ : b++, col = u.main ? cMain : cNb;
+      o3.set(u.x, u.gy, -u.n);
+      m4.compose(o3, qYaw, s3.set(u.D, u.hub - u.nh * .5, u.D)); S.tower.setMatrixAt(j, m4); S.tower.setColorAt(j, col);
+      v3.set(u.nl * .12, u.hub, 0).applyQuaternion(qYaw).add(o3); m4.compose(v3, qBase, s3.set(u.nl, u.nl, u.nl)); S.nac.setMatrixAt(j, m4); S.nac.setColorAt(j, col); S.rot.setColorAt(j, col);
+      u.rc.set(-(u.nl * .38 + u.R * .045), u.hub + u.nl * .033, 0).applyQuaternion(qYaw).add(o3);                    // 葉輪中心 · the rotor centre
+      v3.set(u.x, u.gy - .55, -u.n); m4.compose(v3, qYaw, u.off ? s3.set(1e-4, 1e-4, 1e-4) : s3.set(u.D, 2.1, u.D)); iPed.setMatrixAt(i, m4);
+    });
+    nHi = a; HI.all.forEach(m => { m.count = a; }); LO.all.forEach(m => { m.count = b; });
+    [HI, LO].forEach(S => S.all.forEach(m => { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; })); iPed.instanceMatrix.needsUpdate = true;
+  }
+  function spinRotors(t) {
+    for (let i = 0; i < M; i++) { const u = units[i]; q4.setFromAxisAngle(xAxis, u.phase + t * u.w).premultiply(qBase); m4.compose(u.rc, q4, s3.set(u.R, u.R, u.R)); (u.hi ? HI : LO).rot.setMatrixAt(u.slot, m4); }
+    HI.rot.instanceMatrix.needsUpdate = LO.rot.instanceMatrix.needsUpdate = true;
+  }
 
   /* ---------- 站點：每部風機一個，站在它旁邊、背對最近的鄰機那一側，離塔約 1.25 ×（輪轂高＋葉片長）；相鄰的站點互相連通 ----------
      最近的 6 部裡、方向彼此相差 55° 以上的最多 4 部連成路線（第一部一定連，其餘要在機距中位數的 3.2 倍內）；
@@ -522,19 +624,20 @@ function open(f, H, fromBtn, at) {
   { let best = 0, bd = -Infinity; P.forEach((p, i) => { const d = p[0] * sunH[0] + p[1] * sunH[1]; if (d > bd) { bd = d; best = i; } }); V.sp = best; }   // 進場：太陽那一側最外面的風機，順光看進風場 · entry: the outermost turbine on the sun side, looking into the farm with the light
   const yawTo = (fx, fn, tx, tn) => Math.atan2(tx - fx, tn - fn);
   const dOv = rad < 1600 ? Math.max(900, rad * 1.35) : 2400;         // 俯瞰時離那部風機多遠 · how far the overview stands from the turbine
-  scene.fog = new THREE.Fog(0xdfe9f2, Math.max(4000, dOv * 3), Math.max(30000, dOv * 14));
+  scene.fog = new THREE.Fog(0, Math.max(4000, dOv * 3), Math.max(30000, dOv * 14)); scene.fog.color.setRGB(HOR.x, HOR.y, HOR.z);   // 霧色＝天空的地平線色 · the fog takes the sky's horizon colour
   function standAt(i, mode) {                                        // 回傳 {pos, yaw, pitch, fov} · where the camera stands for a stop and a viewpoint
-    const s = SP[i], p = P[i], gy = units[i].gy;                     // gy：這部風機塔底的高度 · the height of this turbine's tower base
+    const s = SP[i], p = P[i], u = units[i], gy = u.gy;              // gy：這部風機塔底的高度 · the height of this turbine's tower base
     if (mode === 'base') {                                           // 塔底：離塔幾公尺（海上隔著基座約 34 m）往上看 · a few metres from the tower (about 34 m at sea, clear of the foundation), looking up
-      const d = Math.hypot(s.x - p[0], s.n - p[1]) || 1, r = TR + (sea ? 34 : 12), x = p[0] + (s.x - p[0]) / d * r, nn = p[1] + (s.n - p[1]) / d * r;
+      const d = Math.hypot(s.x - p[0], s.n - p[1]) || 1, r = u.D * .5 + (sea ? 34 : 12), x = p[0] + (s.x - p[0]) / d * r, nn = p[1] + (s.n - p[1]) / d * r;
       return { pos: new THREE.Vector3(x, hAt(x, nn) + EYE, -nn), yaw: yawTo(x, nn, p[0], p[1]), pitch: (sea ? 50 : 58) * D2R, fov: 72 };
     }
     if (mode === 'nac') {                                            // 機艙頂：站在機艙尾端，預設背對葉輪、朝風場中心那一側看（回頭看得到葉片掃過）
       let cx = 0, cn = 0; P.forEach(q => { cx += q[0]; cn += q[1]; }); cx /= n; cn /= n;                    // on the nacelle roof near its tail, facing away from the rotor towards the farm centre
       let a = n > 1 && Math.hypot(cx - p[0], cn - p[1]) > 50 ? yawTo(p[0], p[1], cx, cn) : FACE + Math.PI * .6, dl = wrap(a - FACE);
       if (Math.abs(dl) < 150 * D2R) { dl = (dl < 0 ? -1 : 1) * 150 * D2R; a = FACE + dl; }
-      const t = Math.min(NL * .5 / Math.max(.05, Math.abs(Math.cos(dl))), NW * .5 / Math.max(.05, Math.abs(Math.sin(dl)))) * .92;
-      return { pos: new THREE.Vector3(p[0] + Math.sin(a) * t, gy + hub + NW * .5 + 1.8, -(p[1] + Math.cos(a) * t)), yaw: a, pitch: -8 * D2R, fov: 66 };
+      const t = Math.min(u.nl * .5 / Math.max(.05, Math.abs(Math.cos(dl))), u.nl * .18 / Math.max(.05, Math.abs(Math.sin(dl)))) * .92;
+      const ex = p[0] - Math.sin(FACE) * u.nl * .12 + Math.sin(a) * t, en = p[1] - Math.cos(FACE) * u.nl * .12 + Math.cos(a) * t;     // 機艙中心在塔軸後方 0.12 個機艙長 · the nacelle centre sits 0.12 nacelle lengths behind the tower axis
+      return { pos: new THREE.Vector3(ex, gy + hub + u.nl * .215 + 1.75, -en), yaw: a, pitch: -8 * D2R, fov: 66 };                       // 機艙頂在輪轂高上方 0.215 個機艙長 · the roof is 0.215 nacelle lengths above hub height
     }
     if (mode === 'obl') {                                            // 俯瞰：從太陽那一側、約 28° 的仰角看這部風機與周圍 · overview from the sun side at about 28°
       const x = p[0] + sunH[0] * dOv, nn = p[1] + sunH[1] * dOv;
@@ -547,7 +650,15 @@ function open(f, H, fromBtn, at) {
     const ground = V.mode === 'eye' || V.mode === 'base', x = ground ? V.pos.x : P[V.sp][0], nn = ground ? -V.pos.z : P[V.sp][1];   // 機艙頂與俯瞰以那部風機為中心 · nacelle and overview centre on the turbine
     if (!gAt || Math.hypot(gAt[0] - x, gAt[1] - nn) > (gC ? 1 : 4000)) rebuildGround(x, nn);             // 平地不必每站重建 · a flat grid need not be rebuilt at every stop
     loadNear(x, nn);
-    arrows(); chip(); mapDirty = true;
+    aimSun(); arrows(); chip(); mapDirty = true;
+  }
+  // 影子的範圍跟著鏡頭：地面與塔底以站的地方為中心，機艙頂與俯瞰以那部風機為中心；走動途中以鏡頭為中心
+  // the shadow box follows the camera: centred on where you stand on the ground and at the tower base, on the turbine for the nacelle and the overview, and on the camera while walking
+  function aimSun() {
+    const hi = (V.mode === 'nac' || V.mode === 'obl') && !V.move, sz = V.mode === 'obl' ? 3000 : V.mode === 'nac' ? 1800 : 1000, c = sun.shadow.camera;
+    const x = hi ? P[V.sp][0] : V.pos.x, nn = hi ? P[V.sp][1] : -V.pos.z;
+    sun.target.position.set(x, hAt(x, nn), -nn); sun.position.copy(sun.target.position).addScaledVector(sunDir, 5000);
+    if (c.right !== sz) { c.left = c.bottom = -sz; c.right = c.top = sz; c.near = 500; c.far = 11000; c.updateProjectionMatrix(); }
   }
   function go(i, mode, instant, keep) {
     mode = MODES.includes(mode) ? mode : 'eye'; i = Math.max(0, Math.min(n - 1, i | 0));
@@ -583,7 +694,7 @@ function open(f, H, fromBtn, at) {
   }
   // 位置說明、小地圖、羅盤 · position chip, mini-map, compass
   function chip() {
-    const d = Math.round(Math.hypot(V.pos.x - P[V.sp][0], -V.pos.z - P[V.sp][1])), k = `${V.sp + 1}／${n}`, ke = `${V.sp + 1} of ${n}`, up = Math.round(hub + NW * .5 + 1.8), elev = gC ? Math.round(rawH(V.pos.x, -V.pos.z)) : 0;
+    const d = Math.round(Math.hypot(V.pos.x - P[V.sp][0], -V.pos.z - P[V.sp][1])), k = `${V.sp + 1}／${n}`, ke = `${V.sp + 1} of ${n}`, up = Math.round(hub + units[V.sp].nl * .215 + 1.75), elev = gC ? Math.round(rawH(V.pos.x, -V.pos.z)) : 0;
     const where = { eye: L(`站點 ${k}`, `Stop ${ke}`), base: L(`站點 ${k} · 塔底`, `Stop ${ke} · tower base`),
       nac: L(`站點 ${k} · 機艙頂（離${sea ? '海面' : '地'} ${up} m）`, `Stop ${ke} · nacelle top (${up} m above the ${sea ? 'sea' : 'ground'})`), obl: L(`站點 ${k} · 俯瞰`, `Stop ${ke} · overview`) }[V.mode];
     el.querySelector('.sv-chip').innerHTML = '<b>' + esc(where) + '</b>' + ((V.mode === 'eye' || V.mode === 'base') && !V.move ? '<span>' + esc(L(`離這部風機 ${WW.int(d)} m`, `${WW.int(d)} m from this turbine`)) + '</span>' : '')
@@ -702,7 +813,7 @@ function open(f, H, fromBtn, at) {
       sea ? (H.fdName(f) ? L('水下基礎：', 'Foundation: ') + H.fdName(f) + L('（水面以上的基座段為示意）', ' (the part above water is schematic)') : L('水下基礎型式不詳，基座未畫', 'Foundation type unknown; no base drawn')) : null,
       L(`站點（每部風機一個）是本站依機位排出的觀看位置，不是實際的道路、步道或航道；${sea ? '「船上」的眼睛高度約 5 m' : '「地面」的眼睛高度約 1.7 m'}`, `The stops (one per turbine) are viewing positions set by this site from the turbine positions, not real roads, paths or shipping routes; eye height is about ${sea ? '5 m "on deck"' : '1.7 m on the ground'}`),
       live ? L(`此刻出力 ${WW.int(live.mw)} MW，葉片依出力轉動`, `Output now ${WW.int(live.mw)} MW; the blades turn with it`) : L('葉片轉速為示意', 'Blade speed is illustrative'),
-      L('風機的朝向（一律朝西）、天空與光線為示意；不畫樹木與建物', 'The turbines\' heading (all facing west), the sky and the light are illustrative; no trees or buildings are drawn'),
+      L(`風機的外形（通用的三葉片風機，不是各廠牌的機型${sea ? '' : '；陸域塔底的基座環也是示意'}）與朝向（一律朝西）、天空、雲、陽光與影子為示意：太陽固定在${c0.lat < 0 ? '西北' : '西南'}方、仰角 36°，不是此刻的位置，雲也不是當天的天氣；影子只有風機與基座投下的，地形本身不投影；不畫樹木與建物`, `The turbines' shape (a generic three-blade turbine, not any maker's model${sea ? '' : '; the base ring under onshore towers is illustrative too'}) and heading (all facing west), the sky, the clouds, the sunlight and the shadows are illustrative: the sun is fixed in the ${c0.lat < 0 ? 'north-west' : 'south-west'} at 36°, not where it is now, and the clouds are not today's weather; only turbines and bases cast shadows, the terrain itself casts none; no trees or buildings are drawn`),
       H.posNote && H.posNote(f) ? L('這座風場的座標只是概略位置（見卡片說明），畫面可能落在離實際位置幾公里的地方，甚至在陸地上。', 'This farm\'s coordinates are only approximate (see the card), so the scene may sit kilometres from the real site, even on land.') : null,
       nbDrawn.length ? L(`淡色風機是 10 km 內的其他風場（${nbDrawn.map(x => x.name + (x.t.real ? '（' + { us: 'USWTDB', de: 'MaStR', dk: '丹麥能源署', osm: 'OSM' }[x.t.src] + '）' : '［示意］')).join('、')}）`, `Pale turbines belong to other farms within 10 km (${nbDrawn.map(x => x.name + (x.t.real ? ' (' + { us: 'USWTDB', de: 'MaStR', dk: 'Energistyrelsen', osm: 'OSM' }[x.t.src] + ')' : ' [schematic]')).join(', ')})`) : null,
       demState === 'ok' ? L(`地面是衛星影像貼在地形高程上（Terrain Tiles，這裡的格距約 ${pxT} m，來源資料可能更粗：小地形與堤防不一定看得出來，也不含建物）；近處地面的細紋與起伏感是示意`, `The ground is imagery draped on terrain elevation (Terrain Tiles, sampled about every ${pxT} m here, and the source data may be coarser: small landforms and dikes may not show, and buildings are not included); the close-range grain and relief are illustrative`)
@@ -734,24 +845,24 @@ function open(f, H, fromBtn, at) {
   renderNotes(); credits();
   // 迴圈 · loop
   const spin = live ? H.spin(live) : 1;                                // 0–2：地球儀近看的轉速係數 · the close-up's speed factor
-  const rpm = (spin == null ? 1 : spin) * 60 * 55 / (Math.PI * rotor);  // 葉尖約 55 m/s × 係數 · tip speed about 55 m/s × factor
+  units.forEach(u => { u.w = (spin == null ? 1 : spin) * 55 / u.R; });   // 角速度（rad/s）：葉尖約 55 m/s × 係數 · angular speed: tip speed about 55 m/s × factor
   let last = performance.now(), raf = 0, frames = 0;
   const dirV = new THREE.Vector3();
   function resize() { const w = pane.clientWidth || innerWidth, h = pane.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); mapDirty = true; fitCredit(); }
   function frame(now) {
     if (!alive) return; raf = requestAnimationFrame(frame);
     const dt = Math.min(.1, (now - last) / 1000); last = now; frames++;
-    rotors.forEach(r => { r.rotation.x = (r.parent.userData.phase || 0) + now / 1000 * rpm / 60 * 2 * Math.PI; });
-    if (water.visible && !reduced()) { const o = wU.uOff.value; o.x = (o.x + dt * .012) % 1; o.y = (o.y + dt * .008) % 1; }
+    if (!reduced()) { skyU.uT.value += dt * .00012; if (water.visible) { const o = wU.uOff.value; o.x = (o.x + dt * .012) % 1; o.y = (o.y + dt * .008) % 1; } }      // 雲與波紋緩緩移動（示意）· clouds and ripples drift slowly (illustrative)
     if (V.move) {
       const mv = V.move, k = Math.min(1, (now - mv.t0) / 1000 / mv.dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       V.pos.lerpVectors(mv.p0, mv.p1, e); if (gC && !mv.turn) V.pos.y = Math.max(V.pos.y, hAt(V.pos.x, -V.pos.z) + EYE);      // 走動時不鑽進地面 · never dip under the ground while moving
       V.yaw = mv.y0 + mv.dy * e; V.pitch = mv.pt0 + (mv.pt1 - mv.pt0) * e; V.fov = mv.f0 + (mv.f1 - mv.f0) * e; mapDirty = true;
-      if (k >= 1) { V.move = null; if (!mv.turn) afterMove(); }
+      if (k >= 1) { V.move = null; if (!mv.turn) afterMove(); } else if (!mv.turn) aimSun();
     }
     camera.position.copy(V.pos); if (camera.fov !== V.fov) { camera.fov = V.fov; camera.updateProjectionMatrix(); }
     dirV.set(Math.sin(V.yaw) * Math.cos(V.pitch), Math.sin(V.pitch), -Math.cos(V.yaw) * Math.cos(V.pitch)); camera.lookAt(dirV.add(V.pos));
     sky.position.copy(V.pos);
+    placeTurbines(lodDirty); lodDirty = false; spinRotors(now / 1000);
     turnNav();
     if (mapDirty && frames % 3 === 0) { mapDirty = false; drawMap(); }
     renderer.render(scene, camera);
@@ -779,13 +890,13 @@ function open(f, H, fromBtn, at) {
       for (let a = 0; a < 16; a++) { const dx = Math.sin(a * Math.PI / 8) * r * step, dy = Math.cos(a * Math.PI / 8) * r * step; if (bad(dx, dy)) continue; const sc = dx * vx + dy * vy; if (sc > bs) { bs = sc; best = [dx, dy]; } }
       if (!best) continue; const [dx, dy] = best;
       P.forEach(p => { p[0] += dx; p[1] += dy; }); SP.forEach(q => { q.x += dx; q.n += dy; q.alt.forEach(t => { t[0] += dx; t[1] += dy; }); });
-      units.slice(0, n).forEach(u => { u.x += dx; u.n += dy; u.g.position.x = u.x; u.g.position.z = -u.n; u.parts.forEach(m => { m.position.x = u.x; m.position.z = -u.n; }); });
+      units.slice(0, n).forEach(u => { u.x += dx; u.n += dy; u.parts.forEach(m => { m.position.x = u.x; m.position.z = -u.n; }); });
       shift = [dx, dy]; mapDirty = true; return; }
   }
   function relevel() {
     h0 = sea ? 0 : Math.max(0, rawH(0, 0));
     // 離岸風機一律站在海平面（近岸的高程常有 1–3 m 的假訊號）；座標落在陸地上（高於 3 m）的才放到地面 · offshore turbines stand at sea level (near-shore elevation often carries 1–3 m of noise) unless their point is on land (above 3 m)
-    units.forEach(u => { const r = rawH(u.x, u.n); u.gy = (u.off && r <= 3 ? 0 : Math.max(0, r)) - h0; u.g.position.y = u.gy; u.parts.forEach(m => { m.position.y = u.gy; }); });
+    units.forEach(u => { const r = rawH(u.x, u.n); u.gy = (u.off && r <= 3 ? 0 : Math.max(0, r)) - h0; u.parts.forEach(m => { m.position.y = u.gy; }); }); lodDirty = true;
     water.position.y = -h0 + .15; farSea.position.y = -h0 - (sea ? 12 : 30);
     // 陸域風場落在海裡的站點（海堤上的風機常這樣）改站另一側；三個備選都在海裡就不動 · an onshore stop that falls in the sea (common for turbines on a sea wall) moves to another side; it stays when all three alternatives are wet too
     if (!sea) SP.forEach(s => { if (!wet(s.x, s.n)) return; const c = s.alt.find(q => !wet(q[0], q[1])); if (c) { s.x = c[0]; s.n = c[1]; } });
@@ -822,12 +933,15 @@ function open(f, H, fromBtn, at) {
   raf = requestAnimationFrame(frame);
   cur = { el, f, stats: { turbines: n, neighbours: nbDrawn.length, neighbourTurbines: nbCount, real: tb.real, stops: n, links: SP.reduce((s, x) => s + x.links.length, 0) / 2 },
     view: () => ({ stop: V.sp + 1, mode: V.mode, heading: Math.round((V.yaw / D2R % 360 + 360) % 360), pitch: Math.round(V.pitch / D2R), fov: Math.round(V.fov), moving: !!V.move, links: SP[V.sp].links.map(j => j + 1), arrows: navB.length, svp: svp(), frames,
+      // draw：最近一格的繪製呼叫數與三角形數（不含影子那一趟）、畫出的風機數（本場＋相鄰）、其中用細緻幾何的幾部、影子貼圖邊長
+      // draw: the last frame's draw calls and triangles (without the shadow pass), the turbines drawn (this farm + neighbours), how many of them in full detail, the shadow map size
+      draw: { calls: renderer.info.render.calls, tris: renderer.info.render.triangles, units: M, near: nHi, shadow: SHM },
       // ground：高程的狀態（loading／ok／flat）、風場中心的海拔、腳下的海拔、鏡頭離地多高、有沒有畫海面與海面面積（遠、近，km²）、示意排列為了避開海面平移了幾公尺、本場有幾部風機與幾個站點落在畫出的海面裡、用到的高程來源
       // ground: elevation state, the farm centre's elevation, the elevation underfoot, the camera's height above ground, whether water is drawn with its area (far, fine; km²), how far a schematic layout was moved off the water (m), how many of the farm's turbines and stops fall in drawn water, the elevation sources used
       ground: { state: demState, h0: Math.round(h0), elev: gC ? Math.round(rawH(V.pos.x, -V.pos.z) * 10) / 10 : null, above: Math.round((V.pos.y - hAt(V.pos.x, -V.pos.z)) * 10) / 10, base: Math.round(units[V.sp].gy * 10) / 10,
         water: water.visible, sea: wMask ? [Math.round(wMask[0].km2), wMask[1] ? Math.round(wMask[1].km2 * 10) / 10 : null] : null, shift: shift ? Math.round(Math.hypot(shift[0], shift[1])) : 0, wetUnits: wMask ? P.filter(p => wet(p[0], p[1])).length : null, wetStops: wMask ? SP.filter(q => wet(q.x, q.n)).length : null, src: [...demSrc].sort(), ms: demMs, px: gF ? Math.round(gF.px * 10) / 10 : gC ? Math.round(gC.px * 10) / 10 : null } }),
     go: (i, mode) => go(i - 1, mode || V.mode, true),
-    dispose() { alive = false; cancelAnimationFrame(raf); clearTimeout(hintT); window.removeEventListener('keydown', onKey, true); window.removeEventListener('resize', resize); scene.traverse(o => { if (o.geometry && !o.userData.shared) o.geometry.dispose(); }); [far.tex, mid.tex, near && near.tex, locP && locP.tex, gU.tNear.value, gU.tLoc.value, noise, bump, nrm, env, skyTex, coast && coast.tex].concat(wMask ? wMask.map(m => m && m.tex) : []).forEach(t => t && t.dispose()); gMat.dispose(); wm.dispose(); renderer.dispose(); el.remove(); H.resume(); if (fromBtn && fromBtn.isConnected) fromBtn.focus(); } };
+    dispose() { alive = false; cancelAnimationFrame(raf); clearTimeout(hintT); window.removeEventListener('keydown', onKey, true); window.removeEventListener('resize', resize); scene.traverse(o => { if (o.geometry && !o.userData.shared) o.geometry.dispose(); }); HI.all.concat(LO.all, iPed).forEach(m => m.dispose()); [white, pedMat, skyM].forEach(m => m.dispose()); sun.shadow.dispose(); envRT.dispose(); [far.tex, mid.tex, near && near.tex, locP && locP.tex, gU.tNear.value, gU.tLoc.value, noise, bump, nrm, coast && coast.tex].concat(wMask ? wMask.map(m => m && m.tex) : []).forEach(t => t && t.dispose()); gMat.dispose(); wm.dispose(); renderer.dispose(); el.remove(); H.resume(); if (fromBtn && fromBtn.isConnected) fromBtn.focus(); } };
   setTimeout(() => { const b = el.querySelector('.scn-back'); if (b) b.focus({ preventScroll: true }); }, 50);
   window.dispatchEvent(new CustomEvent('ww-scene', { detail: { open: true, farm: f.name } }));
 }
