@@ -129,7 +129,6 @@ function open(f, H, fromBtn, at) {
   el.innerHTML = `<canvas aria-label="${esc(L('站在風場裡環顧的 3D 畫面', '3D view from inside the wind farm'))}"></canvas>
     <div class="scn-bar"><button type="button" class="scn-back">↩ ${L('回到地球儀', 'Back to the globe')}</button><span class="scn-title">${esc(H.fname(f))}</span><span class="scn-sp"></span>
       <div class="sv-seg" role="group" aria-label="${esc(L('視角', 'Viewpoint'))}"><button type="button" data-v="eye" aria-pressed="true">${sea ? L('船上', 'On deck') : L('地面', 'Ground')}</button><button type="button" data-v="base" aria-pressed="false">${L('塔底仰望', 'Tower base')}</button><button type="button" data-v="nac" aria-pressed="false">${L('機艙頂', 'Nacelle top')}</button><button type="button" data-v="obl" aria-pressed="false">${L('俯瞰', 'Overview')}</button></div>
-      ${sea ? '' : `<a class="sv-gsv" href="https://www.google.com/maps/" target="_blank" rel="noopener" title="${esc(L('在 Google 地圖的街景開啟這個位置（另開分頁；附近有街景照片才看得到，那是 Google 的服務與影像）', 'Open this spot in Google Maps Street View (new tab; only where Google has photos nearby — its own service and imagery)'))}">${L('Google 街景', 'Google Street View')} ↗</a>`}
       <button type="button" data-v="link" aria-label="${esc(L('複製連結', 'Copy link'))}">🔗<span> ${L('複製連結', 'Copy link')}</span></button></div>
     <div class="sv-chip" role="status"></div>
     <div class="sv-map" aria-hidden="true"><canvas width="336" height="336"></canvas></div>
@@ -428,10 +427,6 @@ function open(f, H, fromBtn, at) {
   }
   el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const v = b.dataset.v; if (v === 'link') copyLink(); else if (!V.move || V.move.turn) { V.move = null; go(V.sp, v); } });
   el.querySelector('.scn-back').onclick = () => close();
-  const gsv = el.querySelector('.sv-gsv');                             // Google 街景：免金鑰的 Maps URL，帶目前的位置與朝向 · Google Street View through a keyless Maps URL with the current position and heading
-  if (gsv) { const href = () => { const ground = V.mode === 'eye' || V.mode === 'base', [lon, lat] = loc.ll(ground ? V.pos.x : P[V.sp][0], ground ? -V.pos.z : P[V.sp][1]);
-    gsv.href = 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + lat.toFixed(6) + ',' + lon.toFixed(6) + '&heading=' + Math.round((V.yaw / D2R % 360 + 360) % 360); };
-    gsv.addEventListener('pointerdown', href); gsv.addEventListener('focus', href); gsv.addEventListener('click', href); }
   // 說明與出處 · notes and credits
   const srcName = { us: L('USWTDB（美國風機資料庫，公有領域）', 'USWTDB (U.S. Wind Turbine Database, public domain)'), de: L('MaStR（© Bundesnetzagentur | Marktstammdatenregister）', 'MaStR (© Bundesnetzagentur | Marktstammdatenregister)'), dk: L('丹麥能源署風機登記檔（Energistyrelsen，Stamdataregister for vindkraftanlæg）', 'the Danish Energy Agency\'s turbine register (Energistyrelsen, Stamdataregister for vindkraftanlæg)'), osm: L('OpenStreetMap 志工標的位置（© OpenStreetMap 貢獻者，ODbL）', 'positions mapped by OpenStreetMap volunteers (© OpenStreetMap contributors, ODbL)') }[tb.src];
   const live = H.live(f);

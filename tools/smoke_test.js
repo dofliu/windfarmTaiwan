@@ -271,6 +271,10 @@ const ROUTES = [
     if (document.getElementById('g-btnNear').hidden) return 'globe: Near me button hidden';
     if (c.querySelectorAll('details.fscale .sctile').length !== 3 || !c.querySelector('details.fscale svg.scfig .scr')) return 'farm card: no turbine scale panel';
     if (innerWidth <= 640) { const d = document.querySelector('#g-drawer'); if (!d || !d.classList.contains('dh1')) return 'phone: the card did not open the drawer half way'; }
+    // 實景視角的入口在名稱正下方：卡片不必捲動就看得到（原本在最底下的動作列）· the way into the sea-level view sits right under the name, visible without scrolling the card
+    { const b = c.querySelector('.fscene'), h = c.querySelector('h3'); if (!b || !h) return 'farm card: no sea-level view button';
+      const r = b.getBoundingClientRect(), cr = c.getBoundingClientRect();
+      if (c.scrollTop !== 0 || r.top < h.getBoundingClientRect().bottom - 1 || r.bottom > Math.min(cr.bottom, innerHeight) || r.width < 80 || c.querySelector('.factions .fscene')) return 'farm card: the sea-level view button is not under the name (' + Math.round(r.top) + '–' + Math.round(r.bottom) + ' in a card ending at ' + Math.round(cr.bottom) + ')'; }
     // 手機工具列一行放得下（範圍、🔍、📍、圖層、⋯）· the phone toolbar fits on one row
     if (innerWidth <= 640 && document.getElementById('g-top').offsetHeight > 50) return 'phone: the globe toolbar wraps to a second row';
     // 近看的風場外圈要平躺在地面上（2026-12 曾因一行程式被併進註解而立起來，畫面多出兩條直線）· the close-up ring must lie flat
@@ -299,16 +303,14 @@ const ROUTES = [
     return '';
   }],
   ['#/global?f=Wanggong&sv=1&svp=2,base,200,40', 20000, async () => {
-    // 實景視角的連結帶著站點、視角與視線：打開就在第 2 站的塔底、朝向 200°、仰角 40°；塔底沒有導航盤；陸域風場有「Google 街景」連結（帶位置與朝向）；
+    // 實景視角的連結帶著站點、視角與視線：打開就在第 2 站的塔底、朝向 200°、仰角 40°；塔底沒有導航盤；
     // PageDown 走到下一站（視角不變），「複製連結」用的 svp 跟著變。場景留著不關，讓接下來的 axe 檢查看得到這一層
-    // the link carries stop, viewpoint and heading: it opens at the base of stop 2 facing 200° and 40° up; no pad at a tower base; onshore farms get the Google Street View
-    // link (position and heading); PageDown walks to the next stop with the same viewpoint and the svp of "Copy link" follows. The scene stays open for the axe pass that follows
+    // the link carries stop, viewpoint and heading: it opens at the base of stop 2 facing 200° and 40° up; no pad at a tower base;
+    // PageDown walks to the next stop with the same viewpoint and the svp of "Copy link" follows. The scene stays open for the axe pass that follows
     const pause = ms => new Promise(r => setTimeout(r, ms)), sc = document.getElementById('g-scene'), S = WW.scene;
     if (!sc || !S || !S.isOpen()) return 'scene link: not open';
     const v = S.view(); if (v.stop !== 2 || v.mode !== 'base' || v.heading !== 200 || v.pitch !== 40) return 'scene link: opened at ' + JSON.stringify(v);
     if (sc.querySelector('[data-v="base"]').getAttribute('aria-pressed') !== 'true' || !sc.querySelector('.sv-nav').hidden) return 'scene link: the viewpoint switch or the pad does not match the tower-base view';
-    const g = sc.querySelector('.sv-gsv'); if (!g) return 'scene: no Google Street View link on an onshore farm';
-    g.dispatchEvent(new Event('focus')); if (!/map_action=pano&viewpoint=-?[\d.]+,-?[\d.]+&heading=200$/.test(g.href)) return 'scene: Google Street View link is ' + g.href;
     // 焦點不在任何控制項上時按 ← 與 +：場景轉頭、拉近，後面看不到的地球儀不能跟著換年份（它自己的快捷鍵是 ← → 換年份、+ − 縮放）
     // ← and + with no control focused turn and zoom the scene; the hidden globe behind must not step its year (its own shortcuts are ← → for the year and + − to zoom)
     const G = WW.globe.api(), y0 = G.S.year; if (document.activeElement && document.activeElement.blur) document.activeElement.blur();

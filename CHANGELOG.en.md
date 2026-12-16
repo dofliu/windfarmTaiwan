@@ -15,6 +15,11 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.34.1 — 2026-12-16
+
+- Farm card: "🚢 Go out into the farm" ("🧭 Walk into the farm" on onshore farms) moved from the very bottom of the card to right under the name, as a solid, prominent button, so the way into the sea-level view no longer needs the whole card scrolled; on phones it shows as soon as the drawer is half open.
+- Removed: the "Google Street View ↗" link on onshore farms in the sea-level view.
+
 ## v3.34.0 — 2026-12-16
 
 - New: the globe's sea-level view now works like a street view. Stand inside the farm, drag to look around and scroll or pinch to zoom; every turbine has a stop beside it, and you move from stop to stop with the arrows on the pad at the bottom, by clicking a distant turbine, or with the keyboard (← → turn, ↑ go to the next stop in the direction you face, PageDown / PageUp next / previous stop, + − zoom). The stops are viewing positions set by this site from the turbine positions, not real roads or shipping routes.

@@ -4350,6 +4350,7 @@ function renderCard(it) {
     '<div class="gph" hidden><img alt=""><span class="cr"></span></div>' +
     '<div class="kick">' + tag + (yrs !== '' ? esc(String(yrs)) + ' · ' : '') + esc(cn) + '</div>' +
     '<h3>' + esc(title) + '</h3>' + (sub ? '<div class="csub">' + esc(sub) + '</div>' : '') +
+    (full && it.kind === 'farm' && real && !f.pipe && !LITE_NO_SCENE ? '<div class="fgo"><button type="button" class="fscene" title="' + esc(T('sceneT')) + '">' + esc(T(f.type === 'onshore' ? 'sceneOn' : 'sceneOff')) + '<span class="ar" aria-hidden="true">→</span></button></div>' : '') +   // 實景視角的入口：放在名稱下面，不必捲到卡片最底 · the way into the sea-level view, right under the name
     (it.story && desc ? '<p class="desc story"><b>' + esc(T('tourStory')[it.story]) + (TOUR ? ' · ' + (TOUR.i + 1) + ' / ' + TOUR.stops.length : '') + '</b>' + esc(desc) + '</p>' : '') +
     (spec ? '<div class="spec">' + spec + '</div>' : '') +
     (real ? vnWrap(fdHTML(f) + factsHTML(f)) : '') + (it.kind === 'turb' ? turbFacts(it.r) : '') +
@@ -4359,7 +4360,7 @@ function renderCard(it) {
     (posNote(f) ? '<p class="fnote pos">' + esc(posNote(f)) + '</p>' : '') +
     '<div class="lvslot">' + (f ? liveBoxFor(f) : (it.farm ? liveBoxFor(it.farm) : '')) + '</div>' +
     '<p class="wx">' + T('wikiLoading') + '</p><div class="links xl">' + links + '</div>' + rel +
-    (full && it.kind !== 'turb' ? '<div class="factions">' + (it.kind === 'farm' && real && !f.pipe && !LITE_NO_SCENE ? '<button type="button" class="fscene" title="' + esc(T('sceneT')) + '">' + esc(T(f.type === 'onshore' ? 'sceneOn' : 'sceneOff')) + '</button>' : '') + '<button type="button" class="fcopy">🔗 ' + esc(T(it.kind === 'ms' ? 'copyLinkMs' : it.kind === 'port' ? 'copyLinkPort' : it.kind === 'event' ? 'copyLinkEv' : 'copyLink')) + '</button>' +
+    (full && it.kind !== 'turb' ? '<div class="factions"><button type="button" class="fcopy">🔗 ' + esc(T(it.kind === 'ms' ? 'copyLinkMs' : it.kind === 'port' ? 'copyLinkPort' : it.kind === 'event' ? 'copyLinkEv' : 'copyLink')) + '</button>' +
       '<a class="freport" href="' + esc(reportURL(it)) + '" target="_blank" rel="noopener" title="' + esc(T('reportT')) + '">⚑ ' + esc(T('report')) + '</a></div>' : '');
   card.classList.add('show'); $('g-mapPane').classList.add('carded');
   if (PHONE && !same) drawerSet(TOUR ? 1 : Math.max(1, drawerHv));   // 手機：卡片進抽屜，至少半開（導覽時保持半開，地圖才看得到）
