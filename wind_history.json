@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T02:23:47+08:00",
+  "updated": "2026-12-19T02:30:44+08:00",
   "interval_min": 15,
   "points": [
     {
@@ -11997,39 +11997,39 @@
       "total": 4325.1
     },
     {
-      "t": "2026-12-19T02:10:00",
+      "t": "2026-12-19T02:20:00",
       "farms": {
-        "guanyuan": 19.2,
-        "taichungport": 13.2,
-        "wanggong": 7.7,
-        "changgong": 30.4,
-        "yunmai": 7.9,
-        "sihu": 5.5,
-        "tpc-other-on": 12.7,
-        "dapeng": 21.4,
-        "luwei": 18.2,
-        "guanwei": 17.3,
-        "zhongwei": 20.2,
-        "chuangwei": 31.4,
-        "xinyuan": 10.7,
+        "guanyuan": 15.6,
+        "taichungport": 16.5,
+        "wanggong": 12.1,
+        "changgong": 28.3,
+        "yunmai": 6.5,
+        "sihu": 6.8,
+        "tpc-other-on": 14.5,
+        "dapeng": 20.1,
+        "luwei": 21.8,
+        "guanwei": 20.9,
+        "zhongwei": 28.0,
+        "chuangwei": 26.9,
+        "xinyuan": 12.4,
         "changpin": 0.0,
-        "ppa-other-on": 39.3,
-        "offshore1": 85.7,
-        "offshore2": 41.1,
-        "formosa1": 108.6,
-        "formosa2": 307.4,
-        "wo1": 485.8,
-        "wo2": 279.2,
-        "wo4": 356.0,
-        "wonan": 205.6,
+        "ppa-other-on": 40.9,
+        "offshore1": 87.4,
+        "offshore2": 41.3,
+        "formosa1": 113.4,
+        "formosa2": 318.8,
+        "wo1": 486.1,
+        "wo2": 280.6,
+        "wo4": 354.1,
+        "wonan": 202.3,
         "fang1": 91.8,
-        "fang2": 388.4,
-        "yunhu": 312.2,
-        "yunxi": 318.9,
-        "zhongneng": 254.6,
-        "longA": 260.2,
-        "longB": 139.5,
-        "longC": 481.5
+        "fang2": 388.1,
+        "yunhu": 307.4,
+        "yunxi": 326.8,
+        "zhongneng": 257.6,
+        "longA": 261.1,
+        "longB": 139.6,
+        "longC": 476.6
       },
       "wind": {
         "guanyuan": 5.3,
@@ -12064,7 +12064,7 @@
         "longB": 10.1,
         "longC": 10.1
       },
-      "total": 4371.6
+      "total": 4404.3
     }
   ]
 }
