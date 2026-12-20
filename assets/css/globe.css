@@ -263,6 +263,11 @@
   #g-mapPane.gtight:has(#g-msPanel:not(.collapsed)) #g-attr,#g-mapPane.gtight.carded #g-attr{left:16px}
   #g-mapPane.gtight:has(#g-msPanel:not(.collapsed)) #g-hint,#g-mapPane.gtight.carded #g-hint{visibility:hidden}
   #g-mapPane.gattr2:has(#g-msPanel:not(.collapsed)) #g-legStack,#g-mapPane.gattr2.carded #g-legStack{bottom:46px}
+  /* 面板收起、沒有卡片（.gfree，layAttr 設定）：同樣的規則，排到地圖右緣 · panel folded and no card (.gfree, set by layAttr): the same rules up to the map's right edge */
+  #g-mapPane.gfree #g-attr{left:var(--gattl,514px);max-width:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #g-mapPane.gfree.gtight #g-attr{left:16px}
+  #g-mapPane.gfree.gtight #g-hint{visibility:hidden}
+  #g-mapPane.gfree.gattr2 #g-legStack{bottom:46px}
 }
 #globe.touring #g-nav{right:368px}
 /* 播放時的里程碑字幕與年份亮光 · milestone captions and the year flash while playing */

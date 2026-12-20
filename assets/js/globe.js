@@ -721,14 +721,22 @@ function updateAttr() {
    right only for the Chinese hint on a full-width map of 1440 px or more: on a narrower map it went negative and the attribution became a one-character-wide column
    (the split view since 3.32.0). */
 const DOCK_W = 366;                                       // 貼齊右緣的面板 356 px＋間距 · the docked panel (356 px) plus the gap
+/* 面板收起、也沒有卡片時（.gfree）出處列排到地圖右緣，規則相同：分割檢視自動收起面板後，地圖只剩 3/5 寬，原本「靠右、最寬一半」的出處列會疊到提示上。
+   With the panel folded and no card (.gfree) the attribution runs to the map's right edge under the same rules: once the split view folds the panel the map is
+   only 3/5 of the width, and the old "right-aligned, half the width" attribution ran into the hint. */
+const attrDock = pane => innerWidth >= 901 && (pane.classList.contains('carded') || !$('g-msPanel').classList.contains('collapsed'));
+let attrDocked = null;
 function layAttr() {
   const pane = $('g-mapPane'), hint = $('g-hint'), at = $('g-attr'); if (!pane || !hint || !at || at.parentNode !== pane) return;   // 手機的出處列在把手列裡 · on phones it lives in the drawer
   const nat = (el, css) => { const keep = el.style.cssText; el.style.cssText = keep + ';' + css; const w = el.offsetWidth; el.style.cssText = keep; return w; };   // 不換行時的寬度 · width on one line
+  attrDocked = attrDock(pane);
+  const rgt = attrDocked ? DOCK_W : 10;
   // 出處列的左緣：提示的右邊，而且不壓到左下角的圖例（寬 330 px）· its left edge: past the hint and clear of the legends in the bottom-left corner (330 px wide)
   const from = Math.max(16 + nat(hint, 'white-space:nowrap') + 19, 354), tw = nat(at, 'left:auto;max-width:none;display:block;white-space:nowrap');
-  const room = pane.clientWidth - DOCK_W - from, full = pane.clientWidth - DOCK_W - 16;      // 提示右邊剩下的寬度、整行的寬度 · the room past the hint, and the whole line
+  const room = pane.clientWidth - rgt - from, full = pane.clientWidth - rgt - 16;      // 提示右邊剩下的寬度、整行的寬度 · the room past the hint, and the whole line
   const tight = room < tw / 2 + 36;                         // 兩行各約一半，另留一個詞的餘裕 · half the text per line plus room for one word
   pane.style.setProperty('--gattl', from + 'px');
+  pane.classList.toggle('gfree', !attrDocked);
   pane.classList.toggle('gtight', tight);
   pane.classList.toggle('gattr2', tight && tw > full - 1);      // 整行還是要兩行：左下角的圖例往上讓一行 · two lines even on the whole line: the legends move up one line
 }
@@ -845,6 +853,9 @@ function countryAt(lon, lat) {
 
 /* ================= high-resolution detail patch (sharp coasts; Esri tiles when zoomed in) ================= */
 const PW = 2048, PH = 2048;
+// 補丁不超過這個緯度跨度時才畫 1:50m 海岸遮罩與 Esri 圖磚（3.37 起依鏡頭看得到的範圍決定補丁大小，台灣、日本這種國家視角約 30–55°，也有圖磚；圖磚層級至少 5，再粗就和全球底圖差不多）
+// coast mask and Esri tiles only when the patch spans at most this many degrees of latitude (since 3.37 the patch follows the visible ground, about 30–55° for country views such as Taiwan or Japan; tiles from zoom 5 up, coarser ones add nothing to the global basemap)
+const TILE_SPAN = 60;
 // 斜看地球時底圖不糊：用顯示卡支援的最大非等向過濾（最多 8）· sharper basemap at grazing angles: the GPU's max anisotropy, up to 8
 const ANISO = () => Math.min(8, (renderer && renderer.capabilities.getMaxAnisotropy()) || 4);
 let patchCanvas, patchTex, patchMat, patch = null, patchInfo = null, lastPatchT = 0, tileAttrOn = false;
@@ -862,11 +873,58 @@ function getTile(z, x, y, cb) {
   if (t) { if (t.ok) return t.img; if (!t.failed) t.cbs.push(cb); return null; }
   const img = new Image(); img.crossOrigin = 'anonymous';
   t = { img, ok: false, failed: false, cbs: [cb] }; tileCache.set(key, t);
-  img.onload = () => { t.ok = true; t.cbs.forEach(f => f(key)); t.cbs = []; };
+  img.onload = () => { if (key.startsWith('relief/')) t.sh = shadeMask(img); t.ok = true; t.cbs.forEach(f => f(key)); t.cbs = []; };
   img.onerror = () => { t.failed = true; t.cbs = []; };
   img.src = tileURL(z, x, y);
   if (tileCache.size > 400) { const k0 = tileCache.keys().next().value; tileCache.delete(k0); }
   return null;
+}
+/* World_Hillshade 的平地約 250、背光坡最暗約 100，直接以色彩增值疊上去幾乎看不出起伏（3.36 以前放大後的陸地是一片平灰）。
+   改成只有陰影的遮罩：黑色、不透明度隨背光程度增加，疊在底圖上像地圖集的暈渲；讀不到像素（跨來源）時退回色彩增值。
+   World_Hillshade is about 250 on flat ground and about 100 on the darkest slopes, so a plain multiply barely shows the relief (before 3.37 the land
+   was a flat grey when zoomed in). Turn each tile into a shadow-only mask, black with an opacity that grows with the shading, like an atlas's hill shading;
+   fall back to the multiply if the pixels cannot be read. */
+function shadeMask(img) {
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, 256, 256);
+    const d = g.getImageData(0, 0, 256, 256), a = d.data;
+    for (let i = 0; i < a.length; i += 4) { const s = Math.max(0, 246 - a[i + 1]) / 140; a[i] = a[i + 1] = a[i + 2] = 0; a[i + 3] = Math.min(215, 255 * Math.pow(s, 0.75)); }
+    g.putImageData(d, 0, 0); return c;
+  } catch (e) { return null; }
+}
+/* 補丁邊緣 6% 漸漸透明，接到全球底圖時看不出接縫（拉近斜看到地平線時，補丁蓋不到遠處）· the patch's outer 6% fades out, so the seam with the global basemap does not show (tilted close views see past the patch) */
+function featherTex() {
+  const n = 128, c = document.createElement('canvas'); c.width = c.height = n;
+  const g = c.getContext('2d'), d = g.createImageData(n, n), a = d.data, ramp = t => { t = clamp(t / 0.06, 0, 1); return t * t * (3 - 2 * t); };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const u = (x + 0.5) / n, v = (y + 0.5) / n, k = Math.round(255 * ramp(Math.min(u, 1 - u)) * ramp(Math.min(v, 1 - v))), i = (y * n + x) * 4;
+    a[i] = a[i + 1] = a[i + 2] = k; a[i + 3] = 255;
+  }
+  g.putImageData(d, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t;
+}
+/* 鏡頭看得到的地面範圍：畫面上 5×5 個點的射線打到地面的經緯度外框（相對於 fc 的度數，每一點最遠算到 cap 度）。
+   斜看時畫面上角常越過地平線（台灣視角就是），那幾條射線略過：地平線附近的地面在畫面上被壓得很扁，交給全球底圖與羽化邊緣。中心打不到地面時傳回 null。
+   The visible ground: the box around where rays through a 5×5 grid on the screen meet the ground (degrees relative to fc, each point at most cap degrees away).
+   Tilted views often look past the horizon at the top corners (the Taiwan view does); those rays are skipped, since the ground near the horizon is squeezed thin
+   on screen and left to the global basemap and the feathered edge. null when the centre ray misses the ground. */
+const _fpRay = new THREE.Raycaster(), _fpV = new THREE.Vector2(), _fpHit = new THREE.Vector3(), _fpSph = new THREE.Sphere(new THREE.Vector3(), R), _fpPl = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const FP_T = [-1, -0.5, 0, 0.5, 1];
+function footprint(fc, cap) {
+  camera.updateMatrixWorld();
+  const b = { la0: 0, la1: 0, lo0: 0, lo1: 0 };
+  let hits = 0;
+  for (const y of FP_T) for (const x of FP_T) {
+    _fpRay.setFromCamera(_fpV.set(x, y), camera);
+    const p = S.mode === 'globe' ? _fpRay.ray.intersectSphere(_fpSph, _fpHit) : _fpRay.ray.intersectPlane(_fpPl, _fpHit);
+    if (!p) { if (x === 0 && y === 0) return null; continue; }
+    hits++;
+    const ll = xyzToLonLat(p), dla = clamp(ll.lat - fc.lat, -cap, cap); let dlo = ll.lon - fc.lon; if (dlo > 180) dlo -= 360; else if (dlo < -180) dlo += 360;
+    dlo = clamp(dlo, -cap / Math.max(0.25, Math.cos(fc.lat * D2R)), cap / Math.max(0.25, Math.cos(fc.lat * D2R)));
+    b.la0 = Math.min(b.la0, dla); b.la1 = Math.max(b.la1, dla); b.lo0 = Math.min(b.lo0, dlo); b.lo1 = Math.max(b.lo1, dlo);
+  }
+  return hits >= 9 ? b : null;
 }
 function drawTileInto(g, img, z, x, y, P) {
   // Web Mercator 圖磚 → 等距圓柱 patch：垂直分 8 條分別換算緯度，誤差可忽略
@@ -894,7 +952,8 @@ function landPath(g, lon0, lat0, lon1, lat1, P) {
 function coastMask(g, lon0, lat0, lon1, lat1, P, landLift, seaDeepen) {
   g.save();
   const lt = GT !== 'dark';                     // 淺色：陸地提成淡綠、海面加天空藍，不壓暗 · light: pale green land, sky-blue sea, no darkening
-  if (landLift > 0 && landPath(g, lon0, lat0, lon1, lat1, P)) { g.fillStyle = (lt ? 'rgba(226,238,210,' : 'rgba(150,166,188,') + landLift + ')'; g.fill('nonzero'); }
+  // 深色：陸地提成底圖的暖灰褐（3.37 以前是偏藍的灰，放大後陸地像一片藍灰）· dark: the basemap's warm grey-brown (a bluish grey before 3.37)
+  if (landLift > 0 && landPath(g, lon0, lat0, lon1, lat1, P)) { g.fillStyle = (lt ? 'rgba(226,238,210,' : 'rgba(140,137,118,') + landLift + ')'; g.fill('nonzero'); }
   g.beginPath(); g.rect(0, 0, PW, PH); landPath2(g); g.fillStyle = (lt ? 'rgba(150,205,236,' : 'rgba(10,14,20,') + seaDeepen + ')'; g.fill('evenodd');
   g.restore();
   function landPath2(gg) {                       // 同一批多邊形接在外框後面，用 evenodd 只填海面 · the same rings after the frame, evenodd fills the sea only
@@ -917,11 +976,17 @@ function drawPatch(lon0, lat0, lonSpan, latSpan) {
     const iw = img.naturalWidth, ih = img.naturalHeight;
     const sy0 = (90 - lat1) / 180 * ih, sh = latSpan / 180 * ih;
     const seg = (a, b, dx) => { const sx0 = (a + 180) / 360 * iw, sw = (b - a) / 360 * iw; g.drawImage(img, sx0, sy0, sw, sh, dx, 0, (b - a) * P.sx, PH); };
+    // 放大超過約 1.6 倍時底圖的 JPEG 8×8 方塊會變成一格格的色塊（台灣視角的中央山脈）：依放大倍數略為模糊，細節交給之後疊上的圖磚
+    // past about 1.6× the basemap's 8×8 JPEG blocks show as steps (the Central Range in the Taiwan view): blur by the magnification and leave the detail to the tiles
+    const mag = (PW / lonSpan) / (iw / 360);
+    g.imageSmoothingQuality = 'high';
+    if (mag > 1.6 && 'filter' in g) g.filter = 'blur(' + Math.min(5, mag * 0.5).toFixed(1) + 'px)';
     if (lon0 < -180) { seg(lon0 + 360, 180, 0); seg(-180, lon1, (-180 - lon0) * P.sx); }
     else if (lon1 > 180) { seg(lon0, 180, 0); seg(-180, lon1 - 360, (180 - lon0) * P.sx); }
     else seg(lon0, lon1, 0);
+    if ('filter' in g) g.filter = 'none';
     // 拉近時底圖貼圖只有每像素約 10 km，海岸是一團模糊、低地與淺海幾乎同色：用 1:50m 陸地多邊形把海岸畫清楚（陸地略提亮、海面略壓暗），圖磚之後再疊上
-    if (latSpan <= 25 && lon0 >= -180 && lon1 <= 180 && (S.base === 'relief' || S.base === 'sat')) coastMask(g, lon0, lat0, lon1, lat1, P, S.base === 'relief' ? 0.26 : 0, S.base === 'relief' ? 0.3 : 0.22);
+    if (latSpan <= TILE_SPAN && lon0 >= -180 && lon1 <= 180 && (S.base === 'relief' || S.base === 'sat')) coastMask(g, lon0, lat0, lon1, lat1, P, S.base === 'relief' ? (GT === 'dark' ? 0.18 : 0.26) : 0, S.base === 'relief' ? 0.3 : 0.22);
   } else {
     g.fillStyle = GTP[GT].ocean; g.fillRect(0, 0, PW, PH);
     g.fillStyle = GTP[GT].land;
@@ -935,15 +1000,16 @@ function drawPatch(lon0, lat0, lonSpan, latSpan) {
   }
   patchTex.needsUpdate = true;
   tileAttrOn = false;
-  if (S.base === 'plain' || S.base === 'wind' || latSpan > 30 || (GT === 'comic' && S.base === 'relief')) { updateAttr(); return; }   // 風速底圖沒有對應的高解析圖磚；漫畫維持平塗 · comic stays flat
-  // 圖磚：地形＝World_Hillshade 以色彩增值疊在深色地形上（海面不變）；衛星＝World_Imagery 再略為壓暗
+  if (S.base === 'plain' || S.base === 'wind' || latSpan > TILE_SPAN || (GT === 'comic' && S.base === 'relief')) { updateAttr(); return; }   // 風速底圖沒有對應的高解析圖磚；漫畫維持平塗 · comic stays flat
+  // 圖磚：地形＝World_Hillshade 轉成陰影遮罩疊在地形底圖上（shadeMask）；衛星＝World_Imagery 再略為壓暗
   let z = Math.floor(Math.log2(PW / lonSpan * 360 / 256)) - (isTouch ? 1 : 0);
-  z = clamp(z, 3, S.base === 'sat' ? 17 : 15);
+  if (z < 5) { updateAttr(); return; }
+  z = Math.min(z, S.base === 'sat' ? 17 : 15);
   const n = Math.pow(2, z);
   const merc = lat => (1 - Math.log(Math.tan(clamp(lat, -85, 85) * D2R) + 1 / Math.cos(clamp(lat, -85, 85) * D2R)) / Math.PI) / 2 * n;
   const x0 = Math.floor((lon0 + 180) / 360 * n), x1 = Math.floor((lon1 + 180) / 360 * n);
   const y0 = Math.floor(merc(lat1)), y1 = Math.floor(merc(lat0));
-  if ((x1 - x0 + 1) * (y1 - y0 + 1) > 100) { updateAttr(); return; }     // 2048 px 的 patch 最多約 9×9 張 256 px 圖磚
+  if ((x1 - x0 + 1) * (y1 - y0 + 1) > 110) { updateAttr(); return; }     // 2048 px 的 patch 約 9×9 張 256 px 圖磚，高緯度多幾列 · about 9×9 tiles of 256 px, a few more rows at high latitudes
   const myInfo = patchInfo;
   let any = false;
   for (let x = x0; x <= x1; x++) for (let y = Math.max(0, y0); y <= Math.min(n - 1, y1); y++) {
@@ -956,6 +1022,7 @@ function drawPatch(lon0, lat0, lonSpan, latSpan) {
     if (!im) return;
     g.save();
     if (S.base === 'sat') { drawTileInto(g, im, z, x, y, P); g.globalAlpha = 0.08; g.fillStyle = '#000'; const lonW = x / n * 360 - 180; g.fillRect((lonW - lon0) * P.sx, 0, 360 / n * P.sx, PH); }
+    else if (t && t.sh) { g.globalAlpha = GT === 'dark' ? 0.92 : 0.62; drawTileInto(g, t.sh, z, x, y, P); }
     else { g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.9; drawTileInto(g, im, z, x, y, P); }
     g.restore();
     patchDirty = true;
@@ -968,7 +1035,7 @@ function updatePatch(now) {
   if (!patchCanvas) {
     patchCanvas = document.createElement('canvas'); patchCanvas.width = PW; patchCanvas.height = PH;
     patchTex = new THREE.CanvasTexture(patchCanvas); patchTex.anisotropy = ANISO();
-    patchMat = new THREE.MeshPhongMaterial({ map: patchTex, shininess: 8, specular: 0x1d2025 });
+    patchMat = new THREE.MeshPhongMaterial({ map: patchTex, alphaMap: featherTex(), transparent: true, shininess: 8, specular: 0x1d2025 });
     nightPatch(patchMat, NIGHT_U.geoP);
   }
   if (patchDirty) { patchTex.needsUpdate = true; patchDirty = false; }
@@ -977,19 +1044,33 @@ function updatePatch(now) {
   if (alt > limit) { if (patch && patch.visible) { patch.visible = false; updateAttr(); } patchInfo = null; return; }
   if (now - lastPatchT < 300 && patchInfo) { if (patch) patch.visible = true; return; }
   const fc = focusLonLat();
-  const latSpan = clamp(alt * 0.6 * 6.5, 0.8, 80);
-  const lonSpan = Math.min(170, latSpan / Math.max(0.25, Math.cos(fc.lat * D2R)));
-  if (patchInfo && patchInfo.mode === S.mode && patchInfo.base === S.base && Math.abs(fc.lat - patchInfo.clat) < patchInfo.latSpan * 0.18 && Math.abs(fc.lon - patchInfo.clon) < patchInfo.lonSpan * 0.18
-     && latSpan / patchInfo.latSpan > 0.62 && latSpan / patchInfo.latSpan < 1.5) { if (patch) patch.visible = true; return; }
+  /* 補丁大小：以前一律是鏡頭高度的 3.9 倍（台灣視角約 70°，2048 px 只比全球底圖細一點）。現在先算畫面上看得到的地面離中心多遠，
+     補丁只蓋到那裡再多 35%（解析度約高一倍）；看得到地平線時遠處交給全球底圖，維持原本的大小，邊緣羽化接上。
+     Patch size: it used to be 3.9× the camera height (about 70° in the Taiwan view, so 2048 px were barely finer than the global basemap). Now it covers the
+     ground actually on screen plus 35% (about twice the resolution); when the horizon is in view the far side is left to the global basemap at the old size,
+     and the feathered edge joins the two. */
+  const byAlt = clamp(alt * 0.6 * 6.5, 0.8, 80), fb = footprint(fc, byAlt / 2);
+  let c = fc, need = Infinity;
+  if (fb) {                                   // 斜看時前方看得遠、後方近：補丁中心移到看得到的範圍中央 · tilted views see far ahead and little behind: centre on the visible box
+    c = { lat: fc.lat + (fb.la0 + fb.la1) / 2, lon: ((fc.lon + (fb.lo0 + fb.lo1) / 2 + 540) % 360) - 180 };
+    need = Math.max(fb.la1 - fb.la0, (fb.lo1 - fb.lo0) * Math.cos(c.lat * D2R)) * 1.35;
+  }
+  const fitted = need < byAlt, latSpan = clamp(fitted ? need : byAlt, 0.8, 80);
+  if (!fitted) c = fc;
+  const lonSpan = Math.min(170, latSpan / Math.max(0.25, Math.cos(c.lat * D2R)));
+  // 補丁還蓋得住畫面（中心移動不到 7%／18%，大小比在範圍內）就沿用 · keep the patch while it still covers the view
+  const mv = fitted ? 0.07 : 0.18, lo = 0.62, hi = fitted ? 1.15 : 1.5;
+  if (patchInfo && patchInfo.mode === S.mode && patchInfo.base === S.base && Math.abs(c.lat - patchInfo.clat) < patchInfo.latSpan * mv && Math.abs(c.lon - patchInfo.clon) < patchInfo.lonSpan * mv
+     && latSpan / patchInfo.latSpan > lo && latSpan / patchInfo.latSpan < hi) { if (patch) patch.visible = true; return; }
   lastPatchT = now;
-  const lat0 = clamp(fc.lat - latSpan / 2, -89.5, 89.5 - latSpan), lon0 = fc.lon - lonSpan / 2;
-  patchInfo = { mode: S.mode, base: S.base, clat: fc.lat, clon: fc.lon, latSpan, lonSpan };
+  const lat0 = clamp(c.lat - latSpan / 2, -89.5, 89.5 - latSpan), lon0 = c.lon - lonSpan / 2;
+  patchInfo = { mode: S.mode, base: S.base, clat: c.lat, clon: c.lon, latSpan, lonSpan };
   NIGHT_U.geoP.value.set(lon0, lat0, lonSpan, latSpan);
   drawPatch(lon0, lat0, lonSpan, latSpan);
   let geo;
   if (S.mode === 'globe') geo = new THREE.SphereGeometry(R, 72, 72, (lon0 + 180) * D2R, lonSpan * D2R, (90 - (lat0 + latSpan)) * D2R, latSpan * D2R);
   else { geo = new THREE.PlaneGeometry(lonSpan * FS, latSpan * FS); geo.rotateX(-Math.PI / 2); geo.translate((lon0 + lonSpan / 2) * FS, 0, -(lat0 + latSpan / 2) * FS); }
-  if (!patch) { patch = new THREE.Mesh(geo, patchMat); scene.add(patch); }
+  if (!patch) { patch = new THREE.Mesh(geo, patchMat); patch.renderOrder = -1; scene.add(patch); }   // 半透明（羽化）但要比其他半透明圖層先畫 · translucent for the feather, but drawn before the other translucent layers
   else { patch.geometry.dispose(); patch.geometry = geo; }
   patch.visible = true;
   updateAttr();
@@ -1658,7 +1739,7 @@ function farmView(f) {
   };
   cut($('g-top'), 'top');
   if (PHONE) y1 = Math.min(y1, Hp * 0.48);                           // 抽屜半開占 52% · drawer at half height
-  else { const c = $('g-infoCard'); if (c.classList.contains('show')) cut(c, 'right'); }
+  else { const c = $('g-infoCard'), pn = $('g-msPanel'); if (c.classList.contains('show')) cut(c, 'right'); else if (!pn.classList.contains('collapsed')) cut(pn, 'right'); }
   if (x1 - x0 < 120 || y1 - y0 < 120) { x0 = 0; x1 = Wp; y0 = 0; y1 = Hp; }
   const fpx = (Hp / 2) / Math.tan(camera.fov * D2R / 2);
   const a = S.mode === 'globe' ? 1 : 0.95, dep = Math.PI / 2 - a;  // 傾角與俯角 · tilt and depression
@@ -1668,7 +1749,7 @@ function farmView(f) {
   const h = D * Math.cos(a), b = D * Math.sin(a);
   const dlt = Math.atan(((Hp / 2) - (y0 + y1) / 2) / fpx);
   const tf = Math.max(0.12, dep - dlt), x = h / Math.tan(tf) - b;   // 注視點往鏡頭方向（南）移 x · look-at point moved x towards the camera (south)
-  const dist = Math.hypot(h, b + x), sx = ((Wp / 2) - (x0 + x1) / 2) / fpx * dist;   // 往東移，風場就落在左邊 · east shift puts the farm left
+  const dist = Math.hypot(h, b + x), sx = ((Wp / 2 - viewOffTarget()) - (x0 + x1) / 2) / fpx * dist;   // 往東移，風場就落在左邊；畫面中心已因貼齊右緣的面板左移（stepViewOff）· east shift puts the farm left; the image centre already moved left for a docked panel
   const kmLat = 110.574, kmLon = 111.32 * Math.cos(cl.lat * D2R);
   return { lon: cl.lon + sx / KM / kmLon, lat: cl.lat - x / KM / kmLat, alt: D };
 }
@@ -1695,6 +1776,38 @@ function syncRenderCamera(dt) {
   }
   const near = clamp(alt * 0.2, 0.004, 5), far = S.mode === 'globe' ? (R + alt) * 2.2 + 60 : Math.max(1500, alt * 6);
   if (Math.abs(camera.near - near) > near * 0.05 || camera.far !== far) { camera.near = near; camera.far = far; camera.updateProjectionMatrix(); }
+  stepViewOff(dt);
+}
+/* 桌機上畫面的中心移到沒被遮住那一塊的中央（camera.setViewOffset）：概況面板或卡片貼齊右緣、蓋住地圖大半高度時往左移，左上角的數字區算一半寬
+   （3.36 以前地球置中在整個地圖，台灣視角偏到面板旁邊）。滑過、點選、標籤與補丁範圍都用同一個 camera 投影，不必另外換算；farmView 扣掉這段位移。
+   On desktop the image centre moves to the middle of the unobstructed part (camera.setViewOffset): left when the profile panel or a card is docked to the
+   right edge over most of the map's height, with half the width of the figures in the top-left corner counted too (before 3.37 the globe was centred on the
+   whole map and the Taiwan view sat next to the panel). Hover, picking, labels and the patch footprint all project through the same camera; farmView
+   subtracts the shift. */
+let viewOff = 0, viewOffT = 0, viewOffApplied = null;
+function viewOffTarget() {
+  if (PHONE || TOUR || innerWidth < 901) return 0;
+  const pane = $('g-mapPane'); if (!pane) return 0;
+  const pr = pane.getBoundingClientRect(); let w = 0;
+  for (const id of ['g-msPanel', 'g-infoCard']) {
+    const el = $(id); if (!el || el.offsetParent === null) continue;
+    const b = el.getBoundingClientRect();
+    if (b.width > 2 && pr.right - b.right < 4 && b.height > pr.height * 0.6 && b.width < pr.width * 0.5) w = Math.max(w, b.width);
+  }
+  // 左上角的年份與數字（#g-hud，最寬 380 px）也占掉左邊一塊：算一半，平板寬度與分割檢視時台灣才不會落在數字底下（沒有面板時中心反而往右移）；
+  // 用上限而不是量到的寬度，數字變長時地圖不會跟著跳
+  // the year and figures in the top-left corner (#g-hud, at most 380 px wide) take part of the left side too: count half of it, so on tablets and in the split
+  // view Taiwan does not sit under the figures (with no panel the centre moves right instead); the cap rather than the measured width, so the map does not
+  // jump when the figures get longer
+  const hud = $('g-hud'), l = hud && hud.offsetParent !== null ? Math.min(380, pr.width * 0.6) / 2 : 0;
+  return Math.round((w - l) / 2);
+}
+function stepViewOff(dt) {
+  viewOff += (viewOffT - viewOff) * Math.min(1, dt * 5); if (Math.abs(viewOffT - viewOff) < 0.3) viewOff = viewOffT;
+  const k = Math.round(viewOff * 2) / 2 + 'x' + W + 'x' + H;
+  if (k === viewOffApplied) return;
+  viewOffApplied = k;
+  if (viewOff) camera.setViewOffset(W, H, viewOff, 0, W, H); else camera.clearViewOffset();
 }
 
 /* 自動旋轉：以秒計速（與畫面更新率無關），任何範圍、兩種模式都有效。
@@ -2288,7 +2401,7 @@ function renderFarmResults(force) {
     m.onclick = () => { SQ.limit += 300; renderFarmResults(true); }; box.appendChild(m);
   }
 }
-function expandPanel() { const pn = $('g-msPanel'); if (pn.classList.contains('collapsed')) { pn.classList.remove('collapsed'); $('g-msToggle').textContent = '–'; } if (PHONE && drawerHv === 0) drawerSet(1); }
+function expandPanel() { const pn = $('g-msPanel'); S.splitFold = false; if (pn.classList.contains('collapsed')) { pn.classList.remove('collapsed'); $('g-msToggle').textContent = '–'; } if (PHONE && drawerHv === 0) drawerSet(1); }
 /* ================= 地圖按鈕：拉近、拉遠、回正、回到全世界 =================
    觸控板、單手拿手機、簡報筆與展覽觸控螢幕都不方便用滾輪或雙指；鍵盤是 + − Home。回正：有打開的風場就重新對準那座風場，
    否則對準目前的範圍，一律朝北（平面模式的指針跟著方位轉）。
@@ -2706,6 +2819,8 @@ function collectUiRects() {
   const pr = $('g-mapPane').getBoundingClientRect();
   // 手機另有底部抽屜與浮動工具列 · phone: drawer and floating toolbar too
   ['g-hud', 'g-legStack', 'g-msPanel', 'g-infoCard', 'g-drawer', 'g-top', 'g-nav'].forEach(id => { const el = $(id); if (!el || el.offsetParent === null) return; const b = el.getBoundingClientRect(); if (b.width) uiRects.push([b.left - pr.left, b.top - pr.top, b.right - pr.left, b.bottom - pr.top]); });
+  viewOffT = viewOffTarget();
+  if (attrDock($('g-mapPane')) !== attrDocked) layAttr();       // 面板收起／展開、卡片開關時重排出處列 · re-lay the attribution when the panel folds or a card opens or closes
 }
 const underUi = q => uiRects.some(r => q.x > r[0] - 6 && q.x < r[2] + 6 && q.y > r[1] - 6 && q.y < r[3] + 6);
 let PT_ORDER = null;
@@ -4774,6 +4889,14 @@ function setPlaying(p) { if (p && S.year >= Y1) S.year = Y0; if (p && TOUR) tour
 function setView(v) {
   if (!renderer) v = 'bars';
   S.view = v; const st = $('g-stage'); st.className = v === 'map' ? 'mapOnly' : v === 'bars' ? 'barOnly' : 'split';
+  /* 桌機的分割檢視：概況面板先收合成標題列（右邊的長條圖已有排名與數字，展開的面板會蓋住地圖上方約一半、區域的中央）；回到整頁地圖時，使用者沒動過就展開回來
+     desktop split view: the profile panel starts folded to its header (the bars already give the ranking and figures, and the open panel covered the top half
+     of the map, the region's middle); back on the full map it opens again unless the user changed it */
+  if (!PHONE && window.innerWidth >= 901) {
+    const pn = $('g-msPanel');
+    if (v === 'split' && !pn.classList.contains('collapsed')) { pn.classList.add('collapsed'); $('g-msToggle').textContent = '+'; S.splitFold = true; }
+    else if (v !== 'split' && S.splitFold) { S.splitFold = false; if (pn.classList.contains('collapsed')) { pn.classList.remove('collapsed'); $('g-msToggle').textContent = '–'; } }
+  }
   document.querySelectorAll('#g-viewSeg button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   setTimeout(() => { resize(); updateBars(true); }, 30);
   zonesVisible(); renderZoneLegend(); cvgVisible(); renderCvgLegend(); indVisible(); renderIndLegend();
@@ -5889,16 +6012,28 @@ function openCompare(isos) {
   renderCompare();
   syncURL();
 }
-function cmpLine(list, y) {
-  const W = 560, H = 150, PL = 44, PR = 8, PT = 8, PB = 18, n = YEARS.length;
+function cmpLine(list, y, Wc) {
+  // 線尾直接標國名（3.37 起；之前只有上方選單與表頭的小色塊，台灣與丹麥的線貼在一起時分不出來）：文字用內文色，旁邊一小段同色線表示是哪一條；
+  // 標籤由上往下排、至少相隔 11 px · each line is named at its end (since 3.37; before, only the small swatches above and in the table told the lines apart):
+  // ink-coloured text with a short stroke in the series colour, stacked top to bottom at least 11 px apart
+  const lab = list.map(c => cname(c)), PRL = Math.min(120, Math.max(...lab.map(s => textW(s, 10))) + 22);
+  // 圖的座標寬度跟著容器（側欄約 310 px、放大後約 600 px），字級才會是實際的 9–10 px；以前固定 560，側欄裡的字縮成 5 px · the drawing width follows the container (about 310 px in the side panel, 600 enlarged) so the 9–10 px text stays that size; a fixed 560 shrank it to 5 px in the side panel
+  const W = Wc ? clamp(Math.round(Wc), 280, 640) : 560, H = clamp(Math.round(W * 0.34), 120, 190), PL = 40, PR = PRL, PT = 8, PB = 18, n = YEARS.length;
   const max = Math.max(1, ...list.map(c => Math.max(...c.on.map((v, i) => v + c.off[i]))));
   const X = i => PL + i / (n - 1) * (W - PL - PR), Yv = v => PT + (H - PT - PB) * (1 - v / max);
+  const ends = list.map((c, k) => ({ k, y: Yv(c.on[n - 1] + c.off[n - 1]) })).sort((a, b) => a.y - b.y);
+  ends.forEach((e, i) => { e.ly = i ? Math.max(e.y, ends[i - 1].ly + 11) : Math.max(PT + 4, e.y); });
+  const over = ends.length ? ends[ends.length - 1].ly - (H - PB) : 0;
+  if (over > 0) ends.forEach(e => { e.ly -= over; });
+  const xe = X(n - 1);
+  const names = ends.map(e => '<line x1="' + (xe + 4) + '" x2="' + (xe + 12) + '" y1="' + e.ly.toFixed(1) + '" y2="' + e.ly.toFixed(1) + '" stroke="' + CMP_COL[e.k] + '" stroke-width="2" stroke-linecap="round"/>' +
+    '<text x="' + (xe + 15) + '" y="' + (e.ly + 3.5).toFixed(1) + '" font-size="10" fill="currentColor">' + esc(lab[e.k]) + '</text>').join('');
   const ticks = [0, 0.5, 1].map(f => '<line x1="' + PL + '" x2="' + (W - PR) + '" y1="' + Yv(max * f).toFixed(1) + '" y2="' + Yv(max * f).toFixed(1) + '" stroke="currentColor" stroke-opacity=".18"/><text x="' + (PL - 4) + '" y="' + (Yv(max * f) + 3).toFixed(1) + '" text-anchor="end" font-size="9" fill="currentColor" opacity=".75">' + esc(fmtAxis(max * f)) + '</text>').join('');
   const lines = list.map((c, k) => '<polyline points="' + c.on.map((v, i) => X(i).toFixed(1) + ',' + Yv(v + c.off[i]).toFixed(1)).join(' ') + '" fill="none" stroke="' + CMP_COL[k] + '" stroke-width="2" stroke-linejoin="round"/>' +
     '<circle cx="' + X(clamp(y - Y0, 0, n - 1)).toFixed(1) + '" cy="' + Yv(c.on[clamp(y - Y0, 0, n - 1)] + c.off[clamp(y - Y0, 0, n - 1)]).toFixed(1) + '" r="3.5" fill="' + CMP_COL[k] + '" stroke="#101a2d" stroke-width="1.5"/>').join('');
-  const yrs = YEARS.filter(v => v % 10 === 0 || v === Y1).map(v => '<text x="' + X(v - Y0).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="9" fill="currentColor" opacity=".75">' + v + '</text>').join('');
+  const yrs = YEARS.filter(v => v === Y1 || (v % 10 === 0 && X(Y1 - Y0) - X(v - Y0) > 30)).map(v => '<text x="' + X(v - Y0).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="9" fill="currentColor" opacity=".75">' + v + '</text>').join('');
   const cur = '<line x1="' + X(clamp(y - Y0, 0, n - 1)).toFixed(1) + '" x2="' + X(clamp(y - Y0, 0, n - 1)).toFixed(1) + '" y1="' + PT + '" y2="' + (H - PB) + '" style="stroke:var(--acc)" stroke-width="1" stroke-dasharray="3 3"/>';
-  return '<svg class="cmpchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T('cmpChart')) + '">' + ticks + cur + lines + yrs + '</svg>';
+  return '<svg class="cmpchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T('cmpChart') + ' · ' + lab.join(lang === 'en' ? ', ' : '、')) + '">' + ticks + cur + lines + names + yrs + '</svg>';
 }
 function renderCompare() {
   if (!cmpShown()) return;
@@ -5934,7 +6069,7 @@ function renderCompare() {
   el.innerHTML = '<h2>' + esc(T('cmpTitle')) + '</h2><div class="otop"><span class="oyl">' + esc(T('cmpPick')) + '</span>' + picks + yrSel +
     (!CMP.isos.includes('TWN') && CMP.isos.length < 4 ? '<button type="button" class="cmptw">' + esc(T('cmpAddTw')) + '</button>' : '') +
     '<button type="button" class="cmplink">' + esc(T('cmpLink')) + '</button></div>' +
-    (list.length >= 2 ? '<div class="ocov">' + esc(T('cmpChart')) + ' · ' + y + '</div>' + cmpLine(list, y) + table : '<div class="gnote">' + esc(T('cmpPick')) + '</div>') +
+    (list.length >= 2 ? '<div class="ocov">' + esc(T('cmpChart')) + ' · ' + y + '</div>' + cmpLine(list, y, el.clientWidth) + table : '<div class="gnote">' + esc(T('cmpPick')) + '</div>') +
     '<div class="onote">' + esc(T('cmpNote')) + '</div>';
   el.querySelectorAll('.cmpsel').forEach(sel => sel.onchange = () => {
     const k = +sel.dataset.k, v = sel.value, next = CMP.isos.slice(); next[k] = v;
@@ -6214,7 +6349,7 @@ function wireUI() {
   window.addEventListener('resize', () => { if (menuOpenId()) menuOpen(null, false); });
   $('g-tabProf').onclick = () => setPanelTab('prof'); $('g-tabMs').onclick = () => setPanelTab('ms'); $('g-tabFarms').onclick = () => setPanelTab('farms'); $('g-tabPipe').onclick = () => setPanelTab('pipe'); $('g-tabPorts').onclick = () => setPanelTab('ports'); $('g-tabEvents').onclick = () => setPanelTab('events');
   if (LITE) setPanelTab('farms');
-  $('g-msToggle').onclick = e => { const p = $('g-msPanel'); p.classList.toggle('collapsed'); e.currentTarget.textContent = p.classList.contains('collapsed') ? '+' : '–'; };
+  $('g-msToggle').onclick = e => { const p = $('g-msPanel'); S.splitFold = false; p.classList.toggle('collapsed'); e.currentTarget.textContent = p.classList.contains('collapsed') ? '+' : '–'; };
   if (!PHONE && window.innerWidth < 700) { $('g-msPanel').classList.add('collapsed'); $('g-msToggle').textContent = '+'; }
   if (PHONE) phoneSetup();
   $('g-play').onclick = () => setPlaying(!S.playing);

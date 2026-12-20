@@ -15,6 +15,13 @@ number opens this page.
 Dates are Taiwan time (UTC+8). Scheduled live-data updates and the bot's single-file rebuilds do not get version numbers.
 Version numbers before v2.6.1 were assigned on 2026-09-27 from the GitHub merge history.
 
+## v3.37.0 — 2026-12-20
+
+- New: when the globe is zoomed in to about a country, the relief basemap gets Esri's hillshade, so mountains, valleys and coastlines are much clearer (tiles used to start only closer in, so a view the size of Taiwan or Japan showed the blurred, magnified world basemap). The detail texture is now sized to what the screen actually shows and fades out at its edges, with no visible seam; the magnified world basemap is softened so its JPEG blocks no longer show, and land in the dark colours is a warm grey that matches the basemap.
+- On desktop the globe and regions sit in the middle of the part the side panel or card leaves free (counting half the width of the year and figures at the top left): the globe used to be centred on the whole map, so part of the Taiwan view hid beside the panel. Selecting a farm centres it in the free part as well.
+- On desktop the split view (the map with country bars) folds the side panel to its title line to give the map room; it opens again when you leave the split view, and "+" opens it at any time. The hint and the attribution at the bottom of the map now make room for each other with the panel folded too, instead of overlapping.
+- The cumulative-capacity chart in Compare labels each line with its country at its end (moving names apart when they are close), and the chart follows the width of the panel or window, so its text is no longer shrunk on phones and in the panel.
+
 ## v3.36.0 — 2026-12-16
 
 - New: turbines, sky and shadows in the sea-level view (the third step of the street-view-like redesign). The turbines get a detailed shape: a tapered tower (with flange seams and a door), a rounded nacelle, twisted and pre-bent blades and a spinner, the rotor shaft tilted up 5°, and a base ring under onshore towers; sizes still follow each farm's hub height and rotor diameter. The shape is a generic three-blade turbine, not any maker's model.
