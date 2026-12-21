@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-21T22:30:53+08:00",
-  "source_time": "2026-12-21T22:20:00",
-  "wind_total_mw": 4030.9,
-  "system_total_mw": 28221.1,
+  "updated": "2026-12-21T23:00:50+08:00",
+  "source_time": "2026-12-21T22:50:00",
+  "wind_total_mw": 3997.4,
+  "system_total_mw": 27527.4,
   "farm_wind": {
     "guanyuan": {
       "mps": 7.0,
@@ -162,116 +162,116 @@
   },
   "mapped_farm_count": 31,
   "farms": {
-    "guanyuan": 6.3,
-    "taichungport": 3.9,
-    "wanggong": 2.8,
-    "changgong": 8.8,
-    "yunmai": 2.0,
-    "sihu": 2.1,
-    "tpc-other-on": 10.1,
-    "dapeng": 3.6,
-    "luwei": 7.0,
-    "guanwei": 12.9,
-    "zhongwei": 6.1,
-    "chuangwei": 15.7,
-    "xinyuan": 14.7,
+    "guanyuan": 5.6,
+    "taichungport": 3.3,
+    "wanggong": 2.3,
+    "changgong": 2.9,
+    "yunmai": 2.7,
+    "sihu": 1.7,
+    "tpc-other-on": 10.6,
+    "dapeng": 6.7,
+    "luwei": 2.5,
+    "guanwei": 14.8,
+    "zhongwei": 5.7,
+    "chuangwei": 10.8,
+    "xinyuan": 5.1,
     "changpin": 0.0,
-    "ppa-other-on": 5.3,
-    "offshore1": 60.8,
-    "offshore2": 41.1,
-    "formosa1": 96.2,
-    "formosa2": 329.1,
-    "wo1": 474.9,
-    "wo2": 280.3,
-    "wo4": 335.3,
-    "wonan": 140.1,
-    "fang1": 92.1,
-    "fang2": 387.5,
-    "yunhu": 278.6,
-    "yunxi": 316.7,
-    "zhongneng": 252.8,
-    "longA": 248.1,
-    "longB": 141.1,
-    "longC": 454.9
+    "ppa-other-on": 3.0,
+    "offshore1": 53.8,
+    "offshore2": 40.6,
+    "formosa1": 107.5,
+    "formosa2": 332.2,
+    "wo1": 482.7,
+    "wo2": 280.6,
+    "wo4": 335.0,
+    "wonan": 141.7,
+    "fang1": 91.8,
+    "fang2": 382.8,
+    "yunhu": 274.1,
+    "yunxi": 315.0,
+    "zhongneng": 237.7,
+    "longA": 247.6,
+    "longB": 141.2,
+    "longC": 455.4
   },
   "raw_wind_units": [
     {
       "name": "觀園",
       "raw_name": "觀園",
       "capacity": 30.0,
-      "output": 6.3
+      "output": 5.6
     },
     {
       "name": "台中港",
       "raw_name": "台中港",
       "capacity": 35.0,
-      "output": 3.9
+      "output": 3.3
     },
     {
       "name": "王功",
       "raw_name": "王功",
       "capacity": 23.0,
-      "output": 2.8
+      "output": 2.3
     },
     {
       "name": "彰工",
       "raw_name": "彰工",
       "capacity": 86.2,
-      "output": 8.8
+      "output": 2.9
     },
     {
       "name": "雲麥",
       "raw_name": "雲麥",
       "capacity": 46.0,
-      "output": 2.0
+      "output": 2.7
     },
     {
       "name": "四湖",
       "raw_name": "四湖",
       "capacity": 28.0,
-      "output": 2.1
+      "output": 1.7
     },
     {
       "name": "其它台電自有",
       "raw_name": "其它台電自有",
       "capacity": 84.7,
-      "output": 10.1
+      "output": 10.6
     },
     {
       "name": "苗栗大鵬",
       "raw_name": "苗栗大鵬",
       "capacity": 42.0,
-      "output": 3.6
+      "output": 6.7
     },
     {
       "name": "鹿威彰濱",
       "raw_name": "鹿威彰濱",
       "capacity": 55.2,
-      "output": 7.0
+      "output": 2.5
     },
     {
       "name": "觀威觀音&桃威新屋",
       "raw_name": "觀威觀音&桃威新屋",
       "capacity": 48.3,
-      "output": 12.9
+      "output": 14.8
     },
     {
       "name": "中威大安",
       "raw_name": "中威大安",
       "capacity": 75.9,
-      "output": 6.1
+      "output": 5.7
     },
     {
       "name": "創維風",
       "raw_name": "創維風",
       "capacity": 49.2,
-      "output": 15.7
+      "output": 10.8
     },
     {
       "name": "新源崙背",
       "raw_name": "新源崙背",
       "capacity": 25.2,
-      "output": 14.7
+      "output": 5.1
     },
     {
       "name": "彰品風",
@@ -283,103 +283,103 @@
       "name": "其它購電風力",
       "raw_name": "其它購電風力",
       "capacity": 178.4,
-      "output": 5.3
+      "output": 3.0
     },
     {
       "name": "離岸一期",
       "raw_name": "離岸一期",
       "capacity": 109.2,
-      "output": 60.8
+      "output": 53.8
     },
     {
       "name": "離岸二期",
       "raw_name": "離岸二期(註10)",
       "capacity": null,
-      "output": 41.1
+      "output": 40.6
     },
     {
       "name": "海洋竹南",
       "raw_name": "海洋竹南",
       "capacity": 128.0,
-      "output": 96.2
+      "output": 107.5
     },
     {
       "name": "海能風",
       "raw_name": "海能風",
       "capacity": 376.0,
-      "output": 329.1
+      "output": 332.2
     },
     {
       "name": "沃一風",
       "raw_name": "沃一風",
       "capacity": 605.2,
-      "output": 474.9
+      "output": 482.7
     },
     {
       "name": "沃二風",
       "raw_name": "沃二風",
       "capacity": 294.8,
-      "output": 280.3
+      "output": 280.6
     },
     {
       "name": "沃四風",
       "raw_name": "沃四風(註10)",
       "capacity": null,
-      "output": 335.3
+      "output": 335.0
     },
     {
       "name": "沃南風",
       "raw_name": "沃南風",
       "capacity": 337.1,
-      "output": 140.1
+      "output": 141.7
     },
     {
       "name": "芳一風",
       "raw_name": "芳一風",
       "capacity": 96.0,
-      "output": 92.1
+      "output": 91.8
     },
     {
       "name": "芳二風",
       "raw_name": "芳二風",
       "capacity": 499.2,
-      "output": 387.5
+      "output": 382.8
     },
     {
       "name": "允湖",
       "raw_name": "允湖",
       "capacity": 320.0,
-      "output": 278.6
+      "output": 274.1
     },
     {
       "name": "允西",
       "raw_name": "允西",
       "capacity": 320.0,
-      "output": 316.7
+      "output": 315.0
     },
     {
       "name": "中能風",
       "raw_name": "中能風",
       "capacity": 294.5,
-      "output": 252.8
+      "output": 237.7
     },
     {
       "name": "龍A風",
       "raw_name": "龍A風(註10)",
       "capacity": null,
-      "output": 248.1
+      "output": 247.6
     },
     {
       "name": "龍B風",
       "raw_name": "龍B風(註10)",
       "capacity": null,
-      "output": 141.1
+      "output": 141.2
     },
     {
       "name": "龍三風",
       "raw_name": "龍三風(註10)",
       "capacity": null,
-      "output": 454.9
+      "output": 455.4
     }
   ]
 }
