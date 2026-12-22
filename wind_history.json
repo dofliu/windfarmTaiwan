@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T21:30:36+08:00",
+  "updated": "2026-12-22T22:01:21+08:00",
   "interval_min": 15,
   "points": [
     {
@@ -12073,39 +12073,39 @@
       "total": 3665.1
     },
     {
-      "t": "2026-12-22T21:20:00",
+      "t": "2026-12-22T21:50:00",
       "farms": {
-        "guanyuan": 8.0,
-        "taichungport": 5.6,
-        "wanggong": 6.9,
-        "changgong": 15.9,
-        "yunmai": 6.2,
-        "sihu": 5.0,
-        "tpc-other-on": 11.3,
+        "guanyuan": 5.9,
+        "taichungport": 5.0,
+        "wanggong": 7.3,
+        "changgong": 27.1,
+        "yunmai": 4.8,
+        "sihu": 3.0,
+        "tpc-other-on": 9.6,
         "dapeng": 3.4,
-        "luwei": 13.4,
-        "guanwei": 8.3,
-        "zhongwei": 6.3,
-        "chuangwei": 22.6,
-        "xinyuan": 16.2,
+        "luwei": 17.4,
+        "guanwei": 6.9,
+        "zhongwei": 7.5,
+        "chuangwei": 22.1,
+        "xinyuan": 10.6,
         "changpin": 0.0,
-        "ppa-other-on": 10.5,
-        "offshore1": 76.7,
-        "offshore2": 41.1,
-        "formosa1": 24.6,
-        "formosa2": 70.8,
-        "wo1": 478.0,
-        "wo2": 277.8,
-        "wo4": 331.0,
-        "wonan": 178.0,
-        "fang1": 82.0,
-        "fang2": 352.2,
-        "yunhu": 213.1,
-        "yunxi": 277.8,
-        "zhongneng": 234.0,
-        "longA": 217.2,
-        "longB": 117.1,
-        "longC": 444.1
+        "ppa-other-on": 13.7,
+        "offshore1": 73.1,
+        "offshore2": 40.3,
+        "formosa1": 11.8,
+        "formosa2": 51.2,
+        "wo1": 478.5,
+        "wo2": 278.0,
+        "wo4": 334.1,
+        "wonan": 180.3,
+        "fang1": 74.2,
+        "fang2": 345.5,
+        "yunhu": 221.8,
+        "yunxi": 269.4,
+        "zhongneng": 222.8,
+        "longA": 213.3,
+        "longB": 116.7,
+        "longC": 423.8
       },
       "wind": {
         "guanyuan": 4.1,
@@ -12140,7 +12140,7 @@
         "longB": 8.4,
         "longC": 8.4
       },
-      "total": 3555.1
+      "total": 3479.1
     }
   ]
 }
