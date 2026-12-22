@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T22:31:08+08:00",
+  "updated": "2026-12-22T23:00:59+08:00",
   "interval_min": 15,
   "points": [
     {
@@ -12073,39 +12073,39 @@
       "total": 3479.1
     },
     {
-      "t": "2026-12-22T22:20:00",
+      "t": "2026-12-22T22:50:00",
       "farms": {
-        "guanyuan": 5.0,
-        "taichungport": 3.9,
-        "wanggong": 13.4,
-        "changgong": 13.9,
-        "yunmai": 2.9,
-        "sihu": 4.0,
-        "tpc-other-on": 8.5,
-        "dapeng": 2.7,
-        "luwei": 8.7,
-        "guanwei": 4.7,
-        "zhongwei": 6.8,
-        "chuangwei": 19.2,
-        "xinyuan": 12.1,
+        "guanyuan": 3.8,
+        "taichungport": 2.4,
+        "wanggong": 8.1,
+        "changgong": 11.0,
+        "yunmai": 2.3,
+        "sihu": 2.5,
+        "tpc-other-on": 7.2,
+        "dapeng": 2.4,
+        "luwei": 7.0,
+        "guanwei": 4.5,
+        "zhongwei": 4.2,
+        "chuangwei": 16.6,
+        "xinyuan": 10.9,
         "changpin": 0.0,
-        "ppa-other-on": 9.9,
-        "offshore1": 52.4,
-        "offshore2": 36.9,
-        "formosa1": 12.4,
-        "formosa2": 40.3,
-        "wo1": 478.2,
-        "wo2": 275.0,
-        "wo4": 333.3,
-        "wonan": 180.2,
-        "fang1": 63.0,
-        "fang2": 278.0,
-        "yunhu": 154.3,
-        "yunxi": 204.7,
-        "zhongneng": 186.1,
-        "longA": 223.1,
-        "longB": 123.4,
-        "longC": 420.5
+        "ppa-other-on": 9.7,
+        "offshore1": 62.7,
+        "offshore2": 34.8,
+        "formosa1": 21.8,
+        "formosa2": 57.8,
+        "wo1": 479.6,
+        "wo2": 280.3,
+        "wo4": 333.6,
+        "wonan": 181.1,
+        "fang1": 65.8,
+        "fang2": 280.8,
+        "yunhu": 158.5,
+        "yunxi": 198.0,
+        "zhongneng": 178.6,
+        "longA": 225.8,
+        "longB": 138.4,
+        "longC": 437.8
       },
       "wind": {
         "guanyuan": 3.4,
@@ -12140,7 +12140,7 @@
         "longB": 8.1,
         "longC": 8.1
       },
-      "total": 3177.5
+      "total": 3228.0
     }
   ]
 }
