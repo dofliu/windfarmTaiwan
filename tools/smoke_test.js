@@ -19,6 +19,8 @@
    幾百部風機要用實例化畫出（一格的繪製呼叫在 24 次以內）、遠處用簡化幾何、影子貼圖有開，說明要寫出風機外形、太陽與影子是示意（#/global?f=Sweetwater&sv=1）；
    地形高程載得到時（載不到就只檢查退回平地的說明）：Sweetwater 的風場中心海拔要在 300 m 以上、眼睛離地約 1.7 m、走到下一站也一樣，出處列要有 Terrain Tiles；
    海洋風電二期要畫出海面、風機都在海面上；王功（陸域、海邊）不能有風機落在海面裡。
+   洲視角（#/global?r=C:Europe&y=2026）鄰近的港口與事件要合成數字圈：數字等於各種類相加、併進去的記號不再另外畫、提示列出各種類、點一下會拉近，換到國家視角回到一顆顆小點；
+   淺色與漫畫配色的光要接近均勻（環境光＋太陽光不超過 1.1）。
 2. --standalone：standalone/ 的兩個單檔版（先跑 tools/build_standalone.py、tools/build_globe_lite.py）以 file:// 開啟，
    連網與離線（擋掉所有 http/https 請求）各一次：不能有頁面錯誤，離線時完整版的即時資料要標示「離線快照」、地圖改畫離線簡圖，完整版的探險版地球要有 8 個站點。
 3. 無障礙：裝了 axe-core（npm install axe-core，或環境變數 AXE_CORE 指到 axe.min.js；沒裝就略過並提示）時，每一頁以 WCAG 2.1 A／AA 與最佳做法規則檢查，
@@ -50,6 +52,9 @@
    when the terrain elevation loads (otherwise only the
    flat-ground notice is checked) Sweetwater's centre must be above 300 m with the eye about 1.7 m above the ground, also after walking to the next stop, and the credit must
    name Terrain Tiles; Formosa 1 Phase 2 must draw water with its turbines in it; Wanggong (onshore, by the sea) must have no turbine in the water.
+   In a continent view (#/global?r=C:Europe&y=2026) nearby ports and events must merge into count bubbles: the number is the sum of the kinds, merged markers are not
+   drawn again, the tooltip lists the kinds, a click zooms in, and a country view goes back to single dots; the light and comic themes must be lit almost evenly
+   (ambient + sun at most 1.1).
 2. --standalone: opens both single-file copies in standalone/ over file:// online and offline (all http/https blocked): no page errors,
    and offline the full copy must label its live data as an offline snapshot and draw the sketch map; the full copy's kids globe must show 8 stops.
 3. Accessibility: with axe-core installed (npm install axe-core, or AXE_CORE pointing at axe.min.js; skipped with a notice otherwise) every page is checked
@@ -457,12 +462,40 @@ const ROUTES = [
   // 地球儀配色：淺色（白天）與漫畫（v3.25–3.26）· globe colour themes: light and comic
   ['#/global?r=TWN&gt=light', 15000, () => {
     const g = document.getElementById('globe'), s = document.getElementById('g-themeSel');
-    return g.dataset.gt === 'light' && s && s.value === 'light' ? '' : 'globe: light colours not applied';
+    if (!(g.dataset.gt === 'light' && s && s.value === 'light')) return 'globe: light colours not applied';
+    // 淺色與漫畫用幾乎均勻的光：環境光＋太陽光不超過 1.1，朝光的一側才不會曝成白色 · light and comic use almost even light: ambient + sun at most 1.1, or the lit side blows out to white
+    const L = WW.globe.api().light();
+    return L.amb >= 0.9 && L.amb + L.sun <= 1.1 && L.shade > 0.4 && L.shade < 0.8 ? '' : 'globe: light theme lighting ' + JSON.stringify(L);
   }],
   ['#/global?r=TWN&layer=fd&gt=comic', 15000, () => {
     const g = document.getElementById('globe');
     // 漫畫的天空底色（桌機與手機相同；手機的面板是底部抽屜，框線規則不同）· the comic sky background, the same at every width
-    return g.dataset.gt === 'comic' && getComputedStyle(g).backgroundColor === 'rgb(238, 247, 252)' ? '' : 'globe: comic colours not applied';
+    if (!(g.dataset.gt === 'comic' && getComputedStyle(g).backgroundColor === 'rgb(238, 247, 252)')) return 'globe: comic colours not applied';
+    const L = WW.globe.api().light();          // 漫畫的山影比淺色淡 · comic shading is fainter than light
+    return L.amb + L.sun <= 1.1 && L.shade > 0.2 && L.shade < 0.5 ? '' : 'globe: comic lighting ' + JSON.stringify(L);
+  }],
+  ['#/global?r=C:Europe&y=2026', 15000, async () => {
+    // 洲視角：鄰近的港口與事件合成數字圈；圈上的數字＝各種類相加，併進去的記號不再另外畫；換到國家視角就回到一顆顆小點
+    // continent view: nearby ports and events merge into count bubbles; the number is the sum of the kinds, merged markers are not drawn again, and a country view goes back to single dots
+    const A = WW.globe.api(), pause = ms => new Promise(r => setTimeout(r, ms));
+    const vis = sel => [...document.querySelectorAll(sel)].filter(e => e.style.display !== 'none');
+    let d = A.dots();
+    if (!d.on || d.bubbles.length < 3) return 'count bubbles: ' + d.bubbles.length + ' in the Europe view (on=' + d.on + ')';
+    const bad = d.bubbles.find(b => b.n < 2 || b.k.reduce((a, x) => a + x, 0) !== b.n || b.text !== String(b.n > 99 ? '99+' : b.n));
+    if (bad) return 'count bubbles: wrong total ' + JSON.stringify(bad);
+    if (d.stray) return 'count bubbles: ' + d.stray + ' merged markers are still drawn on their own';
+    if (vis('#g-clus .cmk').length !== d.bubbles.length) return 'count bubbles: ' + vis('#g-clus .cmk').length + ' elements for ' + d.bubbles.length + ' bubbles';
+    const el = vis('#g-clus .cmk:not(.cov)')[0], st = getComputedStyle(el);
+    if (!/conic-gradient/.test(st.backgroundImage) || parseFloat(st.borderTopWidth)) return 'count bubbles: ring not drawn (' + st.backgroundImage.slice(0, 60) + ', border ' + st.borderTopWidth + ')';
+    el.dispatchEvent(new MouseEvent('mouseenter', { clientX: 300, clientY: 300 }));
+    const tip = document.getElementById('g-tip').innerText; el.dispatchEvent(new MouseEvent('mouseleave'));
+    if (!/\d/.test(tip) || !/港口|事故|里程碑|政策|Port|Incident|Milestone|Policy/.test(tip)) return 'count bubbles: tooltip without a breakdown: ' + tip.slice(0, 80);
+    const a0 = A.curAlt(); el.click(); await pause(2500);
+    if (!(A.curAlt() < a0 * 0.75)) return 'count bubbles: a click did not zoom in (' + a0.toFixed(1) + ' → ' + A.curAlt().toFixed(1) + ')';
+    A.setRegion('TWN'); await pause(3000); d = A.dots();
+    if (d.on || vis('#g-clus .cmk').length) return 'count bubbles: still shown in a country view';
+    if (!vis('#g-ports .pmk').length) return 'count bubbles: no single port markers in the country view';
+    return '';
   }],
   ['#/global?ind=share', 15000, () => {
     const l = document.querySelector('#g-indLegend');
