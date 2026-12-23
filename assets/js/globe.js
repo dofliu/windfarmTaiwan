@@ -129,7 +129,8 @@ const I18N = {
     btnEvents: '⚑ 事件', evTab: '事件', evCat: { ms: '里程碑', inc: '事故／故障', pol: '政策與社會' }, evPh: '搜尋事件、風場、國家、機型…',
     evHead: n => `收錄 ${n} 筆事件`, evNone: '這個範圍沒有符合的事件。', evLater: (y, n) => `時間軸在 ${y} 年：另有 ${n} 筆在之後`,
     evNote: '2026 年 9 月人工查證的重大事件與事故（每筆附主管機關或業主的一手來源）；時間軸到達事件年份才出現，2026 年的事件在最新年份顯示。紅色＝事故／故障，白色＝里程碑，紫色＝政策與社會。沒有座標的事件只列在這裡。',
-    evStage: '階段', evMw: '風場規模', evMwEvent: '本次涉及', evFd: '基礎', evDeaths: n => `死亡 ${n} 人`, evStack: n => `這裡還有 ${n} 筆事件：點一下拉近，或看「事件」分頁`, evInjured: n => `受傷 ${n} 人`,
+    evStage: '階段', evMw: '風場規模', evMwEvent: '本次涉及', evFd: '基礎', evDeaths: n => `死亡 ${n} 人`, evStack: n => `這裡還有 ${n} 筆事件：點一下拉近，或看「事件」分頁`, clusN: n => `這一帶有 ${n} 個港口與事件`, clusHint: '點一下拉近，分開來看',
+    clusNote: '洲與全世界視角裡，鄰近的港口與事件合成一顆數字圈（圈上的顏色是種類、數字是總數），點一下拉近分開。', evInjured: n => `受傷 ${n} 人`,
     evCap: '容量口徑', evStart: '開工', evCod: '完成／商轉', evNoteT: '註記', evCoord: '座標說明', evPosFarm: '事件本身沒有座標，位置依對應風場標示。', evNoPos: '沒有座標，不標在地圖上。',
     evFarms: '相關風場', evOfFarm: '相關事件', evSrcT: '出處', evOrg: '主要來源', evChecked: d => `查證日期 ${d}`, evPhoto: '照片頁面（本站不轉載，權利見說明）', copyLinkEv: '複製此事件連結',
     evDatePrec: { m: '（日期只查到月份）', y: '（日期只查到年份）' },
@@ -269,7 +270,8 @@ const I18N = {
     btnEvents: '⚑ Events', evTab: 'Events', evCat: { ms: 'Milestone', inc: 'Incident / failure', pol: 'Policy & society' }, evPh: 'Search events, farms, countries, turbines…',
     evHead: n => `${n} events listed`, evNone: 'No matching events in this area.', evLater: (y, n) => `Timeline at ${y}: ${n} more happen later`,
     evNote: 'Major events and incidents verified by hand in Sep 2026 (each with a primary source from a regulator or the owner); an event appears once the timeline reaches its year, and 2026 events show at the latest year. Red = incident / failure, white = milestone, purple = policy & society. Events without coordinates are listed here only.',
-    evStage: 'Stage', evMw: 'Farm size', evMwEvent: 'Affected', evFd: 'Foundation', evDeaths: n => `${n} dead`, evStack: n => `${n} more event${n > 1 ? 's' : ''} here: tap to zoom in, or see the Events tab`, evInjured: n => `${n} injured`,
+    evStage: 'Stage', evMw: 'Farm size', evMwEvent: 'Affected', evFd: 'Foundation', evDeaths: n => `${n} dead`, evStack: n => `${n} more event${n > 1 ? 's' : ''} here: tap to zoom in, or see the Events tab`, clusN: n => `${n} ports and events around here`, clusHint: 'Click to zoom in and separate them',
+    clusNote: 'In continent and world views nearby ports and events merge into one count bubble (ring colours = kinds, number = total); click it to zoom in and separate them.', evInjured: n => `${n} injured`,
     evCap: 'Capacity basis', evStart: 'Start', evCod: 'Completion / operation', evNoteT: 'Note', evCoord: 'Coordinates', evPosFarm: 'The event has no coordinates of its own; it is placed at the linked farm.', evNoPos: 'No coordinates; not shown on the map.',
     evFarms: 'Related farms', evOfFarm: 'Related events', evSrcT: 'Sources', evOrg: 'Main source', evChecked: d => `verified ${d}`, evPhoto: 'Photo page (not reproduced here; see rights note)', copyLinkEv: 'Copy link to this event',
     evDatePrec: { m: ' (month only)', y: ' (year only)' },
@@ -347,6 +349,7 @@ host.innerHTML = `
 <div id="g-stage" class="mapOnly">
   <div id="g-mapPane">
     <canvas id="g-gl" aria-label="3D globe"></canvas>
+    <div id="g-clus" aria-hidden="true"></div>
     <div id="g-ports" aria-hidden="true"></div>
     <div id="g-events" aria-hidden="true"></div>
     <div id="g-labels"></div>
@@ -446,7 +449,7 @@ function layerOk(type) { return S.layer === 'both' || (S.layer === 'on' ? type =
 /* 地圖上要不要畫：水下基礎圖層只畫營運中的離岸風場（規劃中的虛線環顏色會和「其他固定式」「型式不詳」混淆），可再只看一組 */
 function layerChanged() {
   clusters.forEach((g, f) => removeCluster(f));              // 風機群的材質依圖層不同，下一次更新時重建
-  const pk = $('g-ports'); if (pk) pk.classList.toggle('fdm', S.layer === 'fd');   // 港口的橘色和「鋼構框架」太像：這一層改用中性樣式
+  const pk = $('g-ports'); if (pk) pk.classList.toggle('fdm', S.layer === 'fd'); const ck = $('g-clus'); if (ck) ck.classList.toggle('fdm', S.layer === 'fd');   // 港口的橘色和「鋼構框架」太像：這一層改用中性樣式
 }
 function showFarm(f) { return layerOk(f.type) && (S.layer !== 'fd' || (!f.pipe && (!S.fdOnly || fdGroup(f) === S.fdOnly))); }
 const PIPE_HEX = [0, 0xe3eaf5, 0x9fb0c9, 0x6a7c97];                // 興建中 → 前期開發 → 已宣布（有序；深色越接近完工越亮，淺色越深；見 DATA_PAL）
@@ -559,8 +562,18 @@ function notice(msg, ms) {
 }
 
 /* ================= three.js scene (built in init) ================= */
-let renderer, scene, camera, vcam, controls, canvas, globe, atmo, plane, bordersG, bordersF, landTex, texCanvas, ambL;
+let renderer, scene, camera, vcam, controls, canvas, globe, atmo, plane, bordersG, bordersF, landTex, texCanvas, ambL, sunL, fillL;
 const R = 100, FS = 1.6, KM = 0.015;
+/* 光線依配色：深色的底圖很暗，靠一盞固定方向的太陽光打亮（朝光的歐洲、非洲一側合計約 1.45，背光的亞洲、太平洋一側約 0.55–0.8），拉近時再加環境光。
+   淺色與漫畫的底圖本來就亮，同一組光會把朝光的一側曝成白色（3.37 以前：歐洲的海是白的、瑞士視角的陸地一片白）、背光的一側發灰，山影的濃淡也跟著不一致；
+   這兩種配色改用幾乎均勻的光（合計 0.96–1.08，只留一點明暗讓地球看起來是球），底圖、山影與資料用色都照設計的顏色顯示。
+   Lighting per theme: the dark basemaps rely on one sun light with a fixed direction (about 1.45 in total on the side facing it — Europe, Africa — and 0.55–0.8 on
+   the far side — Asia, the Pacific), plus more ambient light near the ground. The light and comic basemaps are bright already: the same lights blew the lit side
+   out to white (up to 3.37 Europe's seas were white and the Swiss view's land was blank) and left the far side grey, so the hill shading looked uneven too. Those
+   two themes now get almost even light (0.96–1.08 in total, just enough shading for the globe to read as a ball), and the basemap, the shading and the data
+   colours show as designed. */
+const LIT = { dark: { amb: 0.55, near: 0.35, sun: 0.9, fill: 0.3 }, light: { amb: 0.96, near: 0, sun: 0.12, fill: 0.05 } };
+LIT.comic = LIT.light;
 const G_MIN_ALT = 0.12, G_MAX_ALT = 520, CL_ALT = 3.2;
 /* 地球儀配色：深色／淺色（白天）；網址 gt=、「檢視」選單，或跟著頁首 ☀／☾（auto）· globe colour themes: dark / light (daytime) */
 const GTP = {
@@ -607,9 +620,9 @@ function init() {                        // 輕的部分：繪圖器、相機、
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.rotateSpeed = 0.5; controls.enablePan = false;
   controls.minDistance = 1; controls.maxDistance = 1e5;
   ambL = new THREE.AmbientLight(0xffffff, 0.55); scene.add(ambL);
-  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(200, 250, 300); scene.add(sun);
+  sunL = new THREE.DirectionalLight(0xffffff, 0.9); sunL.position.set(200, 250, 300); scene.add(sunL);
   // 補光與反光用中性色（v3.32.2 起；原本偏藍，近看時把海面染成亮藍）· neutral fill light and specular (bluish before, which tinted the close-up sea)
-  const fillL = new THREE.DirectionalLight(0xc4cad3, 0.3); fillL.position.set(-200, -50, -100); scene.add(fillL);
+  fillL = new THREE.DirectionalLight(0xc4cad3, 0.3); fillL.position.set(-200, -50, -100); scene.add(fillL);
   wireUI();
   applyTheme(true);
   applyI18n();
@@ -787,6 +800,7 @@ function applyTheme(force) {
   GT = t; const P = GTP[t], el = $('globe'), DP = DATA_PAL[t];
   Object.assign(COL, DP.COL); DP.PIPE.forEach((v, i) => { PIPE_HEX[i] = v; }); Object.assign(FD_HEX, DP.FD); Object.assign(ZONE_HEX, DP.ZONE); Object.assign(CVG_HEX, DP.CVG); LIVE_HEX = DP.LIVE;
   if (t === 'dark') delete el.dataset.gt; else el.dataset.gt = t;
+  if (sunL) { sunL.intensity = LIT[t].sun; fillL.intensity = LIT[t].fill; }
   const sel = $('g-themeSel'); if (sel) sel.value = GT_OK.includes(gtUrl) ? gtUrl : gtPref;
   if (!globe) return;                                      // 場景還沒建好：建好時會讀 GT · the scene reads GT when it is built
   drawBaseTexture();
@@ -873,7 +887,7 @@ function getTile(z, x, y, cb) {
   if (t) { if (t.ok) return t.img; if (!t.failed) t.cbs.push(cb); return null; }
   const img = new Image(); img.crossOrigin = 'anonymous';
   t = { img, ok: false, failed: false, cbs: [cb] }; tileCache.set(key, t);
-  img.onload = () => { if (key.startsWith('relief/')) t.sh = shadeMask(img); t.ok = true; t.cbs.forEach(f => f(key)); t.cbs = []; };
+  img.onload = () => { if (key.startsWith('relief/')) { t.sh = shadeMask(img); t.shT = GT; } t.ok = true; t.cbs.forEach(f => f(key)); t.cbs = []; };
   img.onerror = () => { t.failed = true; t.cbs = []; };
   img.src = tileURL(z, x, y);
   if (tileCache.size > 400) { const k0 = tileCache.keys().next().value; tileCache.delete(k0); }
@@ -883,13 +897,19 @@ function getTile(z, x, y, cb) {
    改成只有陰影的遮罩：黑色、不透明度隨背光程度增加，疊在底圖上像地圖集的暈渲；讀不到像素（跨來源）時退回色彩增值。
    World_Hillshade is about 250 on flat ground and about 100 on the darkest slopes, so a plain multiply barely shows the relief (before 3.37 the land
    was a flat grey when zoomed in). Turn each tile into a shadow-only mask, black with an opacity that grows with the shading, like an atlas's hill shading;
-   fall back to the multiply if the pixels cannot be read. */
+   fall back to the multiply if the pixels cannot be read.
+   陰影的顏色與濃淡依配色（SHADE 的第四個數是不透明度）：深色是黑、0.92；淺色是石板藍（與淺色配色的字同一個色相）、0.62，疊在淡綠的陸地上不會像一層煤灰；
+   漫畫是深藍墨色、0.36，只淡淡帶出山脈（3.37 以前漫畫完全平塗）。換配色後第一次用到圖磚時重做遮罩（t.shT）。
+   The shadow's colour and strength follow the theme (the fourth number in SHADE is the opacity): black at 0.92 on dark; a slate blue (the hue of the light
+   theme's ink) at 0.62 on light, which does not look like soot on the pale green land; the comic ink navy at 0.36, just hinting at the ranges (comic was
+   completely flat up to 3.37). After a theme change the mask is rebuilt the first time the tile is used (t.shT). */
+const SHADE = { dark: [0, 0, 0, 0.92], light: [24, 44, 64, 0.62], comic: [18, 50, 74, 0.36] };
 function shadeMask(img) {
   try {
     const c = document.createElement('canvas'); c.width = c.height = 256;
     const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, 256, 256);
-    const d = g.getImageData(0, 0, 256, 256), a = d.data;
-    for (let i = 0; i < a.length; i += 4) { const s = Math.max(0, 246 - a[i + 1]) / 140; a[i] = a[i + 1] = a[i + 2] = 0; a[i + 3] = Math.min(215, 255 * Math.pow(s, 0.75)); }
+    const d = g.getImageData(0, 0, 256, 256), a = d.data, k = SHADE[GT];
+    for (let i = 0; i < a.length; i += 4) { const s = Math.max(0, 246 - a[i + 1]) / 140; a[i] = k[0]; a[i + 1] = k[1]; a[i + 2] = k[2]; a[i + 3] = Math.min(215, 255 * Math.pow(s, 0.75)); }
     g.putImageData(d, 0, 0); return c;
   } catch (e) { return null; }
 }
@@ -1000,7 +1020,7 @@ function drawPatch(lon0, lat0, lonSpan, latSpan) {
   }
   patchTex.needsUpdate = true;
   tileAttrOn = false;
-  if (S.base === 'plain' || S.base === 'wind' || latSpan > TILE_SPAN || (GT === 'comic' && S.base === 'relief')) { updateAttr(); return; }   // 風速底圖沒有對應的高解析圖磚；漫畫維持平塗 · comic stays flat
+  if (S.base === 'plain' || S.base === 'wind' || latSpan > TILE_SPAN) { updateAttr(); return; }   // 風速底圖沒有對應的高解析圖磚 · the wind basemap has no matching tiles
   // 圖磚：地形＝World_Hillshade 轉成陰影遮罩疊在地形底圖上（shadeMask）；衛星＝World_Imagery 再略為壓暗
   let z = Math.floor(Math.log2(PW / lonSpan * 360 / 256)) - (isTouch ? 1 : 0);
   if (z < 5) { updateAttr(); return; }
@@ -1022,7 +1042,7 @@ function drawPatch(lon0, lat0, lonSpan, latSpan) {
     if (!im) return;
     g.save();
     if (S.base === 'sat') { drawTileInto(g, im, z, x, y, P); g.globalAlpha = 0.08; g.fillStyle = '#000'; const lonW = x / n * 360 - 180; g.fillRect((lonW - lon0) * P.sx, 0, 360 / n * P.sx, PH); }
-    else if (t && t.sh) { g.globalAlpha = GT === 'dark' ? 0.92 : 0.62; drawTileInto(g, t.sh, z, x, y, P); }
+    else if (t && t.sh) { if (t.shT !== GT) { t.sh = shadeMask(t.img) || t.sh; t.shT = GT; } g.globalAlpha = SHADE[GT][3]; drawTileInto(g, t.sh, z, x, y, P); }
     else { g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.9; drawTileInto(g, im, z, x, y, P); }
     g.restore();
     patchDirty = true;
@@ -1904,6 +1924,10 @@ function dotsUnderLabels() {
   };
   if (portsReady) PORTS.forEach(p => cov(p, p === focusPort));
   if (eventsReady) EVENTS.forEach(e => cov(e, e === focusEvent || e === hoverEvent));
+  for (let i = 0; i < clusShown; i++) {
+    const b = clusPool[i], c = b._c, hide = labRects.length > 0 && labRects.some(r => c.qx > r[0] - 4 && c.qx < r[2] + 4 && c.qy > r[1] - 4 && c.qy < r[3] + 4);
+    if (b._cov !== hide) { b._cov = hide; b.classList.toggle('cov', hide); }
+  }
 }
 function getLabel(i) { while (labelPool.length <= i) { const d = document.createElement('div'); d.className = 'lbl'; labelsEl.appendChild(d); labelPool.push(d); } return labelPool[i]; }
 const _pp = new THREE.Vector3();
@@ -1973,7 +1997,8 @@ function frame(now) {
   const alt = curAlt();
 
   updatePatch(now);
-  ambL.intensity = 0.55 + 0.35 * clamp(1 - alt / 40, 0, 1);     // 近地面時提高環境光，衛星影像／山影才看得清楚
+  // 近地面時提高環境光，深色的地形底圖與衛星影像才看得清楚（淺色與漫畫的光本來就均勻，不加；見 LIT）· more ambient light near the ground for the dark relief and the imagery (none for light and comic, whose light is even already; see LIT)
+  ambL.intensity = LIT[GT].amb + LIT[GT].near * clamp(1 - alt / 40, 0, 1);
   const lift = clamp(alt * 0.004, 0.0015, 0.4);
   if (!modeAnim) {
     if (S.mode === 'globe') {
@@ -2093,7 +2118,7 @@ function frame(now) {
 
   if (S.you) cands.push({ cat: 'm', pri: 3e9, pos: posAt(S.you.lon, S.you.lat, 0, new THREE.Vector3()).applyMatrix4(surfaceRoot.matrixWorld), name: T('youHere'), val: '', cls: 'you', key: 'you' });
   collectUiRects();
-  midOcc.clear(); updatePorts(alt, cands); updateEvents(alt, cands); zoneLabels(alt, cands);
+  midOcc.clear(); mergeDots(alt); updatePorts(alt, cands); updateEvents(alt, cands); zoneLabels(alt, cands);
   let li = 0;
   if (S.density > 0 || TOUR) {
     const rects = uiRects.slice();
@@ -2102,6 +2127,8 @@ function frame(now) {
     const mkR = [], mk = (o, key) => { if (o._vis && !o._far && !o._mid) mkR.push([o._qx - 11, o._qy - 11, o._qx + 11, o._qy + 11, key]); };
     if (portsReady) PORTS.forEach(p => mk(p, 'p' + p.id));
     if (eventsReady) EVENTS.forEach(e => mk(e, 'e' + e.id));
+    // 數字圈：名稱標籤先試著讓開，讓不開才蓋上去（被蓋住的數字圈隱藏，同小點）· count bubbles: labels step aside when they can, and cover them only when they cannot (a covered bubble hides, like the dots)
+    const clR = []; for (let i = 0; i < clusShown; i++) { const c = clusPool[i]._c; clR.push([c.qx - c.r - 2, c.qy - c.r - 2, c.qx + c.r + 2, c.qy + c.r + 2, '']); }
     const used = { c: 0, f: 0, m: 0, n: 0, p: 0, e: 0, z: 0 }; labRects.length = 0;
     const lim = S.density > 0 ? dens : { c: 0, f: 0, m: 1, n: 0, p: 0, e: 0, z: 0 };
     cands.sort((a, b) => b.pri - a.pri);
@@ -2117,12 +2144,15 @@ function frame(now) {
       let r = [p.x - w / 2 - 3, p.y - h - 2, p.x + w / 2 + 3, p.y + 2], side = '', ok = !offScr;
       // 風場名稱不壓在別座風場的風機上；手機畫面小，港口名稱也一樣（放不下就拉近再寫）。選取中的一定寫 · farm names keep off other farms' turbines, and so do port names on phones (they return when zoomed in); the selected name always shows
       const blocked = q => hit(q, mkR) || ((isF || (cd.cat === 'p' && W <= 640)) && cd.pri < 1e9 && hit(q, symR));
+      const soft = q => clR.length > 0 && cd.pri < 1e9 && hit(q, clR);
       if (ok && hit(r, rects)) { if (!g) continue; ok = false; }
-      if (ok && blocked(r)) {
+      if (ok && (blocked(r) || soft(r))) {
         // 先試往上、往右、往左挪一點 · try a little higher, then right, then left
-        const alt = [[0, -24], [w / 2 + 14, -8], [-w / 2 - 14, -8]].map(([dx, dy]) => [r[0] + dx, r[1] + dy, r[2] + dx, r[3] + dy])
-          .find(q => q[0] > 2 && q[2] < W - 2 && q[1] > 2 && !hit(q, rects) && !blocked(q));
-        if (alt) { p.x += alt[0] - r[0]; p.y += alt[1] - r[1]; r = alt; } else ok = false;
+        const alts = [[0, -24], [w / 2 + 14, -8], [-w / 2 - 14, -8]].map(([dx, dy]) => [r[0] + dx, r[1] + dy, r[2] + dx, r[3] + dy])
+          .filter(q => q[0] > 2 && q[2] < W - 2 && q[1] > 2 && !hit(q, rects) && !blocked(q));
+        // 避開數字圈的位置優先；都避不開時，原位沒壓到記號就留在原位，壓到了才用蓋住數字圈的位置 · a spot clear of the bubbles first; failing that, stay put unless a marker is underneath, and only then take a spot that covers a bubble
+        const alt = alts.find(q => !soft(q)) || (blocked(r) ? alts[0] : null);
+        if (alt) { p.x += alt[0] - r[0]; p.y += alt[1] - r[1]; r = alt; } else if (blocked(r)) ok = false;
       }
       if (!ok) {
         // 風機夠大的風場：名稱改放在自己風機旁邊（葉輪右、左，塔底右、左，最後是塔底正下方），一小段短線指向風機；
@@ -2556,6 +2586,22 @@ function shotTake() {
     if (fs > 0 && t) { x.font = F(fs); x.fillStyle = st.color; x.fillText(t, q.x + q.w / 2, q.y + q.h / 2 + k); }
     x.restore();
   });
+  host.querySelectorAll('#g-clus .cmk').forEach(el => {                              // 數字圈：底色圓、依種類分段的圈、總數 · count bubbles: surface disc, ring by kind, total
+    const st = shown(el), c = el._c; if (!st || !c) return; const q = rel(el); if (q.x + q.w < 0 || q.y + q.h < 0 || q.x > W || q.y > H) return;
+    const cx = q.x + q.w / 2, cy = q.y + q.h / 2, r = q.w / 2, surf = 'rgb(' + (st.getPropertyValue('--gsurf').trim() || '10,14,20') + ')';
+    x.save(); x.globalAlpha = +st.opacity || 1;
+    x.beginPath(); x.arc(cx, cy, r + 1.5 * k, 0, Math.PI * 2); x.fillStyle = st.getPropertyValue('--cedge').trim() || surf; x.fill();
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = surf; x.fill();
+    const line = st.getPropertyValue('--cline').trim();
+    x.lineWidth = 3.5 * k; x.lineCap = 'butt';
+    if (line && line !== 'transparent') {             // 淺色與漫畫：段與段之間、圈的內緣是深藍細線 · light and comic: navy between segments and along the ring's inner edge
+      x.beginPath(); x.arc(cx, cy, r - 1.75 * k, 0, Math.PI * 2); x.strokeStyle = st.getPropertyValue('--cgap').trim() || line; x.stroke();
+      x.save(); x.lineWidth = 0.7 * k; x.beginPath(); x.arc(cx, cy, r - 3.9 * k, 0, Math.PI * 2); x.strokeStyle = line; x.stroke(); x.restore();
+    }
+    clusArcs(c.dk, c.dn).forEach(([kd, a0, a1]) => { x.beginPath(); x.arc(cx, cy, r - 1.75 * k, (a0 - 90) * D2R, (a1 - 90) * D2R); x.strokeStyle = st.getPropertyValue('--c' + kd).trim() || '#888'; x.stroke(); });
+    x.font = F(parseFloat(st.fontSize) || 10, 'bold'); x.fillStyle = st.color; x.fillText(el.textContent.trim(), cx, cy + k * 0.5);
+    x.restore();
+  });
   x.save(); x.shadowBlur = 4 * k;                                                // 名稱標籤（光暈顏色依各主題的 text-shadow） · labels, halo from each theme's text-shadow
   for (const el of labelsEl.children) {
     if (el.style.display !== 'block') continue; const st = shown(el); if (!st) continue;
@@ -2785,15 +2831,16 @@ function loadPorts() {
       b.onmouseenter = ev => showTip(ev, tipPort(p), $('g-mapPane'));
       b.onmousemove = ev => moveTip(ev, $('g-mapPane'));
       b.onmouseleave = hideTip;
-      p._el = b; p._vis = false; box.appendChild(b);
+      p._el = b; p._vis = false; p._ck = 0; box.appendChild(b);
     });
+    PORTS.forEach((p, i) => { p._ci = i; });
     layoutPorts(); portsReady = true; farmRendered = '';
     if (panelTab === 'ports') renderPortList(true);
     if (panelTab === 'farms') renderFarmResults(true);
     if (pendingPort) { const id = pendingPort; pendingPort = null; const p = PORTS.find(x => x.id === id); if (p) selectPort(p); }
   }).catch(e => { console.error(e); });
 }
-function layoutPorts() { PORTS.forEach(p => { p._pos = posAt(p.lon, p.lat, 0, p._pos); }); }
+function layoutPorts() { PORTS.forEach(p => { p._pos = posAt(p.lon, p.lat, 0, p._pos); }); layGen++; }
 function tipPort(p) {
   const st = p.status === 'developing' ? T('portDev') : p.status === 'former' ? T('portOld') : '';
   return '<b>⚓ ' + esc(pname(p)) + '</b>' + (st ? ' <span style="color:var(--ink-2)">(' + esc(st) + ')</span>' : '') +
@@ -2823,7 +2870,8 @@ function collectUiRects() {
   if (attrDock($('g-mapPane')) !== attrDocked) layAttr();       // 面板收起／展開、卡片開關時重排出處列 · re-lay the attribution when the panel folds or a card opens or closes
 }
 const underUi = q => uiRects.some(r => q.x > r[0] - 6 && q.x < r[2] + 6 && q.y > r[1] - 6 && q.y < r[3] + 6);
-let PT_ORDER = null;
+let PT_ORDER = null, layGen = 0;
+const ptOrder = () => (PT_ORDER && PT_ORDER.length === PORTS.length) ? PT_ORDER : (PT_ORDER = PORTS.slice().sort((a, b) => ((a.status === 'operating') ? 0 : 1) - ((b.status === 'operating') ? 0 : 1) || (b.farms || []).length - (a.farms || []).length));
 /* 港口跟著時間軸出現（與風場、事件一致）：啟用年份（since）與「服務過的風場」裡最早出現在地圖上的那一年取較早的；開發中的港口、
    兩者都查不到的在最新年份才出現（與年份不詳的風場、規劃中專案相同）。服務過的風場要等風場資料載入才查得到。選到的港口一律顯示。
    Ports follow the timeline like farms and events: from the earlier of `since` and the first year a farm they served is on the map;
@@ -2843,10 +2891,11 @@ function updatePorts(alt, cands) {
   if (!portsReady) return;
   const show = S.ports && S.view !== 'bars' && !TOUR, far = alt > 60, mid = !far && alt > MID_ALT;
   const scoped = S.region === 'WORLD' || S.region.startsWith('C:');
-  if (!PT_ORDER || PT_ORDER.length !== PORTS.length) PT_ORDER = PORTS.slice().sort((a, b) => ((a.status === 'operating') ? 0 : 1) - ((b.status === 'operating') ? 0 : 1) || (b.farms || []).length - (a.farms || []).length);
-  const occ = far ? new Set() : mid ? midOcc : null, cell = far ? OCC : MID_OCC;
-  for (const p of PT_ORDER) {
+  // 數字圈開著時（clusOn）：併進數字圈的不畫，單獨一顆的照畫、不必再過格子 · with count bubbles on, merged ports are not drawn and single ones skip the grid
+  const occ = clusOn ? null : far ? new Set() : mid ? midOcc : null, cell = far ? OCC : MID_OCC;
+  for (const p of ptOrder()) {
     let vis = show && portShown(p) && (scoped ? inScope(p.iso) : (p.iso === S.region || alt < 25 || p === focusPort));
+    if (vis && clusOn && p._cl && (!p._cl.vis || (p._cl.host || p._cl).dn > 1)) vis = false;
     if (vis) {
       tmpW.copy(p._pos).applyMatrix4(surfaceRoot.matrixWorld);
       vis = facing(tmpW);
@@ -3113,7 +3162,7 @@ function renderPortResults() {
   const list = PORTS.filter(p => inScope(p.iso) && (!PT_UI.role || p.roles.includes(PT_UI.role)) && (!toks.length || portMatch(p, toks)));
   const co = new Intl.Collator(lang === 'zh' ? 'zh-Hant-TW' : 'en');
   list.sort((a, b) => co.compare(byIso[a.iso] ? cname(byIso[a.iso]) : a.iso, byIso[b.iso] ? cname(byIso[b.iso]) : b.iso) || co.compare(pname(a), pname(b)));
-  box.innerHTML = '<div class="gnote">' + esc(T('portsHead')(list.length)) + ' · ' + esc(T('fsScope')(S.region === 'WORLD' ? L('全球', 'worldwide') : scopeName())) + '<br>' + esc(T('portNote')) + '</div>' +
+  box.innerHTML = '<div class="gnote">' + esc(T('portsHead')(list.length)) + ' · ' + esc(T('fsScope')(S.region === 'WORLD' ? L('全球', 'worldwide') : scopeName())) + '<br>' + esc(T('portNote')) + ' ' + esc(T('clusNote')) + '</div>' +
     (list.length ? list.map(portRowHTML).join('') : '<div class="gnote">' + esc(T('portNone')) + '</div>');
   box.querySelectorAll('[data-port]').forEach(b => b.onclick = () => { const p = PORTS.find(x => x.id === b.dataset.port); if (p) { navSet('ports', list, p); selectPort(p); } });
 }
@@ -3155,19 +3204,22 @@ function loadEvents() {
       b.onmouseleave = hideTip;
       e._el = b; e._vis = false; box.appendChild(b);
     });
+    EVENTS.forEach((e, i) => { e._ci = 4096 + i; e._ck = e.cat === 'inc' ? 1 : e.cat === 'ms' ? 2 : 3; });
     eventsReady = true; layoutEvents();
     if (panelTab === 'events') renderEventList(true);
     if (cardItem && cardItem.kind === 'farm') renderCard(cardItem);          // 風場卡片比事件資料先開：補上相關事件
     if (pendingEvent) { const id = pendingEvent; pendingEvent = null; const e = EVENTS.find(x => x.id === id); if (e) selectEvent(e); }
   }).catch(e => { console.error(e); });
 }
-function layoutEvents() { EVENTS.forEach(e => { const p = evPos(e); e._p = p; e._pos = p ? posAt(p.lon, p.lat, 0, e._pos || undefined) : null; }); }
+function layoutEvents() { EVENTS.forEach(e => { const p = evPos(e); e._p = p; e._pos = p ? posAt(p.lon, p.lat, 0, e._pos || undefined) : null; }); layGen++; }
 function tipEvent(e) {
   return '<b>' + esc(EV_ICON[e.cat] + ' ' + evTitle(e)) + '</b><br>' + esc(evDate(e)) + ' · ' + esc(T('evCat')[e.cat]) + ' · ' + esc(evL(e.sub)) +
     '<br><span style="color:var(--ink-2)">' + esc(evL(e.project)) + '</span><div class="hint2">' + T('clickMore') + '</div>';
 }
 /* 每一格：標記跟著地球轉；背面、畫面外或時間軸還沒到就藏起來。全球視角縮成小點，拉近、剛發生或被選取時才有圖示與標籤 */
 let EV_ORDER = null;
+const evOrder = () => (EV_ORDER && EV_ORDER.length === EVENTS.length) ? EV_ORDER : (EV_ORDER = EVENTS.slice().sort((a, b) => (a.pri - b.pri) || ((b.cat === 'inc') - (a.cat === 'inc')) || (b.year - a.year)));
+const evRecent = e => S.playing && S.year - e.year < 1.5 && S.year < Y1 - 0.02;      // 播放時剛發生：標題會跳出來 · just reached while playing: its title pops up
 const OCC = 22;                                                     // 全球視角的小點：同一格只留一個 · far dots: one per 22 px cell
 const MID_ALT = 8, MID_OCC = 16, midOcc = new Set();   // 國家視角（鏡頭約 8–60）：港口與事件畫成可點的小點，兩層共用一個 16 px 格子、互不重疊 · country view: clickable dots sharing one grid
 const STK = 34;                                                     // 拉近時兩個記號中心相距不到 34 px 就疊成一顆膠囊 · closer than 34 px when zoomed in: one pill
@@ -3175,12 +3227,12 @@ function updateEvents(alt, cands) {
   if (!eventsReady) return;
   const show = S.events && S.view !== 'bars' && !TOUR, far = alt > 60, mid = !far && alt > MID_ALT;
   const scoped = S.region === 'WORLD' || S.region.startsWith('C:');
-  if (!EV_ORDER || EV_ORDER.length !== EVENTS.length) EV_ORDER = EVENTS.slice().sort((a, b) => (a.pri - b.pri) || ((b.cat === 'inc') - (a.cat === 'inc')) || (b.year - a.year));
-  const occ = far ? new Set() : mid ? midOcc : null, cell = far ? OCC : MID_OCC;
+  const occ = clusOn ? null : far ? new Set() : mid ? midOcc : null, cell = far ? OCC : MID_OCC, near = !far && !mid;
   const shown = [];               // 拉近時重疊的記號只畫一個，其餘數量標在角上 · overlapping markers (not far): draw one, badge the rest
-  for (const e of EV_ORDER) {
+  for (const e of evOrder()) {
     e._stk = 0;
     let vis = show && !!e._pos && evShown(e) && (scoped ? inScope(e.iso) : (e.iso === S.region || alt < 25 || e === focusEvent));
+    if (vis && clusOn && e._cl && (!e._cl.vis || (e._cl.host || e._cl).dn > 1)) vis = false;
     if (vis) {
       tmpW.copy(e._pos).applyMatrix4(surfaceRoot.matrixWorld);
       vis = facing(tmpW);
@@ -3188,11 +3240,11 @@ function updateEvents(alt, cands) {
         const q = project(tmpW);
         vis = q.z <= 1 && q.x > -12 && q.x < W + 12 && q.y > -12 && q.y < H + 12 && (e === focusEvent || !underUi(q));
         if (vis && occ && e !== focusEvent) { const k = ((q.x / cell) | 0) + ',' + ((q.y / cell) | 0); if (occ.has(k)) vis = false; else occ.add(k); }
-        if (vis && !occ && e !== focusEvent) {
+        if (vis && near && e !== focusEvent) {
           const top = shown.find(o => Math.abs(o._qx - q.x) < STK && Math.abs(o._qy - q.y) < STK);
           if (top) { top._stk++; vis = false; }
         }
-        if (vis && !occ) {
+        if (vis && near) {
           // 拉近時蓋在港口記號上就往旁邊挪，兩個都點得到 · zoomed in: step aside from a port marker so both stay clickable
           const pt = portsReady && PORTS.find(o => o._vis && !o._far && !o._mid && Math.abs(o._qx - q.x) < 20 && Math.abs(o._qy - q.y) < 20);
           if (pt) q.x = pt._qx + (q.x >= pt._qx ? 22 : -22);
@@ -3200,9 +3252,8 @@ function updateEvents(alt, cands) {
         if (vis) {
           if (e !== focusEvent) shown.push(e);
           e._el.style.transform = 'translate(' + (q.x | 0) + 'px,' + (q.y | 0) + 'px) translate(-50%,-50%)'; e._qx = q.x; e._qy = q.y;
-          const recent = S.year - e.year < 1.5 && S.year < Y1 - 0.02;
           // 地球上只畫記號：標題在選到、滑過或播放到那一年時才出現 · shapes only; the title appears when selected, hovered or just reached while playing
-          if (e === focusEvent || e === hoverEvent || (S.playing && recent)) cands.push({ cat: 'e', pri: e === focusEvent ? 2e9 : e === hoverEvent ? 1.5e9 : 9e7 + (3 - e.pri) * 1e6 + (e.cat === 'inc' ? 5e5 : 0), pos: tmpW.clone(), dy: 12,
+          if (e === focusEvent || e === hoverEvent || evRecent(e)) cands.push({ cat: 'e', pri: e === focusEvent ? 2e9 : e === hoverEvent ? 1.5e9 : 9e7 + (3 - e.pri) * 1e6 + (e.cat === 'inc' ? 5e5 : 0), pos: tmpW.clone(), dy: 12,
             name: EV_ICON[e.cat] + ' ' + evTitle(e), val: e.date + ' · ' + evL(e.project), cls: 'ev ' + e.cat + (e === focusEvent ? ' focus' : ''), key: 'e' + e.id });
         }
       }
@@ -3216,6 +3267,111 @@ function updateEvents(alt, cands) {
     const n = e._vis && !e._far && !e._mid ? e._stk : 0;
     if (e._stkShown !== n) { e._stkShown = n; e._el.classList.toggle('stk', n > 0); if (n) e._el.dataset.n = '+' + n; else delete e._el.dataset.n; }
   }
+}
+/* 洲與全世界視角的「數字圈」：鄰近的港口與事件合成一顆，圈上依種類分色、中間寫總數，點一下拉近分開（3.38 起；以前同一格只留一個小點，其餘的不畫也不說）。
+   分組只看地理位置：把畫面中心約 40 px 換成地面距離（取 √2 的級距），依重要性排序後每個記號併進最近的一組、太遠就自成一組；不看畫面座標，
+   所以地球自轉或拖曳時分組不變，縮放跨過一個級距才重分。靠近地球邊緣被壓在一起、畫面上會碰到的，當下併進先放的那一顆（數字照加），沒有記號會默默不見。
+   國家視角（鏡頭 8–60）維持一顆顆小點與港口名稱；選取中的港口／事件與播放時剛發生的事件不併入。
+   The count bubbles of continent and world views: nearby ports and events become one bubble, its ring split by kind and the total in the middle, and a click
+   zooms in until they separate (since 3.38; before, each grid cell kept one dot and dropped the rest without saying so). Grouping is geographic: about 40 px at
+   the view centre turned into a ground distance (in √2 steps); in order of importance each marker joins the nearest group or starts one. Screen positions play
+   no part, so groups stay put while the globe turns or is dragged and change only across a zoom step. Near the limb, where groups are squeezed until they
+   would touch, the later one is added to the one already placed for that frame (the number adds up), so no marker vanishes silently. Country views (camera
+   8–60) keep single dots and port names; the selected port/event and events just reached while playing stay out. */
+const CLUS_PX = 40, CLUS_MIN = 24, CLUS_GAP = 7;      // 分組距離（px）；圈上每一種至少 24°、段與段之間留 7° 的底色 · grouping distance; each kind gets at least 24° of the ring, with 7° of surface between segments
+let clusOn = false, clusList = [], clusKey = '', clusShown = 0, clusHover = null;
+const clusPool = [], clusR = n => n < 10 ? 10 : n < 30 ? 12 : 14;
+function clusArcs(dk, dn) {                            // 圈上各段的起訖角度（度，從 12 點鐘順時針）· the ring's segments in degrees, clockwise from 12 o'clock
+  const a = dk.map(v => v ? Math.max(CLUS_MIN, v / dn * 360) : 0), kinds = a.filter(Boolean).length;
+  if (kinds < 2) return a.map((v, k) => v ? [k, 0, 360] : null).filter(Boolean);
+  const over = a.reduce((t, v) => t + v, 0) - 360, room = a.reduce((t, v) => t + Math.max(0, v - CLUS_MIN), 0);
+  let a0 = 0; const out = [];
+  a.forEach((v, k) => { if (!v) return; const w = v - (over > 0 && room > 0 ? over * Math.max(0, v - CLUS_MIN) / room : 0); out.push([k, a0 + CLUS_GAP / 2, a0 + w - CLUS_GAP / 2]); a0 += w; });
+  return out;
+}
+function tipClus(c) {
+  const lab = [T('portTag'), T('evCat').inc, T('evCat').ms, T('evCat').pol];
+  return '<b>' + esc(T('clusN')(c.dn)) + '</b><br>' + c.dk.map((v, k) => v ? '<span class="ckd"><i class="ck k' + k + '"></i>' + esc(lab[k]) + ' ' + v + '</span>' : '').filter(Boolean).join(' ') + '<div class="hint2">' + esc(T('clusHint')) + '</div>';
+}
+function clusEl(i) {
+  while (clusPool.length <= i) {
+    const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.className = 'cmk'; b.style.display = 'none';          // 鍵盤改用「港口」「事件」分頁的清單 · keyboard users have the Ports and Events lists
+    b.onclick = ev => {
+      ev.stopPropagation(); const c = b._c; if (!c) return;
+      hideTip(); const ll = xyzToLonLat(c.pos), a = curAlt();
+      // 拉近到這一組的範圍約占畫面四成；同一點的（同一座風場的幾筆事件）拉到最近，改由「+N」膠囊接手 · zoom until the group spans about 40% of the view; same-point groups go right in, where the "+N" pill takes over
+      flyToLonLat(ll.lon, ll.lat, clamp(c.dn > c.n ? a / 1.8 : c.rad * 7, 1.3, a / 1.8));
+    };
+    b.onmouseenter = ev => { if (b._c) { clusHover = b; showTip(ev, tipClus(b._c), $('g-mapPane')); } };
+    b.onmousemove = ev => moveTip(ev, $('g-mapPane'));
+    b.onmouseleave = () => { clusHover = null; hideTip(); };
+    $('g-clus').appendChild(b); clusPool.push(b);
+  }
+  return clusPool[i];
+}
+function clusTrim(n) {
+  for (let i = n; i < clusShown; i++) { const b = clusPool[i]; b.style.display = 'none'; b._c = null; if (b === clusHover) { clusHover = null; hideTip(); } }
+  clusShown = n;
+}
+function mergeDots(alt) {
+  const far = alt > 60, scoped = S.region === 'WORLD' || S.region.startsWith('C:');
+  const want = S.view !== 'bars' && !TOUR && (far || (alt > MID_ALT && scoped)), doP = want && S.ports && portsReady, doE = want && S.events && eventsReady;
+  clusOn = doP || doE;
+  if (!clusOn) {
+    if (clusKey) { clusKey = ''; clusList = []; if (portsReady) PORTS.forEach(p => { p._cl = null; }); if (eventsReady) EVENTS.forEach(e => { e._cl = null; }); }
+    clusTrim(0); return;
+  }
+  // 畫面中心每像素的地面長度 → 分組距離的平方（2 的整數次方，即距離取 √2 的級距）· ground length per pixel at the view centre → squared grouping distance (a power of two: √2 steps of distance)
+  const st = Math.round(Math.log2(CLUS_PX * 2 * alt * Math.tan(camera.fov / 2 * D2R) / H) * 2), D2 = Math.pow(2, st);
+  const el = []; let h = 7;
+  if (doP) for (const p of ptOrder()) if (p !== focusPort && p._pos && portShown(p) && (scoped ? inScope(p.iso) : p.iso === S.region)) { el.push(p); h = (h * 31 + p._ci) | 0; }
+  if (doE) for (const e of evOrder()) if (e !== focusEvent && e._pos && evShown(e) && !evRecent(e) && (scoped ? inScope(e.iso) : e.iso === S.region)) { el.push(e); h = (h * 31 + e._ci) | 0; }
+  const key = st + '|' + layGen + '|' + el.length + '|' + h;
+  if (key !== clusKey) {
+    clusKey = key; clusList = [];
+    if (portsReady) PORTS.forEach(p => { p._cl = null; }); if (eventsReady) EVENTS.forEach(e => { e._cl = null; });
+    for (const o of el) {
+      const P = o._pos; let best = null, bd = D2;
+      for (const c of clusList) { const dx = P.x - c.sx, dy = P.y - c.sy, dz = P.z - c.sz, d = dx * dx + dy * dy + dz * dz; if (d < bd) { bd = d; best = c; } }
+      if (!best) { best = { sx: P.x, sy: P.y, sz: P.z, pos: new THREE.Vector3(), n: 0, k: [0, 0, 0, 0], dk: [0, 0, 0, 0], m: [], rad: 0 }; clusList.push(best); }
+      best.n++; best.k[o._ck]++; best.pos.add(P); best.m.push(o); o._cl = best;
+    }
+    for (const c of clusList) {
+      c.pos.multiplyScalar(1 / c.n);
+      if (S.modeT <= 0 && c.n > 1) c.pos.setLength(c.m[0]._pos.length());          // 球面上的重心在球裡面：拉回球面 · a centroid of points on the sphere lies inside it: back to the surface
+      for (const o of c.m) c.rad = Math.max(c.rad, o._pos.distanceTo(c.pos));
+    }
+    clusList.sort((a, b) => b.n - a.n);
+  }
+  const placed = [];
+  for (const c of clusList) {
+    c.host = null; c.dn = 0; c.vis = false;
+    tmpW.copy(c.pos).applyMatrix4(surfaceRoot.matrixWorld);
+    if (!facing(tmpW)) continue;
+    const q = project(tmpW);
+    if (q.z > 1 || q.x < -12 || q.x > W + 12 || q.y < -12 || q.y > H + 12 || underUi(q)) continue;
+    c.vis = true; c.qx = q.x; c.qy = q.y;
+    const r = c.n > 1 ? clusR(c.n) : far ? 3 : 4.5;
+    let host = null;
+    for (const o of placed) { const rr = o.r + r + 2; if (Math.abs(o.qx - q.x) < rr && Math.abs(o.qy - q.y) < rr && Math.hypot(o.qx - q.x, o.qy - q.y) < rr) { host = o; break; } }
+    if (host) { c.host = host; host.dn += c.n; for (let i = 0; i < 4; i++) host.dk[i] += c.k[i]; host.r = clusR(host.dn); }
+    else { c.dn = c.n; for (let i = 0; i < 4; i++) c.dk[i] = c.k[i]; c.r = r; placed.push(c); }
+  }
+  let n = 0;
+  for (const c of placed) {
+    if (c.dn < 2) continue;
+    const b = clusEl(n++), sig = c.dk.join(',');
+    b._c = c; b.style.transform = 'translate(' + (c.qx | 0) + 'px,' + (c.qy | 0) + 'px) translate(-50%,-50%)';
+    if (b._sig !== sig) {
+      b._sig = sig; b.textContent = c.dn > 99 ? '99+' : c.dn; b.className = 'cmk ' + (c.dn < 10 ? 's' : c.dn < 30 ? 'm' : 'l') + (b._cov ? ' cov' : '');
+      const S0 = 'var(--cgap)', stops = []; let at = 0;
+      clusArcs(c.dk, c.dn).forEach(([k, a0, a1]) => { if (a0 > at) stops.push(S0 + ' ' + at.toFixed(1) + 'deg ' + a0.toFixed(1) + 'deg'); stops.push('var(--c' + k + ') ' + a0.toFixed(1) + 'deg ' + a1.toFixed(1) + 'deg'); at = a1; });
+      if (at < 360) stops.push(S0 + ' ' + at.toFixed(1) + 'deg 360deg');
+      b.style.setProperty('--cg', 'conic-gradient(' + stops.join(',') + ')');
+    }
+    if (b.style.display) b.style.display = '';
+  }
+  clusTrim(n);
 }
 function toggleEvents(on) {
   S.events = on != null ? on : !S.events; WW.store.set('ww_globe_events', S.events ? '1' : '0');
@@ -3265,7 +3421,7 @@ function renderEventResults(force) {
   evRendered = key;
   list.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   box.innerHTML = '<div class="gnote">' + esc(T('evHead')(list.length)) + ' · ' + esc(T('fsScope')(S.region === 'WORLD' ? L('全球', 'worldwide') : scopeName())) +
-    (later ? '<br>' + esc(T('evLater')(Math.floor(S.year), later)) + ' <button type="button" class="fslatest">' + esc(T('fsToLatest')) + '</button>' : '') + '<br>' + esc(T('evNote')) + '</div>' +
+    (later ? '<br>' + esc(T('evLater')(Math.floor(S.year), later)) + ' <button type="button" class="fslatest">' + esc(T('fsToLatest')) + '</button>' : '') + '<br>' + esc(T('evNote')) + ' ' + esc(T('clusNote')) + '</div>' +
     (list.length ? list.map(evRowHTML).join('') : '<div class="gnote">' + esc(T('evNone')) + (S.region !== 'WORLD' ? ' <button type="button" class="fsworld">' + esc(T('fsWorld')) + '</button>' : '') + '</div>');
   box.querySelectorAll('[data-ev]').forEach(b => { b.onclick = () => { const e = EVENTS.find(x => x.id === b.dataset.ev); if (e) { navSet('events', list, e); selectEvent(e); } }; });
   const ww = box.querySelector('.fsworld'); if (ww) ww.onclick = () => { closeCard(); setRegion('WORLD'); };
@@ -6541,6 +6697,9 @@ WW.globe = {
     cam: () => { const f = focusLonLat(); return { lon: +f.lon.toFixed(3), lat: +f.lat.toFixed(3), alt: +curAlt().toFixed(1), frames: S.frames || 0, rotate: S.rotate }; },
     night: () => ({ on: NIGHT.on, k: NIGHT_U.uNight.value, sun: NIGHT.sun, lights: !!NIGHT.tex }), setNight, growYear, sceneDims: f => sceneHooks().dims(f), grow: () => ({ ripples: GROW.live.length, cap: $('g-cap').classList.contains('show') ? $('g-cap').textContent : '' }),
     shot: () => new Promise(res => { if (!shotStart(res)) res(null); }), shotCredits, kiosk: () => ({ on: KIOSK.on, sec: KIOSK.sec, attract: KIOSK.attract, step: KIOSK.step }), kioskBegin, kioskSet,
+    // 數字圈的狀態（冒煙測試用）：畫出的每一顆的總數、併進數字圈卻還畫著自己記號的數目（應為 0）· count-bubble state for the smoke test: each drawn bubble's total and the merged markers still drawn on their own (must be 0)
+    dots: () => ({ on: clusOn, bubbles: clusPool.slice(0, clusShown).map(b => ({ n: b._c.dn, k: b._c.dk.slice(), text: b.textContent })), stray: PORTS.concat(EVENTS).filter(o => o._vis && o._cl && (o._cl.host || o._cl).dn > 1).length }),
+    light: () => ({ theme: GT, amb: ambL.intensity, sun: sunL.intensity, fill: fillL.intensity, shade: SHADE[GT][3] }),
     patchState: () => ({ info: patchInfo, tiles: tileAttrOn, visible: !!(patch && patch.visible), shift: patch ? patch.position.length() : 0, cache: tileCache.size, ok: [...tileCache.values()].filter(t => t.ok).length }) })
 };
 WW.onLang(l => { lang = l; if (D) { applyI18n(); updateBars(true); if (cardItem) renderCard(cardItem); } });

@@ -4,7 +4,7 @@
 #globe{--gpanel:rgba(10,14,20,.97);--gline:rgba(255,255,255,.09);--ginkm:#808b99;--gsurf:10,14,20;
   --gnum:"Inter Display",Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --on:#B8892F;--on-b:#e3b458;--off:#3B8FE0;--off-b:#6fb3ff;--fl:#1f9e8a;--fl-b:#9be8d8;--acc:#f2f5f9;
-  --p1:#e3eaf5;--p2:#9fb0c9;--p3:#6a7c97;--port:#ff8a5b;--ev-inc:#ff6b7a;--ev-ms:#eef3fb;--ev-pol:#c9a8ff;
+  --p1:#e3eaf5;--p2:#9fb0c9;--p3:#6a7c97;--port:#ff8a5b;--ev-inc:#f04271;--ev-ms:#eef3fb;--ev-pol:#c9a8ff;
   --fd-mp:#3987e5;--fd-frame:#d95926;--fd-fl:#199e70;--fd-other:#dfe3ea;--fd-unk:#a7adb6;
   position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;color:var(--ink);background:#0a0e14;font-size:13px}
 #globe button,#globe select,#globe input{font-family:inherit;font-size:12.5px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid transparent;border-radius:7px;padding:6px 10px;cursor:pointer}
@@ -655,6 +655,24 @@
 #g-events .emk.far{width:6px;height:6px;font-size:0;border-width:0;box-shadow:0 0 0 1.5px rgba(var(--gsurf),.95)}
 #g-events .emk.mid{width:9px;height:9px;font-size:0;border-width:0}
 #g-events .emk.sel{width:24px;height:24px;font-size:14px;box-shadow:0 0 0 2px rgba(var(--gsurf),.95),0 0 0 4px #fff}
+/* 數字圈（洲與全世界視角）：鄰近的港口與事件合成一顆——底色圓心寫總數，外圈依種類分色（--c0 港口、--c1 事故、--c2 里程碑、--c3 政策），段與段之間留底色。
+   各主題只改變數：--cgap 段間的顏色、--cline 圈內緣的細線、--cedge 外緣 · count bubbles (continent and world views): the total on a surface-coloured disc inside a ring
+   split by kind, with surface-coloured gaps; themes change only the variables (gap colour, inner hairline, outer edge) */
+#g-clus{position:absolute;inset:0;pointer-events:none;overflow:hidden;--c0:var(--port);--c1:var(--ev-inc);--c2:var(--ev-ms);--c3:var(--ev-pol);--cgap:rgb(var(--gsurf));--cline:transparent;--cedge:rgba(var(--gsurf),.95)}
+#g-clus.fdm{--c0:#8497ab}
+#g-clus .cmk,#g-clus .cmk:hover{background:radial-gradient(closest-side,rgb(var(--gsurf)) calc(100% - 4.6px),var(--cline) calc(100% - 4.2px) calc(100% - 3.7px),transparent calc(100% - 3.5px)),var(--cg,var(--c0))}
+#g-clus .cmk{position:absolute;left:0;top:0;width:20px;height:20px;padding:0;display:grid;place-items:center;border-radius:50%;border:0;
+  color:var(--ink);font:600 10.5px/1 var(--gnum);font-variant-numeric:tabular-nums;letter-spacing:-.2px;pointer-events:auto;cursor:pointer;box-shadow:0 0 0 1.5px var(--cedge);will-change:transform}
+#g-clus .cmk.m{width:24px;height:24px;font-size:11px}
+#g-clus .cmk.l{width:28px;height:28px;font-size:11.5px}
+#g-clus .cmk::before{content:'';position:absolute;inset:-5px;border-radius:50%}
+#g-clus .cmk:hover{filter:brightness(1.15)}
+#g-clus .cmk.cov{opacity:0;pointer-events:none}
+#g-tip .ckd{display:inline-block;margin-right:8px;white-space:nowrap}
+#g-tip .ck{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:var(--port)}
+#g-tip .ck.k1{background:var(--ev-inc)}
+#g-tip .ck.k2{background:var(--ev-ms)}
+#g-tip .ck.k3{background:var(--ev-pol)}
 #globe .msItem.ev{border-left-color:var(--ev-ms)}
 #globe .msItem.ev.inc{border-left-color:var(--ev-inc)}
 #globe .msItem.ev.pol{border-left-color:var(--ev-pol)}

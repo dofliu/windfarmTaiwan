@@ -184,6 +184,11 @@ EXTRA = {
 #globe[data-gt="light"] .msItem.ev{border-left-color:#12324A}
 #globe[data-gt="light"] #g-events .emk{box-shadow:0 0 0 1.5px #12324A}
 #globe[data-gt="light"] #g-events .emk.ms,#globe[data-gt="comic"] #g-events .emk.ms{color:#12324A}
+#globe[data-gt="light"] #g-events .emk.inc,#globe[data-gt="comic"] #g-events .emk.inc{color:#2a0509}
+/* 數字圈：淺色底上段與段之間、圈的內外緣都用深藍細線（白色的里程碑段才看得出來）· count bubbles: navy lines between segments and on both edges of the ring, so the white milestone segment still reads */
+#globe[data-gt="light"] #g-clus,#globe[data-gt="comic"] #g-clus{--cgap:#12324A;--cline:#12324A;--cedge:#12324A}
+#globe[data-gt="light"] #g-clus.fdm,#globe[data-gt="comic"] #g-clus.fdm{--c0:#8497ab}
+#globe[data-gt="light"] #g-clus .cmk,#globe[data-gt="comic"] #g-clus .cmk{border:0;font-weight:700}
 /* 實景視角：影像出處列加白底（海面是深色的影像）· sea-level view: a white backing for the credit line over the dark imagery */
 #globe[data-gt="light"] #g-scene .scn-cr{background:rgba(255,255,255,.85);color:#12324A;text-shadow:none;padding:1px 6px;border-radius:5px}
 #globe[data-gt="light"] #g-scene .scn-load{background:rgba(255,255,255,.9);color:#12324A}
@@ -220,6 +225,7 @@ COMIC = '''
 #globe[data-gt="comic"] #g-ports .pmk,#globe[data-gt="comic"] #g-events .emk{border:2px solid #12324A;box-shadow:2px 2px 0 #12324A}
 #globe[data-gt="comic"] #g-ports .pmk.far,#globe[data-gt="comic"] #g-events .emk.far{border-width:1px;box-shadow:none}
 #globe[data-gt="comic"] #g-ports .pmk.mid,#globe[data-gt="comic"] #g-events .emk.mid{border-width:1.5px;box-shadow:none}
+#globe[data-gt="comic"] #g-clus .cmk{box-shadow:0 0 0 1.5px #12324A,2px 2px 0 1.5px #12324A;font-weight:800}
 /* 漫畫的側欄與卡片維持浮在地圖上的圓角框（深色與淺色是貼齊右緣的整欄）· comic keeps the floating rounded panel (dark and light dock it to the right edge) */
 @media(min-width:901px){#globe[data-gt="comic"] #g-msPanel:not(.collapsed),#globe[data-gt="comic"] #g-infoCard{right:12px;top:12px;width:340px;height:auto;max-height:calc(100% - 46px);border:2px solid #12324A;border-radius:16px;box-shadow:4px 4px 0 #12324A}
   #globe[data-gt="comic"] #g-infoCard .gph img{border-radius:14px 14px 0 0}}
