@@ -19,7 +19,7 @@
    幾百部風機要用實例化畫出（一格的繪製呼叫在 24 次以內）、遠處用簡化幾何、影子貼圖有開，說明要寫出風機外形、太陽與影子是示意（#/global?f=Sweetwater&sv=1）；
    地形高程載得到時（載不到就只檢查退回平地的說明）：Sweetwater 的風場中心海拔要在 300 m 以上、眼睛離地約 1.7 m、走到下一站也一樣，出處列要有 Terrain Tiles；
    海洋風電二期要畫出海面、風機都在海面上；王功（陸域、海邊）不能有風機落在海面裡。
-   洲視角（#/global?r=C:Europe&y=2026）鄰近的港口與事件要合成數字圈：數字等於各種類相加、併進去的記號不再另外畫、提示列出各種類、點一下會拉近，換到國家視角回到一顆顆小點；
+   洲視角（#/global?r=C:Europe&y=2026&layer=both&flow=0）鄰近的港口與事件要合成數字圈：數字等於各種類相加、併進去的記號不再另外畫、提示列出各種類、點一下會拉近，換到國家視角回到一顆顆小點；
    淺色與漫畫配色的光要接近均勻（環境光＋太陽光不超過 1.1）。
 2. --standalone：standalone/ 的兩個單檔版（先跑 tools/build_standalone.py、tools/build_globe_lite.py）以 file:// 開啟，
    連網與離線（擋掉所有 http/https 請求）各一次：不能有頁面錯誤，離線時完整版的即時資料要標示「離線快照」、地圖改畫離線簡圖，完整版的探險版地球要有 8 個站點。
@@ -52,7 +52,7 @@
    when the terrain elevation loads (otherwise only the
    flat-ground notice is checked) Sweetwater's centre must be above 300 m with the eye about 1.7 m above the ground, also after walking to the next stop, and the credit must
    name Terrain Tiles; Formosa 1 Phase 2 must draw water with its turbines in it; Wanggong (onshore, by the sea) must have no turbine in the water.
-   In a continent view (#/global?r=C:Europe&y=2026) nearby ports and events must merge into count bubbles: the number is the sum of the kinds, merged markers are not
+   In a continent view (#/global?r=C:Europe&y=2026&layer=both&flow=0) nearby ports and events must merge into count bubbles: the number is the sum of the kinds, merged markers are not
    drawn again, the tooltip lists the kinds, a click zooms in, and a country view goes back to single dots; the light and comic themes must be lit almost evenly
    (ambient + sun at most 1.1).
 2. --standalone: opens both single-file copies in standalone/ over file:// online and offline (all http/https blocked): no page errors,
@@ -474,18 +474,22 @@ const ROUTES = [
     const L = WW.globe.api().light();          // 漫畫的山影比淺色淡 · comic shading is fainter than light
     return L.amb + L.sun <= 1.1 && L.shade > 0.2 && L.shade < 0.5 ? '' : 'globe: comic lighting ' + JSON.stringify(L);
   }],
-  ['#/global?r=C:Europe&y=2026', 15000, async () => {
+  ['#/global?r=C:Europe&y=2026&layer=both&flow=0', 15000, async () => {
     // 洲視角：鄰近的港口與事件合成數字圈；圈上的數字＝各種類相加，併進去的記號不再另外畫；換到國家視角就回到一顆顆小點
     // continent view: nearby ports and events merge into count bubbles; the number is the sum of the kinds, merged markers are not drawn again, and a country view goes back to single dots
+    // 同一個分頁走完前面各條，圖層與抽屜會留著：網址把水下基礎與「此刻的風」關掉（海域、即時資料沒寫就是關），手機再把抽屜收起來，否則圖例與抽屜蓋住大半張地圖、底下的數字圈依規則不畫
+    // the tab is shared with the earlier routes, so layers and the drawer linger: the URL turns the foundation and Wind now layers off (zones and live are off when absent) and on phones the drawer is
+    // folded, otherwise legends and the drawer cover most of the map and bubbles under them are, by design, not drawn
     const A = WW.globe.api(), pause = ms => new Promise(r => setTimeout(r, ms));
     const vis = sel => [...document.querySelectorAll(sel)].filter(e => e.style.display !== 'none');
+    A.drawerSet(0); await pause(1500);
     let d = A.dots();
     if (!d.on || d.bubbles.length < 3) return 'count bubbles: ' + d.bubbles.length + ' in the Europe view (on=' + d.on + ')';
     const bad = d.bubbles.find(b => b.n < 2 || b.k.reduce((a, x) => a + x, 0) !== b.n || b.text !== String(b.n > 99 ? '99+' : b.n));
     if (bad) return 'count bubbles: wrong total ' + JSON.stringify(bad);
     if (d.stray) return 'count bubbles: ' + d.stray + ' merged markers are still drawn on their own';
     if (vis('#g-clus .cmk').length !== d.bubbles.length) return 'count bubbles: ' + vis('#g-clus .cmk').length + ' elements for ' + d.bubbles.length + ' bubbles';
-    const el = vis('#g-clus .cmk:not(.cov)')[0], st = getComputedStyle(el);
+    const el = vis('#g-clus .cmk:not(.cov)')[0] || vis('#g-clus .cmk')[0], st = getComputedStyle(el);
     if (!/conic-gradient/.test(st.backgroundImage) || parseFloat(st.borderTopWidth)) return 'count bubbles: ring not drawn (' + st.backgroundImage.slice(0, 60) + ', border ' + st.borderTopWidth + ')';
     el.dispatchEvent(new MouseEvent('mouseenter', { clientX: 300, clientY: 300 }));
     const tip = document.getElementById('g-tip').innerText; el.dispatchEvent(new MouseEvent('mouseleave'));
