@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T02:23:22+08:00",
+  "updated": "2026-12-25T02:30:58+08:00",
   "interval_min": 15,
   "points": [
     {
@@ -12137,39 +12137,39 @@
       "total": 2418.8
     },
     {
-      "t": "2026-12-25T02:10:00",
+      "t": "2026-12-25T02:20:00",
       "farms": {
-        "guanyuan": 5.5,
-        "taichungport": 3.9,
-        "wanggong": 10.0,
-        "changgong": 24.3,
-        "yunmai": 4.4,
-        "sihu": 3.0,
-        "tpc-other-on": 23.7,
-        "dapeng": 2.0,
-        "luwei": 18.5,
-        "guanwei": 7.8,
-        "zhongwei": 11.6,
-        "chuangwei": 19.6,
-        "xinyuan": 7.0,
+        "guanyuan": 6.9,
+        "taichungport": 4.6,
+        "wanggong": 12.9,
+        "changgong": 23.0,
+        "yunmai": 4.2,
+        "sihu": 2.7,
+        "tpc-other-on": 23.9,
+        "dapeng": 2.2,
+        "luwei": 17.9,
+        "guanwei": 8.7,
+        "zhongwei": 10.3,
+        "chuangwei": 18.7,
+        "xinyuan": 9.6,
         "changpin": 0.0,
-        "ppa-other-on": 10.9,
-        "offshore1": 68.3,
-        "offshore2": 29.6,
-        "formosa1": 11.8,
-        "formosa2": 77.3,
-        "wo1": 343.3,
-        "wo2": 203.0,
-        "wo4": 270.0,
-        "wonan": 150.0,
-        "fang1": 63.3,
-        "fang2": 214.8,
-        "yunhu": 63.8,
-        "yunxi": 150.9,
-        "zhongneng": 127.1,
-        "longA": 126.0,
-        "longB": 83.5,
-        "longC": 229.6
+        "ppa-other-on": 10.2,
+        "offshore1": 66.9,
+        "offshore2": 29.9,
+        "formosa1": 13.6,
+        "formosa2": 78.8,
+        "wo1": 378.8,
+        "wo2": 204.7,
+        "wo4": 268.4,
+        "wonan": 146.7,
+        "fang1": 55.4,
+        "fang2": 188.7,
+        "yunhu": 73.6,
+        "yunxi": 117.6,
+        "zhongneng": 96.4,
+        "longA": 130.4,
+        "longB": 74.9,
+        "longC": 245.0
       },
       "wind": {
         "guanyuan": 4.2,
@@ -12204,7 +12204,7 @@
         "longB": 6.4,
         "longC": 6.4
       },
-      "total": 2364.5
+      "total": 2325.6
     }
   ]
 }
