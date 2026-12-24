@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T16:25:19+08:00",
+  "updated": "2026-12-24T16:31:11+08:00",
   "interval_min": 15,
   "points": [
     {
@@ -12105,39 +12105,39 @@
       "total": 3599.7
     },
     {
-      "t": "2026-12-24T16:10:00",
+      "t": "2026-12-24T16:20:00",
       "farms": {
-        "guanyuan": 15.0,
-        "taichungport": 13.0,
-        "wanggong": 15.2,
-        "changgong": 35.5,
-        "yunmai": 10.6,
-        "sihu": 6.3,
-        "tpc-other-on": 29.8,
-        "dapeng": 4.9,
-        "luwei": 24.9,
-        "guanwei": 12.3,
-        "zhongwei": 28.4,
-        "chuangwei": 24.2,
-        "xinyuan": 10.3,
+        "guanyuan": 13.0,
+        "taichungport": 13.4,
+        "wanggong": 13.7,
+        "changgong": 31.0,
+        "yunmai": 9.6,
+        "sihu": 3.8,
+        "tpc-other-on": 30.9,
+        "dapeng": 4.1,
+        "luwei": 20.4,
+        "guanwei": 11.0,
+        "zhongwei": 27.2,
+        "chuangwei": 29.5,
+        "xinyuan": 10.8,
         "changpin": 0.0,
-        "ppa-other-on": 25.6,
-        "offshore1": 72.0,
-        "offshore2": 38.5,
-        "formosa1": 56.5,
-        "formosa2": 213.6,
-        "wo1": 499.0,
-        "wo2": 277.8,
-        "wo4": 290.3,
-        "wonan": 194.5,
-        "fang1": 61.3,
-        "fang2": 269.9,
-        "yunhu": 121.2,
-        "yunxi": 177.0,
-        "zhongneng": 184.0,
-        "longA": 202.1,
-        "longB": 124.6,
-        "longC": 360.5
+        "ppa-other-on": 22.9,
+        "offshore1": 68.9,
+        "offshore2": 36.8,
+        "formosa1": 62.2,
+        "formosa2": 195.1,
+        "wo1": 489.4,
+        "wo2": 278.0,
+        "wo4": 289.2,
+        "wonan": 193.5,
+        "fang1": 59.1,
+        "fang2": 250.6,
+        "yunhu": 134.1,
+        "yunxi": 178.6,
+        "zhongneng": 179.0,
+        "longA": 198.6,
+        "longB": 116.7,
+        "longC": 362.2
       },
       "wind": {
         "guanyuan": 6.0,
@@ -12172,7 +12172,7 @@
         "longB": 7.5,
         "longC": 7.5
       },
-      "total": 3398.8
+      "total": 3333.3
     }
   ]
 }
