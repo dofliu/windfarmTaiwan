@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T04:21:45+08:00",
+  "updated": "2026-12-28T04:31:04+08:00",
   "interval_min": 15,
   "points": [
     {
@@ -12291,39 +12291,39 @@
       "total": 3872.0
     },
     {
-      "t": "2026-12-28T04:10:00",
+      "t": "2026-12-28T04:20:00",
       "farms": {
-        "guanyuan": 4.0,
-        "taichungport": 5.6,
+        "guanyuan": 3.0,
+        "taichungport": 5.2,
         "wanggong": 3.7,
-        "changgong": 10.6,
-        "yunmai": 1.7,
-        "sihu": 3.3,
-        "tpc-other-on": 20.1,
-        "dapeng": 9.4,
-        "luwei": 5.0,
-        "guanwei": 6.0,
-        "zhongwei": 12.0,
-        "chuangwei": 20.8,
-        "xinyuan": 2.6,
+        "changgong": 9.1,
+        "yunmai": 2.1,
+        "sihu": 3.7,
+        "tpc-other-on": 21.4,
+        "dapeng": 10.1,
+        "luwei": 5.6,
+        "guanwei": 8.7,
+        "zhongwei": 12.2,
+        "chuangwei": 21.2,
+        "xinyuan": 4.1,
         "changpin": 0.0,
-        "ppa-other-on": 17.1,
-        "offshore1": 60.8,
-        "offshore2": 41.1,
-        "formosa1": 82.7,
-        "formosa2": 304.3,
-        "wo1": 476.6,
-        "wo2": 270.2,
-        "wo4": 287.5,
-        "wonan": 179.0,
-        "fang1": 76.4,
-        "fang2": 316.7,
-        "yunhu": 194.3,
-        "yunxi": 256.5,
-        "zhongneng": 192.8,
-        "longA": 223.1,
-        "longB": 128.6,
-        "longC": 427.9
+        "ppa-other-on": 15.1,
+        "offshore1": 62.2,
+        "offshore2": 40.6,
+        "formosa1": 72.0,
+        "formosa2": 297.6,
+        "wo1": 478.0,
+        "wo2": 268.5,
+        "wo4": 286.1,
+        "wonan": 181.6,
+        "fang1": 65.5,
+        "fang2": 310.5,
+        "yunhu": 213.6,
+        "yunxi": 245.3,
+        "zhongneng": 195.1,
+        "longA": 222.6,
+        "longB": 131.4,
+        "longC": 424.6
       },
       "wind": {
         "guanyuan": 4.6,
@@ -12358,7 +12358,7 @@
         "longB": 9.5,
         "longC": 9.5
       },
-      "total": 3640.4
+      "total": 3620.4
     }
   ]
 }
