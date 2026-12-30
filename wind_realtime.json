@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-31T04:21:49+08:00",
-  "source_time": "2026-12-31T04:10:00",
-  "wind_total_mw": 24.1,
-  "system_total_mw": 23713.2,
+  "updated": "2026-12-31T04:30:35+08:00",
+  "source_time": "2026-12-31T04:20:00",
+  "wind_total_mw": 17.4,
+  "system_total_mw": 23446.9,
   "farm_wind": {
     "guanyuan": {
       "mps": 1.1,
@@ -168,7 +168,7 @@
     "changgong": 0.0,
     "yunmai": 0.0,
     "sihu": 0.0,
-    "tpc-other-on": 18.4,
+    "tpc-other-on": 15.6,
     "dapeng": 0.0,
     "luwei": 0.0,
     "guanwei": 0.0,
@@ -187,8 +187,8 @@
     "wonan": 0.0,
     "fang1": 0.6,
     "fang2": 0.0,
-    "yunhu": 2.2,
-    "yunxi": 2.5,
+    "yunhu": 0.0,
+    "yunxi": 0.8,
     "zhongneng": 0.0,
     "longA": 0.0,
     "longB": 0.0,
@@ -235,7 +235,7 @@
       "name": "其它台電自有",
       "raw_name": "其它台電自有",
       "capacity": 84.7,
-      "output": 18.4
+      "output": 15.6
     },
     {
       "name": "苗栗大鵬",
@@ -349,13 +349,13 @@
       "name": "允湖",
       "raw_name": "允湖",
       "capacity": 320.0,
-      "output": 2.2
+      "output": 0.0
     },
     {
       "name": "允西",
       "raw_name": "允西",
       "capacity": 320.0,
-      "output": 2.5
+      "output": 0.8
     },
     {
       "name": "中能風",
