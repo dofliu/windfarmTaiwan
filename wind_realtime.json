@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-31T03:31:08+08:00",
-  "source_time": "2026-12-31T03:20:00",
-  "wind_total_mw": 33.5,
-  "system_total_mw": 23601.7,
+  "updated": "2026-12-31T04:00:41+08:00",
+  "source_time": "2026-12-31T03:50:00",
+  "wind_total_mw": 24.7,
+  "system_total_mw": 23770.1,
   "farm_wind": {
     "guanyuan": {
       "mps": 0.9,
@@ -164,17 +164,17 @@
   "farms": {
     "guanyuan": 0.0,
     "taichungport": 0.0,
-    "wanggong": 0.4,
+    "wanggong": 0.0,
     "changgong": 0.0,
-    "yunmai": 0.3,
-    "sihu": 0.6,
+    "yunmai": 0.0,
+    "sihu": 0.0,
     "tpc-other-on": 15.1,
     "dapeng": 0.0,
-    "luwei": 0.6,
+    "luwei": 0.0,
     "guanwei": 0.0,
     "zhongwei": 0.0,
-    "chuangwei": 2.4,
-    "xinyuan": 1.6,
+    "chuangwei": 0.0,
+    "xinyuan": 0.4,
     "changpin": 0.0,
     "ppa-other-on": 0.5,
     "offshore1": 0.0,
@@ -187,8 +187,8 @@
     "wonan": 0.0,
     "fang1": 0.0,
     "fang2": 0.0,
-    "yunhu": 7.0,
-    "yunxi": 5.0,
+    "yunhu": 4.5,
+    "yunxi": 4.2,
     "zhongneng": 0.0,
     "longA": 0.0,
     "longB": 0.0,
@@ -211,7 +211,7 @@
       "name": "王功",
       "raw_name": "王功",
       "capacity": 23.0,
-      "output": 0.4
+      "output": 0.0
     },
     {
       "name": "彰工",
@@ -223,13 +223,13 @@
       "name": "雲麥",
       "raw_name": "雲麥",
       "capacity": 46.0,
-      "output": 0.3
+      "output": 0.0
     },
     {
       "name": "四湖",
       "raw_name": "四湖",
       "capacity": 28.0,
-      "output": 0.6
+      "output": 0.0
     },
     {
       "name": "其它台電自有",
@@ -247,7 +247,7 @@
       "name": "鹿威彰濱",
       "raw_name": "鹿威彰濱",
       "capacity": 55.2,
-      "output": 0.6
+      "output": 0.0
     },
     {
       "name": "觀威觀音&桃威新屋",
@@ -265,13 +265,13 @@
       "name": "創維風",
       "raw_name": "創維風",
       "capacity": 49.2,
-      "output": 2.4
+      "output": 0.0
     },
     {
       "name": "新源崙背",
       "raw_name": "新源崙背",
       "capacity": 25.2,
-      "output": 1.6
+      "output": 0.4
     },
     {
       "name": "彰品風",
@@ -349,13 +349,13 @@
       "name": "允湖",
       "raw_name": "允湖",
       "capacity": 320.0,
-      "output": 7.0
+      "output": 4.5
     },
     {
       "name": "允西",
       "raw_name": "允西",
       "capacity": 320.0,
-      "output": 5.0
+      "output": 4.2
     },
     {
       "name": "中能風",
