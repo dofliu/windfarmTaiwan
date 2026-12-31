@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T22:22:30+08:00",
+  "updated": "2026-12-31T22:31:01+08:00",
   "interval_min": 15,
   "points": [
     {
@@ -12431,39 +12431,39 @@
       "total": 3334.4
     },
     {
-      "t": "2026-12-31T22:10:00",
+      "t": "2026-12-31T22:20:00",
       "farms": {
-        "guanyuan": 18.3,
-        "taichungport": 7.1,
-        "wanggong": 16.9,
-        "changgong": 20.5,
-        "yunmai": 8.3,
-        "sihu": 7.5,
-        "tpc-other-on": 26.6,
-        "dapeng": 6.0,
-        "luwei": 12.6,
-        "guanwei": 15.7,
-        "zhongwei": 8.7,
-        "chuangwei": 30.2,
-        "xinyuan": 17.1,
+        "guanyuan": 19.8,
+        "taichungport": 5.7,
+        "wanggong": 18.7,
+        "changgong": 25.0,
+        "yunmai": 9.3,
+        "sihu": 5.4,
+        "tpc-other-on": 28.6,
+        "dapeng": 6.4,
+        "luwei": 15.1,
+        "guanwei": 25.1,
+        "zhongwei": 8.1,
+        "chuangwei": 32.3,
+        "xinyuan": 14.8,
         "changpin": 0.0,
-        "ppa-other-on": 17.7,
-        "offshore1": 77.0,
-        "offshore2": 50.2,
-        "formosa1": 47.5,
-        "formosa2": 155.0,
-        "wo1": 435.7,
-        "wo2": 245.3,
-        "wo4": 288.4,
-        "wonan": 141.3,
-        "fang1": 77.0,
-        "fang2": 352.8,
-        "yunhu": 290.9,
-        "yunxi": 301.8,
-        "zhongneng": 236.9,
-        "longA": 205.6,
-        "longB": 137.4,
-        "longC": 376.5
+        "ppa-other-on": 18.4,
+        "offshore1": 70.8,
+        "offshore2": 48.0,
+        "formosa1": 57.8,
+        "formosa2": 170.5,
+        "wo1": 432.6,
+        "wo2": 222.3,
+        "wo4": 276.6,
+        "wonan": 136.3,
+        "fang1": 73.6,
+        "fang2": 339.1,
+        "yunhu": 271.9,
+        "yunxi": 311.4,
+        "zhongneng": 244.6,
+        "longA": 199.1,
+        "longB": 122.5,
+        "longC": 371.3
       },
       "wind": {
         "guanyuan": 5.7,
@@ -12498,7 +12498,7 @@
         "longB": 5.0,
         "longC": 5.0
       },
-      "total": 3632.5
+      "total": 3581.1
     }
   ]
 }
